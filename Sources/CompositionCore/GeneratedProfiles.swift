@@ -30,6 +30,10 @@ public enum ProfileID: String, WireStringEnum, CaseIterable, Hashable {
     case multiPanelFigure = "composition.multi-panel-figure"
     case dashboardBoard = "composition.dashboard-board"
     case freeform = "composition.freeform"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct LabeledScalar: CompositionWireValue {
@@ -81,6 +85,10 @@ public struct RecordField: CompositionWireValue {
 public enum AssetReferenceKind: String, WireStringEnum, CaseIterable {
     case image = "image"
     case graphic = "graphic"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct AssetReference: CompositionWireValue {
@@ -105,6 +113,10 @@ public struct AssetReference: CompositionWireValue {
 
 public enum GraphicAssetReferenceKind: String, WireStringEnum, CaseIterable {
     case graphic = "graphic"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct GraphicAssetReference: CompositionWireValue {
@@ -129,6 +141,10 @@ public struct GraphicAssetReference: CompositionWireValue {
 
 public enum ImageAssetReferenceKind: String, WireStringEnum, CaseIterable {
     case image = "image"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct ImageAssetReference: CompositionWireValue {
@@ -153,6 +169,10 @@ public struct ImageAssetReference: CompositionWireValue {
 
 public enum CompositionSlotContentComponentKind: String, WireStringEnum, CaseIterable {
     case component = "component"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct CompositionSlotContentComponent: CompositionWireValue {
@@ -174,6 +194,10 @@ public struct CompositionSlotContentComponent: CompositionWireValue {
 
 public enum CompositionSlotContentGraphicKind: String, WireStringEnum, CaseIterable {
     case graphic = "graphic"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct CompositionSlotContentGraphic: CompositionWireValue {
@@ -229,6 +253,10 @@ public struct CompositionSlot: CompositionWireValue {
 public enum CompositionFrameUnit: String, WireStringEnum, CaseIterable {
     case pt = "pt"
     case px = "px"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct CompositionFrame: CompositionWireValue {
@@ -258,6 +286,10 @@ public enum CompositionStyleVariant: String, WireStringEnum, CaseIterable {
     case plain = "plain"
     case outlined = "outlined"
     case filled = "filled"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct CompositionStyleTokens: CompositionWireValue {
@@ -320,16 +352,28 @@ public struct CompositionPosition: CompositionWireValue {
 public enum OverflowPolicy: String, WireStringEnum, CaseIterable {
     case error = "error"
     case clip = "clip"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum FreeformNodeRowKind: String, WireStringEnum, CaseIterable {
     case row = "row"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum FreeformNodeRowAlign: String, WireStringEnum, CaseIterable {
     case leading = "leading"
     case center = "center"
     case trailing = "trailing"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodeRow: CompositionWireValue {
@@ -366,12 +410,20 @@ public struct FreeformNodeRow: CompositionWireValue {
 
 public enum FreeformNodeColumnKind: String, WireStringEnum, CaseIterable {
     case column = "column"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum FreeformNodeColumnAlign: String, WireStringEnum, CaseIterable {
     case leading = "leading"
     case center = "center"
     case trailing = "trailing"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodeColumn: CompositionWireValue {
@@ -408,6 +460,10 @@ public struct FreeformNodeColumn: CompositionWireValue {
 
 public enum FreeformNodeGridKind: String, WireStringEnum, CaseIterable {
     case grid = "grid"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodeGrid: CompositionWireValue {
@@ -444,6 +500,10 @@ public struct FreeformNodeGrid: CompositionWireValue {
 
 public enum FreeformNodeOverlayKind: String, WireStringEnum, CaseIterable {
     case overlay = "overlay"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodeOverlayChildrenItem: CompositionWireValue {
@@ -500,12 +560,20 @@ public struct FreeformNodeOverlay: CompositionWireValue {
 
 public enum FreeformNodeTextKind: String, WireStringEnum, CaseIterable {
     case text = "text"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum FreeformNodeTextAlign: String, WireStringEnum, CaseIterable {
     case leading = "leading"
     case center = "center"
     case trailing = "trailing"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodeText: CompositionWireValue {
@@ -539,11 +607,19 @@ public struct FreeformNodeText: CompositionWireValue {
 
 public enum FreeformNodeDividerKind: String, WireStringEnum, CaseIterable {
     case divider = "divider"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum FreeformNodeDividerOrientation: String, WireStringEnum, CaseIterable {
     case horizontal = "horizontal"
     case vertical = "vertical"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodeDivider: CompositionWireValue {
@@ -577,6 +653,10 @@ public struct FreeformNodeDivider: CompositionWireValue {
 
 public enum FreeformNodeSpacerKind: String, WireStringEnum, CaseIterable {
     case spacer = "spacer"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodeSpacer: CompositionWireValue {
@@ -607,6 +687,10 @@ public struct FreeformNodeSpacer: CompositionWireValue {
 
 public enum FreeformNodeRectangleKind: String, WireStringEnum, CaseIterable {
     case rectangle = "rectangle"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodeRectangle: CompositionWireValue {
@@ -643,6 +727,10 @@ public struct FreeformNodeRectangle: CompositionWireValue {
 
 public enum FreeformNodeEllipseKind: String, WireStringEnum, CaseIterable {
     case ellipse = "ellipse"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodeEllipse: CompositionWireValue {
@@ -676,6 +764,10 @@ public struct FreeformNodeEllipse: CompositionWireValue {
 
 public enum FreeformNodeLineKind: String, WireStringEnum, CaseIterable {
     case line = "line"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodeLine: CompositionWireValue {
@@ -709,6 +801,10 @@ public struct FreeformNodeLine: CompositionWireValue {
 
 public enum FreeformNodePolygonKind: String, WireStringEnum, CaseIterable {
     case polygon = "polygon"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodePolygon: CompositionWireValue {
@@ -739,6 +835,10 @@ public struct FreeformNodePolygon: CompositionWireValue {
 
 public enum FreeformNodePolylineKind: String, WireStringEnum, CaseIterable {
     case polyline = "polyline"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodePolyline: CompositionWireValue {
@@ -769,10 +869,18 @@ public struct FreeformNodePolyline: CompositionWireValue {
 
 public enum FreeformNodePathKind: String, WireStringEnum, CaseIterable {
     case path = "path"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum FreeformNodePathCommandsItemMOp: String, WireStringEnum, CaseIterable {
     case m = "M"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodePathCommandsItemM: CompositionWireValue {
@@ -794,6 +902,10 @@ public struct FreeformNodePathCommandsItemM: CompositionWireValue {
 
 public enum FreeformNodePathCommandsItemLOp: String, WireStringEnum, CaseIterable {
     case l = "L"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodePathCommandsItemL: CompositionWireValue {
@@ -815,6 +927,10 @@ public struct FreeformNodePathCommandsItemL: CompositionWireValue {
 
 public enum FreeformNodePathCommandsItemQOp: String, WireStringEnum, CaseIterable {
     case q = "Q"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodePathCommandsItemQ: CompositionWireValue {
@@ -839,6 +955,10 @@ public struct FreeformNodePathCommandsItemQ: CompositionWireValue {
 
 public enum FreeformNodePathCommandsItemCOp: String, WireStringEnum, CaseIterable {
     case c = "C"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodePathCommandsItemC: CompositionWireValue {
@@ -866,6 +986,10 @@ public struct FreeformNodePathCommandsItemC: CompositionWireValue {
 
 public enum FreeformNodePathCommandsItemZOp: String, WireStringEnum, CaseIterable {
     case z = "Z"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodePathCommandsItemZ: CompositionWireValue {
@@ -935,11 +1059,19 @@ public struct FreeformNodePath: CompositionWireValue {
 
 public enum FreeformNodeImageKind: String, WireStringEnum, CaseIterable {
     case image = "image"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum FreeformNodeImageFit: String, WireStringEnum, CaseIterable {
     case contain = "contain"
     case cover = "cover"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodeImage: CompositionWireValue {
@@ -979,6 +1111,10 @@ public struct FreeformNodeImage: CompositionWireValue {
 
 public enum FreeformNodeGraphicKind: String, WireStringEnum, CaseIterable {
     case graphic = "graphic"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodeGraphic: CompositionWireValue {
@@ -1015,6 +1151,10 @@ public struct FreeformNodeGraphic: CompositionWireValue {
 
 public enum FreeformNodeComponentKind: String, WireStringEnum, CaseIterable {
     case component = "component"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FreeformNodeComponent: CompositionWireValue {
@@ -1300,6 +1440,10 @@ public enum StatusCardInputStatus: String, WireStringEnum, CaseIterable {
     case info = "info"
     case pending = "pending"
     case unavailable = "unavailable"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct StatusCardInput: CompositionWireValue {
@@ -1330,6 +1474,10 @@ public enum ChecklistCardInputItemsItemState: String, WireStringEnum, CaseIterab
     case incomplete = "incomplete"
     case blocked = "blocked"
     case notApplicable = "notApplicable"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct ChecklistCardInputItemsItem: CompositionWireValue {
@@ -1415,6 +1563,10 @@ public enum CalloutCardInputMeaning: String, WireStringEnum, CaseIterable {
     case important = "important"
     case warning = "warning"
     case error = "error"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct CalloutCardInput: CompositionWireValue {
@@ -1552,6 +1704,10 @@ public enum ScorecardInputScoresItemDirection: String, WireStringEnum, CaseItera
     case higher = "higher"
     case lower = "lower"
     case neutral = "neutral"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct ScorecardInputScoresItem: CompositionWireValue {
@@ -1728,6 +1884,10 @@ public struct FigureGridInput: CompositionWireValue {
 
 public enum SmallMultiplesInputPanelProfile: String, WireStringEnum, CaseIterable {
     case compositionTrendCard = "composition.trend-card"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct SmallMultiplesInputDomain: CompositionWireValue {
@@ -1850,11 +2010,19 @@ public enum ScalarCardParametersAlignment: String, WireStringEnum, CaseIterable 
     case leading = "leading"
     case center = "center"
     case trailing = "trailing"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum ScalarCardParametersTitlePosition: String, WireStringEnum, CaseIterable {
     case above = "above"
     case below = "below"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum ScalarCardParametersNumberFormat: String, WireStringEnum, CaseIterable {
@@ -1864,6 +2032,10 @@ public enum ScalarCardParametersNumberFormat: String, WireStringEnum, CaseIterab
     case scientific = "scientific"
     case compact = "compact"
     case currency = "currency"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct ScalarCardParameters: CompositionWireValue {
@@ -1893,11 +2065,19 @@ public enum DeltaCardParametersAlignment: String, WireStringEnum, CaseIterable {
     case leading = "leading"
     case center = "center"
     case trailing = "trailing"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum DeltaCardParametersTitlePosition: String, WireStringEnum, CaseIterable {
     case above = "above"
     case below = "below"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum DeltaCardParametersNumberFormat: String, WireStringEnum, CaseIterable {
@@ -1907,22 +2087,38 @@ public enum DeltaCardParametersNumberFormat: String, WireStringEnum, CaseIterabl
     case scientific = "scientific"
     case compact = "compact"
     case currency = "currency"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum DeltaCardParametersDeltaMode: String, WireStringEnum, CaseIterable {
     case absolute = "absolute"
     case relative = "relative"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum DeltaCardParametersDeltaSign: String, WireStringEnum, CaseIterable {
     case always = "always"
     case negativeOnly = "negativeOnly"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum DeltaCardParametersDesirability: String, WireStringEnum, CaseIterable {
     case higher = "higher"
     case lower = "lower"
     case neutral = "neutral"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct DeltaCardParameters: CompositionWireValue {
@@ -1961,11 +2157,19 @@ public enum ProgressCardParametersAlignment: String, WireStringEnum, CaseIterabl
     case leading = "leading"
     case center = "center"
     case trailing = "trailing"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum ProgressCardParametersOrientation: String, WireStringEnum, CaseIterable {
     case horizontal = "horizontal"
     case vertical = "vertical"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct ProgressCardParameters: CompositionWireValue {
@@ -1997,12 +2201,20 @@ public struct ProgressCardParameters: CompositionWireValue {
 public enum RangeCardParametersOrientation: String, WireStringEnum, CaseIterable {
     case horizontal = "horizontal"
     case vertical = "vertical"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum RangeCardParametersNumberFormat: String, WireStringEnum, CaseIterable {
     case decimal = "decimal"
     case integer = "integer"
     case scientific = "scientific"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct RangeCardParameters: CompositionWireValue {
@@ -2031,6 +2243,10 @@ public struct RangeCardParameters: CompositionWireValue {
 public enum TrendCardParametersLineMode: String, WireStringEnum, CaseIterable {
     case linear = "linear"
     case stepAfter = "step-after"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct TrendCardParameters: CompositionWireValue {
@@ -2059,6 +2275,10 @@ public struct TrendCardParameters: CompositionWireValue {
 public enum ComparisonCardParametersOrientation: String, WireStringEnum, CaseIterable {
     case horizontal = "horizontal"
     case vertical = "vertical"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum ComparisonCardParametersNumberFormat: String, WireStringEnum, CaseIterable {
@@ -2068,6 +2288,10 @@ public enum ComparisonCardParametersNumberFormat: String, WireStringEnum, CaseIt
     case scientific = "scientific"
     case compact = "compact"
     case currency = "currency"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct ComparisonCardParameters: CompositionWireValue {
@@ -2096,6 +2320,10 @@ public struct ComparisonCardParameters: CompositionWireValue {
 public enum KeyValueCardParametersLabelPosition: String, WireStringEnum, CaseIterable {
     case leading = "leading"
     case above = "above"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct KeyValueCardParameters: CompositionWireValue {
@@ -2142,6 +2370,10 @@ public enum StatusCardParametersIndicator: String, WireStringEnum, CaseIterable 
     case badge = "badge"
     case dot = "dot"
     case text = "text"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct StatusCardParameters: CompositionWireValue {
@@ -2164,6 +2396,10 @@ public struct StatusCardParameters: CompositionWireValue {
 public enum ChecklistCardParametersIndicator: String, WireStringEnum, CaseIterable {
     case symbolAndText = "symbol-and-text"
     case text = "text"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct ChecklistCardParameters: CompositionWireValue {
@@ -2187,6 +2423,10 @@ public enum QuotationCardParametersAlignment: String, WireStringEnum, CaseIterab
     case leading = "leading"
     case center = "center"
     case trailing = "trailing"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct QuotationCardParameters: CompositionWireValue {
@@ -2213,6 +2453,10 @@ public enum DefinitionCardParametersAlignment: String, WireStringEnum, CaseItera
     case leading = "leading"
     case center = "center"
     case trailing = "trailing"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct DefinitionCardParameters: CompositionWireValue {
@@ -2235,6 +2479,10 @@ public struct DefinitionCardParameters: CompositionWireValue {
 public enum CalloutCardParametersIndicator: String, WireStringEnum, CaseIterable {
     case label = "label"
     case bar = "bar"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct CalloutCardParameters: CompositionWireValue {
@@ -2257,11 +2505,19 @@ public struct CalloutCardParameters: CompositionWireValue {
 public enum FigureCardParametersFit: String, WireStringEnum, CaseIterable {
     case contain = "contain"
     case cover = "cover"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum FigureCardParametersCaptionPosition: String, WireStringEnum, CaseIterable {
     case above = "above"
     case below = "below"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct FigureCardParameters: CompositionWireValue {
@@ -2291,11 +2547,19 @@ public enum MetricStripParametersNumberFormat: String, WireStringEnum, CaseItera
     case scientific = "scientific"
     case compact = "compact"
     case currency = "currency"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public enum MetricStripParametersOrientation: String, WireStringEnum, CaseIterable {
     case horizontal = "horizontal"
     case vertical = "vertical"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct MetricStripParameters: CompositionWireValue {
@@ -2328,6 +2592,10 @@ public enum MetricGridParametersNumberFormat: String, WireStringEnum, CaseIterab
     case scientific = "scientific"
     case compact = "compact"
     case currency = "currency"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct MetricGridParameters: CompositionWireValue {
@@ -2390,6 +2658,10 @@ public struct SideBySideParameters: CompositionWireValue {
 public enum BeforeAfterParametersOrientation: String, WireStringEnum, CaseIterable {
     case horizontal = "horizontal"
     case vertical = "vertical"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct BeforeAfterParameters: CompositionWireValue {
@@ -2413,6 +2685,10 @@ public enum ScorecardParametersNumberFormat: String, WireStringEnum, CaseIterabl
     case decimal = "decimal"
     case integer = "integer"
     case scientific = "scientific"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct ScorecardParameters: CompositionWireValue {
@@ -2475,6 +2751,10 @@ public struct ExecutiveSummaryParameters: CompositionWireValue {
 public enum ProfileSheetParametersPortraitPosition: String, WireStringEnum, CaseIterable {
     case leading = "leading"
     case above = "above"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct ProfileSheetParameters: CompositionWireValue {
@@ -2501,6 +2781,10 @@ public enum ExplanatoryFigureParametersExplanationPosition: String, WireStringEn
     case below = "below"
     case leading = "leading"
     case trailing = "trailing"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct ExplanatoryFigureParameters: CompositionWireValue {
@@ -2546,6 +2830,10 @@ public struct FigureGridParameters: CompositionWireValue {
 public enum SmallMultiplesParametersLineMode: String, WireStringEnum, CaseIterable {
     case linear = "linear"
     case stepAfter = "step-after"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct SmallMultiplesParameters: CompositionWireValue {
@@ -2572,6 +2860,10 @@ public enum MultiPanelFigureParametersPanelLabels: String, WireStringEnum, CaseI
     case ids = "ids"
     case alphabetic = "alphabetic"
     case none = "none"
+    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }
 }
 
 public struct MultiPanelFigureParameters: CompositionWireValue {

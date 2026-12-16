@@ -28,10 +28,14 @@ def fieldtype(s,n):
   if 'properties' not in s:return '[String: '+fieldtype(s['additionalProperties'],n+'Value')+']'
   return structure(n,s)
  return {'string':'String','number':'JSONNumber','integer':'Int','boolean':'Bool'}[t]
+enum_codec = """    public init(from decoder: any Decoder) throws {
+        let c=try decoder.singleValueContainer();try self.init(wire:.string(c.decode(String.self)))
+    }
+    public func encode(to encoder: any Encoder) throws { var c=encoder.singleValueContainer();try c.encode(rawValue) }"""
 def stringenum(n,values):
  assert all(isinstance(v,str) for v in values)
  cases='\n'.join('    case '+ident(camel(v))+' = '+q(v) for v in values)
- return emit(n,f'public enum {n}: String, WireStringEnum, CaseIterable {{\n{cases}\n}}')
+ return emit(n,f'public enum {n}: String, WireStringEnum, CaseIterable {{\n{cases}\n{enum_codec}\n}}')
 def union(n,branches):
  disc=next(k for k in ('kind','op') if all(k in s['properties'] and ('const'in s['properties'][k] or len(s['properties'][k].get('enum',[]))==1) for s in branches))
  rows=[]
@@ -82,7 +86,7 @@ for d in ['inputs','parameters']:
   n=pas(k)+('Input' if d=='inputs' else 'Parameters');t=fieldtype(s,n)
   if t!=n:emit(n,f'public typealias {n} = {t}')
 P=[(k,ident(camel(k)),pas(k)) for k in ids]
-profile='public enum ProfileID: String, WireStringEnum, CaseIterable, Hashable {\n'+'\n'.join(f'    case {c} = "composition.{k}"' for k,c,p in P)+'\n}'
+profile='public enum ProfileID: String, WireStringEnum, CaseIterable, Hashable {\n'+'\n'.join(f'    case {c} = "composition.{k}"' for k,c,p in P)+'\n'+enum_codec+'\n}'
 cases='\n'.join(f'    case {c}(input: {p}Input, parameters: {p}Parameters)' for _,c,p in P)
 dec='\n'.join(f'        case .{c}: self = .{c}(input:try {p}Input(wire:input),parameters:try {p}Parameters(wire:parameters))' for _,c,p in P)
 get='\n'.join(f'        case .{c}: .{c}' for _,c,p in P)
