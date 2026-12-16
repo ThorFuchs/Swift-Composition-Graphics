@@ -1,0 +1,1431 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-composition-graphics:r0:inputs",
+  "title": "Inputs R0",
+  "$defs": {
+    "scalar-card": {
+      "$ref": "urn:swift-composition-graphics:r0:common#/$defs/labeledScalar",
+      "description": "Scalar Card semantic input.",
+      "examples": [
+        {
+          "title": "Employees",
+          "value": 1280
+        }
+      ]
+    },
+    "delta-card": {
+      "type": "object",
+      "properties": {
+        "current": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/labeledScalar"
+        },
+        "baseline": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/labeledScalar"
+        }
+      },
+      "required": [
+        "current",
+        "baseline"
+      ],
+      "additionalProperties": false,
+      "description": "Delta Card semantic input.",
+      "examples": [
+        {
+          "current": {
+            "title": "Revenue",
+            "value": 120
+          },
+          "baseline": {
+            "title": "Prior",
+            "value": 100
+          }
+        }
+      ]
+    },
+    "progress-card": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "value": {
+          "type": "number"
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "title",
+        "value",
+        "minimum",
+        "maximum"
+      ],
+      "additionalProperties": false,
+      "description": "Progress Card semantic input.",
+      "examples": [
+        {
+          "title": "Tasks",
+          "value": 7,
+          "minimum": 0,
+          "maximum": 10
+        }
+      ]
+    },
+    "range-card": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "domainMin": {
+          "type": "number"
+        },
+        "domainMax": {
+          "type": "number"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "reference": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "title",
+        "domainMin",
+        "domainMax",
+        "lower",
+        "upper"
+      ],
+      "additionalProperties": false,
+      "description": "Range Card semantic input.",
+      "examples": [
+        {
+          "title": "Range",
+          "domainMin": 0,
+          "domainMax": 100,
+          "lower": 42,
+          "upper": 58
+        }
+      ]
+    },
+    "trend-card": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 512
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "title",
+        "observations"
+      ],
+      "additionalProperties": false,
+      "description": "Trend Card semantic input.",
+      "examples": [
+        {
+          "title": "Visits",
+          "observations": [
+            {
+              "label": "Mon",
+              "value": 10
+            },
+            {
+              "label": "Tue",
+              "value": 16
+            }
+          ]
+        }
+      ]
+    },
+    "comparison-card": {
+      "type": "object",
+      "properties": {
+        "left": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/labeledScalar"
+        },
+        "right": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/labeledScalar"
+        }
+      },
+      "required": [
+        "left",
+        "right"
+      ],
+      "additionalProperties": false,
+      "description": "Comparison Card semantic input.",
+      "examples": [
+        {
+          "left": {
+            "title": "Actual",
+            "value": 84
+          },
+          "right": {
+            "title": "Target",
+            "value": 90
+          }
+        }
+      ]
+    },
+    "key-value-card": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:swift-composition-graphics:r0:common#/$defs/field"
+          },
+          "minItems": 1,
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "fields"
+      ],
+      "additionalProperties": false,
+      "description": "Key–Value Card semantic input.",
+      "examples": [
+        {
+          "fields": [
+            {
+              "key": "region",
+              "label": "Region",
+              "value": "EMEA"
+            }
+          ]
+        }
+      ]
+    },
+    "fact-sheet": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "heading": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:swift-composition-graphics:r0:common#/$defs/field"
+                },
+                "minItems": 1,
+                "maxItems": 24
+              }
+            },
+            "required": [
+              "id",
+              "heading",
+              "fields"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 12
+        }
+      },
+      "required": [
+        "title",
+        "groups"
+      ],
+      "additionalProperties": false,
+      "description": "Fact Sheet semantic input.",
+      "examples": [
+        {
+          "title": "Project",
+          "groups": [
+            {
+              "id": "overview",
+              "heading": "Overview",
+              "fields": [
+                {
+                  "key": "owner",
+                  "label": "Owner",
+                  "value": "Team A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "status-card": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "status": {
+          "enum": [
+            "neutral",
+            "success",
+            "warning",
+            "error",
+            "info",
+            "pending",
+            "unavailable"
+          ]
+        },
+        "statusLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "title",
+        "status",
+        "statusLabel"
+      ],
+      "additionalProperties": false,
+      "description": "Status Card semantic input.",
+      "examples": [
+        {
+          "title": "Release",
+          "status": "success",
+          "statusLabel": "Qualified"
+        }
+      ]
+    },
+    "checklist-card": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "state": {
+                "enum": [
+                  "complete",
+                  "incomplete",
+                  "blocked",
+                  "notApplicable"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "state"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 48
+        }
+      },
+      "required": [
+        "title",
+        "items"
+      ],
+      "additionalProperties": false,
+      "description": "Checklist Card semantic input.",
+      "examples": [
+        {
+          "title": "Setup",
+          "items": [
+            {
+              "id": "a",
+              "label": "Ready",
+              "state": "complete"
+            }
+          ]
+        }
+      ]
+    },
+    "quotation-card": {
+      "type": "object",
+      "properties": {
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "quote"
+      ],
+      "additionalProperties": false,
+      "description": "Quotation Card semantic input.",
+      "examples": [
+        {
+          "quote": "Clarity is a form of elegance."
+        }
+      ]
+    },
+    "definition-card": {
+      "type": "object",
+      "properties": {
+        "term": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "term",
+        "definition"
+      ],
+      "additionalProperties": false,
+      "description": "Definition Card semantic input.",
+      "examples": [
+        {
+          "term": "Determinism",
+          "definition": "Identical inputs produce identical results."
+        }
+      ]
+    },
+    "callout-card": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "meaning": {
+          "enum": [
+            "note",
+            "tip",
+            "important",
+            "warning",
+            "error"
+          ]
+        }
+      },
+      "required": [
+        "message",
+        "meaning"
+      ],
+      "additionalProperties": false,
+      "description": "Callout Card semantic input.",
+      "examples": [
+        {
+          "message": "Use the supplied values.",
+          "meaning": "note"
+        }
+      ]
+    },
+    "figure-card": {
+      "type": "object",
+      "properties": {
+        "asset": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/asset"
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "credit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "asset"
+      ],
+      "additionalProperties": false,
+      "description": "Figure Card semantic input.",
+      "examples": [
+        {
+          "asset": {
+            "assetID": "sample-image",
+            "kind": "image",
+            "alt": "Blue circle on a pale field"
+          }
+        }
+      ]
+    },
+    "metric-strip": {
+      "type": "object",
+      "properties": {
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:swift-composition-graphics:r0:common#/$defs/labeledScalar"
+          },
+          "minItems": 1,
+          "maxItems": 12
+        }
+      },
+      "required": [
+        "metrics"
+      ],
+      "additionalProperties": false,
+      "description": "Metric Strip semantic input.",
+      "examples": [
+        {
+          "metrics": [
+            {
+              "title": "Users",
+              "value": 1280
+            },
+            {
+              "title": "Teams",
+              "value": 42
+            }
+          ]
+        }
+      ]
+    },
+    "metric-grid": {
+      "type": "object",
+      "properties": {
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:swift-composition-graphics:r0:common#/$defs/labeledScalar"
+          },
+          "minItems": 2,
+          "maxItems": 48
+        }
+      },
+      "required": [
+        "metrics"
+      ],
+      "additionalProperties": false,
+      "description": "Metric Grid semantic input.",
+      "examples": [
+        {
+          "metrics": [
+            {
+              "title": "Users",
+              "value": 1280
+            },
+            {
+              "title": "Teams",
+              "value": 42
+            }
+          ]
+        }
+      ]
+    },
+    "card-collection": {
+      "type": "object",
+      "properties": {
+        "cards": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:swift-composition-graphics:r0:common#/$defs/slot"
+          },
+          "minItems": 1,
+          "maxItems": 48
+        }
+      },
+      "required": [
+        "cards"
+      ],
+      "additionalProperties": false,
+      "description": "Card Collection semantic input.",
+      "examples": [
+        {
+          "cards": [
+            {
+              "id": "a",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.scalar-card",
+                  "input": {
+                    "title": "Users",
+                    "value": 1280
+                  },
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "id": "b",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.status-card",
+                  "input": {
+                    "title": "Release",
+                    "status": "success",
+                    "statusLabel": "Qualified"
+                  },
+                  "parameters": {}
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "side-by-side": {
+      "type": "object",
+      "properties": {
+        "leftLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "left": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/slot"
+        },
+        "rightLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "right": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/slot"
+        }
+      },
+      "required": [
+        "leftLabel",
+        "left",
+        "rightLabel",
+        "right"
+      ],
+      "additionalProperties": false,
+      "description": "Side-by-side Comparison semantic input.",
+      "examples": [
+        {
+          "leftLabel": "Plan",
+          "left": {
+            "id": "a",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.scalar-card",
+                "input": {
+                  "title": "Users",
+                  "value": 100
+                },
+                "parameters": {}
+              }
+            }
+          },
+          "rightLabel": "Actual",
+          "right": {
+            "id": "b",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.scalar-card",
+                "input": {
+                  "title": "Users",
+                  "value": 110
+                },
+                "parameters": {}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "before-after": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "beforeLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "before": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/slot"
+        },
+        "afterLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "after": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/slot"
+        }
+      },
+      "required": [
+        "subject",
+        "beforeLabel",
+        "before",
+        "afterLabel",
+        "after"
+      ],
+      "additionalProperties": false,
+      "description": "Before & After Board semantic input.",
+      "examples": [
+        {
+          "subject": "Latency",
+          "beforeLabel": "January",
+          "before": {
+            "id": "a",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.scalar-card",
+                "input": {
+                  "title": "ms",
+                  "value": 12
+                },
+                "parameters": {}
+              }
+            }
+          },
+          "afterLabel": "February",
+          "after": {
+            "id": "b",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.scalar-card",
+                "input": {
+                  "title": "ms",
+                  "value": 8
+                },
+                "parameters": {}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "scorecard": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "scores": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "actual": {
+                "type": "number"
+              },
+              "target": {
+                "type": "number"
+              },
+              "direction": {
+                "enum": [
+                  "higher",
+                  "lower",
+                  "neutral"
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "actual",
+              "target",
+              "direction"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 48
+        }
+      },
+      "required": [
+        "title",
+        "scores"
+      ],
+      "additionalProperties": false,
+      "description": "Scorecard semantic input.",
+      "examples": [
+        {
+          "title": "Delivery",
+          "scores": [
+            {
+              "id": "a",
+              "title": "Tests",
+              "actual": 98,
+              "target": 100,
+              "direction": "higher"
+            }
+          ]
+        }
+      ]
+    },
+    "fact-board": {
+      "type": "object",
+      "properties": {
+        "facts": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/fact-sheet"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:swift-composition-graphics:r0:common#/$defs/slot"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "facts"
+      ],
+      "additionalProperties": false,
+      "description": "Fact Board semantic input.",
+      "examples": [
+        {
+          "facts": {
+            "title": "Project",
+            "groups": [
+              {
+                "id": "overview",
+                "heading": "Overview",
+                "fields": [
+                  {
+                    "key": "owner",
+                    "label": "Owner",
+                    "value": "Team A"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "executive-summary": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:swift-composition-graphics:r0:common#/$defs/labeledScalar"
+          },
+          "minItems": 1,
+          "maxItems": 12
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:swift-composition-graphics:r0:common#/$defs/slot"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "conclusion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "title",
+        "metrics"
+      ],
+      "additionalProperties": false,
+      "description": "Executive Summary semantic input.",
+      "examples": [
+        {
+          "title": "Overview",
+          "metrics": [
+            {
+              "title": "Users",
+              "value": 1280
+            },
+            {
+              "title": "Teams",
+              "value": 42
+            }
+          ]
+        }
+      ]
+    },
+    "profile-sheet": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "identity": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/key-value-card"
+        },
+        "portrait": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/imageAsset"
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:swift-composition-graphics:r0:common#/$defs/slot"
+          },
+          "minItems": 1,
+          "maxItems": 12
+        }
+      },
+      "required": [
+        "name",
+        "identity"
+      ],
+      "additionalProperties": false,
+      "description": "Profile Sheet semantic input.",
+      "examples": [
+        {
+          "name": "Project A",
+          "identity": {
+            "fields": [
+              {
+                "key": "region",
+                "label": "Region",
+                "value": "EMEA"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "explanatory-figure": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "figure": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/slot"
+        },
+        "explanations": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:swift-composition-graphics:r0:common#/$defs/slot"
+          },
+          "minItems": 1,
+          "maxItems": 12
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "title",
+        "figure",
+        "explanations"
+      ],
+      "additionalProperties": false,
+      "description": "Explanatory Figure semantic input.",
+      "examples": [
+        {
+          "title": "Figure 1",
+          "figure": {
+            "id": "fig",
+            "content": {
+              "kind": "graphic",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            }
+          },
+          "explanations": [
+            {
+              "id": "d",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.definition-card",
+                  "input": {
+                    "term": "Profile",
+                    "definition": "A projection contract."
+                  },
+                  "parameters": {}
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "figure-grid": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "asset": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/graphicAsset"
+              },
+              "caption": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              }
+            },
+            "required": [
+              "id",
+              "asset"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 48
+        }
+      },
+      "required": [
+        "figures"
+      ],
+      "additionalProperties": false,
+      "description": "Figure Grid semantic input.",
+      "examples": [
+        {
+          "figures": [
+            {
+              "id": "a",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            },
+            {
+              "id": "b",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "small-multiples": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "panelProfile": {
+          "const": "composition.trend-card"
+        },
+        "domain": {
+          "type": "object",
+          "properties": {
+            "minimum": {
+              "type": "number"
+            },
+            "maximum": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "minimum",
+            "maximum"
+          ],
+          "additionalProperties": false
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "data": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/trend-card"
+              }
+            },
+            "required": [
+              "id",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "panelProfile",
+        "domain",
+        "panels"
+      ],
+      "additionalProperties": false,
+      "description": "Small Multiples semantic input.",
+      "examples": [
+        {
+          "panelProfile": "composition.trend-card",
+          "domain": {
+            "minimum": 0,
+            "maximum": 20
+          },
+          "panels": [
+            {
+              "id": "a",
+              "data": {
+                "title": "Visits",
+                "observations": [
+                  {
+                    "label": "Mon",
+                    "value": 10
+                  },
+                  {
+                    "label": "Tue",
+                    "value": 16
+                  }
+                ]
+              }
+            },
+            {
+              "id": "b",
+              "data": {
+                "title": "Other",
+                "observations": [
+                  {
+                    "label": "Mon",
+                    "value": 4
+                  },
+                  {
+                    "label": "Tue",
+                    "value": 12
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "multi-panel-figure": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:swift-composition-graphics:r0:common#/$defs/slot"
+          },
+          "minItems": 2,
+          "maxItems": 24
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "panels"
+      ],
+      "additionalProperties": false,
+      "description": "Multi-panel Figure semantic input.",
+      "examples": [
+        {
+          "panels": [
+            {
+              "id": "a",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.scalar-card",
+                  "input": {
+                    "title": "Users",
+                    "value": 1280
+                  },
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "id": "b",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.status-card",
+                  "input": {
+                    "title": "Release",
+                    "status": "success",
+                    "statusLabel": "Qualified"
+                  },
+                  "parameters": {}
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "dashboard-board": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "heading": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "slots": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:swift-composition-graphics:r0:common#/$defs/slot"
+                },
+                "minItems": 1,
+                "maxItems": 24
+              }
+            },
+            "required": [
+              "id",
+              "heading",
+              "slots"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 12
+        }
+      },
+      "required": [
+        "title",
+        "sections"
+      ],
+      "additionalProperties": false,
+      "description": "Dashboard Board semantic input.",
+      "examples": [
+        {
+          "title": "Overview",
+          "sections": [
+            {
+              "id": "s1",
+              "heading": "Metrics",
+              "slots": [
+                {
+                  "id": "a",
+                  "content": {
+                    "kind": "component",
+                    "request": {
+                      "profile": "composition.scalar-card",
+                      "input": {
+                        "title": "Users",
+                        "value": 1280
+                      },
+                      "parameters": {}
+                    }
+                  }
+                },
+                {
+                  "id": "b",
+                  "content": {
+                    "kind": "component",
+                    "request": {
+                      "profile": "composition.status-card",
+                      "input": {
+                        "title": "Release",
+                        "status": "success",
+                        "statusLabel": "Qualified"
+                      },
+                      "parameters": {}
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "freeform": {
+      "$ref": "urn:swift-composition-graphics:r0:freeform#/$defs/node",
+      "description": "Freeform Composition semantic input.",
+      "examples": [
+        {
+          "kind": "column",
+          "children": [
+            {
+              "kind": "text",
+              "role": "heading",
+              "value": "System Architecture"
+            },
+            {
+              "kind": "rectangle",
+              "width": 160,
+              "height": 80
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

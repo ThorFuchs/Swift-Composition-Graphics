@@ -1,0 +1,48 @@
+name: CP01 native foundation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r Tools/requirements.txt
+      - run: sha256sum -c SHA256SUMS
+      - run: python Tools/verify_catalog.py
+      - run: python Tools/generate_cp01.py --check
+      - run: python Tools/cp01_negative_fixtures.py --check
+  linux:
+    runs-on: ubuntu-latest
+    container: swift:6.4.3-bookworm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - run: swift test --jobs 2
+      - run: swift test -c release --jobs 2
+  apple:
+    runs-on: xcode-27
+    timeout-minutes: 25
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - run: swift test --jobs 2
+      - run: xcodebuild build -scheme CompositionCore -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+  wasi:
+    runs-on: ubuntu-latest
+    container: swift:6.4.3-bookworm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - run: swift sdk install https://download.swift.org/swift-6.4.3-release/wasm-sdk/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE_wasm.artifactbundle.tar.gz --checksum 5f24408dc9737ce4cb23b7e3ed4306cabfa02cc02f22ab260b14579b955d4b12
+      - run: swift build --swift-sdk swift-6.4.3-RELEASE_wasm --jobs 2

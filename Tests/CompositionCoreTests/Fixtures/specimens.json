@@ -1,0 +1,3865 @@
+{
+  "schemaVersion": 1,
+  "status": "illustrative-declarations-not-rendered",
+  "assetBindings": [
+    {
+      "assetID": "sample-image",
+      "kind": "image",
+      "description": "Original synthetic PNG fixture",
+      "path": "assets/sample-image.png"
+    },
+    {
+      "assetID": "sample-graphic",
+      "kind": "graphic",
+      "description": "Original synthetic static SVG fixture",
+      "path": "assets/sample-graphic.svg"
+    }
+  ],
+  "specimens": [
+    {
+      "id": "composition.scalar-card.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.scalar-card",
+        "input": {
+          "title": "Employees",
+          "value": 1280
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {
+          "numberFormat": "integer"
+        },
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.scalar-card.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.scalar-card",
+        "input": {
+          "title": "Revenue",
+          "value": 2840000,
+          "currency": "EUR"
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "numberFormat": "currency",
+          "locale": "de-DE"
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.scalar-card.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.scalar-card",
+        "input": {
+          "title": "Retention",
+          "value": 0.96
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "numberFormat": "percent",
+          "alignment": "center"
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.delta-card.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.delta-card",
+        "input": {
+          "current": {
+            "title": "Revenue",
+            "value": 120
+          },
+          "baseline": {
+            "title": "Prior",
+            "value": 100
+          }
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {
+          "deltaMode": "relative"
+        },
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.delta-card.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.delta-card",
+        "input": {
+          "current": {
+            "title": "Cost",
+            "value": 80,
+            "currency": "EUR"
+          },
+          "baseline": {
+            "title": "Prior",
+            "value": 100,
+            "currency": "EUR"
+          }
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "numberFormat": "currency",
+          "deltaMode": "relative",
+          "desirability": "lower"
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.delta-card.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.delta-card",
+        "input": {
+          "current": {
+            "title": "Temperature",
+            "value": -2,
+            "unit": "°C"
+          },
+          "baseline": {
+            "title": "Prior",
+            "value": -5,
+            "unit": "°C"
+          }
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "deltaMode": "absolute",
+          "desirability": "neutral"
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.progress-card.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.progress-card",
+        "input": {
+          "title": "Tasks",
+          "value": 7,
+          "minimum": 0,
+          "maximum": 10
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.progress-card.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.progress-card",
+        "input": {
+          "title": "Temperature range",
+          "value": -5,
+          "minimum": -10,
+          "maximum": 10,
+          "unit": "°C"
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "orientation": "vertical",
+          "showFraction": false
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.progress-card.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.progress-card",
+        "input": {
+          "title": "Completed",
+          "value": 100,
+          "minimum": 0,
+          "maximum": 100
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "showValue": false
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.range-card.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.range-card",
+        "input": {
+          "title": "Range",
+          "domainMin": 0,
+          "domainMax": 100,
+          "lower": 42,
+          "upper": 58
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.range-card.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.range-card",
+        "input": {
+          "title": "Temperature",
+          "domainMin": -20,
+          "domainMax": 20,
+          "lower": -10,
+          "upper": 4,
+          "reference": -2,
+          "unit": "°C"
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "orientation": "vertical"
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.range-card.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.range-card",
+        "input": {
+          "title": "Exact point",
+          "domainMin": 0,
+          "domainMax": 1,
+          "lower": 0.5,
+          "upper": 0.5,
+          "reference": 0.5
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "showReference": false
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.trend-card.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.trend-card",
+        "input": {
+          "title": "Visits",
+          "observations": [
+            {
+              "label": "Mon",
+              "value": 10
+            },
+            {
+              "label": "Tue",
+              "value": 16
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.trend-card.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.trend-card",
+        "input": {
+          "title": "Volume",
+          "observations": [
+            {
+              "label": "0",
+              "value": 8
+            },
+            {
+              "label": "1",
+              "value": 1
+            },
+            {
+              "label": "2",
+              "value": 7
+            },
+            {
+              "label": "3",
+              "value": 3
+            },
+            {
+              "label": "4",
+              "value": 12
+            }
+          ]
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "lineMode": "step-after",
+          "showEndpoints": true
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.trend-card.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.trend-card",
+        "input": {
+          "title": "Stable",
+          "observations": [
+            {
+              "label": "0",
+              "value": 5
+            },
+            {
+              "label": "1",
+              "value": 5
+            },
+            {
+              "label": "2",
+              "value": 5
+            },
+            {
+              "label": "3",
+              "value": 5
+            },
+            {
+              "label": "4",
+              "value": 5
+            },
+            {
+              "label": "5",
+              "value": 5
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "showLast": false
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.comparison-card.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.comparison-card",
+        "input": {
+          "left": {
+            "title": "Actual",
+            "value": 84
+          },
+          "right": {
+            "title": "Target",
+            "value": 90
+          }
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.comparison-card.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.comparison-card",
+        "input": {
+          "left": {
+            "title": "A",
+            "value": 0.4
+          },
+          "right": {
+            "title": "B",
+            "value": 0.6
+          }
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "numberFormat": "percent",
+          "orientation": "vertical"
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.comparison-card.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.comparison-card",
+        "input": {
+          "left": {
+            "title": "Before",
+            "value": 5,
+            "unit": "ms"
+          },
+          "right": {
+            "title": "After",
+            "value": 3,
+            "unit": "ms"
+          }
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "showDifference": true
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.key-value-card.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.key-value-card",
+        "input": {
+          "fields": [
+            {
+              "key": "region",
+              "label": "Region",
+              "value": "EMEA"
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.key-value-card.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.key-value-card",
+        "input": {
+          "title": "Record",
+          "fields": [
+            {
+              "key": "market",
+              "label": "Market",
+              "value": "Enterprise"
+            },
+            {
+              "key": "active",
+              "label": "Active",
+              "value": true
+            }
+          ]
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "labelPosition": "above"
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.key-value-card.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.key-value-card",
+        "input": {
+          "title": "Missingness",
+          "fields": [
+            {
+              "key": "a",
+              "label": "Zero",
+              "value": 0
+            },
+            {
+              "key": "b",
+              "label": "Unknown",
+              "value": null
+            },
+            {
+              "key": "c",
+              "label": "Latency",
+              "value": 12,
+              "unit": "ms"
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "nullLabel": "Not supplied"
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.fact-sheet.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.fact-sheet",
+        "input": {
+          "title": "Project",
+          "groups": [
+            {
+              "id": "overview",
+              "heading": "Overview",
+              "fields": [
+                {
+                  "key": "owner",
+                  "label": "Owner",
+                  "value": "Team A"
+                }
+              ]
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.fact-sheet.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.fact-sheet",
+        "input": {
+          "title": "Product",
+          "groups": [
+            {
+              "id": "a",
+              "heading": "Dimensions",
+              "fields": [
+                {
+                  "key": "width",
+                  "label": "Width",
+                  "value": 12,
+                  "unit": "cm"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "heading": "Materials",
+              "fields": [
+                {
+                  "key": "finish",
+                  "label": "Finish",
+                  "value": "Matte"
+                }
+              ]
+            }
+          ]
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "columns": 2
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.fact-sheet.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.fact-sheet",
+        "input": {
+          "title": "Profile",
+          "groups": [
+            {
+              "id": "facts",
+              "heading": "Facts",
+              "fields": [
+                {
+                  "key": "a",
+                  "label": "Known",
+                  "value": true
+                },
+                {
+                  "key": "b",
+                  "label": "Missing",
+                  "value": null
+                }
+              ]
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "showGroupHeadings": false
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.status-card.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.status-card",
+        "input": {
+          "title": "Release",
+          "status": "success",
+          "statusLabel": "Qualified"
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.status-card.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.status-card",
+        "input": {
+          "title": "Task",
+          "status": "pending",
+          "statusLabel": "Pending",
+          "detail": "Waiting for review"
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "indicator": "dot"
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.status-card.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.status-card",
+        "input": {
+          "title": "Data",
+          "status": "unavailable",
+          "statusLabel": "Unavailable",
+          "detail": "Source not supplied"
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "indicator": "text",
+          "showDetail": false
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.checklist-card.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.checklist-card",
+        "input": {
+          "title": "Setup",
+          "items": [
+            {
+              "id": "a",
+              "label": "Ready",
+              "state": "complete"
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.checklist-card.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.checklist-card",
+        "input": {
+          "title": "Review",
+          "items": [
+            {
+              "id": "a",
+              "label": "Source",
+              "state": "complete"
+            },
+            {
+              "id": "b",
+              "label": "Tests",
+              "state": "blocked"
+            }
+          ]
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "showSummary": true
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.checklist-card.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.checklist-card",
+        "input": {
+          "title": "Tasks",
+          "items": [
+            {
+              "id": "a",
+              "label": "Optional",
+              "state": "notApplicable"
+            },
+            {
+              "id": "b",
+              "label": "Build",
+              "state": "incomplete"
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "indicator": "text"
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.quotation-card.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.quotation-card",
+        "input": {
+          "quote": "Clarity is a form of elegance."
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.quotation-card.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.quotation-card",
+        "input": {
+          "quote": "Make the state visible.",
+          "attribution": "Design team"
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "alignment": "center"
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.quotation-card.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.quotation-card",
+        "input": {
+          "quote": "Keep the source and the interpretation separate.",
+          "attribution": "Project notes",
+          "source": "Illustrative example"
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "showSource": false
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.definition-card.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.definition-card",
+        "input": {
+          "term": "Determinism",
+          "definition": "Identical inputs produce identical results."
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.definition-card.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.definition-card",
+        "input": {
+          "term": "Profile",
+          "definition": "A named projection contract.",
+          "context": "Graphics"
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "showContext": true
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.definition-card.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.definition-card",
+        "input": {
+          "term": "Token",
+          "definition": "A named design value."
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "alignment": "center"
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.callout-card.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.callout-card",
+        "input": {
+          "message": "Use the supplied values.",
+          "meaning": "note"
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.callout-card.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.callout-card",
+        "input": {
+          "title": "Tip",
+          "message": "Keep labels concise.",
+          "meaning": "tip"
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "indicator": "bar"
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.callout-card.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.callout-card",
+        "input": {
+          "title": "Missing input",
+          "message": "The source has not been supplied.",
+          "meaning": "warning"
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "showTitle": false
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.figure-card.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.figure-card",
+        "input": {
+          "asset": {
+            "assetID": "sample-image",
+            "kind": "image",
+            "alt": "Blue circle on a pale field"
+          }
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.figure-card.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.figure-card",
+        "input": {
+          "asset": {
+            "assetID": "sample-graphic",
+            "kind": "graphic",
+            "alt": "Two blue bars"
+          },
+          "caption": "Illustrative chart"
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "captionPosition": "above"
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.figure-card.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.figure-card",
+        "input": {
+          "asset": {
+            "assetID": "sample-image",
+            "kind": "image",
+            "alt": "Blue circle on a pale field"
+          },
+          "caption": "Synthetic image",
+          "credit": "Original fixture"
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "fit": "cover",
+          "showCredit": false
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.metric-strip.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.metric-strip",
+        "input": {
+          "metrics": [
+            {
+              "title": "Users",
+              "value": 1280
+            },
+            {
+              "title": "Teams",
+              "value": 42
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.metric-strip.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.metric-strip",
+        "input": {
+          "metrics": [
+            {
+              "title": "Users",
+              "value": 1280
+            },
+            {
+              "title": "Teams",
+              "value": 42
+            },
+            {
+              "title": "Projects",
+              "value": 18
+            },
+            {
+              "title": "Regions",
+              "value": 6
+            }
+          ]
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "orientation": "vertical"
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.metric-strip.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.metric-strip",
+        "input": {
+          "metrics": [
+            {
+              "title": "Users",
+              "value": 1280
+            },
+            {
+              "title": "Teams",
+              "value": 42
+            },
+            {
+              "title": "Projects",
+              "value": 18
+            },
+            {
+              "title": "Regions",
+              "value": 6
+            },
+            {
+              "title": "Sites",
+              "value": 12
+            },
+            {
+              "title": "Products",
+              "value": 8
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "gap": 8
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.metric-grid.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.metric-grid",
+        "input": {
+          "metrics": [
+            {
+              "title": "Users",
+              "value": 1280
+            },
+            {
+              "title": "Teams",
+              "value": 42
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.metric-grid.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.metric-grid",
+        "input": {
+          "metrics": [
+            {
+              "title": "Users",
+              "value": 1280
+            },
+            {
+              "title": "Teams",
+              "value": 42
+            },
+            {
+              "title": "Projects",
+              "value": 18
+            },
+            {
+              "title": "Regions",
+              "value": 6
+            }
+          ]
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "columns": 2
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.metric-grid.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.metric-grid",
+        "input": {
+          "metrics": [
+            {
+              "title": "Users",
+              "value": 1280
+            },
+            {
+              "title": "Teams",
+              "value": 42
+            },
+            {
+              "title": "Projects",
+              "value": 18
+            },
+            {
+              "title": "Regions",
+              "value": 6
+            },
+            {
+              "title": "Sites",
+              "value": 12
+            },
+            {
+              "title": "Products",
+              "value": 8
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "columns": 3,
+          "gap": 16
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.card-collection.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.card-collection",
+        "input": {
+          "cards": [
+            {
+              "id": "a",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.scalar-card",
+                  "input": {
+                    "title": "Users",
+                    "value": 1280
+                  },
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "id": "b",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.status-card",
+                  "input": {
+                    "title": "Release",
+                    "status": "success",
+                    "statusLabel": "Qualified"
+                  },
+                  "parameters": {}
+                }
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.card-collection.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.card-collection",
+        "input": {
+          "cards": [
+            {
+              "id": "a",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.status-card",
+                  "input": {
+                    "title": "Release",
+                    "status": "success",
+                    "statusLabel": "Qualified"
+                  },
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "id": "b",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.scalar-card",
+                  "input": {
+                    "title": "Teams",
+                    "value": 42
+                  },
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "id": "c",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.scalar-card",
+                  "input": {
+                    "title": "Projects",
+                    "value": 18
+                  },
+                  "parameters": {}
+                }
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "columns": 3
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.card-collection.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.card-collection",
+        "input": {
+          "cards": [
+            {
+              "id": "d",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.definition-card",
+                  "input": {
+                    "term": "Profile",
+                    "definition": "A projection contract."
+                  },
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "id": "a",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.scalar-card",
+                  "input": {
+                    "title": "Users",
+                    "value": 1280
+                  },
+                  "parameters": {}
+                }
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "columns": 1,
+          "gap": 6
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.side-by-side.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.side-by-side",
+        "input": {
+          "leftLabel": "Plan",
+          "left": {
+            "id": "a",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.scalar-card",
+                "input": {
+                  "title": "Users",
+                  "value": 100
+                },
+                "parameters": {}
+              }
+            }
+          },
+          "rightLabel": "Actual",
+          "right": {
+            "id": "b",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.scalar-card",
+                "input": {
+                  "title": "Users",
+                  "value": 110
+                },
+                "parameters": {}
+              }
+            }
+          }
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.side-by-side.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.side-by-side",
+        "input": {
+          "leftLabel": "A",
+          "left": {
+            "id": "a",
+            "content": {
+              "kind": "graphic",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            }
+          },
+          "rightLabel": "B",
+          "right": {
+            "id": "b",
+            "content": {
+              "kind": "graphic",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            }
+          }
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "gap": 20
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.side-by-side.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.side-by-side",
+        "input": {
+          "leftLabel": "Method A",
+          "left": {
+            "id": "d",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.definition-card",
+                "input": {
+                  "term": "Profile",
+                  "definition": "A projection contract."
+                },
+                "parameters": {}
+              }
+            }
+          },
+          "rightLabel": "Method B",
+          "right": {
+            "id": "b",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.status-card",
+                "input": {
+                  "title": "Release",
+                  "status": "success",
+                  "statusLabel": "Qualified"
+                },
+                "parameters": {}
+              }
+            }
+          }
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "equalWidth": false
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.before-after.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.before-after",
+        "input": {
+          "subject": "Latency",
+          "beforeLabel": "January",
+          "before": {
+            "id": "a",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.scalar-card",
+                "input": {
+                  "title": "ms",
+                  "value": 12
+                },
+                "parameters": {}
+              }
+            }
+          },
+          "afterLabel": "February",
+          "after": {
+            "id": "b",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.scalar-card",
+                "input": {
+                  "title": "ms",
+                  "value": 8
+                },
+                "parameters": {}
+              }
+            }
+          }
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.before-after.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.before-after",
+        "input": {
+          "subject": "Layout",
+          "beforeLabel": "Before",
+          "before": {
+            "id": "a",
+            "content": {
+              "kind": "graphic",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            }
+          },
+          "afterLabel": "After",
+          "after": {
+            "id": "b",
+            "content": {
+              "kind": "graphic",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            }
+          }
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "gap": 20
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.before-after.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.before-after",
+        "input": {
+          "subject": "Release",
+          "beforeLabel": "Draft",
+          "before": {
+            "id": "a",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.status-card",
+                "input": {
+                  "title": "Release",
+                  "status": "pending",
+                  "statusLabel": "Draft"
+                },
+                "parameters": {}
+              }
+            }
+          },
+          "afterLabel": "Final",
+          "after": {
+            "id": "b",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.status-card",
+                "input": {
+                  "title": "Release",
+                  "status": "success",
+                  "statusLabel": "Qualified"
+                },
+                "parameters": {}
+              }
+            }
+          }
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "orientation": "vertical"
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.scorecard.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.scorecard",
+        "input": {
+          "title": "Delivery",
+          "scores": [
+            {
+              "id": "a",
+              "title": "Tests",
+              "actual": 98,
+              "target": 100,
+              "direction": "higher"
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.scorecard.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.scorecard",
+        "input": {
+          "title": "Quality",
+          "scores": [
+            {
+              "id": "a",
+              "title": "Latency",
+              "actual": 8,
+              "target": 10,
+              "direction": "lower",
+              "unit": "ms"
+            },
+            {
+              "id": "b",
+              "title": "Pass",
+              "actual": 5,
+              "target": 5,
+              "direction": "higher"
+            }
+          ]
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "showDelta": true
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.scorecard.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.scorecard",
+        "input": {
+          "title": "Neutral",
+          "scores": [
+            {
+              "id": "a",
+              "title": "Temperature",
+              "actual": -2,
+              "target": 0,
+              "direction": "neutral",
+              "unit": "°C"
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "showDelta": false
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.fact-board.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.fact-board",
+        "input": {
+          "facts": {
+            "title": "Project",
+            "groups": [
+              {
+                "id": "overview",
+                "heading": "Overview",
+                "fields": [
+                  {
+                    "key": "owner",
+                    "label": "Owner",
+                    "value": "Team A"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.fact-board.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.fact-board",
+        "input": {
+          "facts": {
+            "title": "Product",
+            "groups": [
+              {
+                "id": "a",
+                "heading": "Dimensions",
+                "fields": [
+                  {
+                    "key": "width",
+                    "label": "Width",
+                    "value": 12,
+                    "unit": "cm"
+                  }
+                ]
+              },
+              {
+                "id": "b",
+                "heading": "Materials",
+                "fields": [
+                  {
+                    "key": "finish",
+                    "label": "Finish",
+                    "value": "Matte"
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "id": "e",
+              "content": {
+                "kind": "graphic",
+                "asset": {
+                  "assetID": "sample-graphic",
+                  "kind": "graphic",
+                  "alt": "Two blue bars"
+                }
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "columns": 2
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.fact-board.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.fact-board",
+        "input": {
+          "facts": {
+            "title": "Profile",
+            "groups": [
+              {
+                "id": "facts",
+                "heading": "Facts",
+                "fields": [
+                  {
+                    "key": "a",
+                    "label": "Known",
+                    "value": true
+                  },
+                  {
+                    "key": "b",
+                    "label": "Missing",
+                    "value": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "id": "a",
+              "content": {
+                "kind": "graphic",
+                "asset": {
+                  "assetID": "sample-graphic",
+                  "kind": "graphic",
+                  "alt": "Two blue bars"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.status-card",
+                  "input": {
+                    "title": "Release",
+                    "status": "success",
+                    "statusLabel": "Qualified"
+                  },
+                  "parameters": {}
+                }
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "columns": 1
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.executive-summary.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.executive-summary",
+        "input": {
+          "title": "Overview",
+          "metrics": [
+            {
+              "title": "Users",
+              "value": 1280
+            },
+            {
+              "title": "Teams",
+              "value": 42
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {
+          "metricColumns": 2
+        },
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.executive-summary.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.executive-summary",
+        "input": {
+          "title": "Quarterly Summary",
+          "metrics": [
+            {
+              "title": "Users",
+              "value": 1280
+            },
+            {
+              "title": "Teams",
+              "value": 42
+            },
+            {
+              "title": "Projects",
+              "value": 18
+            },
+            {
+              "title": "Regions",
+              "value": 6
+            }
+          ],
+          "evidence": [
+            {
+              "id": "a",
+              "content": {
+                "kind": "graphic",
+                "asset": {
+                  "assetID": "sample-graphic",
+                  "kind": "graphic",
+                  "alt": "Two blue bars"
+                }
+              }
+            }
+          ],
+          "conclusion": "Review the trend."
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "metricColumns": 4
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.executive-summary.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.executive-summary",
+        "input": {
+          "title": "Release Summary",
+          "metrics": [
+            {
+              "title": "Users",
+              "value": 1280
+            },
+            {
+              "title": "Teams",
+              "value": 42
+            },
+            {
+              "title": "Projects",
+              "value": 18
+            }
+          ],
+          "evidence": [
+            {
+              "id": "a",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.status-card",
+                  "input": {
+                    "title": "Release",
+                    "status": "success",
+                    "statusLabel": "Qualified"
+                  },
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "id": "b",
+              "content": {
+                "kind": "graphic",
+                "asset": {
+                  "assetID": "sample-graphic",
+                  "kind": "graphic",
+                  "alt": "Two blue bars"
+                }
+              }
+            }
+          ],
+          "conclusion": "Scope documented."
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "showConclusion": true
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.profile-sheet.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.profile-sheet",
+        "input": {
+          "name": "Project A",
+          "identity": {
+            "fields": [
+              {
+                "key": "region",
+                "label": "Region",
+                "value": "EMEA"
+              }
+            ]
+          }
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.profile-sheet.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.profile-sheet",
+        "input": {
+          "name": "Studio",
+          "subtitle": "Research",
+          "identity": {
+            "title": "Record",
+            "fields": [
+              {
+                "key": "market",
+                "label": "Market",
+                "value": "Enterprise"
+              },
+              {
+                "key": "active",
+                "label": "Active",
+                "value": true
+              }
+            ]
+          },
+          "portrait": {
+            "assetID": "sample-image",
+            "kind": "image",
+            "alt": "Blue circle on a pale field"
+          }
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "portraitPosition": "above"
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.profile-sheet.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.profile-sheet",
+        "input": {
+          "name": "Product B",
+          "identity": {
+            "title": "Missingness",
+            "fields": [
+              {
+                "key": "a",
+                "label": "Zero",
+                "value": 0
+              },
+              {
+                "key": "b",
+                "label": "Unknown",
+                "value": null
+              },
+              {
+                "key": "c",
+                "label": "Latency",
+                "value": 12,
+                "unit": "ms"
+              }
+            ]
+          },
+          "panels": [
+            {
+              "id": "a",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.status-card",
+                  "input": {
+                    "title": "Release",
+                    "status": "success",
+                    "statusLabel": "Qualified"
+                  },
+                  "parameters": {}
+                }
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "columns": 1
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.explanatory-figure.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.explanatory-figure",
+        "input": {
+          "title": "Figure 1",
+          "figure": {
+            "id": "fig",
+            "content": {
+              "kind": "graphic",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            }
+          },
+          "explanations": [
+            {
+              "id": "d",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.definition-card",
+                  "input": {
+                    "term": "Profile",
+                    "definition": "A projection contract."
+                  },
+                  "parameters": {}
+                }
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.explanatory-figure.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.explanatory-figure",
+        "input": {
+          "title": "Trend",
+          "figure": {
+            "id": "fig",
+            "content": {
+              "kind": "graphic",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            }
+          },
+          "explanations": [
+            {
+              "id": "value",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.scalar-card",
+                  "input": {
+                    "title": "Change",
+                    "value": 12
+                  },
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "id": "state",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.status-card",
+                  "input": {
+                    "title": "Release",
+                    "status": "success",
+                    "statusLabel": "Qualified"
+                  },
+                  "parameters": {}
+                }
+              }
+            }
+          ],
+          "caption": "Synthetic example"
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "explanationPosition": "trailing"
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.explanatory-figure.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.explanatory-figure",
+        "input": {
+          "title": "Architecture",
+          "figure": {
+            "id": "fig",
+            "content": {
+              "kind": "graphic",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            }
+          },
+          "explanations": [
+            {
+              "id": "a",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.scalar-card",
+                  "input": {
+                    "title": "Users",
+                    "value": 1280
+                  },
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "id": "b",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.status-card",
+                  "input": {
+                    "title": "Release",
+                    "status": "success",
+                    "statusLabel": "Qualified"
+                  },
+                  "parameters": {}
+                }
+              }
+            }
+          ],
+          "caption": "Original fixture"
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "explanationPosition": "leading",
+          "showCaption": false
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.figure-grid.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.figure-grid",
+        "input": {
+          "figures": [
+            {
+              "id": "a",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            },
+            {
+              "id": "b",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.figure-grid.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.figure-grid",
+        "input": {
+          "title": "Gallery",
+          "figures": [
+            {
+              "id": "a",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              },
+              "caption": "A"
+            },
+            {
+              "id": "b",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              },
+              "caption": "B"
+            },
+            {
+              "id": "c",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              },
+              "caption": "C"
+            }
+          ]
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "columns": 3
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.figure-grid.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.figure-grid",
+        "input": {
+          "title": "Gallery",
+          "figures": [
+            {
+              "id": "a",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            },
+            {
+              "id": "b",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            },
+            {
+              "id": "c",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            },
+            {
+              "id": "d",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "showCaptions": false
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.small-multiples.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.small-multiples",
+        "input": {
+          "panelProfile": "composition.trend-card",
+          "domain": {
+            "minimum": 0,
+            "maximum": 20
+          },
+          "panels": [
+            {
+              "id": "a",
+              "data": {
+                "title": "Visits",
+                "observations": [
+                  {
+                    "label": "Mon",
+                    "value": 10
+                  },
+                  {
+                    "label": "Tue",
+                    "value": 16
+                  }
+                ]
+              }
+            },
+            {
+              "id": "b",
+              "data": {
+                "title": "Other",
+                "observations": [
+                  {
+                    "label": "Mon",
+                    "value": 4
+                  },
+                  {
+                    "label": "Tue",
+                    "value": 12
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.small-multiples.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.small-multiples",
+        "input": {
+          "title": "Regions",
+          "panelProfile": "composition.trend-card",
+          "domain": {
+            "minimum": 0,
+            "maximum": 20
+          },
+          "panels": [
+            {
+              "id": "a",
+              "data": {
+                "title": "a",
+                "observations": [
+                  {
+                    "label": "Jan",
+                    "value": 2
+                  },
+                  {
+                    "label": "Feb",
+                    "value": 4
+                  }
+                ]
+              }
+            },
+            {
+              "id": "b",
+              "data": {
+                "title": "b",
+                "observations": [
+                  {
+                    "label": "Jan",
+                    "value": 4
+                  },
+                  {
+                    "label": "Feb",
+                    "value": 6
+                  }
+                ]
+              }
+            },
+            {
+              "id": "c",
+              "data": {
+                "title": "c",
+                "observations": [
+                  {
+                    "label": "Jan",
+                    "value": 6
+                  },
+                  {
+                    "label": "Feb",
+                    "value": 8
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "columns": 3
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.small-multiples.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.small-multiples",
+        "input": {
+          "title": "Stable",
+          "panelProfile": "composition.trend-card",
+          "domain": {
+            "minimum": 0,
+            "maximum": 10
+          },
+          "panels": [
+            {
+              "id": "a",
+              "data": {
+                "title": "Stable",
+                "observations": [
+                  {
+                    "label": "0",
+                    "value": 5
+                  },
+                  {
+                    "label": "1",
+                    "value": 5
+                  },
+                  {
+                    "label": "2",
+                    "value": 5
+                  },
+                  {
+                    "label": "3",
+                    "value": 5
+                  },
+                  {
+                    "label": "4",
+                    "value": 5
+                  },
+                  {
+                    "label": "5",
+                    "value": 5
+                  }
+                ]
+              }
+            },
+            {
+              "id": "b",
+              "data": {
+                "title": "Stable",
+                "observations": [
+                  {
+                    "label": "0",
+                    "value": 5
+                  },
+                  {
+                    "label": "1",
+                    "value": 5
+                  },
+                  {
+                    "label": "2",
+                    "value": 5
+                  },
+                  {
+                    "label": "3",
+                    "value": 5
+                  },
+                  {
+                    "label": "4",
+                    "value": 5
+                  },
+                  {
+                    "label": "5",
+                    "value": 5
+                  }
+                ]
+              }
+            },
+            {
+              "id": "c",
+              "data": {
+                "title": "Stable",
+                "observations": [
+                  {
+                    "label": "0",
+                    "value": 5
+                  },
+                  {
+                    "label": "1",
+                    "value": 5
+                  },
+                  {
+                    "label": "2",
+                    "value": 5
+                  },
+                  {
+                    "label": "3",
+                    "value": 5
+                  },
+                  {
+                    "label": "4",
+                    "value": 5
+                  },
+                  {
+                    "label": "5",
+                    "value": 5
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d",
+              "data": {
+                "title": "Stable",
+                "observations": [
+                  {
+                    "label": "0",
+                    "value": 5
+                  },
+                  {
+                    "label": "1",
+                    "value": 5
+                  },
+                  {
+                    "label": "2",
+                    "value": 5
+                  },
+                  {
+                    "label": "3",
+                    "value": 5
+                  },
+                  {
+                    "label": "4",
+                    "value": 5
+                  },
+                  {
+                    "label": "5",
+                    "value": 5
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "lineMode": "step-after"
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.multi-panel-figure.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.multi-panel-figure",
+        "input": {
+          "panels": [
+            {
+              "id": "a",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.scalar-card",
+                  "input": {
+                    "title": "Users",
+                    "value": 1280
+                  },
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "id": "b",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.status-card",
+                  "input": {
+                    "title": "Release",
+                    "status": "success",
+                    "statusLabel": "Qualified"
+                  },
+                  "parameters": {}
+                }
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.multi-panel-figure.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.multi-panel-figure",
+        "input": {
+          "title": "Analysis",
+          "panels": [
+            {
+              "id": "a",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.scalar-card",
+                  "input": {
+                    "title": "Users",
+                    "value": 1280
+                  },
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "id": "b",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.status-card",
+                  "input": {
+                    "title": "Release",
+                    "status": "success",
+                    "statusLabel": "Qualified"
+                  },
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "id": "c",
+              "content": {
+                "kind": "graphic",
+                "asset": {
+                  "assetID": "sample-graphic",
+                  "kind": "graphic",
+                  "alt": "Two blue bars"
+                }
+              }
+            }
+          ],
+          "caption": "Independent panels"
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "columns": 3,
+          "panelLabels": "ids"
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.multi-panel-figure.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.multi-panel-figure",
+        "input": {
+          "title": "Results",
+          "panels": [
+            {
+              "id": "a",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.scalar-card",
+                  "input": {
+                    "title": "Users",
+                    "value": 1280
+                  },
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "id": "b",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.status-card",
+                  "input": {
+                    "title": "Release",
+                    "status": "success",
+                    "statusLabel": "Qualified"
+                  },
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "id": "c",
+              "content": {
+                "kind": "graphic",
+                "asset": {
+                  "assetID": "sample-graphic",
+                  "kind": "graphic",
+                  "alt": "Two blue bars"
+                }
+              }
+            },
+            {
+              "id": "d",
+              "content": {
+                "kind": "component",
+                "request": {
+                  "profile": "composition.definition-card",
+                  "input": {
+                    "term": "Profile",
+                    "definition": "A projection contract."
+                  },
+                  "parameters": {}
+                }
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "panelLabels": "none"
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.dashboard-board.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.dashboard-board",
+        "input": {
+          "title": "Overview",
+          "sections": [
+            {
+              "id": "s1",
+              "heading": "Metrics",
+              "slots": [
+                {
+                  "id": "a",
+                  "content": {
+                    "kind": "component",
+                    "request": {
+                      "profile": "composition.scalar-card",
+                      "input": {
+                        "title": "Users",
+                        "value": 1280
+                      },
+                      "parameters": {}
+                    }
+                  }
+                },
+                {
+                  "id": "b",
+                  "content": {
+                    "kind": "component",
+                    "request": {
+                      "profile": "composition.status-card",
+                      "input": {
+                        "title": "Release",
+                        "status": "success",
+                        "statusLabel": "Qualified"
+                      },
+                      "parameters": {}
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.dashboard-board.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.dashboard-board",
+        "input": {
+          "title": "Board",
+          "sections": [
+            {
+              "id": "s1",
+              "heading": "Metrics",
+              "slots": [
+                {
+                  "id": "a",
+                  "content": {
+                    "kind": "component",
+                    "request": {
+                      "profile": "composition.scalar-card",
+                      "input": {
+                        "title": "Users",
+                        "value": 12
+                      },
+                      "parameters": {}
+                    }
+                  }
+                },
+                {
+                  "id": "b",
+                  "content": {
+                    "kind": "component",
+                    "request": {
+                      "profile": "composition.scalar-card",
+                      "input": {
+                        "title": "Teams",
+                        "value": 3
+                      },
+                      "parameters": {}
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "s2",
+              "heading": "Evidence",
+              "slots": [
+                {
+                  "id": "a",
+                  "content": {
+                    "kind": "graphic",
+                    "asset": {
+                      "assetID": "sample-graphic",
+                      "kind": "graphic",
+                      "alt": "Two blue bars"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "columns": 3
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.dashboard-board.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.dashboard-board",
+        "input": {
+          "title": "Board",
+          "sections": [
+            {
+              "id": "s1",
+              "heading": "Nested",
+              "slots": [
+                {
+                  "id": "a",
+                  "content": {
+                    "kind": "component",
+                    "request": {
+                      "profile": "composition.metric-grid",
+                      "input": {
+                        "metrics": [
+                          {
+                            "title": "Users",
+                            "value": 1280
+                          },
+                          {
+                            "title": "Teams",
+                            "value": 42
+                          },
+                          {
+                            "title": "Projects",
+                            "value": 18
+                          },
+                          {
+                            "title": "Regions",
+                            "value": 6
+                          }
+                        ]
+                      },
+                      "parameters": {
+                        "columns": 2
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "s2",
+              "heading": "Status",
+              "slots": [
+                {
+                  "id": "a",
+                  "content": {
+                    "kind": "component",
+                    "request": {
+                      "profile": "composition.status-card",
+                      "input": {
+                        "title": "Release",
+                        "status": "success",
+                        "statusLabel": "Qualified"
+                      },
+                      "parameters": {}
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "sectionGap": 32
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "composition.freeform.simple",
+      "tier": "simple",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.freeform",
+        "input": {
+          "kind": "column",
+          "children": [
+            {
+              "kind": "text",
+              "role": "heading",
+              "value": "System Architecture"
+            },
+            {
+              "kind": "rectangle",
+              "width": 160,
+              "height": 80
+            }
+          ]
+        },
+        "frame": {
+          "width": 320,
+          "height": 200,
+          "unit": "pt",
+          "padding": 12
+        },
+        "parameters": {},
+        "style": {
+          "variant": "plain"
+        }
+      }
+    },
+    {
+      "id": "composition.freeform.advanced",
+      "tier": "advanced",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.freeform",
+        "input": {
+          "kind": "overlay",
+          "width": 200,
+          "height": 120,
+          "children": [
+            {
+              "x": 10,
+              "y": 20,
+              "node": {
+                "kind": "ellipse",
+                "width": 80,
+                "height": 80
+              }
+            },
+            {
+              "x": 60,
+              "y": 20,
+              "node": {
+                "kind": "ellipse",
+                "width": 80,
+                "height": 80
+              }
+            },
+            {
+              "x": 30,
+              "y": 90,
+              "node": {
+                "kind": "text",
+                "value": "Shared context"
+              }
+            }
+          ]
+        },
+        "frame": {
+          "width": 640,
+          "height": 440,
+          "unit": "pt",
+          "padding": 20
+        },
+        "parameters": {
+          "overflow": "error"
+        },
+        "style": {
+          "variant": "outlined"
+        }
+      }
+    },
+    {
+      "id": "composition.freeform.showcase",
+      "tier": "showcase",
+      "request": {
+        "schemaVersion": 1,
+        "profile": "composition.freeform",
+        "input": {
+          "kind": "grid",
+          "columns": 2,
+          "children": [
+            {
+              "kind": "component",
+              "width": 240,
+              "height": 120,
+              "request": {
+                "profile": "composition.scalar-card",
+                "input": {
+                  "title": "Employees",
+                  "value": 1280
+                },
+                "parameters": {}
+              }
+            },
+            {
+              "kind": "graphic",
+              "width": 240,
+              "height": 120,
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            },
+            {
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0,
+                    "y": 0
+                  }
+                },
+                {
+                  "op": "L",
+                  "to": {
+                    "x": 32,
+                    "y": 24
+                  }
+                },
+                {
+                  "op": "L",
+                  "to": {
+                    "x": 48,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "row",
+              "children": [
+                {
+                  "kind": "image",
+                  "asset": {
+                    "assetID": "sample-image",
+                    "kind": "image",
+                    "alt": "Blue circle on a pale field"
+                  },
+                  "width": 64,
+                  "height": 64
+                },
+                {
+                  "kind": "spacer",
+                  "size": 8
+                },
+                {
+                  "kind": "divider",
+                  "length": 64,
+                  "orientation": "vertical"
+                }
+              ]
+            },
+            {
+              "kind": "overlay",
+              "width": 120,
+              "height": 70,
+              "children": [
+                {
+                  "x": 0,
+                  "y": 0,
+                  "node": {
+                    "kind": "line",
+                    "from": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "to": {
+                      "x": 40,
+                      "y": 30
+                    }
+                  }
+                },
+                {
+                  "x": 24,
+                  "y": 0,
+                  "node": {
+                    "kind": "polygon",
+                    "points": [
+                      {
+                        "x": 0,
+                        "y": 0
+                      },
+                      {
+                        "x": 24,
+                        "y": 0
+                      },
+                      {
+                        "x": 12,
+                        "y": 30
+                      }
+                    ]
+                  }
+                },
+                {
+                  "x": 50,
+                  "y": 0,
+                  "node": {
+                    "kind": "polyline",
+                    "points": [
+                      {
+                        "x": 0,
+                        "y": 0
+                      },
+                      {
+                        "x": 12,
+                        "y": 20
+                      },
+                      {
+                        "x": 24,
+                        "y": 0
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0,
+                    "y": 0
+                  }
+                },
+                {
+                  "op": "Q",
+                  "control": {
+                    "x": 8,
+                    "y": -4
+                  },
+                  "to": {
+                    "x": 16,
+                    "y": 0
+                  }
+                },
+                {
+                  "op": "C",
+                  "control1": {
+                    "x": 20,
+                    "y": 4
+                  },
+                  "control2": {
+                    "x": 26,
+                    "y": 4
+                  },
+                  "to": {
+                    "x": 32,
+                    "y": 0
+                  }
+                },
+                {
+                  "op": "Z"
+                }
+              ]
+            }
+          ]
+        },
+        "frame": {
+          "width": 840,
+          "height": 600,
+          "unit": "pt",
+          "padding": 24
+        },
+        "parameters": {
+          "overflow": "clip"
+        },
+        "style": {
+          "variant": "filled"
+        }
+      }
+    }
+  ]
+}
