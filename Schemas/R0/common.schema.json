@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-composition-graphics:r0:common",
+  "title": "Common R0",
+  "$defs": {
+    "labeledScalar": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "description": "Semantic label",
+          "examples": [
+            "Employees"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "description": "Numeric source value",
+          "examples": [
+            1280
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "description": "Optional semantic unit, not a formatting suffix."
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "title",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "field": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "maxLength": 8192
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "assetID": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "graphic"
+          ]
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "assetID",
+        "kind",
+        "alt"
+      ],
+      "additionalProperties": false
+    },
+    "graphicAsset": {
+      "type": "object",
+      "properties": {
+        "assetID": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+        },
+        "kind": {
+          "const": "graphic"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "assetID",
+        "kind",
+        "alt"
+      ],
+      "additionalProperties": false
+    },
+    "imageAsset": {
+      "type": "object",
+      "properties": {
+        "assetID": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+        },
+        "kind": {
+          "const": "image"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "assetID",
+        "kind",
+        "alt"
+      ],
+      "additionalProperties": false
+    },
+    "slot": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+        },
+        "content": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "component"
+                },
+                "request": {
+                  "$ref": "urn:swift-composition-graphics:r0:request#/$defs/instance"
+                }
+              },
+              "required": [
+                "kind",
+                "request"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "graphic"
+                },
+                "asset": {
+                  "$ref": "urn:swift-composition-graphics:r0:common#/$defs/graphicAsset"
+                }
+              },
+              "required": [
+                "kind",
+                "asset"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "frame": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 16384
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 16384
+        },
+        "unit": {
+          "enum": [
+            "pt",
+            "px"
+          ]
+        },
+        "padding": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 0
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "theme": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+        },
+        "variant": {
+          "enum": [
+            "plain",
+            "outlined",
+            "filled"
+          ]
+        },
+        "tokens": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "maxProperties": 32
+            },
+            "typography": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "maxProperties": 32
+            },
+            "dimension": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "maxProperties": 32
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -16384,
+          "maximum": 16384
+        },
+        "y": {
+          "type": "number",
+          "minimum": -16384,
+          "maximum": 16384
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "overflow": {
+      "enum": [
+        "error",
+        "clip"
+      ],
+      "default": "error",
+      "description": "No automatic content discard. Clip is explicit and requires an overflow diagnostic."
+    }
+  }
+}

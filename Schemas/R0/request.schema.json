@@ -1,0 +1,2443 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-composition-graphics:r0:request",
+  "title": "Request R0",
+  "$defs": {
+    "scalar-card": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.scalar-card"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/scalar-card"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/scalar-card"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "delta-card": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.delta-card"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/delta-card"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/delta-card"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "progress-card": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.progress-card"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/progress-card"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/progress-card"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "range-card": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.range-card"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/range-card"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/range-card"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "trend-card": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.trend-card"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/trend-card"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/trend-card"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "comparison-card": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.comparison-card"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/comparison-card"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/comparison-card"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "key-value-card": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.key-value-card"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/key-value-card"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/key-value-card"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "fact-sheet": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.fact-sheet"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/fact-sheet"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/fact-sheet"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "status-card": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.status-card"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/status-card"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/status-card"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "checklist-card": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.checklist-card"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/checklist-card"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/checklist-card"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "quotation-card": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.quotation-card"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/quotation-card"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/quotation-card"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "definition-card": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.definition-card"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/definition-card"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/definition-card"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "callout-card": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.callout-card"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/callout-card"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/callout-card"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "figure-card": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.figure-card"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/figure-card"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/figure-card"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "metric-strip": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.metric-strip"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/metric-strip"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/metric-strip"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "metric-grid": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.metric-grid"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/metric-grid"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/metric-grid"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "card-collection": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.card-collection"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/card-collection"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/card-collection"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "side-by-side": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.side-by-side"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/side-by-side"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/side-by-side"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "before-after": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.before-after"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/before-after"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/before-after"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "scorecard": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.scorecard"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/scorecard"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/scorecard"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "fact-board": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.fact-board"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/fact-board"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/fact-board"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "executive-summary": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.executive-summary"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/executive-summary"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/executive-summary"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "profile-sheet": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.profile-sheet"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/profile-sheet"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/profile-sheet"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "explanatory-figure": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.explanatory-figure"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/explanatory-figure"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/explanatory-figure"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "figure-grid": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.figure-grid"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/figure-grid"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/figure-grid"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "small-multiples": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.small-multiples"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/small-multiples"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/small-multiples"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "multi-panel-figure": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.multi-panel-figure"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/multi-panel-figure"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/multi-panel-figure"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "dashboard-board": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.dashboard-board"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/dashboard-board"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/dashboard-board"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "freeform": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "composition.freeform"
+        },
+        "input": {
+          "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/freeform"
+        },
+        "parameters": {
+          "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/freeform"
+        },
+        "style": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+        }
+      },
+      "required": [
+        "profile",
+        "input",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "instance": {
+      "type": "object",
+      "required": [
+        "profile"
+      ],
+      "properties": {
+        "profile": {
+          "enum": [
+            "composition.scalar-card",
+            "composition.delta-card",
+            "composition.progress-card",
+            "composition.range-card",
+            "composition.trend-card",
+            "composition.comparison-card",
+            "composition.key-value-card",
+            "composition.fact-sheet",
+            "composition.status-card",
+            "composition.checklist-card",
+            "composition.quotation-card",
+            "composition.definition-card",
+            "composition.callout-card",
+            "composition.figure-card",
+            "composition.metric-strip",
+            "composition.metric-grid",
+            "composition.card-collection",
+            "composition.side-by-side",
+            "composition.before-after",
+            "composition.scorecard",
+            "composition.fact-board",
+            "composition.executive-summary",
+            "composition.profile-sheet",
+            "composition.explanatory-figure",
+            "composition.figure-grid",
+            "composition.small-multiples",
+            "composition.multi-panel-figure",
+            "composition.dashboard-board",
+            "composition.freeform"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.scalar-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/scalar-card"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.delta-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/delta-card"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.progress-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/progress-card"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.range-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/range-card"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.trend-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/trend-card"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.comparison-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/comparison-card"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.key-value-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/key-value-card"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.fact-sheet"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/fact-sheet"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.status-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/status-card"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.checklist-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/checklist-card"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.quotation-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/quotation-card"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.definition-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/definition-card"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.callout-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/callout-card"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.figure-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/figure-card"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.metric-strip"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/metric-strip"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.metric-grid"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/metric-grid"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.card-collection"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/card-collection"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.side-by-side"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/side-by-side"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.before-after"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/before-after"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.scorecard"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/scorecard"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.fact-board"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/fact-board"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.executive-summary"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/executive-summary"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.profile-sheet"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/profile-sheet"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.explanatory-figure"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/explanatory-figure"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.figure-grid"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/figure-grid"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.small-multiples"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/small-multiples"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.multi-panel-figure"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/multi-panel-figure"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.dashboard-board"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/dashboard-board"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.freeform"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "$ref": "urn:swift-composition-graphics:r0:request#/$defs/freeform"
+          }
+        }
+      ]
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "profile"
+      ],
+      "properties": {
+        "profile": {
+          "enum": [
+            "composition.scalar-card",
+            "composition.delta-card",
+            "composition.progress-card",
+            "composition.range-card",
+            "composition.trend-card",
+            "composition.comparison-card",
+            "composition.key-value-card",
+            "composition.fact-sheet",
+            "composition.status-card",
+            "composition.checklist-card",
+            "composition.quotation-card",
+            "composition.definition-card",
+            "composition.callout-card",
+            "composition.figure-card",
+            "composition.metric-strip",
+            "composition.metric-grid",
+            "composition.card-collection",
+            "composition.side-by-side",
+            "composition.before-after",
+            "composition.scorecard",
+            "composition.fact-board",
+            "composition.executive-summary",
+            "composition.profile-sheet",
+            "composition.explanatory-figure",
+            "composition.figure-grid",
+            "composition.small-multiples",
+            "composition.multi-panel-figure",
+            "composition.dashboard-board",
+            "composition.freeform"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.scalar-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.scalar-card"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/scalar-card"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/scalar-card"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.delta-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.delta-card"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/delta-card"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/delta-card"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.progress-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.progress-card"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/progress-card"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/progress-card"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.range-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.range-card"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/range-card"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/range-card"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.trend-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.trend-card"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/trend-card"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/trend-card"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.comparison-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.comparison-card"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/comparison-card"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/comparison-card"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.key-value-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.key-value-card"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/key-value-card"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/key-value-card"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.fact-sheet"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.fact-sheet"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/fact-sheet"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/fact-sheet"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.status-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.status-card"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/status-card"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/status-card"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.checklist-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.checklist-card"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/checklist-card"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/checklist-card"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.quotation-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.quotation-card"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/quotation-card"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/quotation-card"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.definition-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.definition-card"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/definition-card"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/definition-card"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.callout-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.callout-card"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/callout-card"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/callout-card"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.figure-card"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.figure-card"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/figure-card"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/figure-card"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.metric-strip"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.metric-strip"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/metric-strip"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/metric-strip"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.metric-grid"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.metric-grid"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/metric-grid"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/metric-grid"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.card-collection"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.card-collection"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/card-collection"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/card-collection"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.side-by-side"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.side-by-side"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/side-by-side"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/side-by-side"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.before-after"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.before-after"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/before-after"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/before-after"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.scorecard"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.scorecard"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/scorecard"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/scorecard"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.fact-board"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.fact-board"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/fact-board"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/fact-board"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.executive-summary"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.executive-summary"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/executive-summary"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/executive-summary"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.profile-sheet"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.profile-sheet"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/profile-sheet"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/profile-sheet"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.explanatory-figure"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.explanatory-figure"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/explanatory-figure"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/explanatory-figure"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.figure-grid"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.figure-grid"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/figure-grid"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/figure-grid"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.small-multiples"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.small-multiples"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/small-multiples"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/small-multiples"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.multi-panel-figure"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.multi-panel-figure"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/multi-panel-figure"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/multi-panel-figure"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.dashboard-board"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.dashboard-board"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/dashboard-board"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/dashboard-board"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "composition.freeform"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "profile": {
+                "const": "composition.freeform"
+              },
+              "input": {
+                "$ref": "urn:swift-composition-graphics:r0:inputs#/$defs/freeform"
+              },
+              "frame": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/frame"
+              },
+              "parameters": {
+                "$ref": "urn:swift-composition-graphics:r0:parameters#/$defs/freeform"
+              },
+              "style": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/style"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "profile",
+              "input",
+              "frame",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  },
+  "$ref": "#/$defs/request"
+}

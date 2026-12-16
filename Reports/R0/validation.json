@@ -1,0 +1,189 @@
+{
+  "status": "PASS_R0_SCHEMA_AND_REFERENCE_SEMANTICS_ONLY",
+  "profiles": 29,
+  "byKind": {
+    "component": 14,
+    "composite": 14,
+    "freeform": 1
+  },
+  "families": 11,
+  "profileInputSchemas": 29,
+  "profileParameterSchemas": 29,
+  "schemaDocuments": 5,
+  "freeformNodeKinds": 16,
+  "freeformPositiveNodeKinds": [
+    "column",
+    "component",
+    "divider",
+    "ellipse",
+    "graphic",
+    "grid",
+    "image",
+    "line",
+    "overlay",
+    "path",
+    "polygon",
+    "polyline",
+    "rectangle",
+    "row",
+    "spacer",
+    "text"
+  ],
+  "validSpecimens": 87,
+  "negativeCases": [
+    {
+      "id": "scalar-not-number",
+      "layer": "schema"
+    },
+    {
+      "id": "style-leaks-into-parameters",
+      "layer": "schema"
+    },
+    {
+      "id": "unknown-profile",
+      "layer": "schema"
+    },
+    {
+      "id": "unknown-input-field",
+      "layer": "schema"
+    },
+    {
+      "id": "zero-frame",
+      "layer": "schema"
+    },
+    {
+      "id": "padding-overflow",
+      "layer": "semantic",
+      "reason": "padding leaves no positive content area"
+    },
+    {
+      "id": "unbound-currency",
+      "layer": "semantic",
+      "reason": "currency format requires source currency"
+    },
+    {
+      "id": "zero-relative-baseline",
+      "layer": "semantic",
+      "reason": "relative delta requires positive baseline"
+    },
+    {
+      "id": "comparison-units",
+      "layer": "semantic",
+      "reason": "incompatible comparison units/currencies"
+    },
+    {
+      "id": "progress-over-domain",
+      "layer": "semantic",
+      "reason": "progress outside increasing domain"
+    },
+    {
+      "id": "reversed-range",
+      "layer": "semantic",
+      "reason": "range outside ordered domain"
+    },
+    {
+      "id": "duplicate-field",
+      "layer": "semantic",
+      "reason": "duplicate field key"
+    },
+    {
+      "id": "unknown-asset",
+      "layer": "semantic",
+      "reason": "missing asset binding"
+    },
+    {
+      "id": "asset-kind-mismatch",
+      "layer": "semantic",
+      "reason": "asset kind mismatch"
+    },
+    {
+      "id": "duplicate-slot",
+      "layer": "semantic",
+      "reason": "duplicate slot ID"
+    },
+    {
+      "id": "bad-slot-shape",
+      "layer": "schema"
+    },
+    {
+      "id": "nonlocal-card",
+      "layer": "semantic",
+      "reason": "card collection cannot contain external graphic"
+    },
+    {
+      "id": "nonatom-card",
+      "layer": "semantic",
+      "reason": "card collection requires atomic component"
+    },
+    {
+      "id": "shared-x-mismatch",
+      "layer": "semantic",
+      "reason": "small multiples x label mismatch"
+    },
+    {
+      "id": "shared-y-overflow",
+      "layer": "semantic",
+      "reason": "small multiples value outside shared domain"
+    },
+    {
+      "id": "shared-unit-mismatch",
+      "layer": "semantic",
+      "reason": "small multiples unit mismatch"
+    },
+    {
+      "id": "unknown-node",
+      "layer": "schema"
+    },
+    {
+      "id": "remote-image",
+      "layer": "schema"
+    },
+    {
+      "id": "path-without-move",
+      "layer": "semantic",
+      "reason": "path must begin/restart with move"
+    },
+    {
+      "id": "duplicate-node-id",
+      "layer": "semantic",
+      "reason": "duplicate freeform node ID"
+    },
+    {
+      "id": "oversize-radius",
+      "layer": "semantic",
+      "reason": "corner radius exceeds size"
+    },
+    {
+      "id": "action-property",
+      "layer": "schema"
+    },
+    {
+      "id": "node-depth-limit",
+      "layer": "semantic",
+      "reason": "freeform depth budget"
+    },
+    {
+      "id": "duplicate-json-member",
+      "layer": "decode",
+      "reason": "duplicate JSON object member"
+    }
+  ],
+  "rendererRuns": 0,
+  "importerRuns": 0,
+  "platformQualificationRuns": 0,
+  "styleTokenResolutionRuns": 0,
+  "assetRenderingRuns": 0,
+  "assetBindings": 2,
+  "sha256": {
+    "Catalogue/R0/README.md": "3f267599a3c9cc3c0545c2a67762aad1132037680aaddf5b8720ab1c9043efe8",
+    "Catalogue/R0/profiles.json": "1ab39cc3a25c569f4bcf05139f21fe640cec281b77000c9d796deeaed5b18570",
+    "Examples/Catalog/R0/assets/sample-graphic.svg": "8040932e0b5d687cb9dedc7599eaa9a546c3863f8e64c8252697bd7735a194e9",
+    "Examples/Catalog/R0/assets/sample-image.png": "a916761deef5635ffe3d5bfc2a3c7c49a92a7d05e6f7b4a3eaae2b36a283ba06",
+    "Examples/Catalog/R0/specimens.json": "c4f7fd9086a0a4c5a3e03ff537ea9d9d552e0a13590c8e577589003b845a5c01",
+    "Schemas/R0/common.schema.json": "649927a65473e9296c8bcd9c682ec5bce40df67339e1a2c302b13d50707268ea",
+    "Schemas/R0/freeform.schema.json": "c1fbc0670cb00f109b5226e2045076a8c5c581b7ab3884e05f0e22d6860e0313",
+    "Schemas/R0/inputs.schema.json": "b008a29a983d2ba24bba251a061733c0518f1e018825d60615ed941e1831a896",
+    "Schemas/R0/parameters.schema.json": "ac56ed8e079d0e846d7953155d0f6bc8f4a18f0e8af8362c142c7e2748114ee8",
+    "Schemas/R0/request.schema.json": "a68c10608abf294fb40f093e0afdb073ade20154bf24a05692b8b973afde131e"
+  }
+}

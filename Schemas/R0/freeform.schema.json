@@ -1,0 +1,999 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-composition-graphics:r0:freeform",
+  "title": "Freeform R0",
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "row",
+            "column",
+            "grid",
+            "overlay",
+            "text",
+            "divider",
+            "spacer",
+            "rectangle",
+            "ellipse",
+            "line",
+            "polygon",
+            "polyline",
+            "path",
+            "image",
+            "graphic",
+            "component"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "row"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "row"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "children": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:swift-composition-graphics:r0:freeform#/$defs/node"
+                },
+                "minItems": 1,
+                "maxItems": 128
+              },
+              "gap": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 16384,
+                "default": 12
+              },
+              "align": {
+                "enum": [
+                  "leading",
+                  "center",
+                  "trailing"
+                ],
+                "default": "leading"
+              }
+            },
+            "required": [
+              "kind",
+              "children"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "column"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "column"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "children": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:swift-composition-graphics:r0:freeform#/$defs/node"
+                },
+                "minItems": 1,
+                "maxItems": 128
+              },
+              "gap": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 16384,
+                "default": 12
+              },
+              "align": {
+                "enum": [
+                  "leading",
+                  "center",
+                  "trailing"
+                ],
+                "default": "leading"
+              }
+            },
+            "required": [
+              "kind",
+              "children"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "grid"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "grid"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "children": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:swift-composition-graphics:r0:freeform#/$defs/node"
+                },
+                "minItems": 1,
+                "maxItems": 128
+              },
+              "columns": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "gap": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 16384,
+                "default": 12
+              }
+            },
+            "required": [
+              "kind",
+              "children",
+              "columns"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "overlay"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "overlay"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "children": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": -16384,
+                      "maximum": 16384
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": -16384,
+                      "maximum": 16384
+                    },
+                    "node": {
+                      "$ref": "urn:swift-composition-graphics:r0:freeform#/$defs/node"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "node"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "maxItems": 128
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              }
+            },
+            "required": [
+              "kind",
+              "children",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "text"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "text"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "align": {
+                "enum": [
+                  "leading",
+                  "center",
+                  "trailing"
+                ],
+                "default": "leading"
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "divider"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "divider"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "length": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "orientation": {
+                "enum": [
+                  "horizontal",
+                  "vertical"
+                ],
+                "default": "horizontal"
+              }
+            },
+            "required": [
+              "kind",
+              "length"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "spacer"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "spacer"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "size": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 16384
+              }
+            },
+            "required": [
+              "kind",
+              "size"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "rectangle"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "rectangle"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "cornerRadius": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 16384,
+                "default": 0
+              }
+            },
+            "required": [
+              "kind",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ellipse"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "ellipse"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              }
+            },
+            "required": [
+              "kind",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "line"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "line"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "from": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/position"
+              },
+              "to": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/position"
+              }
+            },
+            "required": [
+              "kind",
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "polygon"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "polygon"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:swift-composition-graphics:r0:common#/$defs/position"
+                },
+                "minItems": 3,
+                "maxItems": 1024
+              }
+            },
+            "required": [
+              "kind",
+              "points"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "polyline"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "polyline"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:swift-composition-graphics:r0:common#/$defs/position"
+                },
+                "minItems": 2,
+                "maxItems": 1024
+              }
+            },
+            "required": [
+              "kind",
+              "points"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "path"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "path"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "commands": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "op": {
+                          "const": "M"
+                        },
+                        "to": {
+                          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/position"
+                        }
+                      },
+                      "required": [
+                        "op",
+                        "to"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "op": {
+                          "enum": [
+                            "L"
+                          ]
+                        },
+                        "to": {
+                          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/position"
+                        }
+                      },
+                      "required": [
+                        "op",
+                        "to"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "op": {
+                          "const": "Q"
+                        },
+                        "control": {
+                          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/position"
+                        },
+                        "to": {
+                          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/position"
+                        }
+                      },
+                      "required": [
+                        "op",
+                        "control",
+                        "to"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "op": {
+                          "const": "C"
+                        },
+                        "control1": {
+                          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/position"
+                        },
+                        "control2": {
+                          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/position"
+                        },
+                        "to": {
+                          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/position"
+                        }
+                      },
+                      "required": [
+                        "op",
+                        "control1",
+                        "control2",
+                        "to"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "op": {
+                          "const": "Z"
+                        }
+                      },
+                      "required": [
+                        "op"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 1024
+              }
+            },
+            "required": [
+              "kind",
+              "commands"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "image"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "image"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "asset": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/imageAsset"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "fit": {
+                "enum": [
+                  "contain",
+                  "cover"
+                ],
+                "default": "contain"
+              }
+            },
+            "required": [
+              "kind",
+              "asset",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "graphic"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "graphic"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "asset": {
+                "$ref": "urn:swift-composition-graphics:r0:common#/$defs/graphicAsset"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              }
+            },
+            "required": [
+              "kind",
+              "asset",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "component"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "component"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+                "default": "body",
+                "description": "Semantic role resolved in the style context; role capability is qualification-dependent."
+              },
+              "styleRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+              },
+              "request": {
+                "$ref": "urn:swift-composition-graphics:r0:request#/$defs/instance"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              }
+            },
+            "required": [
+              "kind",
+              "request",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  },
+  "$ref": "#/$defs/node"
+}
