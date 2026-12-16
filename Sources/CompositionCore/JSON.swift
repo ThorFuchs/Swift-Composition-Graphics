@@ -65,12 +65,18 @@ public struct JSONNumber: Sendable, Comparable, Codable {
         guard e < 0 || d.count+e <= 100 || (d == "1" && e == 100) else { throw invalid() }
         self.lexeme = s; negative = neg; digits = d; exponent = e
     }
-    func doubled() throws -> Self {
+    private init(normalizedDigits: String, exponent: Int, negative: Bool) {
+        self.digits=normalizedDigits;self.exponent=exponent;self.negative=negative
+        self.lexeme=(negative ? "-":"")+normalizedDigits+"e"+String(exponent)
+    }
+    func doubled() -> Self {
         if digits == "0" { return self }
         var carry=0, result=[UInt8]()
         for c in digits.utf8.reversed() { let v=Int(c-48)*2+carry;result.append(UInt8(v%10)+48);carry=v/10 }
         if carry>0 { result.append(UInt8(carry)+48) }
-        return try Self(lexeme:(negative ? "-":"")+String(decoding:result.reversed(),as:UTF8.self)+"e"+String(exponent))
+        var d=String(decoding:result.reversed(),as:UTF8.self),e=exponent
+        while d.last == "0" { d.removeLast();e+=1 }
+        return Self(normalizedDigits:d,exponent:e,negative:negative)
     }
     public var isInteger: Bool { exponent >= 0 }
     public var doubleValue: Double? { Double(lexeme) }
@@ -175,7 +181,7 @@ public enum CompositionJSON {
                 }
             case 45,48...57:
                 let start=i; while i<bytes.count && ((48...57).contains(bytes[i]) || [45,43,46,101,69].contains(bytes[i])) { i+=1 }
-                do { return .number(try JSONNumber(lexeme:String(decoding:bytes[start..<i],as:UTF8.self))) } catch { throw error("number.invalid",path) }
+                do { return .number(try JSONNumber(lexeme:String(decoding:bytes[start..<i],as:UTF8.self))) } catch { throw self.error("number.invalid",path) }
             default: throw error("syntax.value",path)
             }
         }

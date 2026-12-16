@@ -13,7 +13,7 @@ struct SemanticValidator {
     private func asset(_ a:JSONValue,_ p:String)throws {
         let id=try string(a,"assetID"), kind=try string(a,"kind")
         guard let actual=bindings.kind(for:id) else { throw CompositionError(.semantic,"asset.missing",pointer:pointer(p,"assetID")) }
-        try req(actual.rawValue==kind,"asset.kindMismatch",pointer:pointer(p,"kind"))
+        try req(actual.rawValue==kind,"asset.kindMismatch",pointer(p,"kind"))
     }
     private func scalar(_ v:JSONValue,_ a:JSONValue,_ p:String)throws {
         try req(v["currency"]==nil || v["unit"]==nil,"scalar.currencyUnitConflict",p)
@@ -50,7 +50,7 @@ struct SemanticValidator {
             // by constructing half of width/height in the internal decimal domain via doubled radius.
             if let r=n["cornerRadius"]?.number {
                 let w=try number(n,"width"),h=try number(n,"height")
-                try req(try r.doubled()<=min(w,h),"freeform.cornerRadius",pointer(p,"cornerRadius"))
+                try req(r.doubled()<=min(w,h),"freeform.cornerRadius",pointer(p,"cornerRadius"))
             }
         case "path":var opened=false;for (i,c) in try array(n,"commands").enumerated(){let op=try string(c,"op");if op=="M"{opened=true}else{try req(opened,"freeform.pathMove",pointer(pointer(p,"commands"),String(i)))};if op=="Z"{opened=false}}
         default:break
