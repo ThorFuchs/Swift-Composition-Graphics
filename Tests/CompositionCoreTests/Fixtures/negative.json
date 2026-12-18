@@ -1,0 +1,1034 @@
+[
+  {
+    "id": "scalar-not-number",
+    "stage": "schema",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.scalar-card",
+      "input": {
+        "title": "Employees",
+        "value": "1280"
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {
+        "numberFormat": "integer"
+      },
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "style-leaks-into-parameters",
+    "stage": "schema",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.scalar-card",
+      "input": {
+        "title": "Employees",
+        "value": 1280
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {
+        "numberFormat": "integer",
+        "color": "red"
+      },
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "unknown-profile",
+    "stage": "schema",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.no-such-profile",
+      "input": {
+        "title": "Employees",
+        "value": 1280
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {
+        "numberFormat": "integer"
+      },
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "unknown-input-field",
+    "stage": "schema",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.scalar-card",
+      "input": {
+        "title": "Employees",
+        "value": 1280,
+        "foo": 1
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {
+        "numberFormat": "integer"
+      },
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "zero-frame",
+    "stage": "schema",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.scalar-card",
+      "input": {
+        "title": "Employees",
+        "value": 1280
+      },
+      "frame": {
+        "width": 0,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {
+        "numberFormat": "integer"
+      },
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "padding-overflow",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.scalar-card",
+      "input": {
+        "title": "Employees",
+        "value": 1280
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 1000
+      },
+      "parameters": {
+        "numberFormat": "integer"
+      },
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "unbound-currency",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.scalar-card",
+      "input": {
+        "title": "Employees",
+        "value": 1280
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {
+        "numberFormat": "currency"
+      },
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "zero-relative-baseline",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.delta-card",
+      "input": {
+        "current": {
+          "title": "Cost",
+          "value": 80,
+          "currency": "EUR"
+        },
+        "baseline": {
+          "title": "Prior",
+          "value": 0,
+          "currency": "EUR"
+        }
+      },
+      "frame": {
+        "width": 640,
+        "height": 440,
+        "unit": "pt",
+        "padding": 20
+      },
+      "parameters": {
+        "numberFormat": "currency",
+        "deltaMode": "relative",
+        "desirability": "lower"
+      },
+      "style": {
+        "variant": "outlined"
+      }
+    }
+  },
+  {
+    "id": "comparison-units",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.comparison-card",
+      "input": {
+        "left": {
+          "title": "Actual",
+          "value": 84
+        },
+        "right": {
+          "title": "Target",
+          "value": 90,
+          "unit": "kg"
+        }
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "progress-over-domain",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.progress-card",
+      "input": {
+        "title": "Tasks",
+        "value": 11,
+        "minimum": 0,
+        "maximum": 10
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "reversed-range",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.range-card",
+      "input": {
+        "title": "Range",
+        "domainMin": 0,
+        "domainMax": 100,
+        "lower": 90,
+        "upper": 58
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "duplicate-field",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.key-value-card",
+      "input": {
+        "fields": [
+          {
+            "key": "region",
+            "label": "Region",
+            "value": "EMEA"
+          },
+          {
+            "key": "region",
+            "label": "Region",
+            "value": "EMEA"
+          }
+        ]
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "unknown-asset",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.figure-card",
+      "input": {
+        "asset": {
+          "assetID": "not-bound",
+          "kind": "image",
+          "alt": "Blue circle on a pale field"
+        }
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "asset-kind-mismatch",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.figure-card",
+      "input": {
+        "asset": {
+          "assetID": "sample-image",
+          "kind": "graphic",
+          "alt": "Blue circle on a pale field"
+        }
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "duplicate-slot",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.card-collection",
+      "input": {
+        "cards": [
+          {
+            "id": "a",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.scalar-card",
+                "input": {
+                  "title": "Users",
+                  "value": 1280
+                },
+                "parameters": {}
+              }
+            }
+          },
+          {
+            "id": "b",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.status-card",
+                "input": {
+                  "title": "Release",
+                  "status": "success",
+                  "statusLabel": "Qualified"
+                },
+                "parameters": {}
+              }
+            }
+          },
+          {
+            "id": "a",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.scalar-card",
+                "input": {
+                  "title": "Users",
+                  "value": 1280
+                },
+                "parameters": {}
+              }
+            }
+          }
+        ]
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "bad-slot-shape",
+    "stage": "schema",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.card-collection",
+      "input": {
+        "cards": [
+          {
+            "id": "a",
+            "asset": {
+              "assetID": "sample-graphic",
+              "kind": "graphic",
+              "alt": "Two blue bars"
+            }
+          },
+          {
+            "id": "b",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.status-card",
+                "input": {
+                  "title": "Release",
+                  "status": "success",
+                  "statusLabel": "Qualified"
+                },
+                "parameters": {}
+              }
+            }
+          }
+        ]
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "nonlocal-card",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.card-collection",
+      "input": {
+        "cards": [
+          {
+            "id": "c",
+            "content": {
+              "kind": "graphic",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            }
+          },
+          {
+            "id": "b",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.status-card",
+                "input": {
+                  "title": "Release",
+                  "status": "success",
+                  "statusLabel": "Qualified"
+                },
+                "parameters": {}
+              }
+            }
+          }
+        ]
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "nonatom-card",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.card-collection",
+      "input": {
+        "cards": [
+          {
+            "id": "a",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.metric-grid",
+                "input": {
+                  "metrics": [
+                    {
+                      "title": "Users",
+                      "value": 1280
+                    },
+                    {
+                      "title": "Teams",
+                      "value": 42
+                    }
+                  ]
+                },
+                "parameters": {},
+                "style": {
+                  "variant": "plain"
+                }
+              }
+            }
+          },
+          {
+            "id": "b",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.status-card",
+                "input": {
+                  "title": "Release",
+                  "status": "success",
+                  "statusLabel": "Qualified"
+                },
+                "parameters": {}
+              }
+            }
+          }
+        ]
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "shared-x-mismatch",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.small-multiples",
+      "input": {
+        "panelProfile": "composition.trend-card",
+        "domain": {
+          "minimum": 0,
+          "maximum": 20
+        },
+        "panels": [
+          {
+            "id": "a",
+            "data": {
+              "title": "Visits",
+              "observations": [
+                {
+                  "label": "Mon",
+                  "value": 10
+                },
+                {
+                  "label": "Tue",
+                  "value": 16
+                }
+              ]
+            }
+          },
+          {
+            "id": "b",
+            "data": {
+              "title": "Other",
+              "observations": [
+                {
+                  "label": "Different",
+                  "value": 4
+                },
+                {
+                  "label": "Tue",
+                  "value": 12
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "shared-y-overflow",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.small-multiples",
+      "input": {
+        "panelProfile": "composition.trend-card",
+        "domain": {
+          "minimum": 0,
+          "maximum": 20
+        },
+        "panels": [
+          {
+            "id": "a",
+            "data": {
+              "title": "Visits",
+              "observations": [
+                {
+                  "label": "Mon",
+                  "value": 10
+                },
+                {
+                  "label": "Tue",
+                  "value": 16
+                }
+              ]
+            }
+          },
+          {
+            "id": "b",
+            "data": {
+              "title": "Other",
+              "observations": [
+                {
+                  "label": "Mon",
+                  "value": 999
+                },
+                {
+                  "label": "Tue",
+                  "value": 12
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "shared-unit-mismatch",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.small-multiples",
+      "input": {
+        "panelProfile": "composition.trend-card",
+        "domain": {
+          "minimum": 0,
+          "maximum": 20
+        },
+        "panels": [
+          {
+            "id": "a",
+            "data": {
+              "title": "Visits",
+              "observations": [
+                {
+                  "label": "Mon",
+                  "value": 10
+                },
+                {
+                  "label": "Tue",
+                  "value": 16
+                }
+              ]
+            }
+          },
+          {
+            "id": "b",
+            "data": {
+              "title": "Other",
+              "observations": [
+                {
+                  "label": "Mon",
+                  "value": 4
+                },
+                {
+                  "label": "Tue",
+                  "value": 12
+                }
+              ],
+              "unit": "ms"
+            }
+          }
+        ]
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "unknown-node",
+    "stage": "schema",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.freeform",
+      "input": {
+        "kind": "script",
+        "value": "not permitted"
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "remote-image",
+    "stage": "schema",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.freeform",
+      "input": {
+        "kind": "image",
+        "src": "https://example.invalid",
+        "width": 10,
+        "height": 10
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "path-without-move",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.freeform",
+      "input": {
+        "kind": "path",
+        "commands": [
+          {
+            "op": "L",
+            "to": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "duplicate-node-id",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.freeform",
+      "input": {
+        "kind": "column",
+        "children": [
+          {
+            "kind": "text",
+            "role": "heading",
+            "value": "System Architecture",
+            "id": "a"
+          },
+          {
+            "kind": "rectangle",
+            "width": 160,
+            "height": 80,
+            "id": "a"
+          }
+        ]
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "oversize-radius",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.freeform",
+      "input": {
+        "kind": "rectangle",
+        "width": 10,
+        "height": 10,
+        "cornerRadius": 6
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "action-property",
+    "stage": "schema",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.freeform",
+      "input": {
+        "kind": "text",
+        "value": "x",
+        "onClick": "do something"
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "node-depth-limit",
+    "stage": "semantic",
+    "request": {
+      "schemaVersion": 1,
+      "profile": "composition.freeform",
+      "input": {
+        "kind": "column",
+        "children": [
+          {
+            "kind": "column",
+            "children": [
+              {
+                "kind": "column",
+                "children": [
+                  {
+                    "kind": "column",
+                    "children": [
+                      {
+                        "kind": "column",
+                        "children": [
+                          {
+                            "kind": "column",
+                            "children": [
+                              {
+                                "kind": "column",
+                                "children": [
+                                  {
+                                    "kind": "column",
+                                    "children": [
+                                      {
+                                        "kind": "column",
+                                        "children": [
+                                          {
+                                            "kind": "column",
+                                            "children": [
+                                              {
+                                                "kind": "column",
+                                                "children": [
+                                                  {
+                                                    "kind": "column",
+                                                    "children": [
+                                                      {
+                                                        "kind": "column",
+                                                        "children": [
+                                                          {
+                                                            "kind": "column",
+                                                            "children": [
+                                                              {
+                                                                "kind": "column",
+                                                                "children": [
+                                                                  {
+                                                                    "kind": "column",
+                                                                    "children": [
+                                                                      {
+                                                                        "kind": "column",
+                                                                        "children": [
+                                                                          {
+                                                                            "kind": "text",
+                                                                            "value": "x"
+                                                                          }
+                                                                        ]
+                                                                      }
+                                                                    ]
+                                                                  }
+                                                                ]
+                                                              }
+                                                            ]
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "frame": {
+        "width": 320,
+        "height": 200,
+        "unit": "pt",
+        "padding": 12
+      },
+      "parameters": {},
+      "style": {
+        "variant": "plain"
+      }
+    }
+  },
+  {
+    "id": "duplicate-json-member",
+    "stage": "decoding",
+    "raw": "{\"value\":1,\"value\":2}"
+  }
+]

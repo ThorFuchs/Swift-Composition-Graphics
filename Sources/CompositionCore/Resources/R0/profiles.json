@@ -1,0 +1,892 @@
+{
+  "schemaVersion": 1,
+  "version": "CP-R0",
+  "status": "design-candidate-not-admitted",
+  "model": {
+    "id": "composition",
+    "name": "Declarative Composition Graphics",
+    "boundary": "Static typed components, semantic composites, and authored tree; not application UI or arbitrary code."
+  },
+  "families": [
+    {
+      "id": "scalar",
+      "name": "Scalar",
+      "intent": "Labeled scalar, domain or baseline facts"
+    },
+    {
+      "id": "series",
+      "name": "Series",
+      "intent": "Ordered observations"
+    },
+    {
+      "id": "comparison",
+      "name": "Comparison",
+      "intent": "Explicit comparison relationships"
+    },
+    {
+      "id": "record",
+      "name": "Record",
+      "intent": "Ordered named fields or grouped record"
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "intent": "Explicit static state"
+    },
+    {
+      "id": "text",
+      "name": "Text",
+      "intent": "Semantic textual content"
+    },
+    {
+      "id": "media",
+      "name": "Media",
+      "intent": "Caller-bound media"
+    },
+    {
+      "id": "collection",
+      "name": "Collection",
+      "intent": "Ordered repeated components"
+    },
+    {
+      "id": "editorial",
+      "name": "Editorial",
+      "intent": "Role-defined editorial composites"
+    },
+    {
+      "id": "multi-figure",
+      "name": "Multi-Figure",
+      "intent": "Multiple panels or named sections"
+    },
+    {
+      "id": "authored-composition",
+      "name": "Authored Composition",
+      "intent": "Explicit declarative graphic tree"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "composition.scalar-card",
+      "name": "Scalar Card",
+      "modelID": "composition",
+      "familyID": "scalar",
+      "kind": "component",
+      "intent": "One labeled numeric scalar.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/scalar-card",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/scalar-card",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/scalar-card",
+      "recipe": "label + formatted scalar + optional unit",
+      "styleRoles": [
+        "label",
+        "value",
+        "unit",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "currency-format-requires-currency"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.delta-card",
+      "name": "Delta Card",
+      "modelID": "composition",
+      "familyID": "scalar",
+      "kind": "component",
+      "intent": "A current scalar and an explicit comparable baseline.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/delta-card",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/delta-card",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/delta-card",
+      "recipe": "label + current + calculated explicit delta",
+      "styleRoles": [
+        "label",
+        "value",
+        "unit",
+        "surface",
+        "border",
+        "delta"
+      ],
+      "semanticChecks": [
+        "comparable-units",
+        "relative-baseline-positive"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.progress-card",
+      "name": "Progress Card",
+      "modelID": "composition",
+      "familyID": "scalar",
+      "kind": "component",
+      "intent": "Value in an explicit increasing progress domain.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/progress-card",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/progress-card",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/progress-card",
+      "recipe": "bounded scalar position + track + label",
+      "styleRoles": [
+        "label",
+        "value",
+        "unit",
+        "surface",
+        "border",
+        "track",
+        "indicator"
+      ],
+      "semanticChecks": [
+        "increasing-domain",
+        "value-in-domain"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.range-card",
+      "name": "Range Card",
+      "modelID": "composition",
+      "familyID": "scalar",
+      "kind": "component",
+      "intent": "A closed interval in an explicit domain, with optional reference marker.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/range-card",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/range-card",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/range-card",
+      "recipe": "domain track + interval + optional reference marker",
+      "styleRoles": [
+        "label",
+        "value",
+        "unit",
+        "surface",
+        "border",
+        "track",
+        "interval",
+        "reference"
+      ],
+      "semanticChecks": [
+        "ordered-bounds",
+        "reference-in-domain"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.trend-card",
+      "name": "Trend Card",
+      "modelID": "composition",
+      "familyID": "series",
+      "kind": "component",
+      "intent": "Ordered observations, no implicit interpolation or gap imputation.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/trend-card",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/trend-card",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/trend-card",
+      "recipe": "label + compact indexed sparkline; optional terminal value; not a new general chart engine",
+      "styleRoles": [
+        "label",
+        "value",
+        "unit",
+        "surface",
+        "border",
+        "trend"
+      ],
+      "semanticChecks": [
+        "ordered-observations"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.comparison-card",
+      "name": "Comparison Card",
+      "modelID": "composition",
+      "familyID": "comparison",
+      "kind": "component",
+      "intent": "Exactly two explicitly labeled comparable scalars.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/comparison-card",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/comparison-card",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/comparison-card",
+      "recipe": "two equal-weight scalar presentations and optional absolute difference",
+      "styleRoles": [
+        "label",
+        "value",
+        "unit",
+        "surface",
+        "border",
+        "comparison"
+      ],
+      "semanticChecks": [
+        "comparable-units"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.key-value-card",
+      "name": "Key–Value Card",
+      "modelID": "composition",
+      "familyID": "record",
+      "kind": "component",
+      "intent": "Ordered labeled fields with explicit null values.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/key-value-card",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/key-value-card",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/key-value-card",
+      "recipe": "ordered labels and scalar/text values, no field inference",
+      "styleRoles": [
+        "heading",
+        "body",
+        "label",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "unique-field-keys"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.fact-sheet",
+      "name": "Fact Sheet",
+      "modelID": "composition",
+      "familyID": "record",
+      "kind": "component",
+      "intent": "A record partitioned into named sections; no arbitrary child graphics.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/fact-sheet",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/fact-sheet",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/fact-sheet",
+      "recipe": "title + named ordered field groups",
+      "styleRoles": [
+        "heading",
+        "body",
+        "label",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "unique-group-and-field-keys"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.status-card",
+      "name": "Status Card",
+      "modelID": "composition",
+      "familyID": "status",
+      "kind": "component",
+      "intent": "One explicitly supplied status, never inferred.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/status-card",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/status-card",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/status-card",
+      "recipe": "title + visible status label + optional detail; color never sole encoding",
+      "styleRoles": [
+        "heading",
+        "body",
+        "label",
+        "surface",
+        "border",
+        "status"
+      ],
+      "semanticChecks": [],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.checklist-card",
+      "name": "Checklist Card",
+      "modelID": "composition",
+      "familyID": "status",
+      "kind": "component",
+      "intent": "Ordered distinct items with explicit states; no editable controls.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/checklist-card",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/checklist-card",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/checklist-card",
+      "recipe": "ordered item rows with explicit states and optional count",
+      "styleRoles": [
+        "heading",
+        "body",
+        "label",
+        "surface",
+        "border",
+        "status"
+      ],
+      "semanticChecks": [
+        "unique-item-ids"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.quotation-card",
+      "name": "Quotation Card",
+      "modelID": "composition",
+      "familyID": "text",
+      "kind": "component",
+      "intent": "Text quoted by the caller and optional attribution.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/quotation-card",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/quotation-card",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/quotation-card",
+      "recipe": "quote + caller-supplied attribution and source",
+      "styleRoles": [
+        "heading",
+        "body",
+        "label",
+        "surface",
+        "border",
+        "quote",
+        "attribution"
+      ],
+      "semanticChecks": [],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.definition-card",
+      "name": "Definition Card",
+      "modelID": "composition",
+      "familyID": "text",
+      "kind": "component",
+      "intent": "Term and definition; optionally context.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/definition-card",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/definition-card",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/definition-card",
+      "recipe": "term + definition + optional context",
+      "styleRoles": [
+        "heading",
+        "body",
+        "label",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.callout-card",
+      "name": "Callout Card",
+      "modelID": "composition",
+      "familyID": "text",
+      "kind": "component",
+      "intent": "A message with explicit semantic emphasis.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/callout-card",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/callout-card",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/callout-card",
+      "recipe": "message + visible semantic meaning, not interactive alert",
+      "styleRoles": [
+        "heading",
+        "body",
+        "label",
+        "surface",
+        "border",
+        "status"
+      ],
+      "semanticChecks": [],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.figure-card",
+      "name": "Figure Card",
+      "modelID": "composition",
+      "familyID": "media",
+      "kind": "component",
+      "intent": "A caller-bound image or graphic with caption; no remote fetching.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/figure-card",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/figure-card",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/figure-card",
+      "recipe": "bounded bound asset + caption + credit",
+      "styleRoles": [
+        "heading",
+        "body",
+        "label",
+        "surface",
+        "border",
+        "image",
+        "caption"
+      ],
+      "semanticChecks": [
+        "bound-asset-kind"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.metric-strip",
+      "name": "Metric Strip",
+      "modelID": "composition",
+      "familyID": "collection",
+      "kind": "composite",
+      "intent": "Ordered same-kind labeled scalars in one unwrapped row or column.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/metric-strip",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/metric-strip",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/metric-strip",
+      "recipe": "expand scalar-card per item; single axis, no wrap",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "currency-format-requires-currency"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.metric-grid",
+      "name": "Metric Grid",
+      "modelID": "composition",
+      "familyID": "collection",
+      "kind": "composite",
+      "intent": "Ordered same-kind labeled scalars in a rectangular grid.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/metric-grid",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/metric-grid",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/metric-grid",
+      "recipe": "expand scalar-card per item; row-major grid, no synthetic empty records",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "currency-format-requires-currency"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.card-collection",
+      "name": "Card Collection",
+      "modelID": "composition",
+      "familyID": "collection",
+      "kind": "composite",
+      "intent": "Ordered heterogeneous local component instances (no externally rendered graphics).",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/card-collection",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/card-collection",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/card-collection",
+      "recipe": "row-major collection of atomic local cards",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "unique-slot-ids",
+        "atomic-local-cards-only"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.side-by-side",
+      "name": "Side-by-side Comparison",
+      "modelID": "composition",
+      "familyID": "comparison",
+      "kind": "composite",
+      "intent": "Exactly two labeled panels, aligned for visual comparison.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/side-by-side",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/side-by-side",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/side-by-side",
+      "recipe": "two labeled panels; no inferred shared scale or semantic equivalence",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "unique-slot-ids"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.before-after",
+      "name": "Before & After Board",
+      "modelID": "composition",
+      "familyID": "comparison",
+      "kind": "composite",
+      "intent": "Two caller-designated temporal states of one subject; not an inferred difference.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/before-after",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/before-after",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/before-after",
+      "recipe": "two temporal role panels; subject title; no automatic change detection",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "unique-slot-ids"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.scorecard",
+      "name": "Scorecard",
+      "modelID": "composition",
+      "familyID": "comparison",
+      "kind": "composite",
+      "intent": "Ordered actual/target pairs with declared direction; no aggregate invented.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/scorecard",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/scorecard",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/scorecard",
+      "recipe": "one comparison row per score; arithmetic delta only; direction explicit",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border",
+        "status",
+        "delta"
+      ],
+      "semanticChecks": [
+        "unique-score-ids"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.fact-board",
+      "name": "Fact Board",
+      "modelID": "composition",
+      "familyID": "editorial",
+      "kind": "composite",
+      "intent": "Grouped factual record plus optional independent graphic evidence.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/fact-board",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/fact-board",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/fact-board",
+      "recipe": "expand fact-sheet + optional ancillary panels; record stays atomic",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "unique-slot-ids",
+        "unique-group-and-field-keys"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.executive-summary",
+      "name": "Executive Summary",
+      "modelID": "composition",
+      "familyID": "editorial",
+      "kind": "composite",
+      "intent": "Title, prioritized metrics, optional evidence and explicit conclusion.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/executive-summary",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/executive-summary",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/executive-summary",
+      "recipe": "title + metric-grid/strip + evidence + explicit conclusion",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "unique-slot-ids"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.profile-sheet",
+      "name": "Profile Sheet",
+      "modelID": "composition",
+      "familyID": "editorial",
+      "kind": "composite",
+      "intent": "Named subject with identity metadata and optional figure and supporting panels.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/profile-sheet",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/profile-sheet",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/profile-sheet",
+      "recipe": "identity header + metadata card + optional portrait and supporting slots",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "unique-field-keys",
+        "unique-slot-ids",
+        "bound-asset-kind"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.explanatory-figure",
+      "name": "Explanatory Figure",
+      "modelID": "composition",
+      "familyID": "editorial",
+      "kind": "composite",
+      "intent": "Primary graphic with explicit ordered explanatory panels and caption.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/explanatory-figure",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/explanatory-figure",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/explanatory-figure",
+      "recipe": "hero graphic + explanatory panels + optional caption",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "unique-slot-ids"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.figure-grid",
+      "name": "Figure Grid",
+      "modelID": "composition",
+      "familyID": "multi-figure",
+      "kind": "composite",
+      "intent": "Ordered collection of caller-bound graphic panels of independent semantics.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/figure-grid",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/figure-grid",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/figure-grid",
+      "recipe": "grid of external figures with optional captions; no cross-panel scale inference",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "unique-figure-ids",
+        "bound-asset-kind"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.small-multiples",
+      "name": "Small Multiples",
+      "modelID": "composition",
+      "familyID": "multi-figure",
+      "kind": "composite",
+      "intent": "Repeated comparable panel declarations with exact shared profile and declared comparison contract.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/small-multiples",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/small-multiples",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/small-multiples",
+      "recipe": "same trend recipe and common explicit numeric domain and ordered x labels; domain passed into internal recipe, not independently auto-scaled",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "same-x-labels",
+        "shared-domain",
+        "unique-panel-ids"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.multi-panel-figure",
+      "name": "Multi-panel Figure",
+      "modelID": "composition",
+      "familyID": "multi-figure",
+      "kind": "composite",
+      "intent": "Named ordered independently declared panels and shared caption.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/multi-panel-figure",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/multi-panel-figure",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/multi-panel-figure",
+      "recipe": "fixed row-major labeled panels; no editorial priority",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "unique-slot-ids"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.dashboard-board",
+      "name": "Dashboard Board",
+      "modelID": "composition",
+      "familyID": "multi-figure",
+      "kind": "composite",
+      "intent": "Static named sections carrying independent local compositions or external artifacts.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/dashboard-board",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/dashboard-board",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/dashboard-board",
+      "recipe": "section headings + independently ordered panel grids; no interaction or live data",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border"
+      ],
+      "semanticChecks": [
+        "unique-section-ids",
+        "unique-slot-ids-per-section"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    },
+    {
+      "id": "composition.freeform",
+      "name": "Freeform Composition",
+      "modelID": "composition",
+      "familyID": "authored-composition",
+      "kind": "freeform",
+      "intent": "One fully authored static scene tree; not a data projection.",
+      "inputSchema": "urn:swift-composition-graphics:r0:inputs#/$defs/freeform",
+      "parametersSchema": "urn:swift-composition-graphics:r0:parameters#/$defs/freeform",
+      "instanceSchema": "urn:swift-composition-graphics:r0:request#/$defs/freeform",
+      "recipe": "validate recursively; lower each explicit node; no source execution",
+      "styleRoles": [
+        "heading",
+        "gap",
+        "surface",
+        "border",
+        "geometry",
+        "body",
+        "image"
+      ],
+      "semanticChecks": [
+        "finite-tree",
+        "unique-node-ids",
+        "path-initial-move",
+        "bound-asset-kind"
+      ],
+      "specimenTiers": [
+        "simple",
+        "advanced",
+        "showcase"
+      ],
+      "status": "design-profile-not-admitted"
+    }
+  ]
+}

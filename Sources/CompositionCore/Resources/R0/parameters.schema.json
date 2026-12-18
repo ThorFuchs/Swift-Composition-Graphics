@@ -1,0 +1,986 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-composition-graphics:r0:parameters",
+  "title": "Parameters R0",
+  "$defs": {
+    "scalar-card": {
+      "type": "object",
+      "properties": {
+        "alignment": {
+          "enum": [
+            "leading",
+            "center",
+            "trailing"
+          ],
+          "default": "leading"
+        },
+        "titlePosition": {
+          "enum": [
+            "above",
+            "below"
+          ],
+          "default": "above"
+        },
+        "numberFormat": {
+          "enum": [
+            "decimal",
+            "integer",
+            "percent",
+            "scientific",
+            "compact",
+            "currency"
+          ],
+          "default": "decimal",
+          "description": "Formatting only; percent represents a fraction (0.25 = 25%). Currency requires an input currency code."
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+          "default": "en-US",
+          "description": "Explicit language tag syntax; locale capability is validated by the future formatter."
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Scalar Card projection parameters.",
+      "examples": [
+        {
+          "numberFormat": "integer"
+        },
+        {
+          "numberFormat": "currency",
+          "locale": "de-DE"
+        }
+      ]
+    },
+    "delta-card": {
+      "type": "object",
+      "properties": {
+        "alignment": {
+          "enum": [
+            "leading",
+            "center",
+            "trailing"
+          ],
+          "default": "leading"
+        },
+        "titlePosition": {
+          "enum": [
+            "above",
+            "below"
+          ],
+          "default": "above"
+        },
+        "numberFormat": {
+          "enum": [
+            "decimal",
+            "integer",
+            "percent",
+            "scientific",
+            "compact",
+            "currency"
+          ],
+          "default": "decimal",
+          "description": "Formatting only; percent represents a fraction (0.25 = 25%). Currency requires an input currency code."
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+          "default": "en-US",
+          "description": "Explicit language tag syntax; locale capability is validated by the future formatter."
+        },
+        "deltaMode": {
+          "enum": [
+            "absolute",
+            "relative"
+          ],
+          "default": "absolute"
+        },
+        "deltaSign": {
+          "enum": [
+            "always",
+            "negativeOnly"
+          ],
+          "default": "always"
+        },
+        "desirability": {
+          "enum": [
+            "higher",
+            "lower",
+            "neutral"
+          ],
+          "default": "neutral"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Delta Card projection parameters.",
+      "examples": [
+        {
+          "deltaMode": "relative"
+        },
+        {
+          "numberFormat": "currency",
+          "deltaMode": "relative",
+          "desirability": "lower"
+        }
+      ]
+    },
+    "progress-card": {
+      "type": "object",
+      "properties": {
+        "alignment": {
+          "enum": [
+            "leading",
+            "center",
+            "trailing"
+          ],
+          "default": "leading"
+        },
+        "orientation": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal"
+        },
+        "showValue": {
+          "type": "boolean",
+          "default": true
+        },
+        "showFraction": {
+          "type": "boolean",
+          "default": true
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+          "default": "en-US",
+          "description": "Explicit language tag syntax; locale capability is validated by the future formatter."
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Progress Card projection parameters.",
+      "examples": [
+        {},
+        {
+          "orientation": "vertical",
+          "showFraction": false
+        }
+      ]
+    },
+    "range-card": {
+      "type": "object",
+      "properties": {
+        "orientation": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal"
+        },
+        "showReference": {
+          "type": "boolean",
+          "default": true
+        },
+        "numberFormat": {
+          "enum": [
+            "decimal",
+            "integer",
+            "scientific"
+          ],
+          "default": "decimal"
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+          "default": "en-US",
+          "description": "Explicit language tag syntax; locale capability is validated by the future formatter."
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Range Card projection parameters.",
+      "examples": [
+        {},
+        {
+          "orientation": "vertical"
+        }
+      ]
+    },
+    "trend-card": {
+      "type": "object",
+      "properties": {
+        "showLast": {
+          "type": "boolean",
+          "default": true
+        },
+        "showEndpoints": {
+          "type": "boolean",
+          "default": false
+        },
+        "lineMode": {
+          "enum": [
+            "linear",
+            "step-after"
+          ],
+          "default": "linear"
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+          "default": "en-US",
+          "description": "Explicit language tag syntax; locale capability is validated by the future formatter."
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Trend Card projection parameters.",
+      "examples": [
+        {},
+        {
+          "lineMode": "step-after",
+          "showEndpoints": true
+        }
+      ]
+    },
+    "comparison-card": {
+      "type": "object",
+      "properties": {
+        "orientation": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal"
+        },
+        "numberFormat": {
+          "enum": [
+            "decimal",
+            "integer",
+            "percent",
+            "scientific",
+            "compact",
+            "currency"
+          ],
+          "default": "decimal",
+          "description": "Formatting only; percent represents a fraction (0.25 = 25%). Currency requires an input currency code."
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+          "default": "en-US",
+          "description": "Explicit language tag syntax; locale capability is validated by the future formatter."
+        },
+        "showDifference": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Comparison Card projection parameters.",
+      "examples": [
+        {},
+        {
+          "numberFormat": "percent",
+          "orientation": "vertical"
+        }
+      ]
+    },
+    "key-value-card": {
+      "type": "object",
+      "properties": {
+        "labelPosition": {
+          "enum": [
+            "leading",
+            "above"
+          ],
+          "default": "leading"
+        },
+        "showUnits": {
+          "type": "boolean",
+          "default": true
+        },
+        "nullLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "default": "Unavailable"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Key–Value Card projection parameters.",
+      "examples": [
+        {},
+        {
+          "labelPosition": "above"
+        }
+      ]
+    },
+    "fact-sheet": {
+      "type": "object",
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "default": 1
+        },
+        "showGroupHeadings": {
+          "type": "boolean",
+          "default": true
+        },
+        "nullLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "default": "Unavailable"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Fact Sheet projection parameters.",
+      "examples": [
+        {},
+        {
+          "columns": 2
+        }
+      ]
+    },
+    "status-card": {
+      "type": "object",
+      "properties": {
+        "showDetail": {
+          "type": "boolean",
+          "default": true
+        },
+        "indicator": {
+          "enum": [
+            "badge",
+            "dot",
+            "text"
+          ],
+          "default": "badge"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Status Card projection parameters.",
+      "examples": [
+        {},
+        {
+          "indicator": "dot"
+        }
+      ]
+    },
+    "checklist-card": {
+      "type": "object",
+      "properties": {
+        "showSummary": {
+          "type": "boolean",
+          "default": false
+        },
+        "indicator": {
+          "enum": [
+            "symbol-and-text",
+            "text"
+          ],
+          "default": "symbol-and-text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Checklist Card projection parameters.",
+      "examples": [
+        {},
+        {
+          "showSummary": true
+        }
+      ]
+    },
+    "quotation-card": {
+      "type": "object",
+      "properties": {
+        "alignment": {
+          "enum": [
+            "leading",
+            "center",
+            "trailing"
+          ],
+          "default": "leading"
+        },
+        "showAttribution": {
+          "type": "boolean",
+          "default": true
+        },
+        "showSource": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Quotation Card projection parameters.",
+      "examples": [
+        {},
+        {
+          "alignment": "center"
+        }
+      ]
+    },
+    "definition-card": {
+      "type": "object",
+      "properties": {
+        "alignment": {
+          "enum": [
+            "leading",
+            "center",
+            "trailing"
+          ],
+          "default": "leading"
+        },
+        "showContext": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Definition Card projection parameters.",
+      "examples": [
+        {},
+        {
+          "showContext": true
+        }
+      ]
+    },
+    "callout-card": {
+      "type": "object",
+      "properties": {
+        "showTitle": {
+          "type": "boolean",
+          "default": true
+        },
+        "indicator": {
+          "enum": [
+            "label",
+            "bar"
+          ],
+          "default": "label"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Callout Card projection parameters.",
+      "examples": [
+        {},
+        {
+          "indicator": "bar"
+        }
+      ]
+    },
+    "figure-card": {
+      "type": "object",
+      "properties": {
+        "fit": {
+          "enum": [
+            "contain",
+            "cover"
+          ],
+          "default": "contain"
+        },
+        "captionPosition": {
+          "enum": [
+            "above",
+            "below"
+          ],
+          "default": "above"
+        },
+        "showCredit": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Figure Card projection parameters.",
+      "examples": [
+        {},
+        {
+          "captionPosition": "above"
+        }
+      ]
+    },
+    "metric-strip": {
+      "type": "object",
+      "properties": {
+        "numberFormat": {
+          "enum": [
+            "decimal",
+            "integer",
+            "percent",
+            "scientific",
+            "compact",
+            "currency"
+          ],
+          "default": "decimal",
+          "description": "Formatting only; percent represents a fraction (0.25 = 25%). Currency requires an input currency code."
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+          "default": "en-US",
+          "description": "Explicit language tag syntax; locale capability is validated by the future formatter."
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 12
+        },
+        "orientation": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Metric Strip projection parameters.",
+      "examples": [
+        {},
+        {
+          "orientation": "vertical"
+        }
+      ]
+    },
+    "metric-grid": {
+      "type": "object",
+      "properties": {
+        "numberFormat": {
+          "enum": [
+            "decimal",
+            "integer",
+            "percent",
+            "scientific",
+            "compact",
+            "currency"
+          ],
+          "default": "decimal",
+          "description": "Formatting only; percent represents a fraction (0.25 = 25%). Currency requires an input currency code."
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+          "default": "en-US",
+          "description": "Explicit language tag syntax; locale capability is validated by the future formatter."
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 12
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8,
+          "default": 2
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Metric Grid projection parameters.",
+      "examples": [
+        {},
+        {
+          "columns": 2
+        }
+      ]
+    },
+    "card-collection": {
+      "type": "object",
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "default": 2
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 12
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Card Collection projection parameters.",
+      "examples": [
+        {},
+        {
+          "columns": 3
+        }
+      ]
+    },
+    "side-by-side": {
+      "type": "object",
+      "properties": {
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 12
+        },
+        "equalWidth": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Side-by-side Comparison projection parameters.",
+      "examples": [
+        {},
+        {
+          "gap": 20
+        }
+      ]
+    },
+    "before-after": {
+      "type": "object",
+      "properties": {
+        "orientation": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal"
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 12
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Before & After Board projection parameters.",
+      "examples": [
+        {},
+        {
+          "gap": 20
+        }
+      ]
+    },
+    "scorecard": {
+      "type": "object",
+      "properties": {
+        "showDelta": {
+          "type": "boolean",
+          "default": true
+        },
+        "numberFormat": {
+          "enum": [
+            "decimal",
+            "integer",
+            "scientific"
+          ],
+          "default": "decimal"
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+          "default": "en-US",
+          "description": "Explicit language tag syntax; locale capability is validated by the future formatter."
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Scorecard projection parameters.",
+      "examples": [
+        {},
+        {
+          "showDelta": true
+        }
+      ]
+    },
+    "fact-board": {
+      "type": "object",
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "default": 2
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 12
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Fact Board projection parameters.",
+      "examples": [
+        {},
+        {
+          "columns": 2
+        }
+      ]
+    },
+    "executive-summary": {
+      "type": "object",
+      "properties": {
+        "metricColumns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6,
+          "default": 3
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 12
+        },
+        "showConclusion": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Executive Summary projection parameters.",
+      "examples": [
+        {
+          "metricColumns": 2
+        },
+        {
+          "metricColumns": 4
+        }
+      ]
+    },
+    "profile-sheet": {
+      "type": "object",
+      "properties": {
+        "portraitPosition": {
+          "enum": [
+            "leading",
+            "above"
+          ],
+          "default": "leading"
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "default": 2
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 12
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Profile Sheet projection parameters.",
+      "examples": [
+        {},
+        {
+          "portraitPosition": "above"
+        }
+      ]
+    },
+    "explanatory-figure": {
+      "type": "object",
+      "properties": {
+        "explanationPosition": {
+          "enum": [
+            "below",
+            "leading",
+            "trailing"
+          ],
+          "default": "below"
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 12
+        },
+        "showCaption": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Explanatory Figure projection parameters.",
+      "examples": [
+        {},
+        {
+          "explanationPosition": "trailing"
+        }
+      ]
+    },
+    "figure-grid": {
+      "type": "object",
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8,
+          "default": 2
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 12
+        },
+        "showCaptions": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Figure Grid projection parameters.",
+      "examples": [
+        {},
+        {
+          "columns": 3
+        }
+      ]
+    },
+    "small-multiples": {
+      "type": "object",
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6,
+          "default": 2
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 12
+        },
+        "lineMode": {
+          "enum": [
+            "linear",
+            "step-after"
+          ],
+          "default": "linear"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Small Multiples projection parameters.",
+      "examples": [
+        {},
+        {
+          "columns": 3
+        }
+      ]
+    },
+    "multi-panel-figure": {
+      "type": "object",
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "default": 2
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 12
+        },
+        "panelLabels": {
+          "enum": [
+            "ids",
+            "alphabetic",
+            "none"
+          ],
+          "default": "alphabetic"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Multi-panel Figure projection parameters.",
+      "examples": [
+        {},
+        {
+          "columns": 3,
+          "panelLabels": "ids"
+        }
+      ]
+    },
+    "dashboard-board": {
+      "type": "object",
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "default": 2
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 12
+        },
+        "sectionGap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16384,
+          "default": 24
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Dashboard Board projection parameters.",
+      "examples": [
+        {},
+        {
+          "columns": 3
+        }
+      ]
+    },
+    "freeform": {
+      "type": "object",
+      "properties": {
+        "overflow": {
+          "$ref": "urn:swift-composition-graphics:r0:common#/$defs/overflow"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Freeform Composition projection parameters.",
+      "examples": [
+        {},
+        {
+          "overflow": "error"
+        }
+      ]
+    }
+  }
+}
