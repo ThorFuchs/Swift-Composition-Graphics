@@ -16,7 +16,9 @@ public enum IconCatalog {
 
     /// The icon for a widget icon name. Unknown names fall back by prefix, then to a neutral symbol.
     public static func icon(named rawName: String) -> Icon {
-        let name = rawName.lowercased().trimmingCharacters(in: .whitespaces)
+        var name = rawName.lowercased().trimmingCharacters(in: .whitespaces)
+        // ChatKit's `lucide:<name>` reaches any Lucide icon by its own name.
+        if name.hasPrefix("lucide:") { name = String(name.dropFirst("lucide:".count)) }
         var lucide = names[name]
         var known = lucide != nil
         if lucide == nil, shapes[name] != nil { lucide = name; known = true }

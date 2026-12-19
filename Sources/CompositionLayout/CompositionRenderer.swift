@@ -41,7 +41,7 @@ public struct CompositionRenderer: Sendable {
         let engine = LayoutEngine(theme: theme, measurer: measurer)
         let natural = engine.measure(widget, width)
         let style = engine.style(widget)
-        let sceneWidth = style.width != nil || engine.isRigid(widget) ? natural.width : max(natural.width, width)
+        let sceneWidth = style.width != nil || style.maxWidth != nil || engine.isRigid(widget) ? natural.width : max(natural.width, width)
         let height = engine.measure(widget, sceneWidth).height
         let size = Size(width: sceneWidth.rounded(.up), height: height.rounded(.up))
         let items = engine.place(widget, in: Rect(x: 0, y: 0, width: sceneWidth, height: height))

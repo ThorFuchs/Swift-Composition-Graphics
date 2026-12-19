@@ -1,0 +1,22 @@
+<ListView limit={3} status={{ text: "Inbox", favicon: "https://example.com/favicon.ico", frame: true }}>
+  <ListViewItem gap={3}>
+    <Icon name="mail" />
+    <Text value="Quarterly report is ready" />
+  </ListViewItem>
+  <ListViewItem gap={3}>
+    <Icon name="mail" />
+    <Text value="Design review moved to Friday" />
+  </ListViewItem>
+  <ListViewItem gap={3}>
+    <Icon name="mail" />
+    <Text value="New comment on the roadmap" />
+  </ListViewItem>
+  <ListViewItem gap={3}>
+    <Icon name="mail" />
+    <Text value="Lunch on Thursday?" />
+  </ListViewItem>
+  <ListViewItem gap={3}>
+    <Icon name="mail" />
+    <Text value="Your invoice for December" />
+  </ListViewItem>
+</ListView>

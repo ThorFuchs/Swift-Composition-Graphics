@@ -54,7 +54,11 @@ struct BoxStyle {
     var aspectRatio: Double?
     var background: RGBA?
     var border: Stroke?
+    /// Borders on single edges (ChatKit's `Borders`), drawn as straight rules.
+    var edges: [(edge: Edge, stroke: Stroke)] = []
     var radius = 0.0
+
+    enum Edge: String, CaseIterable { case top, right, bottom, left }
 
     init() {}
 
@@ -66,7 +70,8 @@ struct BoxStyle {
         columnGap = Self.spacing(w["columnGap"])
         align = w.string("align").flatMap { Align(rawValue: $0 == "baseline" ? "baseline" : $0) }
         justify = w.string("justify").flatMap { Justify(rawValue: $0 == "space-between" ? "between" : $0) }
-        wrap = w.string("wrap") == "wrap" || w.isTrue("wrap")
+        // `wrap-reverse` wraps like `wrap`; the reversed line order is not drawn.
+        wrap = w.string("wrap") == "wrap" || w.string("wrap") == "wrap-reverse" || w.isTrue("wrap")
         if let f = w["flex"] {
             if let n = f.number { flex = max(0, n) } else if f.string == "auto" || f.string == "1 1 auto" { flex = 1 }
         }
@@ -89,12 +94,29 @@ struct BoxStyle {
         background = theme.background(w["background"])
         radius = theme.radius(w["radius"]) ?? 0
         if let b = w["border"], b.bool != false {
-            let width = b["size"]?.number ?? b.number ?? 1
-            let color = theme.borderColor(b["color"]) ?? theme.border
-            let style = b["style"]?.string
-            border = Stroke(color: color, width: min(8, max(0.5, width)),
-                            dash: style == "dashed" ? [4, 3] : style == "dotted" ? [1, 2] : [])
+            let sideKeys = ["top", "right", "bottom", "left", "x", "y"]
+            if b.isObject, sideKeys.contains(where: { b[$0] != nil }) {
+                for edge in Edge.allCases {
+                    let axisKey = edge == .left || edge == .right ? "x" : "y"
+                    if let value = b[edge.rawValue] ?? b[axisKey], value.bool != false, let stroke = Self.stroke(value, theme: theme) {
+                        edges.append((edge, stroke))
+                    }
+                }
+            } else {
+                border = Self.stroke(b, theme: theme)
+            }
         }
+    }
+
+    /// One border: a width in points, or `{ size, color, style }`. `double`, `groove`, `ridge`,
+    /// `inset` and `outset` are drawn solid.
+    static func stroke(_ b: MarkupLiteral, theme: WidgetTheme) -> Stroke? {
+        let width = b["size"]?.number ?? b.number ?? 1
+        guard width > 0 else { return nil }
+        let color = theme.borderColor(b["color"]) ?? theme.border
+        let style = b["style"]?.string
+        return Stroke(color: color, width: min(8, max(0.5, width)),
+                      dash: style == "dashed" ? [4, 3] : style == "dotted" ? [1, 2] : [])
     }
 
     /// A spacing value: numbers count in units of 4 points; `"Npx"` is points.

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="332" viewBox="0 0 480 332">
+<rect width="480" height="332" fill="#ffffff"/>
+<path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 316C480 324.84 472.84 332 464 332L16 332C7.16 332 0 324.84 0 316L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="ce077a888-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 316C480 324.84 472.84 332 464 332L16 332C7.16 332 0 324.84 0 316L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="card" clip-path="url(#ce077a888-1)">
+ <g data-source="card/box[0]">
+  <g data-source="card/box[0]/text[0]">
+   <text x="28" y="45.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">A note with a rule on its left edge.</text>
+  </g>
+ </g>
+ <path d="M16 87L464 87L464 88L16 88Z" fill="#dadde2"/>
+ <path d="M16 16L19 16L19 88L16 88Z" fill="#3478ee"/>
+ <clipPath id="ce077a888-2"><path d="M24 96L456 96C460.42 96 464 99.58 464 104L464 132C464 136.42 460.42 140 456 140L24 140C19.58 140 16 136.42 16 132L16 104C16 99.58 19.58 96 24 96Z"/></clipPath>
+ <g data-source="card/box[1]" clip-path="url(#ce077a888-2)">
+  <g data-source="card/box[1]/text[0]">
+   <text x="28" y="122.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">A double border is drawn solid.</text>
+  </g>
+ </g>
+ <path d="M24 97L456 97C459.87 97 463 100.13 463 104L463 132C463 135.87 459.87 139 456 139L24 139C20.13 139 17 135.87 17 132L17 104C17 100.13 20.13 97 24 97Z" fill="none" stroke="#dadde2" stroke-width="2"/>
+ <g data-source="card/input[0]">
+  <path d="M24.5 148.5L455.5 148.5C459.92 148.5 463.5 152.08 463.5 156.5L463.5 171.5C463.5 175.92 459.92 179.5 455.5 179.5L24.5 179.5C20.08 179.5 16.5 175.92 16.5 171.5L16.5 156.5C16.5 152.08 20.08 148.5 24.5 148.5Z" fill="#ffffff" stroke="#dadde2" stroke-width="1"/>
+  <text x="28" y="168.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">••••••••</text>
+ </g>
+ <g data-source="card/radio-group[0]">
+  <g data-source="card/radio-group[0]/radio[0]">
+   <g data-source="card/radio-group[0]/radio[0]/#radio">
+    <path d="M24 192.5L24 192.5C28.14 192.5 31.5 195.86 31.5 200L31.5 200C31.5 204.14 28.14 207.5 24 207.5L24 207.5C19.86 207.5 16.5 204.14 16.5 200L16.5 200C16.5 195.86 19.86 192.5 24 192.5Z" fill="none" stroke="#b4b9c2" stroke-width="1"/>
+   </g>
+   <g data-source="card/radio-group[0]/radio[0]/#text[0]">
+    <text x="40" y="205.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Free</text>
+   </g>
+  </g>
+  <g data-source="card/radio-group[0]/radio[1]">
+   <g data-source="card/radio-group[0]/radio[1]/#radio">
+    <path d="M24 224L24 224C28.42 224 32 227.58 32 232L32 232C32 236.42 28.42 240 24 240L24 240C19.58 240 16 236.42 16 232L16 232C16 227.58 19.58 224 24 224Z" fill="#1f63d6"/>
+    <path d="M24 229L24 229C25.66 229 27 230.34 27 232L27 232C27 233.66 25.66 235 24 235L24 235C22.34 235 21 233.66 21 232L21 232C21 230.34 22.34 229 24 229Z" fill="#ffffff"/>
+   </g>
+   <g data-source="card/radio-group[0]/radio[1]/#text[0]">
+    <text x="40" y="237.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Pro</text>
+   </g>
+  </g>
+  <g data-source="card/radio-group[0]/radio[2]">
+   <g data-source="card/radio-group[0]/radio[2]/#radio">
+    <path d="M24 256.5L24 256.5C28.14 256.5 31.5 259.86 31.5 264L31.5 264C31.5 268.14 28.14 271.5 24 271.5L24 271.5C19.86 271.5 16.5 268.14 16.5 264L16.5 264C16.5 259.86 19.86 256.5 24 256.5Z" fill="none" stroke="#b4b9c2" stroke-width="1"/>
+   </g>
+   <g data-source="card/radio-group[0]/radio[2]/#text[0]">
+    <text x="40" y="269.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#8b909a" xml:space="preserve">Enterprise</text>
+   </g>
+  </g>
+ </g>
+ <g data-source="card/row[0]">
+  <g data-source="card/row[0]/button[0]">
+   <path d="M32 284L113.35 284C122.18 284 129.35 291.16 129.35 300L129.35 300C129.35 308.84 122.18 316 113.35 316L32 316C23.16 316 16 308.84 16 300L16 300C16 291.16 23.16 284 32 284Z" fill="none" stroke="#1d1f23" stroke-opacity="0.55" stroke-width="1"/>
+   <path d="M39 302.5L39 292.5" fill="none" stroke="#1d1f23" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M46.5 302.5L46.5 305.83C46.5 306.75 45.75 307.5 44.83 307.5L33.17 307.5C32.25 307.5 31.5 306.75 31.5 305.83L31.5 302.5" fill="none" stroke="#1d1f23" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M34.83 298.33L39 302.5L43.17 298.33" fill="none" stroke="#1d1f23" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+   <text x="55" y="304.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" xml:space="preserve">Download</text>
+  </g>
+  <g data-source="card/row[0]/button[1]">
+   <path d="M153.35 284L204.33 284C213.17 284 220.33 291.16 220.33 300L220.33 300C220.33 308.84 213.17 316 204.33 316L153.35 316C144.51 316 137.35 308.84 137.35 300L137.35 300C137.35 291.16 144.51 284 153.35 284Z" fill="#1d1f23"/>
+   <path d="M164.35 295.33C164.35 296.44 163.45 297.33 162.35 297.33C161.24 297.33 160.35 296.44 160.35 295.33C160.35 294.23 161.24 293.33 162.35 293.33C163.45 293.33 164.35 294.23 164.35 295.33Z" fill="none" stroke="#ffffff" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M156.35 300C156.35 301.1 155.45 302 154.35 302C153.24 302 152.35 301.1 152.35 300C152.35 298.9 153.24 298 154.35 298C155.45 298 156.35 298.9 156.35 300Z" fill="none" stroke="#ffffff" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M164.35 304.67C164.35 305.77 163.45 306.67 162.35 306.67C161.24 306.67 160.35 305.77 160.35 304.67C160.35 303.56 161.24 302.67 162.35 302.67C163.45 302.67 164.35 303.56 164.35 304.67Z" fill="none" stroke="#ffffff" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M156.07 301.01L160.63 303.66" fill="none" stroke="#ffffff" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M160.62 296.34L156.07 298.99" fill="none" stroke="#ffffff" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+   <text x="172.35" y="304.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#ffffff" xml:space="preserve">Share</text>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L464 0.5C472.56 0.5 479.5 7.44 479.5 16L479.5 316C479.5 324.56 472.56 331.5 464 331.5L16 331.5C7.44 331.5 0.5 324.56 0.5 316L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

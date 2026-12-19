@@ -22,6 +22,8 @@ extension LayoutEngine {
             var column = 0
             return row.children.map { cell in
                 let span = max(1, min(24, Int(cell["colSpan"]?.number ?? 1)))
+                if (cell["rowSpan"]?.number ?? 1) > 1 { note(.notYetSupported, "rowSpan is not drawn yet; the cell takes one row", cell) }
+                if cell["colSize"] != nil { note(.notYetSupported, "colSize is not drawn yet; the column takes its natural width", cell) }
                 defer { column += span }
                 return TableCellPlacement(widget: cell, column: column, span: span)
             }

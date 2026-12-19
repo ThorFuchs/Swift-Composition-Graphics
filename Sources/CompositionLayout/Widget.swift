@@ -68,7 +68,7 @@ struct WidgetBuilder {
     var diagnostics: [Diagnostic] = []
 
     static let verticalContainers: Set<String> = [
-        "box", "col", "card", "listview", "form", "pressable", "list-item", "grid-item", "transition",
+        "basic", "box", "col", "card", "listview", "form", "pressable", "list-item", "grid-item", "transition",
         "thead", "tbody", "tfoot", "table-cell", "td", "th", "span", "p", "main", "article", "nav", "section", "div", "escape", "kbd", "math",
     ]
     static let fields: Set<String> = ["select", "input", "textarea", "date-picker"]
@@ -90,6 +90,10 @@ struct WidgetBuilder {
             widget.kind = .stack(.horizontal)
         case "box":
             widget.kind = .stack(attributes["direction"]?.string == "row" ? .horizontal : .vertical)
+        case "list-item" where element.name.lowercased() == "listviewitem":
+            // ChatKit's ListViewItem lays its children out in a row, centered.
+            widget.kind = .stack(.horizontal)
+            if widget.attributes["align"] == nil { widget.attributes["align"] = .string("center") }
         case "list":
             widget.kind = .stack(.vertical)
         case "grid":
@@ -165,6 +169,7 @@ struct WidgetBuilder {
         case "image":
             widget.kind = .image
             note(.info, .imageNotLoaded, "images are never fetched; a frame stands in", path)
+            if widget.isTrue("flush") { note(.info, .notYetSupported, "a flush image is drawn inside the padding", path) }
             return widget
         case "cite", "filecite":
             widget.kind = .spacer
@@ -191,7 +196,84 @@ struct WidgetBuilder {
         var children = buildChildren(element.children, path: path, axis: axis)
         if name == "list" { children = children.map { listItem($0, element: element) } }
         widget.children = children
+        if name == "card" || name == "listview" { return containerChrome(widget) }
         return widget
+    }
+
+    // MARK: Cards and list views
+
+    /// ChatKit's container props drawn as widgets: `status` as a header above the container,
+    /// `confirm` and `cancel` as a footer row of buttons, `collapsed` without its body, a list
+    /// view's `limit` as the first items and a "Show more" line, and `flush` dividers.
+    mutating func containerChrome(_ container: Widget) -> Widget {
+        var body = container
+        let path = container.path
+        if container.name == "listview", let limit = container["limit"]?.number, limit >= 1, container.children.count > Int(limit) {
+            let shown = Int(limit), hidden = container.children.count - shown
+            body.children = Array(container.children.prefix(shown))
+            body.children.append(Widget(kind: .text(.caption), name: "#show-more", attributes: ["color": .string("secondary"), "weight": .string("medium")],
+                                        runs: [InlineRun("Show more (\(hidden))")], children: [], path: path + "/#show-more", parentAxis: .vertical))
+            note(.info, .archivedControl, "the list shows \(shown) of \(container.children.count) items, as before \"Show more\" is pressed", path)
+        }
+        if container.name == "card" {
+            if let padding = container.attributes["padding"]?.literal {
+                let insets = BoxStyle.insets(padding)
+                body.children = body.children.map { Self.flush($0, leading: insets.leading, trailing: insets.trailing) }
+            } else {
+                body.children = body.children.map { Self.flush($0, leading: 16, trailing: 16) }
+            }
+            var actions: [Widget] = []
+            for (key, style) in [("cancel", "secondary"), ("confirm", "primary")] {
+                guard let action = container[key], let label = action["label"]?.string ?? action.string else { continue }
+                actions.append(Widget(kind: .button, name: "button", attributes: ["style": .string(style)], runs: InlineMarkdown.parse(label),
+                                      children: [], path: path + "/#\(key)", parentAxis: .horizontal))
+            }
+            if !actions.isEmpty {
+                note(.info, .archivedControl, "the card's confirm and cancel buttons are drawn in their saved state; actions never run", path)
+                body.children.append(Widget(kind: .stack(.horizontal), name: "#card-actions", attributes: ["gap": .number(2), "justify": .string("end")],
+                                            runs: [], children: actions, path: path + "/#actions", parentAxis: .vertical))
+            }
+            if container.isTrue("collapsed") {
+                body.children = []
+                note(.info, .archivedControl, "the card is collapsed: its body is not drawn", path)
+            }
+        }
+        guard let status = container["status"], let text = status["text"]?.string ?? status.string else {
+            return body
+        }
+        var header: [Widget] = []
+        if let icon = status["icon"]?.string {
+            header.append(Widget(kind: .icon, name: "icon", attributes: ["name": .string(icon), "size": .string("sm"), "color": .string("secondary")],
+                                 runs: [], children: [], path: path + "/#status/icon", parentAxis: .horizontal))
+        } else if status["favicon"]?.string != nil {
+            header.append(Widget(kind: .image, name: "image", attributes: ["size": .number(16), "radius": .string(status["frame"]?.bool == true ? "sm" : "none")],
+                                 runs: [], children: [], path: path + "/#status/favicon", parentAxis: .horizontal))
+            note(.info, .imageNotLoaded, "the status favicon is never fetched; a frame stands in", path)
+        }
+        header.append(Widget(kind: .text(.text), name: "text", attributes: ["size": .string("sm"), "color": .string("secondary"), "weight": .string("medium")],
+                             runs: InlineMarkdown.parse(text), children: [], path: path + "/#status/text", parentAxis: .horizontal))
+        let row = Widget(kind: .stack(.horizontal), name: "#status", attributes: ["gap": .number(1.5)], runs: [], children: header,
+                         path: path + "/#status", parentAxis: .vertical)
+        if container.name == "card", container.isTrue("collapsed") {
+            var collapsed = row
+            collapsed.parentAxis = container.parentAxis
+            return collapsed
+        }
+        body.parentAxis = .vertical
+        var frameAttributes: [String: MarkupValue] = ["gap": .number(2)]
+        for key in ["margin", "flex"] {
+            if let v = container.attributes[key] { frameAttributes[key] = v; body.attributes[key] = nil }
+        }
+        return Widget(kind: .stack(.vertical), name: "#status-frame", attributes: frameAttributes, runs: [], children: [row, body],
+                      path: path + "/#frame", parentAxis: container.parentAxis)
+    }
+
+    /// A `flush` divider reaches the card's edges through the card's padding.
+    static func flush(_ w: Widget, leading: Double, trailing: Double) -> Widget {
+        guard w.kind == .divider, w.isTrue("flush"), w.parentAxis == .vertical else { return w }
+        var w = w
+        w.attributes["margin"] = .expression("{ left: \"-\(leading)px\", right: \"-\(trailing)px\" }")
+        return w
     }
 
     /// Widgets for child nodes: elements, and text as inline text widgets.
@@ -306,7 +388,9 @@ struct WidgetBuilder {
             for (index, option) in options.enumerated() {
                 let itemPath = "\(path)/radio[\(index)]"
                 let value = option["value"]?.string
-                items.append(([text(option["label"]?.string ?? value ?? "", itemPath)], value != nil && value == selected, itemPath))
+                var label = text(option["label"]?.string ?? value ?? "", itemPath)
+                if option["disabled"]?.bool == true || widget.isTrue("disabled") { label.attributes["color"] = .string("tertiary") }
+                items.append(([label], value != nil && value == selected, itemPath))
             }
         } else {
             var index = 0

@@ -47,17 +47,23 @@ widget markup ──► CompositionMarkup ──► CompositionLayout ───�
   Markdown, text and JSON files (such as an export's `conversations.json`) and prints counts only:
   tags, diagnostic codes, placeholders, unknown tags and icons, layout time. No content is printed.
 
-## Coverage (W1 and W2a)
+## Coverage (W1, W2a and W2d)
 
 | Group | Drawn natively |
 | --- | --- |
 | Layout | `box`, `row`, `col`, `card`, `listview`, `list-item`, `form`, `grid`, `grid-item`, `list` (bullets or a `marker`), `spacer`, `divider`, `transition` |
 | Text | `text`, `title`, `caption`, `label`, `markdown`, inline `**bold**`, `*italic*`, `` `code` ``, `~~strike~~`, links (drawn, never followed), `-` bullets, `#` headings |
-| Content | `badge` (soft, solid, outline, pill), `icon` (all 62 ChatKit names plus the Lucide names seen in exports, 218 shapes), `image` (a neutral frame: images are never fetched) |
+| Content | `badge` (soft, solid, outline, pill), `icon` (all 63 ChatKit names plus the Lucide names seen in exports, 218 shapes), `image` (a neutral frame: images are never fetched) |
 | Tables (W2a) | `table` with `table-row`/`Table.Row` and `table-cell`/`Table.Cell` (also `thead`, `tbody`, `tfoot`, `tr`, `td`, `th`): shared column widths (natural widths grown to fill, shrunk towards each column's minimum), `header` rows, `align`, `vAlign`, `colSpan`, rules between rows |
 | Charts (W2a) | `chart` in both forms (export `content={{…}}` and ChatKit props): bar (grouped and stacked by `stack`, negative values), line (monotone curve with points) and area; nice y ticks with a shared `valueSuffix`, thinned x labels, `xAxisLabel`, `yAxisMin`/`yAxisMax`, legend, `meta` title, description and footer |
+| ChatKit props (W2d) | `Basic` root; card `size` (sm 360, md 480, lg 640 pt as largest width, `full`), `status` (icon or favicon frame and text above the card), `confirm`/`cancel` as a footer row of buttons, `collapsed` (only the status); list view `limit` (first items and a "Show more" line) and `status`; `ListViewItem` as a centered row; `flush` dividers reaching the card's edges; `minLines`; button `iconSize`; `lucide:<name>` icons; borders on single edges (`top`, `right`, `bottom`, `left`, `x`, `y`); border styles `double`, `groove`, `ridge`, `inset`, `outset` drawn solid; `wrap-reverse` as `wrap`; `inputType="password"` masked; disabled radio options |
+| Charts (W2d) | `curveType` (d3's `linear`, `natural`, `step`, `stepBefore`, `stepAfter`, `basis`, `basisOpen`, `bumpX`, `bumpY`, `monotone`; closed types drawn open), stacked lines and areas by `stack`, `xAxis.hide`, `xAxis.labels`, `barGap`, `barCategoryGap` |
 | Archived controls | `button`, `checkbox`, `select`, `input`, `textarea`, `date-picker`, `radio-group` (from `options` or `<radio>` children) and `segmented-control` in their saved state |
 | Placeholders | inline `svg`, `Entity` |
+
+Not drawn yet, with a diagnostic: table `rowSpan` and `colSize`, flush images, per-subtree
+`theme`. The reference for ChatKit's props is the SDK source: `chatkit/widgets.py` in
+openai/chatkit-python and `packages/chatkit/types/widgets.d.ts` in openai/chatkit-js.
 
 Nothing is dropped silently: unknown tags, template expressions, unknown icons, images, overflow
 and truncation produce `Diagnostic` values with the widget's path.
@@ -75,7 +81,10 @@ and truncation produce `Diagnostic` values with the widget's path.
 ## Next waves
 
 - **W2**: ~~tables, charts, radio groups, segmented controls~~ (done in W2a); ~~theme from DTCG tokens~~ (W2b: `CompositionTokens`); ~~fonts from Swift-Fonts~~ (W2c: Source Sans 3 and Cascadia Mono); a local run over the private export corpus counting diagnostics
-  (`composition-render --corpus`, run where the exports are).
+  (`composition-render --corpus`, run where the exports are). ~~ChatKit props from the SDK schema~~ (W2d).
 - **W3**: the 29 profiles as templates producing widget trees; the 87 specimens as a gallery.
+- **W5**: ChatGPT's Intelligent UI (GPT-6 and later exports): DIL markup with `{#if}`, `{#each}` and
+  `{@body}` drawn in its initial state, bindings from the `model_dil_v2` message metadata
+  (`constants`, `modelDataBindings`, `componentResults`), and its own components.
 - **W4**: `DiagramEngine` adapter (`chatkit-widget`, fences `widget` and `chatkit`), Swift-Diagrams
   and gallery integration, chat-library reader on this engine, Liquid templates.

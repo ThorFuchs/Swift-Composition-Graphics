@@ -1,0 +1,14 @@
+<Card
+  size="sm"
+  status={{ text: "Calendar updated", icon: "calendar" }}
+  confirm={{ label: "Book room", action: { type: "room.book" } }}
+  cancel={{ label: "Not now", action: { type: "room.dismiss" } }}
+>
+  <Title value="Room 4.12" size="sm" />
+  <Caption value="Thursday, 14:00 to 15:30" />
+  <Divider flush />
+  <Row gap={2}>
+    <Icon name="lucide:users" color="secondary" />
+    <Text value="Projector, whiteboard, 8 seats" size="sm" />
+  </Row>
+</Card>
