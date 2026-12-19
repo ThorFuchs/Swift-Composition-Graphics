@@ -1,0 +1,43 @@
+# ``CompositionTemplates``
+
+Turn admitted R0 profile requests into widget markup that the widget engine draws.
+
+## Overview
+
+The 29 R0 profiles of CompositionCore, from a scalar card to a multi-panel figure, describe *what*
+to show as structured JSON. ``ProfileTemplates`` lowers an admitted request to a widget tree in
+ChatKit's spelling, so it is drawn by the same layout as any other widget markup.
+
+```swift
+import CompositionTemplates
+import CompositionLayout
+
+let templates = try ProfileTemplates.bundled()
+let lowered = try templates.lower(json: requestData, bindings: AssetBindings())
+print(lowered.markup)                       // the widget markup, for inspection or reuse
+let result = CompositionRenderer(width: lowered.width).layout(lowered.element)
+```
+
+Templates only arrange what the request states. They compute only what a profile names, such as
+a delta, a progress fraction or a count of completed items; they never infer a shared scale across
+panels; and they draw assets as framed placeholders with their alternative text. Omitted
+parameters take the registry's schema defaults. ``ProfileTemplates/Result/notes`` lists anything
+that could not be shown as asked.
+
+The request's `style.variant` picks the outer frame: `plain` (surface), `outlined` (bordered,
+rounded) or `filled` (secondary surface, rounded). The frame's `padding` is kept.
+
+Numbers are written by ``NumberText``, which implements R0's `numberFormat` values without the
+platform's locale data, so the same request gives the same text everywhere.
+
+``SpecimenCatalog`` reads the 87 synthetic specimens in `Examples/Catalog/R0/specimens.json` and
+admits each request; `composition-render --specimens` renders them all.
+
+## Topics
+
+### Lowering
+- ``ProfileTemplates``
+- ``NumberText``
+
+### Examples
+- ``SpecimenCatalog``

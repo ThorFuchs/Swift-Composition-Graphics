@@ -3,8 +3,11 @@ import CompositionMarkup
 
 /// A widget laid out into a scene, with what could not be drawn as written.
 public struct RenderedWidget: Hashable, Sendable {
+    /// The drawing.
     public let scene: Scene
+    /// What could not be drawn as written, from building and from layout.
     public let diagnostics: [Diagnostic]
+    /// The normalized widget tree that was laid out.
     public let widget: Widget
 }
 
@@ -16,13 +19,16 @@ public struct RenderedWidget: Hashable, Sendable {
 /// let svg = SVGWriter().svg(result.scene)
 /// ```
 public struct CompositionRenderer: Sendable {
+    /// Colors, type and size scales.
     public var theme: WidgetTheme
+    /// Text widths and vertical metrics; use the faces the writer draws.
     public var measurer: any TextMeasurer
     /// The width available to the widget, in points.
     public var width: Double
     /// Whether the scene starts with the theme's surface color instead of a transparent background.
     public var drawsBackground: Bool
 
+    /// A renderer with the built-in light theme, Source Sans 3 metrics and 480 points of width by default.
     public init(theme: WidgetTheme = .light, measurer: any TextMeasurer = UIFontMetrics(), width: Double = 480, drawsBackground: Bool = false) {
         self.theme = theme
         self.measurer = measurer
@@ -35,6 +41,7 @@ public struct CompositionRenderer: Sendable {
         layout(try MarkupParser.parse(markup))
     }
 
+    /// Lays out a parsed element, such as one from `MarkupParser` or a template.
     public func layout(_ element: MarkupElement) -> RenderedWidget {
         var builder = WidgetBuilder()
         let widget = builder.build(element, path: element.canonicalName)

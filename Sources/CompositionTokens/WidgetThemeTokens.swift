@@ -18,7 +18,9 @@ import Foundation
 /// A resolver document picks light or dark with an `appearance` modifier (contexts `light` and
 /// `dark`). Any path a document leaves out keeps the engine's built-in value.
 public enum WidgetThemeTokens {
+    /// The name of the resolver modifier that selects `light` or `dark`.
     public static let appearanceModifier = "appearance"
+    /// ChatKit's chart color names, in series order; token paths `widget.chart.<name>`.
     public static let chartNames = ["blue", "purple", "orange", "green", "red", "yellow", "pink"]
 
     static var colorPaths: [(String, WritableKeyPath<WidgetTheme, RGBA>)] { [

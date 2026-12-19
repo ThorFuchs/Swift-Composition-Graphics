@@ -1,9 +1,18 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
 
+/// The four weights of the engine's faces, as CSS weights.
 public enum FontWeight: Int, Hashable, Sendable, Comparable {
-    case regular = 400, medium = 500, semibold = 600, bold = 700
+    /// 400.
+    case regular = 400
+    /// 500.
+    case medium = 500
+    /// 600.
+    case semibold = 600
+    /// 700.
+    case bold = 700
 
+    /// Lighter weights order first.
     public static func < (a: FontWeight, b: FontWeight) -> Bool { a.rawValue < b.rawValue }
 
     init?(token: String?) {
@@ -22,12 +31,23 @@ public enum FontWeight: Int, Hashable, Sendable, Comparable {
 
 /// A resolved font: family, size in points, weight and slant.
 public struct FontSpec: Hashable, Sendable {
-    public enum Family: Hashable, Sendable { case sans, mono }
+    /// The two families the engine draws.
+    public enum Family: Hashable, Sendable {
+        /// Proportional text: Source Sans 3 (or Helvetica with the standard faces).
+        case sans
+        /// Code: Cascadia Mono (or Courier).
+        case mono
+    }
+    /// The family.
     public var family: Family
+    /// The size, in points.
     public var size: Double
+    /// The weight.
     public var weight: FontWeight
+    /// Whether the face is italic.
     public var italic: Bool
 
+    /// A font of `size` points.
     public init(family: Family = .sans, size: Double, weight: FontWeight = .regular, italic: Bool = false) {
         self.family = family; self.size = size; self.weight = weight; self.italic = italic
     }
@@ -47,8 +67,10 @@ public protocol TextMeasurer: Sendable {
 /// Deterministic metrics of the PDF standard fonts Helvetica, Helvetica-Bold and Courier, without
 /// kerning. Renderers that draw those fonts without kerning match it exactly, on every platform.
 public struct StandardFontMetrics: TextMeasurer {
+    /// The Helvetica and Courier metrics.
     public init() {}
 
+    /// The advance width of `text`, in points, without kerning.
     public func width(of text: String, font: FontSpec) -> Double {
         if font.family == .mono { return Double(text.unicodeScalars.count) * 0.6 * font.size }
         let table = font.weight.usesBoldFace ? Self.boldWidths : Self.regularWidths
@@ -60,7 +82,9 @@ public struct StandardFontMetrics: TextMeasurer {
         return Double(units) / 1000 * font.size
     }
 
+    /// 0.77 em, Helvetica's ascender.
     public func ascent(_ font: FontSpec) -> Double { 0.77 * font.size }
+    /// 0.23 em, Helvetica's descender.
     public func descent(_ font: FontSpec) -> Double { 0.23 * font.size }
 
     static func fallbackWidth(_ s: Unicode.Scalar, bold: Bool) -> UInt16 {
@@ -79,22 +103,30 @@ public struct StandardFontMetrics: TextMeasurer {
 
 /// A styled piece of inline text.
 public struct InlineRun: Hashable, Sendable {
+    /// The text.
     public var text: String
+    /// Whether it is bold (`**…**`).
     public var bold = false
+    /// Whether it is italic (`*…*`).
     public var italic = false
+    /// Whether it is code (a span in backticks), drawn monospaced.
     public var code = false
+    /// Whether it is struck through (`~~…~~`).
     public var strike = false
+    /// Whether it is link text; links are drawn, never followed.
     public var link = false
 
+    /// A run of `text` with its styles.
     public init(_ text: String, bold: Bool = false, italic: Bool = false, code: Bool = false, strike: Bool = false, link: Bool = false) {
         self.text = text; self.bold = bold; self.italic = italic; self.code = code; self.strike = strike; self.link = link
     }
 }
 
-/// The inline Markdown that widget text uses: `**bold**`, `*italic*` / `_italic_`, `` `code` ``,
+/// The inline Markdown that widget text uses: `**bold**`, `*italic*` / `_italic_`, code in backticks,
 /// `~~strike~~`, `[text](url)` (drawn as text; links are never followed) and hard line breaks.
 /// List markers and headings at the start of a line become a bullet or bold text.
 public enum InlineMarkdown {
+    /// The styled runs of `text`; line breaks are kept as `\n` runs.
     public static func parse(_ text: String) -> [InlineRun] {
         var runs: [InlineRun] = []
         let lines = text.split(separator: "\n", omittingEmptySubsequences: false)
@@ -193,34 +225,51 @@ public enum InlineMarkdown {
 
 /// A piece of a laid-out line.
 public struct LineFragment: Hashable, Sendable {
+    /// The text of this piece.
     public var text: String
+    /// The font it is drawn in.
     public var font: FontSpec
+    /// The run it comes from.
     public var run: InlineRun
+    /// Its offset from the line's start.
     public var x: Double
+    /// Its advance width.
     public var width: Double
 }
 
+/// One line of a ``TextBlock``.
 public struct LaidLine: Hashable, Sendable {
+    /// The pieces, left to right.
     public var fragments: [LineFragment]
+    /// The line's width.
     public var width: Double
 }
 
 /// Text laid out into lines at a width.
 public struct TextBlock: Hashable, Sendable {
+    /// The lines, top to bottom.
     public var lines: [LaidLine]
+    /// The distance between baselines.
     public var lineHeight: Double
+    /// The base font.
     public var font: FontSpec
+    /// Whether text was cut with an ellipsis.
     public var truncated: Bool
 
+    /// The widest line.
     public var width: Double { lines.map(\.width).max() ?? 0 }
+    /// Lines times line height.
     public var height: Double { Double(lines.count) * lineHeight }
 }
 
 /// Greedy line breaking over styled runs, with optional line limit and ellipsis.
 public struct LineBreaker {
+    /// The metrics.
     public let measurer: any TextMeasurer
+    /// The font of unstyled runs.
     public let baseFont: FontSpec
 
+    /// A breaker with `measurer` and `baseFont`.
     public init(measurer: any TextMeasurer, baseFont: FontSpec) {
         self.measurer = measurer
         self.baseFont = baseFont
@@ -280,6 +329,7 @@ public struct LineBreaker {
         layout(runs, width: .infinity, maxLines: nil, lineHeight: 0).width
     }
 
+    /// Breaks `runs` into lines no wider than `width`; with `maxLines`, the last line ends in an ellipsis.
     public func layout(_ runs: [InlineRun], width: Double, maxLines: Int?, lineHeight: Double) -> TextBlock {
         var lines: [LaidLine] = []
         var fragments: [LineFragment] = []

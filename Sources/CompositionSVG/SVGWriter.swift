@@ -8,13 +8,16 @@ public struct SVGWriter: Sendable {
     /// CSS font stacks for the scene's font families: the faces the layout measured
     /// (`UIFontMetrics`). A viewer without them falls back, and its widths differ.
     public var sansFamily: String
+    /// The CSS font stack of code.
     public var monoFamily: String
 
+    /// A writer with the given font stacks.
     public init(sansFamily: String = "'Source Sans 3', 'Source Sans Pro', sans-serif", monoFamily: String = "'Cascadia Mono', 'Cascadia Code', monospace") {
         self.sansFamily = sansFamily
         self.monoFamily = monoFamily
     }
 
+    /// The scene as an SVG document of its size in points, with a `viewBox`.
     public func svg(_ scene: Scene) -> String {
         let body = document(scene, idPrefix: "\u{1}")
         guard body.contains("\u{1}") else { return body }

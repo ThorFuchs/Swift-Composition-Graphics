@@ -9,17 +9,30 @@ import Fonts
 /// Draws a scene into a one-page vector PDF with CoreGraphics and CoreText. Text stays text
 /// (searchable and selectable) and is drawn without kerning or ligatures in the faces the layout
 /// measured, so the PDF matches the layout exactly: by default Source Sans 3 and Cascadia Mono
-/// from Swift-Fonts (``UIFontMetrics``), embedded in the PDF; with `.standard`, Helvetica and
-/// Courier (``StandardFontMetrics``).
+/// from Swift-Fonts (`UIFontMetrics`), embedded in the PDF; with `.standard`, Helvetica and
+/// Courier (`StandardFontMetrics`).
 public struct PDFWriter: Sendable {
-    public enum Faces: Sendable { case ui, standard }
+    /// Which faces the PDF draws; use the faces the layout measured.
+    public enum Faces: Sendable {
+        /// Source Sans 3 and Cascadia Mono from Swift-Fonts, embedded (`UIFontMetrics`).
+        case ui
+        /// Helvetica and Courier (`StandardFontMetrics`).
+        case standard
+    }
 
+    /// Which faces the PDF draws.
     public var faces: Faces
 
+    /// A writer for `faces`.
     public init(faces: Faces = .ui) { self.faces = faces }
 
-    public enum Failure: Error { case context }
+    /// Why no PDF could be written.
+    public enum Failure: Error {
+        /// CoreGraphics did not create a PDF context.
+        case context
+    }
 
+    /// The scene as one PDF page of the scene's size, in points.
     public func pdf(_ scene: Scene) throws -> Data {
         let data = NSMutableData()
         var box = CGRect(x: 0, y: 0, width: scene.size.width, height: scene.size.height)

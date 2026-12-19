@@ -4,9 +4,11 @@ import Foundation
 /// Icon shapes for widget icon names: ChatKit's own names and the Lucide names that appear in
 /// conversation exports, all drawn from Lucide paths on a 24-point grid.
 public enum IconCatalog {
+    /// An icon's shapes on a 24-point grid.
     public struct Icon: Hashable, Sendable {
         /// The Lucide name the shapes come from.
         public let lucideName: String
+        /// The outlines, drawn as 2-point strokes (or filled, see ``filled``).
         public let paths: [ScenePath]
         /// Whether the first shape is filled and the rest drawn in a contrasting color.
         public let filled: Bool

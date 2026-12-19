@@ -2,15 +2,22 @@
 
 /// A vector path of absolute move, line, cubic curve and close commands.
 public struct ScenePath: Hashable, Sendable {
+    /// One path command, in points from the scene's top-left corner.
     public enum Command: Hashable, Sendable {
+        /// Starts a subpath.
         case move(Point)
+        /// A straight line.
         case line(Point)
+        /// A cubic Bézier curve: two control points, then the end point.
         case curve(Point, Point, Point)
+        /// Closes the subpath.
         case close
     }
 
+    /// The commands, in order.
     public var commands: [Command]
 
+    /// A path of `commands`.
     public init(_ commands: [Command] = []) { self.commands = commands }
 
     /// Parses the generated icon format: `M x y`, `L x y`, `C x1 y1 x2 y2 x y`, `Z`.
@@ -68,14 +75,29 @@ public struct ScenePath: Hashable, Sendable {
     }
 }
 
+/// How a path's outline is drawn.
 public struct Stroke: Hashable, Sendable {
-    public enum Cap: String, Hashable, Sendable { case butt, round, square }
+    /// Line ends, as in SVG and CoreGraphics.
+    public enum Cap: String, Hashable, Sendable {
+        /// Flat, at the end point.
+        case butt
+        /// Rounded past the end point.
+        case round
+        /// Square past the end point.
+        case square
+    }
+    /// The color.
     public var color: RGBA
+    /// The width, in points.
     public var width: Double
+    /// Dash and gap lengths in points; empty for a solid line.
     public var dash: [Double]
+    /// The line ends.
     public var cap: Cap
+    /// Whether corners are rounded instead of mitered.
     public var roundJoin: Bool
 
+    /// A stroke of `color` and `width`.
     public init(color: RGBA, width: Double = 1, dash: [Double] = [], cap: Cap = .butt, roundJoin: Bool = false) {
         self.color = color; self.width = width; self.dash = dash; self.cap = cap; self.roundJoin = roundJoin
     }
@@ -83,9 +105,13 @@ public struct Stroke: Hashable, Sendable {
 
 /// A run of text drawn from its baseline origin in one font.
 public struct SceneText: Hashable, Sendable {
+    /// The text.
     public var text: String
+    /// The baseline origin.
     public var origin: Point
+    /// The font.
     public var font: FontSpec
+    /// The fill color.
     public var color: RGBA
     /// The advance width the layout measured.
     public var width: Double
@@ -93,7 +119,9 @@ public struct SceneText: Hashable, Sendable {
 
 /// One drawing operation. Items draw in order; later items draw on top.
 public indirect enum SceneItem: Hashable, Sendable {
+    /// A path filled, stroked or both; a nil paint is not drawn.
     case path(ScenePath, fill: RGBA?, stroke: Stroke?)
+    /// A run of text in one font and color.
     case text(SceneText)
     /// Items clipped to a rounded rectangle, tagged with the source path of the widget that made them.
     case group([SceneItem], clip: ScenePath?, source: String?)
@@ -101,10 +129,14 @@ public indirect enum SceneItem: Hashable, Sendable {
 
 /// A laid-out widget: a size in points and drawing operations from the top-left corner.
 public struct Scene: Hashable, Sendable {
+    /// The size, in points.
     public var size: Size
+    /// A fill behind everything, or nil for transparent.
     public var background: RGBA?
+    /// The drawing operations, back to front.
     public var items: [SceneItem]
 
+    /// A scene of `size` with `items`.
     public init(size: Size, background: RGBA? = nil, items: [SceneItem]) {
         self.size = size; self.background = background; self.items = items
     }

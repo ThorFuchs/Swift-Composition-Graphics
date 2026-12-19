@@ -150,6 +150,7 @@ struct ChartSpec: Hashable {
 
 /// Nice tick values for a linear axis, in the manner of d3's `ticks`.
 public enum Ticks {
+    /// The tick step for `count` ticks over `low`…`high`: 1, 2 or 5 times a power of ten.
     public static func step(_ low: Double, _ high: Double, count: Int) -> Double {
         let raw = (high - low) / Double(max(1, count))
         guard raw > 0, raw.isFinite else { return 1 }
@@ -169,6 +170,7 @@ public enum Ticks {
         return (low, high, values(low, high, step), step)
     }
 
+    /// The multiples of `step` from `low` to `high`, at most 50.
     public static func values(_ low: Double, _ high: Double, _ step: Double) -> [Double] {
         var ticks: [Double] = []
         var i = ceil(low / step - 1e-9)

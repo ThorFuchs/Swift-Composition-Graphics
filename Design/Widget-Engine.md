@@ -1,4 +1,4 @@
-# Widget engine (wave W1)
+# Widget engine (waves W1 to W3)
 
 Date: 2026-12-19. Decision (Thorsten): **widget markup first, profiles as templates.** The
 JSX-like widget markup that conversation exports contain, following the public ChatKit widget
@@ -46,6 +46,14 @@ widget markup ──► CompositionMarkup ──► CompositionLayout ───�
   prints the built-in theme as a resolver document. `--corpus PATH…` lays out every widget in
   Markdown, text and JSON files (such as an export's `conversations.json`) and prints counts only:
   tags, diagnostic codes, placeholders, unknown tags and icons, layout time. No content is printed.
+
+## Reference
+
+The language and every tag and attribute are documented in the DocC catalogues:
+[the widget markup language](../Sources/CompositionMarkup/Documentation.docc/WidgetMarkupLanguage.md),
+[widget reference](../Sources/CompositionLayout/Documentation.docc/WidgetReference.md),
+[styling and units](../Sources/CompositionLayout/Documentation.docc/StylingAndUnits.md) and
+[charts and tables](../Sources/CompositionLayout/Documentation.docc/ChartsAndTables.md).
 
 ## Coverage (W1, W2a and W2d)
 
