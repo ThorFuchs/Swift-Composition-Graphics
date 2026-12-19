@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="144" viewBox="0 0 640 144">
+<rect width="640" height="144" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 128C640 136.84 632.84 144 624 144L16 144C7.16 144 0 136.84 0 128L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="cb3cf5fbc-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 128C640 136.84 632.84 144 624 144L16 144C7.16 144 0 136.84 0 128L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cb3cf5fbc-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/title[0]">
+   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">Review</text>
+  </g>
+  <g data-source="box/col[0]/row[0]">
+   <g data-source="box/col[0]/row[0]/icon[0]">
+    <path d="M34.67 60C34.67 63.68 31.68 66.67 28 66.67C24.32 66.67 21.33 63.68 21.33 60C21.33 56.32 24.32 53.33 28 53.33C31.68 53.33 34.67 56.32 34.67 60Z" fill="none" stroke="#18794e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30.67 58L27 61.67L25.33 60" fill="none" stroke="#18794e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+   <g data-source="box/col[0]/row[0]/text[0]">
+    <text x="44" y="64.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Source</text>
+   </g>
+  </g>
+  <g data-source="box/col[0]/row[1]">
+   <g data-source="box/col[0]/row[1]/icon[0]">
+    <path d="M34.67 88C34.67 91.68 31.68 94.67 28 94.67C24.32 94.67 21.33 91.68 21.33 88C21.33 84.32 24.32 81.33 28 81.33C31.68 81.33 34.67 84.32 34.67 88Z" fill="none" stroke="#cb2e2e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 86L26 90" fill="none" stroke="#cb2e2e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 86L30 90" fill="none" stroke="#cb2e2e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+   <g data-source="box/col[0]/row[1]/text[0]">
+    <text x="44" y="92.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Tests</text>
+   </g>
+   <g data-source="box/col[0]/row[1]/caption[0]">
+    <text x="575.97" y="92.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#cb2e2e" xml:space="preserve">Blocked</text>
+   </g>
+  </g>
+  <g data-source="box/col[0]/caption[0]">
+   <text x="20" y="119.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">1 of 2 complete</text>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 128C639.5 136.56 632.56 143.5 624 143.5L16 143.5C7.44 143.5 0.5 136.56 0.5 128L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

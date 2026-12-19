@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="92" viewBox="0 0 640 92">
+<rect width="640" height="92" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 76C640 84.84 632.84 92 624 92L16 92C7.16 92 0 84.84 0 76L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c2425bbec-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 76C640 84.84 632.84 92 624 92L16 92C7.16 92 0 84.84 0 76L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c2425bbec-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/text[0]">
+   <text x="231.45" y="39.07" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="18" font-style="italic" fill="#1d1f23" xml:space="preserve">“Make the state visible.”</text>
+  </g>
+  <g data-source="box/col[0]/caption[0]">
+   <text x="279.3" y="67.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" xml:space="preserve">— Design team</text>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 76C639.5 84.56 632.56 91.5 624 91.5L16 91.5C7.44 91.5 0.5 84.56 0.5 76L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

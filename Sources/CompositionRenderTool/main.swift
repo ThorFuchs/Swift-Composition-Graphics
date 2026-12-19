@@ -4,12 +4,18 @@
 //   composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--pdf OUT.pdf] [--diagnostics] FILE|-
 //
 // --corpus PATH… lays out every widget in Markdown, text and JSON files and prints counts only.
+// --request treats FILE as an R0 composition request and draws it through its profile's template;
+//   --markup prints the widget markup the template writes instead of drawing it.
+// --specimens CATALOG.json OUTDIR draws every specimen of the catalogue into OUTDIR (SVG, widget
+//   markup and an index.html gallery).
 // --export-tokens prints the built-in theme as a resolver document.
 // --tokens reads the widget theme from a DTCG resolver document (see Themes/widget.resolver.json).
+import CompositionCore
 import CompositionLayout
 import CompositionMarkup
 import CompositionPDF
 import CompositionSVG
+import CompositionTemplates
 import CompositionTokens
 import DesignTokens
 import Foundation
@@ -23,6 +29,10 @@ var tokensPath: String?
 var corpus = false
 var inputs: [String] = []
 var showDiagnostics = false
+var requestMode = false
+var printMarkup = false
+var specimensPath: String?
+var galleryPath: String?
 var input: String?
 while !arguments.isEmpty {
     let argument = arguments.removeFirst()
@@ -36,6 +46,11 @@ while !arguments.isEmpty {
         FileHandle.standardOutput.write(try! WidgetThemeTokens.builtInResolverJSON())
         exit(0)
     case "--corpus": corpus = true
+    case "--request": requestMode = true
+    case "--markup": printMarkup = true
+    case "--specimens":
+        specimensPath = arguments.isEmpty ? nil : arguments.removeFirst()
+        galleryPath = arguments.isEmpty ? nil : arguments.removeFirst()
     case "--tokens": tokensPath = arguments.isEmpty ? nil : arguments.removeFirst()
     default: input = argument; inputs.append(argument)
     }
@@ -46,8 +61,31 @@ if corpus {
     print(report.text(), terminator: "")
     exit(0)
 }
+if let specimensPath, let galleryPath {
+    do {
+        let templates = try ProfileTemplates.bundled()
+        let catalogue = try SpecimenCatalog(json: Data(contentsOf: URL(fileURLWithPath: specimensPath)), registry: templates.registry)
+        let folder = URL(fileURLWithPath: galleryPath)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        var html = "<!DOCTYPE html><meta charset=\"utf-8\"><title>Composition specimens</title><body style=\"font:13px sans-serif;background:#eee\">\n"
+        for specimen in catalogue.specimens {
+            let lowered = try templates.lower(specimen.request)
+            let result = CompositionRenderer(theme: .standard(appearance), width: lowered.width, drawsBackground: true).layout(lowered.element)
+            let svg = SVGWriter().svg(result.scene)
+            try svg.write(to: folder.appendingPathComponent(specimen.id + ".svg"), atomically: true, encoding: .utf8)
+            try (lowered.markup + "\n").write(to: folder.appendingPathComponent(specimen.id + ".widget"), atomically: true, encoding: .utf8)
+            html += "<figure style=\"display:inline-block;vertical-align:top;margin:8px\"><figcaption>\(specimen.id)</figcaption><img src=\"\(specimen.id).svg\"></figure>\n"
+        }
+        try html.write(to: folder.appendingPathComponent("index.html"), atomically: true, encoding: .utf8)
+        print("\(catalogue.specimens.count) specimens written to \(galleryPath)")
+        exit(0)
+    } catch {
+        FileHandle.standardError.write(Data("\(error)\n".utf8))
+        exit(1)
+    }
+}
 guard let input else {
-    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--pdf OUT] [--diagnostics] FILE|-\n".utf8))
+    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--pdf OUT] [--diagnostics] [--request [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR\n".utf8))
     exit(2)
 }
 let source: String
@@ -62,8 +100,17 @@ do {
         let resolver = try DTCGResolver(data: Data(contentsOf: URL(fileURLWithPath: tokensPath)))
         theme = try WidgetThemeTokens.theme(resolver: resolver, appearance: appearance)
     }
-    let renderer = CompositionRenderer(theme: theme, width: width, drawsBackground: background)
-    let result = try renderer.layout(markup: source)
+    let result: RenderedWidget
+    if requestMode {
+        let templates = try ProfileTemplates.bundled()
+        let data = Data(source.utf8)
+        let lowered = try templates.lower(json: data, bindings: try AssetBindings(declaredIn: CompositionJSON.decode(data)))
+        if printMarkup { print(lowered.markup); exit(0) }
+        if showDiagnostics { for n in lowered.notes { FileHandle.standardError.write(Data(("template " + n + "\n").utf8)) } }
+        result = CompositionRenderer(theme: theme, width: lowered.width, drawsBackground: background).layout(lowered.element)
+    } else {
+        result = try CompositionRenderer(theme: theme, width: width, drawsBackground: background).layout(markup: source)
+    }
     if showDiagnostics {
         for d in result.diagnostics { FileHandle.standardError.write(Data((d.description + "\n").utf8)) }
     }

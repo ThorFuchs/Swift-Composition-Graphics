@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="226" viewBox="0 0 640 226">
+<rect width="640" height="226" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 210C640 218.84 632.84 226 624 226L16 226C7.16 226 0 218.84 0 210L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="cc0df3e46-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 210C640 218.84 632.84 226 624 226L16 226C7.16 226 0 218.84 0 210L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cc0df3e46-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/caption[0]">
+   <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Illustrative chart</text>
+  </g>
+  <g data-source="box/col[0]/col[0]">
+   <g data-source="box/col[0]/col[0]/image[0]">
+    <path d="M28 46L612 46C616.42 46 620 49.58 620 54L620 198C620 202.42 616.42 206 612 206L28 206C23.58 206 20 202.42 20 198L20 54C20 49.58 23.58 46 28 46Z" fill="#eceef1"/>
+    <path d="M313 117L327 117C328.11 117 329 117.9 329 119L329 133C329 134.1 328.11 135 327 135L313 135C311.9 135 311 134.1 311 133L311 119C311 117.9 311.9 117 313 117Z" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M319 123C319 124.11 318.11 125 317 125C315.9 125 315 124.11 315 123C315 121.9 315.9 121 317 121C318.11 121 319 121.9 319 123Z" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M329 129L325.91 125.91C325.13 125.13 323.87 125.13 323.09 125.91L314 135" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 210C639.5 218.56 632.56 225.5 624 225.5L16 225.5C7.44 225.5 0.5 218.56 0.5 210L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

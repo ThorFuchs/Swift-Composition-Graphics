@@ -68,6 +68,29 @@ openai/chatkit-python and `packages/chatkit/types/widgets.d.ts` in openai/chatki
 Nothing is dropped silently: unknown tags, template expressions, unknown icons, images, overflow
 and truncation produce `Diagnostic` values with the widget's path.
 
+## Profiles as templates (W3)
+
+`CompositionTemplates` lowers an admitted R0 request (`CompositionCore`) to a widget tree in
+ChatKit's spelling, so a profile is a recipe on the same engine that draws chat widgets:
+
+- `ProfileTemplates.lower(_:)` returns the `MarkupElement`, the same tree written as widget markup,
+  the frame width and notes on what the template could not show as asked. Effective parameters come
+  from the registry's schema defaults.
+- Components draw as framed panels inside composites; slots nest up to 8 levels. The frame's
+  `padding` and the style `variant` (`plain`, `outlined`, `filled`) shape the outer box.
+- Templates compute only what a profile names: delta (absolute or relative), difference, progress
+  fraction, checklist summary, scorecard delta. Small multiples pass the explicit domain to every
+  panel. Assets are placeholder frames with their alternative text; images are never fetched.
+- `NumberText` formats `decimal`, `integer`, `percent`, `scientific`, `compact` and `currency`
+  deterministically, without platform locale data (`de`, `fr` and similar locales use a decimal comma).
+- Freeform rows, columns, grids, text, dividers, spacers, rectangles, ellipses, images, graphics and
+  components are drawn; overlays draw as a column and lines, polygons, polylines and paths as
+  placeholders, with a note.
+- `composition-render --request FILE` draws one request (`--markup` prints its widget markup);
+  `composition-render --specimens Examples/Catalog/R0/specimens.json OUTDIR` writes the gallery.
+- `SpecimenTests`: all 87 specimens lower and lay out without warnings, their markup round-trips
+  to the same drawing, and the advanced tier of every profile is compared with `Golden/Specimens/`.
+
 ## Qualification
 
 - `Tests/CompositionLayoutTests/Widgets`: synthetic widgets in both spellings, drawn at 480 pt in
@@ -82,7 +105,8 @@ and truncation produce `Diagnostic` values with the widget's path.
 
 - **W2**: ~~tables, charts, radio groups, segmented controls~~ (done in W2a); ~~theme from DTCG tokens~~ (W2b: `CompositionTokens`); ~~fonts from Swift-Fonts~~ (W2c: Source Sans 3 and Cascadia Mono); a local run over the private export corpus counting diagnostics
   (`composition-render --corpus`, run where the exports are). ~~ChatKit props from the SDK schema~~ (W2d).
-- **W3**: the 29 profiles as templates producing widget trees; the 87 specimens as a gallery.
+- **W3**: ~~the 29 profiles as templates producing widget trees; the 87 specimens as a gallery~~
+  (`CompositionTemplates`; see below).
 - **W5**: ChatGPT's Intelligent UI (GPT-6 and later exports): DIL markup with `{#if}`, `{#each}` and
   `{@body}` drawn in its initial state, bindings from the `model_dil_v2` message metadata
   (`constants`, `modelDataBindings`, `componentResults`), and its own components.

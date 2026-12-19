@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="216" viewBox="0 0 640 216">
+<rect width="640" height="216" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 200C640 208.84 632.84 216 624 216L16 216C7.16 216 0 208.84 0 200L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c0ac18903-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 200C640 208.84 632.84 216 624 216L16 216C7.16 216 0 208.84 0 200L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c0ac18903-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/title[0]">
+   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">Gallery</text>
+  </g>
+  <g data-source="box/col[0]/grid[0]">
+   <g data-source="box/col[0]/grid[0]/col[0]">
+    <g data-source="box/col[0]/grid[0]/col[0]/col[0]">
+     <g data-source="box/col[0]/grid[0]/col[0]/col[0]/image[0]">
+      <path d="M28 54L204 54C208.42 54 212 57.58 212 62L212 166C212 170.42 208.42 174 204 174L28 174C23.58 174 20 170.42 20 166L20 62C20 57.58 23.58 54 28 54Z" fill="#eceef1"/>
+      <path d="M109 105L123 105C124.11 105 125 105.9 125 107L125 121C125 122.11 124.11 123 123 123L109 123C107.9 123 107 122.11 107 121L107 107C107 105.9 107.9 105 109 105Z" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M115 111C115 112.11 114.11 113 113 113C111.9 113 111 112.11 111 111C111 109.9 111.9 109 113 109C114.11 109 115 109.9 115 111Z" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M125 117L121.91 113.91C121.13 113.13 119.87 113.13 119.09 113.91L110 123" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+     </g>
+    </g>
+    <g data-source="box/col[0]/grid[0]/col[0]/caption[0]">
+     <text x="20" y="191.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">A</text>
+    </g>
+   </g>
+   <g data-source="box/col[0]/grid[0]/col[1]">
+    <g data-source="box/col[0]/grid[0]/col[1]/col[0]">
+     <g data-source="box/col[0]/grid[0]/col[1]/col[0]/image[0]">
+      <path d="M232 54L408 54C412.42 54 416 57.58 416 62L416 166C416 170.42 412.42 174 408 174L232 174C227.58 174 224 170.42 224 166L224 62C224 57.58 227.58 54 232 54Z" fill="#eceef1"/>
+      <path d="M313 105L327 105C328.11 105 329 105.9 329 107L329 121C329 122.11 328.11 123 327 123L313 123C311.9 123 311 122.11 311 121L311 107C311 105.9 311.9 105 313 105Z" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M319 111C319 112.11 318.11 113 317 113C315.9 113 315 112.11 315 111C315 109.9 315.9 109 317 109C318.11 109 319 109.9 319 111Z" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M329 117L325.91 113.91C325.13 113.13 323.87 113.13 323.09 113.91L314 123" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+     </g>
+    </g>
+    <g data-source="box/col[0]/grid[0]/col[1]/caption[0]">
+     <text x="224" y="191.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">B</text>
+    </g>
+   </g>
+   <g data-source="box/col[0]/grid[0]/col[2]">
+    <g data-source="box/col[0]/grid[0]/col[2]/col[0]">
+     <g data-source="box/col[0]/grid[0]/col[2]/col[0]/image[0]">
+      <path d="M436 54L612 54C616.42 54 620 57.58 620 62L620 166C620 170.42 616.42 174 612 174L436 174C431.58 174 428 170.42 428 166L428 62C428 57.58 431.58 54 436 54Z" fill="#eceef1"/>
+      <path d="M517 105L531 105C532.11 105 533 105.9 533 107L533 121C533 122.11 532.11 123 531 123L517 123C515.9 123 515 122.11 515 121L515 107C515 105.9 515.9 105 517 105Z" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M523 111C523 112.11 522.11 113 521 113C519.9 113 519 112.11 519 111C519 109.9 519.9 109 521 109C522.11 109 523 109.9 523 111Z" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M533 117L529.91 113.91C529.13 113.13 527.87 113.13 527.09 113.91L518 123" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+     </g>
+    </g>
+    <g data-source="box/col[0]/grid[0]/col[2]/caption[0]">
+     <text x="428" y="191.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">C</text>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 200C639.5 208.56 632.56 215.5 624 215.5L16 215.5C7.44 215.5 0.5 208.56 0.5 200L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>
