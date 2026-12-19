@@ -1,0 +1,17 @@
+<Card size="md">
+  <Row gap={3}>
+    <Icon name="calendar" size="xl" color="info" />
+    <Col gap={1}>
+      <Title value="Quarterly review" size="sm" />
+      <Caption value="Thursday, 10:00 to 11:30 · Room 4B" />
+    </Col>
+    <Spacer />
+    <Badge label="Confirmed" color="success" />
+  </Row>
+  <Divider />
+  <Text value="Agenda: results, hiring plan and the roadmap for the next two quarters." />
+  <Row gap={2}>
+    <Button label="Decline" variant="outline" size="sm" />
+    <Button label="Accept" iconStart="check" size="sm" />
+  </Row>
+</Card>

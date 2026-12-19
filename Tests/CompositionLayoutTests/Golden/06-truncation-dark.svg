@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="184" viewBox="0 0 260 184">
+<rect width="260" height="184" fill="#1b1c1f"/>
+<clipPath id="ccbc2c3d3-1"><path d="M8 0L252 0C256.42 0 260 3.58 260 8L260 176C260 180.42 256.42 184 252 184L8 184C3.58 184 0 180.42 0 176L0 8C0 3.58 3.58 0 8 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#ccbc2c3d3-1)">
+ <g data-source="box/text[0]">
+  <text x="12" y="28.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">A single line that is far too long…</text>
+ </g>
+ <g data-source="box/text[1]">
+  <text x="12" y="57.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#ecedef" xml:space="preserve">Two lines at most: this paragraph</text>
+  <text x="12" y="77.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#ecedef" xml:space="preserve">keeps going well beyond the secon…</text>
+ </g>
+ <g data-source="box/text[2]">
+  <text x="12" y="105.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#a7abb3" xml:space="preserve">Wraps freely:</text>
+  <text x="12" y="125.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#a7abb3" xml:space="preserve">Supercalifragilisticexpialidocious-and-</text>
+  <text x="12" y="145.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#a7abb3" xml:space="preserve">even-longer-compound-words-break-</text>
+  <text x="12" y="165.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#a7abb3" xml:space="preserve">by-character.</text>
+ </g>
+</g>
+<path d="M8 0.5L252 0.5C256.14 0.5 259.5 3.86 259.5 8L259.5 176C259.5 180.14 256.14 183.5 252 183.5L8 183.5C3.86 183.5 0.5 180.14 0.5 176L0.5 8C0.5 3.86 3.86 0.5 8 0.5Z" fill="none" stroke="#3a3d44" stroke-width="1"/>
+</svg>

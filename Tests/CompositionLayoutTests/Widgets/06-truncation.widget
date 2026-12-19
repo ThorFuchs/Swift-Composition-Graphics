@@ -1,0 +1,5 @@
+<Box padding={3} gap={2} width={260} border={{ size: 1 }} radius="md">
+  <Text value="A single line that is far too long to fit into this narrow box" truncate />
+  <Text value="Two lines at most: this paragraph keeps going well beyond the second line, so the engine has to cut it and end with an ellipsis." maxLines={2} size="sm" />
+  <Text value="Wraps freely: Supercalifragilisticexpialidocious-and-even-longer-compound-words-break-by-character." size="sm" color="secondary" />
+</Box>

@@ -1,0 +1,51 @@
+{
+  "originHash" : "1d27144d229bd7531e74cc002e99a33515d30e0438d3beb82ce374a0e2beeb49",
+  "pins" : [
+    {
+      "identity" : "swift-color",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Color.git",
+      "state" : {
+        "revision" : "ecd39842dc2a859a720fcafe2ed3c910b4c0d585",
+        "version" : "0.1.1"
+      }
+    },
+    {
+      "identity" : "swift-designtokens",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-DesignTokens.git",
+      "state" : {
+        "revision" : "19b8b755a4798510e8ba2df0f8a740abc84860df",
+        "version" : "0.2.1"
+      }
+    },
+    {
+      "identity" : "swift-diagramkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-DiagramKit.git",
+      "state" : {
+        "revision" : "7ea94f9776be2a2f4d5bfcfc119bc9c83c0b0b75",
+        "version" : "0.3.0"
+      }
+    },
+    {
+      "identity" : "swift-fonts",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Fonts.git",
+      "state" : {
+        "revision" : "8c2acb9fd19d4c216b9267030b01a27522ded472",
+        "version" : "0.1.1"
+      }
+    },
+    {
+      "identity" : "swift-typography",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Typography.git",
+      "state" : {
+        "revision" : "cfbc18fd96823ea9fc1e5c36d4194dfa3b186d28",
+        "version" : "0.1.1"
+      }
+    }
+  ],
+  "version" : 3
+}

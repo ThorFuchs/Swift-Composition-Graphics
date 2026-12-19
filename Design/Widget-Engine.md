@@ -1,0 +1,66 @@
+# Widget engine (wave W1)
+
+Date: 2026-12-19. Decision (Thorsten): **widget markup first, profiles as templates.** The
+JSX-like widget markup that conversation exports contain, following the public ChatKit widget
+vocabulary, is the engine's input language. The 29 R0 profiles become templates that produce the
+same widget tree (wave W3). The 16 R0 freeform node kinds are absorbed by the widget vocabulary.
+
+## Pipeline
+
+```text
+widget markup ──► CompositionMarkup ──► CompositionLayout ─────────────────► CompositionSVG
+ (ChatKit or       strict parser or      widget tree → measure → place          static SVG
+  export dialect)  Markdown splitter     → Scene (paths, text, clip groups)  ─► CompositionPDF
+                                                                                 vector PDF (Apple)
+```
+
+- **CompositionMarkup** (Foundation only): `MarkupParser.parse` is strict: one root, complete
+  consumption, unique attribute names, errors with line and column, bounded size, depth and node
+  count. `MarkupParser.split` is the tolerant reader for Markdown answers: widgets start where a
+  known root tag opens a line outside a code fence; anything that does not parse stays Markdown.
+  `MarkupLiteral` reads object and array literals (`padding={{ x: 4 }}`) as data. Expressions are
+  never evaluated. Ported from the chat-library reader (`WidgetMarkup`, `WidgetLiteral`).
+- **CompositionLayout** (Foundation only): normalizes both spellings to one widget tree, resolves
+  the theme (semantic colors, primitives, CSS colors, `{ light, dark }`, type, radius and control
+  scales), lays out with a deterministic flexbox subset (gap, padding, margin, align incl. baseline,
+  justify, wrap, flex growth, shrink to the longest word, fixed, fractional, min and max sizes,
+  aspect ratio, equal-column grids with spans), breaks lines over inline Markdown runs with
+  `truncate` and `maxLines`, and emits a `Scene`. Text widths always come from an injected
+  `TextMeasurer`; the default `StandardFontMetrics` uses Adobe's Helvetica widths, so layout is
+  identical on Linux, Apple platforms and WebAssembly.
+- **CompositionSVG**: static SVG, no scripts or links, deterministic bytes, content-derived clip ids.
+- **CompositionPDF**: one vector PDF page with CoreGraphics and CoreText, real text in the faces
+  the layout measured (Helvetica, Courier), kerning off so advances match.
+- **composition-render**: command-line tool, `composition-render [--width N] [--dark]
+  [--background] [--pdf OUT] [--diagnostics] FILE`.
+
+## Coverage in W1
+
+| Group | Drawn natively |
+| --- | --- |
+| Layout | `box`, `row`, `col`, `card`, `listview`, `list-item`, `form`, `grid`, `grid-item`, `list` (bullets or a `marker`), `spacer`, `divider`, `transition` |
+| Text | `text`, `title`, `caption`, `label`, `markdown`, inline `**bold**`, `*italic*`, `` `code` ``, `~~strike~~`, links (drawn, never followed), `-` bullets, `#` headings |
+| Content | `badge` (soft, solid, outline, pill), `icon` (all 62 ChatKit names plus the Lucide names seen in exports, 218 shapes), `image` (a neutral frame: images are never fetched) |
+| Archived controls | `button`, `checkbox`, `select`, `input`, `textarea`, `date-picker` in their saved state |
+| Placeholders (W2) | `table`, `chart`, `radio-group`, `segmented-control`, inline `svg`, `Entity` |
+
+Nothing is dropped silently: unknown tags, template expressions, unknown icons, images, overflow
+and truncation produce `Diagnostic` values with the widget's path.
+
+## Qualification
+
+- `Tests/CompositionLayoutTests/Widgets`: synthetic widgets in both spellings, drawn at 480 pt in
+  light and dark and compared byte for byte with `Golden/` (`UPDATE_GOLDEN=1 swift test` rewrites).
+- Parser, literal, layout, color and icon unit tests; on Apple platforms a PDF test and a check
+  that CoreText's Helvetica advances match the layout's metrics.
+- CI: Linux debug and release, macOS tests, iOS Simulator build, WebAssembly build, and checks
+  that the generated icons (`Tools/build_icons.py`) and metrics (`Tools/build_metrics.py`) are current.
+
+## Next waves
+
+- **W2**: tables, charts (bar, line, area in the export `content` form), radio groups, segmented
+  controls; theme from DTCG tokens in Swift-Graphics-Design; fonts from Swift-Fonts with a
+  CoreText measurer; a local run over the private export corpus counting diagnostics.
+- **W3**: the 29 profiles as templates producing widget trees; the 87 specimens as a gallery.
+- **W4**: `DiagramEngine` adapter (`chatkit-widget`, fences `widget` and `chatkit`), Swift-Diagrams
+  and gallery integration, chat-library reader on this engine, Liquid templates.

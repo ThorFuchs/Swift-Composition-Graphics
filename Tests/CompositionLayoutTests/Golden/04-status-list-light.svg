@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="177" viewBox="0 0 480 177">
+<rect width="480" height="177" fill="#ffffff"/>
+<g data-source="box">
+ <g data-source="box/row[0]">
+  <g data-source="box/row[0]/text[0]">
+   <text x="12" y="28.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1d1f23" xml:space="preserve">Build pipeline</text>
+  </g>
+  <g data-source="box/row[0]/badge[0]">
+   <path d="M385.29 14L462 14C465.31 14 468 16.69 468 20L468 28C468 31.31 465.31 34 462 34L385.29 34C381.97 34 379.29 31.31 379.29 28L379.29 20C379.29 16.69 381.97 14 385.29 14Z" fill="#b4580a" fill-opacity="0.12"/>
+   <text x="386.29" y="27.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#b4580a" xml:space="preserve">2 of 4 passing</text>
+  </g>
+ </g>
+ <g data-source="box/divider[0]">
+  <path d="M12 48L468 48L468 49L12 49Z" fill="#e9ebee"/>
+ </g>
+ <g data-source="box/row[1]">
+  <g data-source="box/row[1]/icon[0]">
+   <path d="M24.83 71C24.83 74.22 22.22 76.83 19 76.83C15.78 76.83 13.17 74.22 13.17 71C13.17 67.78 15.78 65.17 19 65.17C22.22 65.17 24.83 67.78 24.83 71Z" fill="none" stroke="#18794e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M21.33 69.25L18.13 72.46L16.67 71" fill="none" stroke="#18794e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-source="box/row[1]/text[0]">
+   <text x="34" y="74.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Lint</text>
+  </g>
+  <g data-source="box/row[1]/caption[0]">
+   <text x="443.43" y="74.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">12 s</text>
+  </g>
+ </g>
+ <g data-source="box/row[2]">
+  <g data-source="box/row[2]/icon[0]">
+   <path d="M24.83 99C24.83 102.22 22.22 104.83 19 104.83C15.78 104.83 13.17 102.22 13.17 99C13.17 95.78 15.78 93.17 19 93.17C22.22 93.17 24.83 95.78 24.83 99Z" fill="none" stroke="#18794e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M21.33 97.25L18.13 100.46L16.67 99" fill="none" stroke="#18794e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-source="box/row[2]/text[0]">
+   <text x="34" y="102.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Unit tests</text>
+  </g>
+  <g data-source="box/row[2]/caption[0]">
+   <text x="408.03" y="102.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">1 min 40 s</text>
+  </g>
+ </g>
+ <g data-source="box/row[3]">
+  <g data-source="box/row[3]/icon[0]">
+   <path d="M24.83 127C24.83 130.22 22.22 132.83 19 132.83C15.78 132.83 13.17 130.22 13.17 127C13.17 123.78 15.78 121.17 19 121.17C22.22 121.17 24.83 123.78 24.83 127Z" fill="none" stroke="#cb2e2e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M20.75 125.25L17.25 128.75" fill="none" stroke="#cb2e2e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M17.25 125.25L20.75 128.75" fill="none" stroke="#cb2e2e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-source="box/row[3]/text[0]">
+   <text x="34" y="130.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Integration tests</text>
+   <path d="M34 126.58L133.61 126.58" fill="none" stroke="#1d1f23" stroke-width="0.88"/>
+  </g>
+  <g data-source="box/row[3]/caption[0]">
+   <text x="436.93" y="130.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">failed</text>
+  </g>
+ </g>
+ <g data-source="box/row[4]">
+  <g data-source="box/row[4]/icon[0]">
+   <path d="M17.89 149.27C18.62 149.13 19.38 149.13 20.11 149.27" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M20.11 160.73C19.38 160.87 18.62 160.87 17.89 160.73" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M22.27 150.17C22.89 150.59 23.42 151.12 23.84 151.75" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M13.27 156.11C13.13 155.38 13.13 154.62 13.27 153.89" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M23.83 158.27C23.41 158.89 22.88 159.42 22.25 159.84" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M24.73 153.89C24.87 154.62 24.87 155.38 24.73 156.11" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M14.17 151.73C14.59 151.11 15.12 150.58 15.75 150.16" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M15.73 159.83C15.11 159.41 14.58 158.88 14.16 158.25" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-source="box/row[4]/text[0]">
+   <text x="34" y="158.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#8b909a" xml:space="preserve">Deploy</text>
+  </g>
+  <g data-source="box/row[4]/caption[0]">
+   <text x="427.54" y="158.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">waiting</text>
+  </g>
+ </g>
+</g>
+</svg>

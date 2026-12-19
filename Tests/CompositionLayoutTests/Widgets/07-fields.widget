@@ -1,0 +1,16 @@
+<Card>
+  <Title value="Request time off" size="sm" />
+  <Col gap={2}>
+    <Label value="Type" />
+    <Select options={[{ label: "Vacation", value: "vac" }, { label: "Sick leave", value: "sick" }]} defaultValue="vac" />
+    <Label value="First day" />
+    <DatePicker placeholder="Pick a date" />
+    <Label value="Note" />
+    <Textarea placeholder="Optional" rows={2} />
+    <Checkbox label="Notify my team" defaultChecked />
+  </Col>
+  <Row justify="end" gap={2}>
+    <Button label="Cancel" variant="ghost" />
+    <Button label="Submit" color="info" />
+  </Row>
+</Card>

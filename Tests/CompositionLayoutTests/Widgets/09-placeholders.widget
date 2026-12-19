@@ -1,0 +1,11 @@
+<box gap={3} padding={3}>
+  <text>Charts and tables arrive in the next wave:</text>
+  <chart content={{ chartType: "bar", data: [{ m: "Jan", v: 4 }, { m: "Feb", v: 7 }], series: [{ dataKey: "v", label: "Value" }], xKey: "m" }} height={120} />
+  <row gap={2}>
+    <image alt="Product photo" size={64} radius="md" />
+    <col gap={1} flex={1}>
+      <text weight="medium">Images are never fetched</text>
+      <caption>A neutral frame stands in for {item.name}</caption>
+    </col>
+  </row>
+</box>

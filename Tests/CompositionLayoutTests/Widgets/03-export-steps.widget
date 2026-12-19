@@ -1,0 +1,15 @@
+<box padding={{ x: 4, y: 3 }} gap={2} border={{ color: "default", size: 1 }} radius="lg">
+  <title size="sm">Setup in three steps</title>
+  <row gap={2} align="start">
+    <badge color="info" variant="solid">1</badge>
+    <text>Install the package with **SwiftPM** and add `CompositionLayout` to your target.</text>
+  </row>
+  <row gap={2} align="start">
+    <badge color="info" variant="solid">2</badge>
+    <text>Parse the markup and lay it out at the width of your column.</text>
+  </row>
+  <row gap={2} align="start">
+    <badge color="info" variant="solid">3</badge>
+    <text>Write the scene as *SVG* or as a vector PDF.</text>
+  </row>
+</box>

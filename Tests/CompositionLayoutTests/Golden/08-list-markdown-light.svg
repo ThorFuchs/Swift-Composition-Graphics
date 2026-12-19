@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="184" viewBox="0 0 480 184">
+<rect width="480" height="184" fill="#ffffff"/>
+<path d="M12 0L468 0C474.63 0 480 5.37 480 12L480 172C480 178.63 474.63 184 468 184L12 184C5.37 184 0 178.63 0 172L0 12C0 5.37 5.37 0 12 0Z" fill="#f5f6f8"/>
+<clipPath id="c8b3ef11f-1"><path d="M12 0L468 0C474.63 0 480 5.37 480 12L480 172C480 178.63 474.63 184 468 184L12 184C5.37 184 0 178.63 0 172L0 12C0 5.37 5.37 0 12 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c8b3ef11f-1)">
+ <g data-source="box/text[0]">
+  <text x="12" y="28.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1d1f23" xml:space="preserve">What changed</text>
+ </g>
+ <g data-source="box/list[0]">
+  <g data-source="box/list[0]/list-item[0]">
+   <g data-source="box/list[0]/list-item[0]/#marker">
+    <text x="12" y="60.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">•</text>
+   </g>
+   <g data-source="box/list[0]/list-item[0]">
+    <g data-source="box/list[0]/list-item[0]/text[0]">
+     <text x="25.6" y="57.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Parser keeps the </text>
+     <text x="135.32" y="57.78" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d1f23" xml:space="preserve">exact source</text>
+     <text x="220.91" y="57.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve"> of every widget</text>
+    </g>
+   </g>
+  </g>
+  <g data-source="box/list[0]/list-item[1]">
+   <g data-source="box/list[0]/list-item[1]/#marker">
+    <text x="12" y="88.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">•</text>
+   </g>
+   <g data-source="box/list[0]/list-item[1]">
+    <g data-source="box/list[0]/list-item[1]/text[0]">
+     <text x="25.6" y="85.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Layout follows a </text>
+     <text x="129.87" y="85.78" font-family="Helvetica, Arial, sans-serif" font-size="14" font-style="italic" fill="#1d1f23" xml:space="preserve">deterministic</text>
+     <text x="208.44" y="85.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve"> flexbox subset</text>
+    </g>
+   </g>
+  </g>
+  <g data-source="box/list[0]/list-item[2]">
+   <g data-source="box/list[0]/list-item[2]/#marker">
+    <text x="12" y="116.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">•</text>
+   </g>
+   <g data-source="box/list[0]/list-item[2]">
+    <g data-source="box/list[0]/list-item[2]/text[0]">
+     <text x="25.6" y="113.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Links like </text>
+     <text x="87.06" y="113.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f63d6" xml:space="preserve">the reference</text>
+     <path d="M87.06 115.46L169.55 115.46" fill="none" stroke="#1f63d6" stroke-opacity="0.5" stroke-width="0.88"/>
+     <text x="169.55" y="113.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve"> are drawn, never followed</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <g data-source="box/text[1]">
+  <text x="12" y="145.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#5e636e" xml:space="preserve">• Plain Markdown bullets work too</text>
+  <text x="12" y="165.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#5e636e" xml:space="preserve">• </text>
+  <text x="20.79" y="165.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#5e636e" xml:space="preserve">Old behaviour</text>
+  <path d="M20.79 161.58L107.94 161.58" fill="none" stroke="#5e636e" stroke-width="0.88"/>
+  <text x="107.94" y="165.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#5e636e" xml:space="preserve"> is gone</text>
+ </g>
+</g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="190" viewBox="0 0 480 190">
+<rect width="480" height="190" fill="#1b1c1f"/>
+<clipPath id="cf2e3ed12-1"><path d="M12 0L468 0C474.63 0 480 5.37 480 12L480 178C480 184.63 474.63 190 468 190L12 190C5.37 190 0 184.63 0 178L0 12C0 5.37 5.37 0 12 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cf2e3ed12-1)">
+ <g data-source="box/title[0]">
+  <text x="16" y="27.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ecedef" xml:space="preserve">Setup in three steps</text>
+ </g>
+ <g data-source="box/row[0]">
+  <g data-source="box/row[0]/badge[0]">
+   <path d="M26 42L26.67 42C32.19 42 36.67 46.48 36.67 52L36.67 52C36.67 57.52 32.19 62 26.67 62L26 62C20.48 62 16 57.52 16 52L16 52C16 46.48 20.48 42 26 42Z" fill="#6ea3ff"/>
+   <text x="23" y="55.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" xml:space="preserve">1</text>
+  </g>
+  <g data-source="box/row[0]/text[0]">
+   <text x="44.67" y="58.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">Install the package with </text>
+   <text x="215.42" y="58.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ecedef" xml:space="preserve">SwiftPM</text>
+   <text x="277.65" y="58.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve"> and add</text>
+   <path d="M46.67 68L189.55 68C191.76 68 193.55 69.79 193.55 72L193.55 84C193.55 86.21 191.76 88 189.55 88L46.67 88C44.46 88 42.67 86.21 42.67 84L42.67 72C42.67 69.79 44.46 68 46.67 68Z" fill="#2d2f34"/>
+   <text x="44.67" y="82.32" font-family="Courier, &#39;Courier New&#39;, monospace" font-size="14.4" fill="#ecedef" xml:space="preserve">CompositionLayout</text>
+   <text x="191.55" y="82.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve"> to your target.</text>
+  </g>
+ </g>
+ <g data-source="box/row[1]">
+  <g data-source="box/row[1]/badge[0]">
+   <path d="M26 98L26.67 98C32.19 98 36.67 102.48 36.67 108L36.67 108C36.67 113.52 32.19 118 26.67 118L26 118C20.48 118 16 113.52 16 108L16 108C16 102.48 20.48 98 26 98Z" fill="#6ea3ff"/>
+   <text x="23" y="111.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" xml:space="preserve">2</text>
+  </g>
+  <g data-source="box/row[1]/text[0]">
+   <text x="44.67" y="114.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">Parse the markup and lay it out at the width of your</text>
+   <text x="44.67" y="138.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">column.</text>
+  </g>
+ </g>
+ <g data-source="box/row[2]">
+  <g data-source="box/row[2]/badge[0]">
+   <path d="M26 154L26.67 154C32.19 154 36.67 158.48 36.67 164L36.67 164C36.67 169.52 32.19 174 26.67 174L26 174C20.48 174 16 169.52 16 164L16 164C16 158.48 20.48 154 26 154Z" fill="#6ea3ff"/>
+   <text x="23" y="167.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" xml:space="preserve">3</text>
+  </g>
+  <g data-source="box/row[2]/text[0]">
+   <text x="44.67" y="170.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">Write the scene as </text>
+   <text x="181.62" y="170.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-style="italic" fill="#ecedef" xml:space="preserve">SVG</text>
+   <text x="215.41" y="170.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve"> or as a vector PDF.</text>
+  </g>
+ </g>
+</g>
+<path d="M12 0.5L468 0.5C474.35 0.5 479.5 5.65 479.5 12L479.5 178C479.5 184.35 474.35 189.5 468 189.5L12 189.5C5.65 189.5 0.5 184.35 0.5 178L0.5 12C0.5 5.65 5.65 0.5 12 0.5Z" fill="none" stroke="#3a3d44" stroke-width="1"/>
+</svg>

@@ -1,0 +1,29 @@
+<box padding={4} gap={3} radius="xl" background="surface-secondary">
+  <row gap={2}>
+    <icon name="trending-up" color="success" />
+    <title size="sm">Weekly metrics</title>
+  </row>
+  <grid columns={3} gap={3}>
+    <grid-item>
+      <box padding={3} radius="lg" background="surface" border={{ color: "subtle", size: 1 }} gap={1}>
+        <caption>Visitors</caption>
+        <text size="xl" weight="semibold">18,240</text>
+        <text size="xs" color="success">+12.4% vs last week</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box padding={3} radius="lg" background="surface" border={{ color: "subtle", size: 1 }} gap={1}>
+        <caption>Sign-ups</caption>
+        <text size="xl" weight="semibold">1,032</text>
+        <text size="xs" color="danger">-3.1% vs last week</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box padding={3} radius="lg" background="surface" border={{ color: "subtle", size: 1 }} gap={1}>
+        <caption>Conversion</caption>
+        <text size="xl" weight="semibold">5.66%</text>
+        <text size="xs" color="secondary">unchanged</text>
+      </box>
+    </grid-item>
+  </grid>
+</box>
