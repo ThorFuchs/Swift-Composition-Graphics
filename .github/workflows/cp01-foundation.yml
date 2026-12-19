@@ -18,6 +18,14 @@ jobs:
       - run: python Tools/verify_catalog.py
       - run: python Tools/generate_cp01.py --check
       - run: python Tools/cp01_negative_fixtures.py --check
+      - name: Generated icons and font metrics are current
+        run: |
+          set -euo pipefail
+          python -m pip install reportlab==5.1.3
+          python Tools/build_metrics.py --check
+          mkdir -p "$RUNNER_TEMP/lucide"
+          (cd "$RUNNER_TEMP/lucide" && npm pack lucide-static@1.94.0 --silent && tar xzf lucide-static-1.94.0.tgz)
+          python Tools/build_icons.py "$RUNNER_TEMP/lucide/package" --check
   linux:
     runs-on: ubuntu-latest
     container: swift:6.4.3-bookworm
@@ -40,10 +48,11 @@ jobs:
         run: |
           set -euo pipefail
           xcodebuild -list
-          # SwiftPM names the scheme after the package when it has a single library product.
-          scheme=$(xcodebuild -list -json | python3 -c 'import json,sys; d=json.load(sys.stdin); w=d.get("workspace") or d.get("project"); s=w["schemes"]; print("CompositionCore" if "CompositionCore" in s else s[0])')
-          echo "Using scheme: $scheme"
-          xcodebuild build -scheme "$scheme" -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+          # With several library products SwiftPM makes one scheme per product.
+          for scheme in CompositionCore CompositionPDF; do
+            echo "Building scheme: $scheme"
+            xcodebuild build -scheme "$scheme" -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+          done
   wasi:
     runs-on: ubuntu-latest
     container: swift:6.4.3-bookworm

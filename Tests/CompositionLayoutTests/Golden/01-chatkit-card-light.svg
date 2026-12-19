@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="177" viewBox="0 0 480 177">
+<rect width="480" height="177" fill="#ffffff"/>
+<path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 161C480 169.84 472.84 177 464 177L16 177C7.16 177 0 169.84 0 161L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c96e726cd-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 161C480 169.84 472.84 177 464 177L16 177C7.16 177 0 169.84 0 161L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="card" clip-path="url(#c96e726cd-1)">
+ <g data-source="card/row[0]">
+  <g data-source="card/row[0]/icon[0]">
+   <path d="M24 28L24 31" fill="none" stroke="#1f63d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M32 28L32 31" fill="none" stroke="#1f63d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M21 29L35 29C36.11 29 37 29.9 37 31L37 45C37 46.11 36.11 47 35 47L21 47C19.9 47 19 46.11 19 45L19 31C19 29.9 19.9 29 21 29Z" fill="none" stroke="#1f63d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M19 35L37 35" fill="none" stroke="#1f63d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-source="card/row[0]/col[0]">
+   <g data-source="card/row[0]/col[0]/title[0]">
+    <text x="52" y="31.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1d1f23" xml:space="preserve">Quarterly review</text>
+   </g>
+   <g data-source="card/row[0]/col[0]/caption[0]">
+    <text x="52" y="54.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Thursday, 10:00 to 11:30 · Room 4B</text>
+   </g>
+  </g>
+  <g data-source="card/row[0]/badge[0]">
+   <path d="M404.66 28L454 28C459.52 28 464 32.48 464 38L464 38C464 43.52 459.52 48 454 48L404.66 48C399.13 48 394.66 43.52 394.66 38L394.66 38C394.66 32.48 399.13 28 404.66 28Z" fill="#18794e" fill-opacity="0.12"/>
+   <text x="401.66" y="41.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#18794e" xml:space="preserve">Confirmed</text>
+  </g>
+ </g>
+ <g data-source="card/divider[0]">
+  <path d="M16 68L464 68L464 69L16 69Z" fill="#e9ebee"/>
+ </g>
+ <g data-source="card/text[0]">
+  <text x="16" y="93.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Agenda: results, hiring plan and the roadmap for the next two</text>
+  <text x="16" y="117.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">quarters.</text>
+ </g>
+ <g data-source="card/row[1]">
+  <g data-source="card/row[1]/button[0]">
+   <path d="M30 133L70.24 133C77.97 133 84.24 139.27 84.24 147L84.24 147C84.24 154.73 77.97 161 70.24 161L30 161C22.27 161 16 154.73 16 147L16 147C16 139.27 22.27 133 30 133Z" fill="none" stroke="#1d1f23" stroke-opacity="0.55" stroke-width="1"/>
+   <text x="27" y="150.51" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1d1f23" xml:space="preserve">Decline</text>
+  </g>
+  <g data-source="card/row[1]/button[1]">
+   <path d="M106.24 133L163.58 133C171.31 133 177.58 139.27 177.58 147L177.58 147C177.58 154.73 171.31 161 163.58 161L106.24 161C98.51 161 92.24 154.73 92.24 147L92.24 147C92.24 139.27 98.51 133 106.24 133Z" fill="#1d1f23"/>
+   <path d="M114.91 143.5L108.49 149.92L105.57 147" fill="none" stroke="#ffffff" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <text x="123.24" y="150.51" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" xml:space="preserve">Accept</text>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L464 0.5C472.56 0.5 479.5 7.44 479.5 16L479.5 161C479.5 169.56 472.56 176.5 464 176.5L16 176.5C7.44 176.5 0.5 169.56 0.5 161L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

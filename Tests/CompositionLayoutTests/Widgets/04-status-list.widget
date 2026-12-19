@@ -1,0 +1,11 @@
+<box gap={2} padding={3}>
+  <row justify="between">
+    <text weight="semibold">Build pipeline</text>
+    <badge color="warning" pill={false}>2 of 4 passing</badge>
+  </row>
+  <divider spacing={1} />
+  <row gap={2}><icon name="check-circle" color="success" size="sm" /><text size="sm">Lint</text><spacer /><caption>12 s</caption></row>
+  <row gap={2}><icon name="check-circle" color="success" size="sm" /><text size="sm">Unit tests</text><spacer /><caption>1 min 40 s</caption></row>
+  <row gap={2}><icon name="x-circle" color="danger" size="sm" /><text size="sm" lineThrough>Integration tests</text><spacer /><caption>failed</caption></row>
+  <row gap={2}><icon name="circle-dashed" color="tertiary" size="sm" /><text size="sm" color="tertiary">Deploy</text><spacer /><caption>waiting</caption></row>
+</box>

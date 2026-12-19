@@ -1,0 +1,12 @@
+<box padding={3} gap={2} background="surface-secondary" radius="lg">
+  <text weight="semibold">What changed</text>
+  <list gap={1}>
+    <list-item><text size="sm">Parser keeps the **exact source** of every widget</text></list-item>
+    <list-item><text size="sm">Layout follows a *deterministic* flexbox subset</text></list-item>
+    <list-item><text size="sm">Links like [the reference](https://example.com) are drawn, never followed</text></list-item>
+  </list>
+  <text size="sm" color="secondary">
+    - Plain Markdown bullets work too
+    - ~~Old behaviour~~ is gone
+  </text>
+</box>

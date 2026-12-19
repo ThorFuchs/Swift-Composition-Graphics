@@ -1,0 +1,130 @@
+// SPDX-License-Identifier: Apache-2.0
+import CompositionLayout
+import Foundation
+
+/// Writes a scene as a static SVG document: paths, text and clip groups only, with no scripts,
+/// links or external references. Output is deterministic: equal scenes give equal bytes.
+public struct SVGWriter: Sendable {
+    /// CSS font stacks for the scene's font families. Arial shares Helvetica's metrics.
+    public var sansFamily: String
+    public var monoFamily: String
+
+    public init(sansFamily: String = "Helvetica, Arial, sans-serif", monoFamily: String = "Courier, 'Courier New', monospace") {
+        self.sansFamily = sansFamily
+        self.monoFamily = monoFamily
+    }
+
+    public func svg(_ scene: Scene) -> String {
+        let body = document(scene, idPrefix: "\u{1}")
+        guard body.contains("\u{1}") else { return body }
+        // Clip ids are derived from the content, so several SVGs can share one HTML page.
+        var hash: UInt32 = 2_166_136_261
+        for byte in body.utf8 { hash = (hash ^ UInt32(byte)) &* 16_777_619 }
+        let hex = String(hash, radix: 16)
+        return body.replacingOccurrences(of: "\u{1}", with: "c" + String(repeating: "0", count: 8 - hex.count) + hex + "-")
+    }
+
+    func document(_ scene: Scene, idPrefix: String) -> String {
+        var out = ""
+        var clipCount = 0
+        let w = number(scene.size.width), h = number(scene.size.height)
+        out += "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\(w)\" height=\"\(h)\" viewBox=\"0 0 \(w) \(h)\">\n"
+        if let background = scene.background {
+            out += "<rect width=\"\(w)\" height=\"\(h)\"\(paint("fill", background))/>\n"
+        }
+        write(scene.items, into: &out, indent: "", prefix: idPrefix, clipCount: &clipCount)
+        out += "</svg>\n"
+        return out
+    }
+
+    func write(_ items: [SceneItem], into out: inout String, indent: String, prefix: String, clipCount: inout Int) {
+        for item in items {
+            switch item {
+            case .path(let path, let fill, let stroke):
+                out += indent + "<path d=\"\(data(path))\""
+                out += fill.map { paint("fill", $0) } ?? " fill=\"none\""
+                if let stroke { out += strokeAttributes(stroke) }
+                out += "/>\n"
+            case .text(let text):
+                out += indent + "<text x=\"\(number(text.origin.x))\" y=\"\(number(text.origin.y))\""
+                out += " font-family=\"\(escape(text.font.family == .mono ? monoFamily : sansFamily))\""
+                out += " font-size=\"\(number(text.font.size))\""
+                if text.font.weight.usesBoldFace { out += " font-weight=\"bold\"" }
+                if text.font.italic { out += " font-style=\"italic\"" }
+                out += paint("fill", text.color)
+                out += " xml:space=\"preserve\">\(escape(text.text))</text>\n"
+            case .group(let children, let clip, let source):
+                guard !children.isEmpty else { continue }
+                var open = indent + "<g"
+                if let source { open += " data-source=\"\(escape(source))\"" }
+                if let clip {
+                    clipCount += 1
+                    let id = "\(prefix)\(clipCount)"
+                    out += indent + "<clipPath id=\"\(id)\"><path d=\"\(data(clip))\"/></clipPath>\n"
+                    open += " clip-path=\"url(#\(id))\""
+                }
+                out += open + ">\n"
+                write(children, into: &out, indent: indent + " ", prefix: prefix, clipCount: &clipCount)
+                out += indent + "</g>\n"
+            }
+        }
+    }
+
+    func strokeAttributes(_ s: Stroke) -> String {
+        var out = paint("stroke", s.color) + " stroke-width=\"\(number(s.width))\""
+        if s.cap != .butt { out += " stroke-linecap=\"\(s.cap.rawValue)\"" }
+        if s.roundJoin { out += " stroke-linejoin=\"round\"" }
+        if !s.dash.isEmpty { out += " stroke-dasharray=\"\(s.dash.map(number).joined(separator: " "))\"" }
+        return out
+    }
+
+    func paint(_ attribute: String, _ c: RGBA) -> String {
+        var out = " \(attribute)=\"\(c.hex)\""
+        if c.alpha < 1 { out += " \(attribute)-opacity=\"\(number(c.alpha))\"" }
+        return out
+    }
+
+    func data(_ path: ScenePath) -> String {
+        path.commands.map { command in
+            switch command {
+            case .move(let p): "M\(number(p.x)) \(number(p.y))"
+            case .line(let p): "L\(number(p.x)) \(number(p.y))"
+            case .curve(let a, let b, let c): "C\(number(a.x)) \(number(a.y)) \(number(b.x)) \(number(b.y)) \(number(c.x)) \(number(c.y))"
+            case .close: "Z"
+            }
+        }.joined()
+    }
+
+    /// At most two decimals, no trailing zeros, no negative zero.
+    func number(_ v: Double) -> String {
+        let r = (v * 100).rounded() / 100
+        if r == r.rounded() && abs(r) < 1e15 { return String(Int(r)) }
+        var s = String(format2(r))
+        while s.hasSuffix("0") { s.removeLast() }
+        return s
+    }
+
+    func format2(_ v: Double) -> String {
+        let negative = v < 0
+        let cents = Int((abs(v) * 100).rounded())
+        let whole = cents / 100, frac = cents % 100
+        return (negative ? "-" : "") + "\(whole)." + (frac < 10 ? "0\(frac)" : "\(frac)")
+    }
+
+    func escape(_ s: String) -> String {
+        var out = ""
+        for scalar in s.unicodeScalars {
+            switch scalar {
+            case "&": out += "&amp;"
+            case "<": out += "&lt;"
+            case ">": out += "&gt;"
+            case "\"": out += "&quot;"
+            case "'": out += "&#39;"
+            default:
+                if scalar.value < 0x20 && scalar != "\t" { continue }
+                out.unicodeScalars.append(scalar)
+            }
+        }
+        return out
+    }
+}

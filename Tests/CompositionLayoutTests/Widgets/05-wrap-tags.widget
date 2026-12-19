@@ -1,0 +1,12 @@
+<box gap={2} padding={3} width={320}>
+  <caption>Topics</caption>
+  <row wrap="wrap" gap={1}>
+    <badge>layout</badge>
+    <badge color="info">typography</badge>
+    <badge color="discovery" variant="outline">vector graphics</badge>
+    <badge color="success">accessibility</badge>
+    <badge color="danger" variant="solid">breaking change</badge>
+    <badge>offline rendering</badge>
+    <badge color="warning">performance</badge>
+  </row>
+</box>
