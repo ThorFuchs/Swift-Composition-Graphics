@@ -12,6 +12,10 @@ import sys
 from pathlib import Path
 from reportlab.pdfbase import _fontdata
 
+# AFM files give the Euro the width of a placeholder (556). The Helvetica that Apple's CoreText
+# draws, which the PDF writer uses, advances it by 746; the layout follows the renderer.
+OVERRIDES = {"Helvetica": {0x20AC: 746}, "Helvetica-Bold": {0x20AC: 746}}
+
 OUT = Path(__file__).resolve().parent.parent / "Sources/CompositionLayout/GeneratedFontMetrics.swift"
 
 
@@ -25,6 +29,7 @@ def table(font):
         ch = bytes([code]).decode("cp1252", errors="ignore")
         if len(ch) == 1:
             out[ord(ch)] = widths[glyph]
+    out.update(OVERRIDES.get(font, {}))
     return out
 
 

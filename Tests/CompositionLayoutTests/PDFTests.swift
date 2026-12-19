@@ -15,8 +15,8 @@ import Testing
         let document = try #require(CGPDFDocument(CGDataProvider(data: data as CFData)!))
         #expect(document.numberOfPages == 1)
         let box = try #require(document.page(at: 1)?.getBoxRect(.mediaBox))
-        #expect(box.width == result.scene.size.width)
-        #expect(box.height == result.scene.size.height)
+        #expect(abs(Double(box.width) - result.scene.size.width) < 0.001)
+        #expect(abs(Double(box.height) - result.scene.size.height) < 0.001)
     }
 
     /// The layout measures with Adobe's Helvetica widths; CoreText must draw the same advances.
