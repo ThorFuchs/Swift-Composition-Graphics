@@ -74,7 +74,8 @@ final class LayoutEngine {
     /// Leaves that keep their size whatever the available width (they overflow instead of shrinking).
     func isRigid(_ w: Widget) -> Bool {
         switch w.kind {
-        case .icon, .badge, .button, .checkbox: true
+        case .icon, .badge, .button, .checkbox, .radio: true
+        case .segmented: !w.isTrue("block")
         default: false
         }
     }
@@ -102,6 +103,12 @@ final class LayoutEngine {
             }
         case .stack(.vertical), .grid:
             content = w.children.map(minimumWidth).max() ?? 0
+        case .table:
+            content = tableMinimumWidth(w)
+        case .chart:
+            content = 120
+        case .segmented:
+            content = w.isTrue("block") ? Double(segmentedMetrics(w).widths.count) * 40 : contentSize(w, nil).width
         case .spacer:
             content = w.parentAxis == .horizontal ? (Dimension(w["minSize"])?.resolve(nil) ?? 0) : 0
         case .divider, .image, .placeholder, .field:
@@ -174,6 +181,19 @@ final class LayoutEngine {
         case .field:
             let height = w.name == "textarea" ? Double(Int(w["rows"]?.number ?? 3)) * 20 + 12 : theme.controlHeight(w.string("size"), default: 32)
             return Size(width: available ?? 200, height: height)
+        case .table:
+            let layout = tableLayout(w, available)
+            return Size(width: layout.width, height: layout.height)
+        case .chart:
+            let width = available ?? 360
+            return Size(width: width, height: chart(w, width: width, origin: Point(x: 0, y: 0)).height)
+        case .radio:
+            return Size(width: 16, height: 20)
+        case .segmented:
+            let m = segmentedMetrics(w)
+            var width = m.widths.reduce(0, +) + 4
+            if w.isTrue("block"), let available { width = max(width, available) }
+            return Size(width: width, height: m.height)
         case .placeholder:
             let height = w.name == "chart" ? (Dimension(w["height"])?.resolve(nil) ?? 160) : 64
             return Size(width: available ?? 240, height: height)
@@ -342,6 +362,19 @@ final class LayoutEngine {
         let height = theme.controlHeight(w.string("size"), default: 32)
         return ButtonMetrics(font: FontSpec(size: height <= 28 ? 13 : 14, weight: .semibold), height: height,
                              padding: (height * 0.4).rounded(), iconSize: height <= 28 ? 14 : 16)
+    }
+
+    struct SegmentedMetrics { var labels: [String]; var selected: Int?; var widths: [Double]; var height: Double; var font: FontSpec }
+
+    func segmentedMetrics(_ w: Widget) -> SegmentedMetrics {
+        let options = w["options"]?.array ?? []
+        let value = w.string("defaultValue") ?? w.string("value")
+        let labels = options.map { $0["label"]?.string ?? $0["value"]?.string ?? "" }
+        let selected = options.firstIndex { $0["value"]?.string != nil && $0["value"]?.string == value }
+        let height = theme.controlHeight(w.string("size"), default: 32)
+        let font = FontSpec(size: height <= 28 ? 13 : 14, weight: .semibold)
+        let widths = labels.map { measurer.width(of: $0, font: font) + 24 }
+        return SegmentedMetrics(labels: labels, selected: selected, widths: widths, height: height, font: font)
     }
 
     func dividerThickness(_ w: Widget) -> Double { max(0.5, Dimension(w["size"])?.resolve(nil) ?? 1) }

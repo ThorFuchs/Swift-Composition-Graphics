@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="266" viewBox="0 0 480 266">
+<rect width="480" height="266" fill="#1b1c1f"/>
+<path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 250C480 258.84 472.84 266 464 266L16 266C7.16 266 0 258.84 0 250L0 16C0 7.16 7.16 0 16 0Z" fill="#232428"/>
+<clipPath id="c9ff16809-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 250C480 258.84 472.84 266 464 266L16 266C7.16 266 0 258.84 0 250L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="card" clip-path="url(#c9ff16809-1)">
+ <g data-source="card/title[0]">
+  <text x="16" y="31.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ecedef" xml:space="preserve">Energy mix</text>
+ </g>
+ <g data-source="card/chart[0]">
+  <path d="M42.35 204L464 204" fill="none" stroke="#2e3036" stroke-width="1"/>
+  <text x="16" y="208" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7e838c" xml:space="preserve">−10</text>
+  <path d="M42.35 178.67L464 178.67" fill="none" stroke="#3a3d44" stroke-width="1"/>
+  <text x="28.23" y="182.67" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7e838c" xml:space="preserve">0</text>
+  <path d="M42.35 153.33L464 153.33" fill="none" stroke="#2e3036" stroke-width="1"/>
+  <text x="22.12" y="157.33" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7e838c" xml:space="preserve">10</text>
+  <path d="M42.35 128L464 128" fill="none" stroke="#2e3036" stroke-width="1"/>
+  <text x="22.12" y="132" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7e838c" xml:space="preserve">20</text>
+  <path d="M42.35 102.67L464 102.67" fill="none" stroke="#2e3036" stroke-width="1"/>
+  <text x="22.12" y="106.67" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7e838c" xml:space="preserve">30</text>
+  <path d="M42.35 77.33L464 77.33" fill="none" stroke="#2e3036" stroke-width="1"/>
+  <text x="22.12" y="81.33" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7e838c" xml:space="preserve">40</text>
+  <path d="M42.35 52L464 52" fill="none" stroke="#2e3036" stroke-width="1"/>
+  <text x="22.12" y="56" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7e838c" xml:space="preserve">50</text>
+  <text x="82.82" y="220" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7e838c" xml:space="preserve">2021</text>
+  <text x="188.24" y="220" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7e838c" xml:space="preserve">2022</text>
+  <text x="293.65" y="220" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7e838c" xml:space="preserve">2023</text>
+  <text x="399.06" y="220" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7e838c" xml:space="preserve">2024</text>
+  <path d="M58.11 158.4L94.06 158.4L94.06 178.67L58.11 178.67Z" fill="#e6be3a"/>
+  <path d="M58.11 105.2L94.06 105.2L94.06 158.4L58.11 158.4Z" fill="#44b87a"/>
+  <path d="M96.05 178.67L132 178.67L132 182.27C132 184.48 130.21 186.27 128 186.27L100.05 186.27C97.84 186.27 96.05 184.48 96.05 182.27Z" fill="#ec6363"/>
+  <path d="M163.52 150.8L199.47 150.8L199.47 178.67L163.52 178.67Z" fill="#e6be3a"/>
+  <path d="M163.52 90L199.47 90L199.47 150.8L163.52 150.8Z" fill="#44b87a"/>
+  <path d="M201.47 178.67L237.42 178.67L237.42 179.73C237.42 181.94 235.63 183.73 233.42 183.73L205.47 183.73C203.26 183.73 201.47 181.94 201.47 179.73Z" fill="#ec6363"/>
+  <path d="M268.93 143.2L304.88 143.2L304.88 178.67L268.93 178.67Z" fill="#e6be3a"/>
+  <path d="M268.93 74.8L304.88 74.8L304.88 143.2L268.93 143.2Z" fill="#44b87a"/>
+  <path d="M306.88 178.67L342.83 178.67L342.83 178.67C342.83 180.77 341.13 182.47 339.03 182.47L310.68 182.47C308.58 182.47 306.88 180.77 306.88 178.67Z" fill="#ec6363"/>
+  <path d="M374.34 130.53L410.29 130.53L410.29 178.67L374.34 178.67Z" fill="#e6be3a"/>
+  <path d="M374.34 59.6L410.29 59.6L410.29 130.53L374.34 130.53Z" fill="#44b87a"/>
+  <path d="M412.29 178.67L448.24 178.67L448.24 178.67C448.24 179.37 447.68 179.93 446.98 179.93L413.55 179.93C412.85 179.93 412.29 179.37 412.29 178.67Z" fill="#ec6363"/>
+  <path d="M18 238L22 238C23.1 238 24 238.9 24 240L24 244C24 245.1 23.1 246 22 246L18 246C16.9 246 16 245.1 16 244L16 240C16 238.9 16.9 238 18 238Z" fill="#e6be3a"/>
+  <text x="30" y="245.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#a7abb3" xml:space="preserve">Solar</text>
+  <path d="M76.01 238L80.01 238C81.11 238 82.01 238.9 82.01 240L82.01 244C82.01 245.1 81.11 246 80.01 246L76.01 246C74.9 246 74.01 245.1 74.01 244L74.01 240C74.01 238.9 74.9 238 76.01 238Z" fill="#44b87a"/>
+  <text x="88.01" y="245.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#a7abb3" xml:space="preserve">Wind</text>
+  <path d="M133.34 238L137.34 238C138.45 238 139.34 238.9 139.34 240L139.34 244C139.34 245.1 138.45 246 137.34 246L133.34 246C132.24 246 131.34 245.1 131.34 244L131.34 240C131.34 238.9 132.24 238 133.34 238Z" fill="#ec6363"/>
+  <text x="145.34" y="245.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#a7abb3" xml:space="preserve">Gas (change)</text>
+ </g>
+</g>
+<path d="M16 0.5L464 0.5C472.56 0.5 479.5 7.44 479.5 16L479.5 250C479.5 258.56 472.56 265.5 464 265.5L16 265.5C7.44 265.5 0.5 258.56 0.5 250L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#3a3d44" stroke-width="1"/>
+</svg>

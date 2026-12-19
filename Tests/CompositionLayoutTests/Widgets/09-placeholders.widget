@@ -1,6 +1,6 @@
 <box gap={3} padding={3}>
-  <text>Charts and tables arrive in the next wave:</text>
-  <chart content={{ chartType: "bar", data: [{ m: "Jan", v: 4 }, { m: "Feb", v: 7 }], series: [{ dataKey: "v", label: "Value" }], xKey: "m" }} height={120} />
+  <text>Inline graphics stay placeholders for now:</text>
+  <svg viewBox="0 0 24 24" width={120} height={48}><path d="M4 12h16" /></svg>
   <row gap={2}>
     <image alt="Product photo" size={64} radius="md" />
     <col gap={1} flex={1}>

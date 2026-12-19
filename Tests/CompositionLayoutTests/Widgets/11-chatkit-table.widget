@@ -1,0 +1,24 @@
+<Card>
+  <Title value="Release checklist" size="sm" />
+  <Table>
+    <Table.Row header>
+      <Table.Cell><Text value="Task" /></Table.Cell>
+      <Table.Cell><Text value="Owner" /></Table.Cell>
+      <Table.Cell align="end"><Text value="Hours" /></Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell><Text value="Freeze the API surface and write the migration notes for adopters" /></Table.Cell>
+      <Table.Cell><Text value="Mira" /></Table.Cell>
+      <Table.Cell align="end"><Text value="12" /></Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell><Text value="Golden images" /></Table.Cell>
+      <Table.Cell><Badge label="Unassigned" color="warning" /></Table.Cell>
+      <Table.Cell align="end"><Text value="3.5" /></Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell colSpan={2}><Text value="Total" weight="semibold" /></Table.Cell>
+      <Table.Cell align="end"><Text value="15.5" weight="semibold" /></Table.Cell>
+    </Table.Row>
+  </Table>
+</Card>

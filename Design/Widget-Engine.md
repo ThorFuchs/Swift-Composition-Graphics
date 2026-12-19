@@ -34,15 +34,17 @@ widget markup ──► CompositionMarkup ──► CompositionLayout ───�
 - **composition-render**: command-line tool, `composition-render [--width N] [--dark]
   [--background] [--pdf OUT] [--diagnostics] FILE`.
 
-## Coverage in W1
+## Coverage (W1 and W2a)
 
 | Group | Drawn natively |
 | --- | --- |
 | Layout | `box`, `row`, `col`, `card`, `listview`, `list-item`, `form`, `grid`, `grid-item`, `list` (bullets or a `marker`), `spacer`, `divider`, `transition` |
 | Text | `text`, `title`, `caption`, `label`, `markdown`, inline `**bold**`, `*italic*`, `` `code` ``, `~~strike~~`, links (drawn, never followed), `-` bullets, `#` headings |
 | Content | `badge` (soft, solid, outline, pill), `icon` (all 62 ChatKit names plus the Lucide names seen in exports, 218 shapes), `image` (a neutral frame: images are never fetched) |
-| Archived controls | `button`, `checkbox`, `select`, `input`, `textarea`, `date-picker` in their saved state |
-| Placeholders (W2) | `table`, `chart`, `radio-group`, `segmented-control`, inline `svg`, `Entity` |
+| Tables (W2a) | `table` with `table-row`/`Table.Row` and `table-cell`/`Table.Cell` (also `thead`, `tbody`, `tfoot`, `tr`, `td`, `th`): shared column widths (natural widths grown to fill, shrunk towards each column's minimum), `header` rows, `align`, `vAlign`, `colSpan`, rules between rows |
+| Charts (W2a) | `chart` in both forms (export `content={{…}}` and ChatKit props): bar (grouped and stacked by `stack`, negative values), line (monotone curve with points) and area; nice y ticks with a shared `valueSuffix`, thinned x labels, `xAxisLabel`, `yAxisMin`/`yAxisMax`, legend, `meta` title, description and footer |
+| Archived controls | `button`, `checkbox`, `select`, `input`, `textarea`, `date-picker`, `radio-group` (from `options` or `<radio>` children) and `segmented-control` in their saved state |
+| Placeholders | inline `svg`, `Entity` |
 
 Nothing is dropped silently: unknown tags, template expressions, unknown icons, images, overflow
 and truncation produce `Diagnostic` values with the widget's path.
@@ -58,8 +60,7 @@ and truncation produce `Diagnostic` values with the widget's path.
 
 ## Next waves
 
-- **W2**: tables, charts (bar, line, area in the export `content` form), radio groups, segmented
-  controls; theme from DTCG tokens in Swift-Graphics-Design; fonts from Swift-Fonts with a
+- **W2**: ~~tables, charts, radio groups, segmented controls~~ (done in W2a); theme from DTCG tokens in Swift-Graphics-Design; fonts from Swift-Fonts with a
   CoreText measurer; a local run over the private export corpus counting diagnostics.
 - **W3**: the 29 profiles as templates producing widget trees; the 87 specimens as a gallery.
 - **W4**: `DiagramEngine` adapter (`chatkit-widget`, fences `widget` and `chatkit`), Swift-Diagrams

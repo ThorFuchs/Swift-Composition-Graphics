@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="221" viewBox="0 0 480 221">
+<rect width="480" height="221" fill="#1b1c1f"/>
+<path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 205C480 213.84 472.84 221 464 221L16 221C7.16 221 0 213.84 0 205L0 16C0 7.16 7.16 0 16 0Z" fill="#232428"/>
+<clipPath id="ceafe8717-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 205C480 213.84 472.84 221 464 221L16 221C7.16 221 0 213.84 0 205L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="card" clip-path="url(#ceafe8717-1)">
+ <g data-source="card/title[0]">
+  <text x="16" y="31.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ecedef" xml:space="preserve">Release checklist</text>
+ </g>
+ <g data-source="card/table[0]">
+  <g data-source="card/table[0]/table-row[0]/table-cell[0]">
+   <g data-source="card/table[0]/table-row[0]/table-cell[0]/text[0]">
+    <text x="16" y="62.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#a7abb3" xml:space="preserve">Task</text>
+   </g>
+  </g>
+  <g data-source="card/table[0]/table-row[0]/table-cell[1]">
+   <g data-source="card/table[0]/table-row[0]/table-cell[1]/text[0]">
+    <text x="328.42" y="62.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#a7abb3" xml:space="preserve">Owner</text>
+   </g>
+  </g>
+  <g data-source="card/table[0]/table-row[0]/table-cell[2]">
+   <g data-source="card/table[0]/table-row[0]/table-cell[2]/text[0]">
+    <text x="417.78" y="62.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#a7abb3" xml:space="preserve">Hours</text>
+   </g>
+  </g>
+  <path d="M16 76L464 76L464 77L16 77Z" fill="#3a3d44"/>
+  <g data-source="card/table[0]/table-row[1]/table-cell[0]">
+   <g data-source="card/table[0]/table-row[1]/table-cell[0]/text[0]">
+    <text x="16" y="99.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">Freeze the API surface and write the</text>
+    <text x="16" y="123.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">migration notes for adopters</text>
+   </g>
+  </g>
+  <g data-source="card/table[0]/table-row[1]/table-cell[1]">
+   <g data-source="card/table[0]/table-row[1]/table-cell[1]/text[0]">
+    <text x="328.42" y="99.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">Mira</text>
+   </g>
+  </g>
+  <g data-source="card/table[0]/table-row[1]/table-cell[2]">
+   <g data-source="card/table[0]/table-row[1]/table-cell[2]/text[0]">
+    <text x="446.21" y="99.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">12</text>
+   </g>
+  </g>
+  <path d="M16 137L464 137L464 138L16 138Z" fill="#2e3036"/>
+  <g data-source="card/table[0]/table-row[2]/table-cell[0]">
+   <g data-source="card/table[0]/table-row[2]/table-cell[0]/text[0]">
+    <text x="16" y="160.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">Golden images</text>
+   </g>
+  </g>
+  <g data-source="card/table[0]/table-row[2]/table-cell[1]">
+   <g data-source="card/table[0]/table-row[2]/table-cell[1]/badge[0]">
+    <path d="M338.42 144L395.78 144C401.3 144 405.78 148.48 405.78 154L405.78 154C405.78 159.52 401.3 164 395.78 164L338.42 164C332.89 164 328.42 159.52 328.42 154L328.42 154C328.42 148.48 332.89 144 338.42 144Z" fill="#f0a04b" fill-opacity="0.2"/>
+    <text x="335.42" y="157.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#f0a04b" xml:space="preserve">Unassigned</text>
+   </g>
+  </g>
+  <g data-source="card/table[0]/table-row[2]/table-cell[2]">
+   <g data-source="card/table[0]/table-row[2]/table-cell[2]/text[0]">
+    <text x="441.76" y="160.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">3.5</text>
+   </g>
+  </g>
+  <path d="M16 174L464 174L464 175L16 175Z" fill="#2e3036"/>
+  <g data-source="card/table[0]/table-row[3]/table-cell[0]">
+   <g data-source="card/table[0]/table-row[3]/table-cell[0]/text[0]">
+    <text x="16" y="197.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ecedef" xml:space="preserve">Total</text>
+   </g>
+  </g>
+  <g data-source="card/table[0]/table-row[3]/table-cell[1]">
+   <g data-source="card/table[0]/table-row[3]/table-cell[1]/text[0]">
+    <text x="432.86" y="197.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ecedef" xml:space="preserve">15.5</text>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L464 0.5C472.56 0.5 479.5 7.44 479.5 16L479.5 205C479.5 213.56 472.56 220.5 464 220.5L16 220.5C7.44 220.5 0.5 213.56 0.5 205L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#3a3d44" stroke-width="1"/>
+</svg>

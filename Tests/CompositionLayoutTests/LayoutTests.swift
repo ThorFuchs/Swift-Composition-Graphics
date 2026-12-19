@@ -100,4 +100,57 @@ import Testing
         #expect(!svg.contains("<script"))
         #expect(!svg.contains("href"))
     }
+
+    // MARK: Wave 2
+
+    @Test func tableColumnsLineUpAcrossRows() throws {
+        let markup = #"""
+        <Table>
+          <Table.Row header><Table.Cell><Text value="Name"/></Table.Cell><Table.Cell align="end"><Text value="N"/></Table.Cell></Table.Row>
+          <Table.Row><Table.Cell><Text value="A much longer name"/></Table.Cell><Table.Cell align="end"><Text value="12"/></Table.Cell></Table.Row>
+        </Table>
+        """#
+        let result = try renderer.layout(markup: markup)
+        let t = texts(result.scene.items)
+        #expect(t.map(\.text) == ["Name", "N", "A much longer name", "12"])
+        #expect(t[0].origin.x == t[2].origin.x)
+        // Right-aligned cells end at the table's right edge.
+        #expect(abs(t[1].origin.x + t[1].width - 400) < 0.01)
+        #expect(abs(t[3].origin.x + t[3].width - 400) < 0.01)
+        #expect(t[0].font.weight == .semibold)
+        #expect(result.diagnostics.isEmpty)
+    }
+
+    @Test func chartReadsTheExportContentForm() throws {
+        let markup = #"<chart content={{ chartType: "bar", xKey: "m", data: [{ m: "Jan", v: 4 }, { m: "Feb", v: 7 }], series: [{ dataKey: "v", label: "Visits", valueSuffix: "%" }] }} />"#
+        let result = try renderer.layout(markup: markup)
+        let labels = texts(result.scene.items).map(\.text)
+        #expect(labels.contains("Jan") && labels.contains("Feb"))
+        #expect(labels.contains("0%") && labels.contains("7%"))
+        // One series: no legend.
+        #expect(!labels.contains("Visits"))
+        #expect(result.diagnostics.isEmpty)
+    }
+
+    @Test func chartWithoutDataIsAPlaceholder() throws {
+        let result = try renderer.layout(markup: #"<chart content={{ chartType: "bar" }} />"#)
+        #expect(result.diagnostics.contains { $0.code == .notYetSupported })
+    }
+
+    @Test func radioGroupMarksTheSelectedOption() throws {
+        let markup = #"<RadioGroup defaultValue="b" options={[{ value: "a", label: "One" }, { value: "b", label: "Two" }]} />"#
+        let result = try renderer.layout(markup: markup)
+        #expect(texts(result.scene.items).map(\.text) == ["One", "Two"])
+        let svg = SVGWriter().svg(result.scene)
+        // The selected option has a white center dot.
+        #expect(svg.contains("fill=\"#ffffff\""))
+    }
+
+    @Test func tickLabelsAreNice() {
+        let axis = Ticks.nice(0, 22.8)
+        #expect(axis.ticks == [0, 5, 10, 15, 20, 25])
+        #expect(Ticks.format(1250, step: 250) == "1,250")
+        #expect(Ticks.format(0.25, step: 0.05) == "0.25")
+        #expect(Ticks.format(-10, step: 10) == "\u{2212}10")
+    }
 }
