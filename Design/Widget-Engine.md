@@ -31,8 +31,17 @@ widget markup ──► CompositionMarkup ──► CompositionLayout ───�
 - **CompositionSVG**: static SVG, no scripts or links, deterministic bytes, content-derived clip ids.
 - **CompositionPDF**: one vector PDF page with CoreGraphics and CoreText, real text in the faces
   the layout measured (Helvetica, Courier), kerning off so advances match.
+- **CompositionTokens**: the widget theme as W3C design tokens (DTCG 2025.10), read with
+  Swift-DesignTokens' resolver. Paths `widget.text.*`, `widget.status.*`, `widget.surface.*`,
+  `widget.border.*`, `widget.chart.*`, `widget.hue.*` and `widget.font.{sans,mono}`; an
+  `appearance` modifier with contexts `light` and `dark` selects the appearance; absent paths keep
+  the built-in values. `Themes/widget.resolver.json` is the built-in theme in this form and
+  resolves back to it exactly (tested), so a designer can start from it. `widget.font.*` is
+  carried on the theme only: layout and output keep Helvetica and Courier until the engine has
+  metrics for another face.
 - **composition-render**: command-line tool, `composition-render [--width N] [--dark]
-  [--background] [--pdf OUT] [--diagnostics] FILE`.
+  [--tokens RESOLVER.json] [--background] [--pdf OUT] [--diagnostics] FILE`; `--export-tokens`
+  prints the built-in theme as a resolver document.
 
 ## Coverage (W1 and W2a)
 
@@ -60,7 +69,7 @@ and truncation produce `Diagnostic` values with the widget's path.
 
 ## Next waves
 
-- **W2**: ~~tables, charts, radio groups, segmented controls~~ (done in W2a); theme from DTCG tokens in Swift-Graphics-Design; fonts from Swift-Fonts with a
+- **W2**: ~~tables, charts, radio groups, segmented controls~~ (done in W2a); ~~theme from DTCG tokens~~ (W2b: `CompositionTokens`); fonts from Swift-Fonts with a
   CoreText measurer; a local run over the private export corpus counting diagnostics.
 - **W3**: the 29 profiles as templates producing widget trees; the 87 specimens as a gallery.
 - **W4**: `DiagramEngine` adapter (`chatkit-widget`, fences `widget` and `chatkit`), Swift-Diagrams

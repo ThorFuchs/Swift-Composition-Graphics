@@ -9,10 +9,13 @@ let package = Package(
         .library(name: "CompositionLayout", targets: ["CompositionLayout"]),
         .library(name: "CompositionSVG", targets: ["CompositionSVG"]),
         .library(name: "CompositionPDF", targets: ["CompositionPDF"]),
+        .library(name: "CompositionTokens", targets: ["CompositionTokens"]),
         .executable(name: "composition-render", targets: ["CompositionRenderTool"]),
     ],
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.2.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-DesignTokens.git", from: "0.2.1"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
     ],
     targets: [
         .target(
@@ -24,11 +27,19 @@ let package = Package(
         .target(name: "CompositionLayout", dependencies: ["CompositionMarkup"]),
         .target(name: "CompositionSVG", dependencies: ["CompositionLayout"]),
         .target(name: "CompositionPDF", dependencies: ["CompositionLayout"]),
-        .executableTarget(name: "CompositionRenderTool", dependencies: ["CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF"]),
+        .target(name: "CompositionTokens", dependencies: [
+            "CompositionLayout",
+            .product(name: "DesignTokens", package: "Swift-DesignTokens"),
+            .product(name: "ColorKit", package: "Swift-Color"),
+        ]),
+        .executableTarget(name: "CompositionRenderTool", dependencies: [
+            "CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens",
+            .product(name: "DesignTokens", package: "Swift-DesignTokens"),
+        ]),
         .testTarget(name: "CompositionCoreTests", dependencies: ["CompositionCore"], resources: [.copy("Fixtures")]),
         .testTarget(
             name: "CompositionLayoutTests",
-            dependencies: ["CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF"],
+            dependencies: ["CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens"],
             resources: [.copy("Widgets"), .copy("Golden")]
         ),
     ]

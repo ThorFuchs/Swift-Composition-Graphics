@@ -1,11 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
 // composition-render: draws one widget file as SVG (or PDF on Apple platforms).
 //
-//   composition-render [--width N] [--dark] [--background] [--pdf OUT.pdf] [--diagnostics] FILE|-
+//   composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--pdf OUT.pdf] [--diagnostics] FILE|-
+//
+// --export-tokens prints the built-in theme as a resolver document.
+// --tokens reads the widget theme from a DTCG resolver document (see Themes/widget.resolver.json).
 import CompositionLayout
 import CompositionMarkup
 import CompositionPDF
 import CompositionSVG
+import CompositionTokens
+import DesignTokens
 import Foundation
 
 var arguments = Array(CommandLine.arguments.dropFirst())
@@ -13,6 +18,7 @@ var width = 480.0
 var appearance = Appearance.light
 var background = false
 var pdfPath: String?
+var tokensPath: String?
 var showDiagnostics = false
 var input: String?
 while !arguments.isEmpty {
@@ -23,11 +29,15 @@ while !arguments.isEmpty {
     case "--background": background = true
     case "--pdf": pdfPath = arguments.isEmpty ? nil : arguments.removeFirst()
     case "--diagnostics": showDiagnostics = true
+    case "--export-tokens":
+        FileHandle.standardOutput.write(try! WidgetThemeTokens.builtInResolverJSON())
+        exit(0)
+    case "--tokens": tokensPath = arguments.isEmpty ? nil : arguments.removeFirst()
     default: input = argument
     }
 }
 guard let input else {
-    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--background] [--pdf OUT] [--diagnostics] FILE|-\n".utf8))
+    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--pdf OUT] [--diagnostics] FILE|-\n".utf8))
     exit(2)
 }
 let source: String
@@ -36,8 +46,13 @@ if input == "-" {
 } else {
     source = (try? String(contentsOfFile: input, encoding: .utf8)) ?? ""
 }
-let renderer = CompositionRenderer(theme: .standard(appearance), width: width, drawsBackground: background)
 do {
+    var theme = WidgetTheme.standard(appearance)
+    if let tokensPath {
+        let resolver = try DTCGResolver(data: Data(contentsOf: URL(fileURLWithPath: tokensPath)))
+        theme = try WidgetThemeTokens.theme(resolver: resolver, appearance: appearance)
+    }
+    let renderer = CompositionRenderer(theme: theme, width: width, drawsBackground: background)
     let result = try renderer.layout(markup: source)
     if showDiagnostics {
         for d in result.diagnostics { FileHandle.standardError.write(Data((d.description + "\n").utf8)) }
