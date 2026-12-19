@@ -3,6 +3,7 @@
 //
 //   composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--pdf OUT.pdf] [--diagnostics] FILE|-
 //
+// --corpus PATH… lays out every widget in Markdown, text and JSON files and prints counts only.
 // --export-tokens prints the built-in theme as a resolver document.
 // --tokens reads the widget theme from a DTCG resolver document (see Themes/widget.resolver.json).
 import CompositionLayout
@@ -19,6 +20,8 @@ var appearance = Appearance.light
 var background = false
 var pdfPath: String?
 var tokensPath: String?
+var corpus = false
+var inputs: [String] = []
 var showDiagnostics = false
 var input: String?
 while !arguments.isEmpty {
@@ -32,9 +35,16 @@ while !arguments.isEmpty {
     case "--export-tokens":
         FileHandle.standardOutput.write(try! WidgetThemeTokens.builtInResolverJSON())
         exit(0)
+    case "--corpus": corpus = true
     case "--tokens": tokensPath = arguments.isEmpty ? nil : arguments.removeFirst()
-    default: input = argument
+    default: input = argument; inputs.append(argument)
     }
+}
+if corpus {
+    var report = CorpusReport()
+    report.scan(inputs, renderer: CompositionRenderer(theme: .standard(appearance), width: width))
+    print(report.text(), terminator: "")
+    exit(0)
 }
 guard let input else {
     FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--pdf OUT] [--diagnostics] FILE|-\n".utf8))

@@ -41,7 +41,9 @@ widget markup ──► CompositionMarkup ──► CompositionLayout ───�
   metrics for another face.
 - **composition-render**: command-line tool, `composition-render [--width N] [--dark]
   [--tokens RESOLVER.json] [--background] [--pdf OUT] [--diagnostics] FILE`; `--export-tokens`
-  prints the built-in theme as a resolver document.
+  prints the built-in theme as a resolver document. `--corpus PATH…` lays out every widget in
+  Markdown, text and JSON files (such as an export's `conversations.json`) and prints counts only:
+  tags, diagnostic codes, placeholders, unknown tags and icons, layout time. No content is printed.
 
 ## Coverage (W1 and W2a)
 
@@ -70,7 +72,8 @@ and truncation produce `Diagnostic` values with the widget's path.
 ## Next waves
 
 - **W2**: ~~tables, charts, radio groups, segmented controls~~ (done in W2a); ~~theme from DTCG tokens~~ (W2b: `CompositionTokens`); fonts from Swift-Fonts with a
-  CoreText measurer; a local run over the private export corpus counting diagnostics.
+  CoreText measurer; a local run over the private export corpus counting diagnostics
+  (`composition-render --corpus`, run where the exports are).
 - **W3**: the 29 profiles as templates producing widget trees; the 87 specimens as a gallery.
 - **W4**: `DiagramEngine` adapter (`chatkit-widget`, fences `widget` and `chatkit`), Swift-Diagrams
   and gallery integration, chat-library reader on this engine, Liquid templates.
