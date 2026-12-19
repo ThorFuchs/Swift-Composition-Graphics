@@ -35,6 +35,16 @@ extension LayoutEngine {
         if clips || !inner.isEmpty {
             items.append(.group(inner, clip: clips ? shape : nil, source: w.path))
         }
+        for (edge, stroke) in s.edges {
+            let t = stroke.width
+            let rule: Rect = switch edge {
+            case .top: Rect(x: box.x, y: box.y, width: box.width, height: t)
+            case .bottom: Rect(x: box.x, y: box.maxY - t, width: box.width, height: t)
+            case .left: Rect(x: box.x, y: box.y, width: t, height: box.height)
+            case .right: Rect(x: box.maxX - t, y: box.y, width: t, height: box.height)
+            }
+            items.append(.path(.roundedRect(rule, radius: 0), fill: stroke.color, stroke: nil))
+        }
         if let border = s.border {
             let inset = border.width / 2
             let rect = Rect(x: box.x + inset, y: box.y + inset, width: max(0, box.width - border.width), height: max(0, box.height - border.width))
@@ -60,8 +70,12 @@ extension LayoutEngine {
         var widths: [Double] = []
         for child in w.children {
             let size = measure(child, rect.width)
-            let stretch = (align == .stretch || child.kind == .divider) && style(child).width == nil && !isRigid(child)
-            let width = stretch ? rect.width : min(size.width, rect.width)
+            let cs = style(child)
+            let stretch = (align == .stretch || child.kind == .divider) && cs.width == nil && !isRigid(child)
+            var width = stretch ? rect.width : min(size.width, rect.width)
+            if stretch, let maxWidth = cs.maxWidth?.resolve(rect.width - cs.margin.horizontal) {
+                width = min(width, maxWidth + cs.margin.horizontal)
+            }
             widths.append(width)
             heights.append(stretch ? measure(child, width).height : size.height)
         }
@@ -373,6 +387,7 @@ extension LayoutEngine {
         if w.name == "select", let value, let options = w["options"]?.array {
             display = options.first { $0["value"]?.string == value }?["label"]?.string ?? value
         }
+        if w.string("inputType") == "password", let shown = display { display = String(repeating: "\u{2022}", count: shown.count) }
         let text = display ?? w.string("placeholder") ?? ""
         let icon: String? = w.name == "select" ? "chevron-down" : w.name == "date-picker" ? "calendar" : nil
         let textRect = Rect(x: box.x + 12, y: w.name == "textarea" ? box.y + 6 : box.y, width: max(0, box.width - 24 - (icon == nil ? 0 : 20)),

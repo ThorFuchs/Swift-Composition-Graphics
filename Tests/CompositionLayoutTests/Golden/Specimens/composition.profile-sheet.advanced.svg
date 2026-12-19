@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280" viewBox="0 0 640 280">
+<rect width="640" height="280" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 264C640 272.84 632.84 280 624 280L16 280C7.16 280 0 272.84 0 264L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="cc9b40122-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 264C640 272.84 632.84 280 624 280L16 280C7.16 280 0 272.84 0 264L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cc9b40122-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/col[0]">
+   <g data-source="box/col[0]/col[0]/col[0]">
+    <g data-source="box/col[0]/col[0]/col[0]/image[0]">
+     <path d="M28 20L84 20C88.42 20 92 23.58 92 28L92 84C92 88.42 88.42 92 84 92L28 92C23.58 92 20 88.42 20 84L20 28C20 23.58 23.58 20 28 20Z" fill="#eceef1"/>
+     <path d="M49 47L63 47C64.11 47 65 47.9 65 49L65 63C65 64.11 64.11 65 63 65L49 65C47.9 65 47 64.11 47 63L47 49C47 47.9 47.9 47 49 47Z" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M55 53C55 54.11 54.11 55 53 55C51.9 55 51 54.11 51 53C51 51.9 51.9 51 53 51C54.11 51 55 51.9 55 53Z" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M65 59L61.91 55.91C61.13 55.13 59.87 55.13 59.09 55.91L50 65" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+   </g>
+   <g data-source="box/col[0]/col[0]/col[1]">
+    <g data-source="box/col[0]/col[0]/col[1]/title[0]">
+     <text x="20" y="119.74" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="20" font-weight="600" fill="#1d1f23" xml:space="preserve">Studio</text>
+    </g>
+    <g data-source="box/col[0]/col[0]/col[1]/caption[0]">
+     <text x="20" y="141.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Research</text>
+    </g>
+   </g>
+  </g>
+  <path d="M32 158L608 158C614.63 158 620 163.37 620 170L620 248C620 254.63 614.63 260 608 260L32 260C25.37 260 20 254.63 20 248L20 170C20 163.37 25.37 158 32 158Z" fill="#ffffff"/>
+  <clipPath id="cc9b40122-2"><path d="M32 158L608 158C614.63 158 620 163.37 620 170L620 248C620 254.63 614.63 260 608 260L32 260C25.37 260 20 254.63 20 248L20 170C20 163.37 25.37 158 32 158Z"/></clipPath>
+  <g data-source="box/col[0]/box[0]" clip-path="url(#cc9b40122-2)">
+   <g data-source="box/col[0]/box[0]/col[0]">
+    <g data-source="box/col[0]/box[0]/col[0]/title[0]">
+     <text x="32" y="186.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">Record</text>
+    </g>
+    <g data-source="box/col[0]/box[0]/col[0]/row[0]">
+     <g data-source="box/col[0]/box[0]/col[0]/row[0]/text[0]">
+      <text x="32" y="214.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" xml:space="preserve">Market</text>
+     </g>
+     <g data-source="box/col[0]/box[0]/col[0]/row[0]/text[1]">
+      <text x="547.55" y="214.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Enterprise</text>
+     </g>
+    </g>
+    <g data-source="box/col[0]/box[0]/col[0]/row[1]">
+     <g data-source="box/col[0]/box[0]/col[0]/row[1]/text[0]">
+      <text x="32" y="242.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" xml:space="preserve">Active</text>
+     </g>
+     <g data-source="box/col[0]/box[0]/col[0]/row[1]/text[1]">
+      <text x="588.53" y="242.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Yes</text>
+     </g>
+    </g>
+   </g>
+  </g>
+  <path d="M32 158.5L608 158.5C614.35 158.5 619.5 163.65 619.5 170L619.5 248C619.5 254.35 614.35 259.5 608 259.5L32 259.5C25.65 259.5 20.5 254.35 20.5 248L20.5 170C20.5 163.65 25.65 158.5 32 158.5Z" fill="none" stroke="#e9ebee" stroke-width="1"/>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 264C639.5 272.56 632.56 279.5 624 279.5L16 279.5C7.44 279.5 0.5 272.56 0.5 264L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

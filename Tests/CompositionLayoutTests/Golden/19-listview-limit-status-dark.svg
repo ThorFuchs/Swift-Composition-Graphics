@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="130" viewBox="0 0 480 130">
+<rect width="480" height="130" fill="#1b1c1f"/>
+<g data-source="listview/#frame">
+ <g data-source="listview/#status">
+  <g data-source="listview/#status/favicon">
+   <path d="M6 2L10 2C13.31 2 16 4.69 16 8L16 12C16 15.31 13.31 18 10 18L6 18C2.69 18 0 15.31 0 12L0 8C0 4.69 2.69 2 6 2Z" fill="#2d2f34"/>
+   <path d="M5.67 7L10.33 7C10.7 7 11 7.3 11 7.67L11 12.33C11 12.7 10.7 13 10.33 13L5.67 13C5.3 13 5 12.7 5 12.33L5 7.67C5 7.3 5.3 7 5.67 7Z" fill="none" stroke="#7e838c" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M7.67 9C7.67 9.37 7.37 9.67 7 9.67C6.63 9.67 6.33 9.37 6.33 9C6.33 8.63 6.63 8.33 7 8.33C7.37 8.33 7.67 8.63 7.67 9Z" fill="none" stroke="#7e838c" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M11 11L9.97 9.97C9.71 9.71 9.29 9.71 9.03 9.97L6 13" fill="none" stroke="#7e838c" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-source="listview/#status/text">
+   <text x="22" y="14.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="500" fill="#a7abb3" xml:space="preserve">Inbox</text>
+  </g>
+ </g>
+ <g data-source="listview">
+  <g data-source="listview/list-item[0]">
+   <g data-source="listview/list-item[0]/icon[0]">
+    <path d="M14.67 36.67L8.67 40.48C8.26 40.73 7.75 40.73 7.33 40.48L1.33 36.67" fill="none" stroke="#ecedef" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M2.67 34.67L13.33 34.67C14.07 34.67 14.67 35.26 14.67 36L14.67 44C14.67 44.74 14.07 45.33 13.33 45.33L2.67 45.33C1.93 45.33 1.33 44.74 1.33 44L1.33 36C1.33 35.26 1.93 34.67 2.67 34.67Z" fill="none" stroke="#ecedef" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+   <g data-source="listview/list-item[0]/text[0]">
+    <text x="28" y="45.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">Quarterly report is ready</text>
+   </g>
+  </g>
+  <g data-source="listview/list-item[1]">
+   <g data-source="listview/list-item[1]/icon[0]">
+    <path d="M14.67 64.67L8.67 68.48C8.26 68.73 7.75 68.73 7.33 68.48L1.33 64.67" fill="none" stroke="#ecedef" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M2.67 62.67L13.33 62.67C14.07 62.67 14.67 63.26 14.67 64L14.67 72C14.67 72.74 14.07 73.33 13.33 73.33L2.67 73.33C1.93 73.33 1.33 72.74 1.33 72L1.33 64C1.33 63.26 1.93 62.67 2.67 62.67Z" fill="none" stroke="#ecedef" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+   <g data-source="listview/list-item[1]/text[0]">
+    <text x="28" y="73.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">Design review moved to Friday</text>
+   </g>
+  </g>
+  <g data-source="listview/list-item[2]">
+   <g data-source="listview/list-item[2]/icon[0]">
+    <path d="M14.67 92.67L8.67 96.48C8.26 96.73 7.75 96.73 7.33 96.48L1.33 92.67" fill="none" stroke="#ecedef" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M2.67 90.67L13.33 90.67C14.07 90.67 14.67 91.26 14.67 92L14.67 100C14.67 100.74 14.07 101.33 13.33 101.33L2.67 101.33C1.93 101.33 1.33 100.74 1.33 100L1.33 92C1.33 91.26 1.93 90.67 2.67 90.67Z" fill="none" stroke="#ecedef" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+   <g data-source="listview/list-item[2]/text[0]">
+    <text x="28" y="101.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">New comment on the roadmap</text>
+   </g>
+  </g>
+  <g data-source="listview/#show-more">
+   <text x="0" y="125.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#a7abb3" xml:space="preserve">Show more (2)</text>
+  </g>
+ </g>
+</g>
+</svg>

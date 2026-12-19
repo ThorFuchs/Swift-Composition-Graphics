@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="484" viewBox="0 0 480 484">
+<rect width="480" height="484" fill="#ffffff"/>
+<g data-source="basic">
+ <g data-source="basic/col[0]">
+  <g data-source="basic/col[0]/chart[0]">
+   <path d="M18.93 118L480 118" fill="none" stroke="#dadde2" stroke-width="1"/>
+   <text x="5.47" y="122" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">0</text>
+   <path d="M18.93 95.6L480 95.6" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="0" y="99.6" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">10</text>
+   <path d="M18.93 73.2L480 73.2" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="0" y="77.2" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">20</text>
+   <path d="M18.93 50.8L480 50.8" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="0" y="54.8" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">30</text>
+   <path d="M18.93 28.4L480 28.4" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="0" y="32.4" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">40</text>
+   <path d="M18.93 6L480 6" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="0" y="10" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">50</text>
+   <text x="70.18" y="134" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Q1</text>
+   <text x="185.45" y="134" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Q2</text>
+   <text x="300.71" y="134" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Q3</text>
+   <text x="415.98" y="134" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Q4</text>
+   <path d="M76.57 109.04L191.83 104.56L307.1 106.8L422.37 97.84L422.37 118L307.1 118L191.83 118L76.57 118Z" fill="#2f6feb" fill-opacity="0.25"/>
+   <path d="M76.57 109.04L191.83 104.56L307.1 106.8L422.37 97.84" fill="none" stroke="#2f6feb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M76.57 91.12L191.83 79.92L307.1 70.96L422.37 55.28L422.37 97.84L307.1 106.8L191.83 104.56L76.57 109.04Z" fill="#8250df" fill-opacity="0.25"/>
+   <path d="M76.57 91.12L191.83 79.92L307.1 70.96L422.37 55.28" fill="none" stroke="#8250df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M76.57 64.24L191.83 39.6L307.1 37.36L422.37 6L422.37 55.28L307.1 70.96L191.83 79.92L76.57 91.12Z" fill="#e8730c" fill-opacity="0.25"/>
+   <path d="M76.57 64.24L191.83 39.6L307.1 37.36L422.37 6" fill="none" stroke="#e8730c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M4 152L4 152C6.21 152 8 153.79 8 156L8 156C8 158.21 6.21 160 4 160L4 160C1.79 160 0 158.21 0 156L0 156C0 153.79 1.79 152 4 152Z" fill="#2f6feb"/>
+   <text x="14" y="160.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Store</text>
+   <path d="M61.08 152L61.08 152C63.29 152 65.08 153.79 65.08 156L65.08 156C65.08 158.21 63.29 160 61.08 160L61.08 160C58.87 160 57.08 158.21 57.08 156L57.08 156C57.08 153.79 58.87 152 61.08 152Z" fill="#8250df"/>
+   <text x="71.08" y="160.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">App</text>
+   <path d="M110.93 152L110.93 152C113.14 152 114.93 153.79 114.93 156L114.93 156C114.93 158.21 113.14 160 110.93 160L110.93 160C108.72 160 106.93 158.21 106.93 156L106.93 156C106.93 153.79 108.72 152 110.93 152Z" fill="#e8730c"/>
+   <text x="120.93" y="160.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Web</text>
+  </g>
+  <g data-source="basic/col[0]/chart[1]">
+   <path d="M18.93 294L480 294" fill="none" stroke="#dadde2" stroke-width="1"/>
+   <text x="5.47" y="298" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">0</text>
+   <path d="M18.93 272.4L480 272.4" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="5.47" y="276.4" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">2</text>
+   <path d="M18.93 250.8L480 250.8" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="5.47" y="254.8" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">4</text>
+   <path d="M18.93 229.2L480 229.2" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="5.47" y="233.2" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">6</text>
+   <path d="M18.93 207.6L480 207.6" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="5.47" y="211.6" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">8</text>
+   <path d="M18.93 186L480 186" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="0" y="190" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">10</text>
+   <path d="M65.04 261.6L111.15 261.6L111.15 218.4L203.36 218.4L203.36 250.8L295.58 250.8L295.58 196.8L387.79 196.8L387.79 229.2L433.89 229.2" fill="none" stroke="#1f9d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M65.04 258.6L65.04 258.6C66.7 258.6 68.04 259.94 68.04 261.6L68.04 261.6C68.04 263.26 66.7 264.6 65.04 264.6L65.04 264.6C63.38 264.6 62.04 263.26 62.04 261.6L62.04 261.6C62.04 259.94 63.38 258.6 65.04 258.6Z" fill="#1f9d55"/>
+   <path d="M157.25 215.4L157.25 215.4C158.91 215.4 160.25 216.74 160.25 218.4L160.25 218.4C160.25 220.06 158.91 221.4 157.25 221.4L157.25 221.4C155.59 221.4 154.25 220.06 154.25 218.4L154.25 218.4C154.25 216.74 155.59 215.4 157.25 215.4Z" fill="#1f9d55"/>
+   <path d="M249.47 247.8L249.47 247.8C251.13 247.8 252.47 249.14 252.47 250.8L252.47 250.8C252.47 252.46 251.13 253.8 249.47 253.8L249.47 253.8C247.81 253.8 246.47 252.46 246.47 250.8L246.47 250.8C246.47 249.14 247.81 247.8 249.47 247.8Z" fill="#1f9d55"/>
+   <path d="M341.68 193.8L341.68 193.8C343.34 193.8 344.68 195.14 344.68 196.8L344.68 196.8C344.68 198.46 343.34 199.8 341.68 199.8L341.68 199.8C340.02 199.8 338.68 198.46 338.68 196.8L338.68 196.8C338.68 195.14 340.02 193.8 341.68 193.8Z" fill="#1f9d55"/>
+   <path d="M433.89 226.2L433.89 226.2C435.55 226.2 436.89 227.54 436.89 229.2L436.89 229.2C436.89 230.86 435.55 232.2 433.89 232.2L433.89 232.2C432.23 232.2 430.89 230.86 430.89 229.2L430.89 229.2C430.89 227.54 432.23 226.2 433.89 226.2Z" fill="#1f9d55"/>
+   <path d="M65.04 240C95.78 259.8 126.51 279.6 157.25 272.4C187.99 265.2 218.73 231 249.47 229.2C280.21 227.4 310.94 258 341.68 261.6C372.42 265.2 403.15 241.8 433.89 218.4" fill="none" stroke="#8250df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M65.04 237L65.04 237C66.7 237 68.04 238.34 68.04 240L68.04 240C68.04 241.66 66.7 243 65.04 243L65.04 243C63.38 243 62.04 241.66 62.04 240L62.04 240C62.04 238.34 63.38 237 65.04 237Z" fill="#8250df"/>
+   <path d="M157.25 269.4L157.25 269.4C158.91 269.4 160.25 270.74 160.25 272.4L160.25 272.4C160.25 274.06 158.91 275.4 157.25 275.4L157.25 275.4C155.59 275.4 154.25 274.06 154.25 272.4L154.25 272.4C154.25 270.74 155.59 269.4 157.25 269.4Z" fill="#8250df"/>
+   <path d="M249.47 226.2L249.47 226.2C251.13 226.2 252.47 227.54 252.47 229.2L252.47 229.2C252.47 230.86 251.13 232.2 249.47 232.2L249.47 232.2C247.81 232.2 246.47 230.86 246.47 229.2L246.47 229.2C246.47 227.54 247.81 226.2 249.47 226.2Z" fill="#8250df"/>
+   <path d="M341.68 258.6L341.68 258.6C343.34 258.6 344.68 259.94 344.68 261.6L344.68 261.6C344.68 263.26 343.34 264.6 341.68 264.6L341.68 264.6C340.02 264.6 338.68 263.26 338.68 261.6L338.68 261.6C338.68 259.94 340.02 258.6 341.68 258.6Z" fill="#8250df"/>
+   <path d="M433.89 215.4L433.89 215.4C435.55 215.4 436.89 216.74 436.89 218.4L436.89 218.4C436.89 220.06 435.55 221.4 433.89 221.4L433.89 221.4C432.23 221.4 430.89 220.06 430.89 218.4L430.89 218.4C430.89 216.74 432.23 215.4 433.89 215.4Z" fill="#8250df"/>
+   <path d="M65.04 283.2L80.41 277.8C95.78 272.4 126.51 261.6 157.25 249C187.99 236.4 218.73 222 249.47 220.2C280.21 218.4 310.94 229.2 341.68 240C372.42 250.8 403.15 261.6 418.52 267L433.89 272.4" fill="none" stroke="#d93636" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M65.04 280.2L65.04 280.2C66.7 280.2 68.04 281.54 68.04 283.2L68.04 283.2C68.04 284.86 66.7 286.2 65.04 286.2L65.04 286.2C63.38 286.2 62.04 284.86 62.04 283.2L62.04 283.2C62.04 281.54 63.38 280.2 65.04 280.2Z" fill="#d93636"/>
+   <path d="M157.25 247.8L157.25 247.8C158.91 247.8 160.25 249.14 160.25 250.8L160.25 250.8C160.25 252.46 158.91 253.8 157.25 253.8L157.25 253.8C155.59 253.8 154.25 252.46 154.25 250.8L154.25 250.8C154.25 249.14 155.59 247.8 157.25 247.8Z" fill="#d93636"/>
+   <path d="M249.47 204.6L249.47 204.6C251.13 204.6 252.47 205.94 252.47 207.6L252.47 207.6C252.47 209.26 251.13 210.6 249.47 210.6L249.47 210.6C247.81 210.6 246.47 209.26 246.47 207.6L246.47 207.6C246.47 205.94 247.81 204.6 249.47 204.6Z" fill="#d93636"/>
+   <path d="M341.68 237L341.68 237C343.34 237 344.68 238.34 344.68 240L344.68 240C344.68 241.66 343.34 243 341.68 243L341.68 243C340.02 243 338.68 241.66 338.68 240L338.68 240C338.68 238.34 340.02 237 341.68 237Z" fill="#d93636"/>
+   <path d="M433.89 269.4L433.89 269.4C435.55 269.4 436.89 270.74 436.89 272.4L436.89 272.4C436.89 274.06 435.55 275.4 433.89 275.4L433.89 275.4C432.23 275.4 430.89 274.06 430.89 272.4L430.89 272.4C430.89 270.74 432.23 269.4 433.89 269.4Z" fill="#d93636"/>
+   <path d="M4 312L4 312C6.21 312 8 313.79 8 316L8 316C8 318.21 6.21 320 4 320L4 320C1.79 320 0 318.21 0 316L0 316C0 313.79 1.79 312 4 312Z" fill="#1f9d55"/>
+   <text x="14" y="320.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Step</text>
+   <path d="M57.08 312L57.08 312C59.29 312 61.08 313.79 61.08 316L61.08 316C61.08 318.21 59.29 320 57.08 320L57.08 320C54.87 320 53.08 318.21 53.08 316L53.08 316C53.08 313.79 54.87 312 57.08 312Z" fill="#8250df"/>
+   <text x="67.08" y="320.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Natural</text>
+   <path d="M124.74 312L124.74 312C126.95 312 128.74 313.79 128.74 316L128.74 316C128.74 318.21 126.95 320 124.74 320L124.74 320C122.53 320 120.74 318.21 120.74 316L120.74 316C120.74 313.79 122.53 312 124.74 312Z" fill="#d93636"/>
+   <text x="134.74" y="320.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Basis</text>
+  </g>
+  <g data-source="basic/col[0]/chart[2]">
+   <path d="M18.93 438L480 438" fill="none" stroke="#dadde2" stroke-width="1"/>
+   <text x="5.47" y="442" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">0</text>
+   <path d="M18.93 419.6L480 419.6" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="0" y="423.6" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">10</text>
+   <path d="M18.93 401.2L480 401.2" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="0" y="405.2" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">20</text>
+   <path d="M18.93 382.8L480 382.8" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="0" y="386.8" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">30</text>
+   <path d="M18.93 364.4L480 364.4" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="0" y="368.4" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">40</text>
+   <path d="M18.93 346L480 346" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="0" y="350" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">50</text>
+   <text x="87.36" y="454" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Jan</text>
+   <text x="240.98" y="454" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Feb</text>
+   <text x="394.48" y="454" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Mar</text>
+   <path d="M61.36 438L61.36 368.4C61.36 366.19 63.15 364.4 65.36 364.4L91.78 364.4C93.99 364.4 95.78 366.19 95.78 368.4L95.78 438Z" fill="#2f6feb"/>
+   <path d="M103.78 438L103.78 383.12C103.78 380.91 105.57 379.12 107.78 379.12L134.2 379.12C136.41 379.12 138.2 380.91 138.2 383.12L138.2 438Z" fill="#e8730c"/>
+   <path d="M215.04 438L215.04 359.2C215.04 356.99 216.83 355.2 219.04 355.2L245.46 355.2C247.67 355.2 249.46 356.99 249.46 359.2L249.46 438Z" fill="#2f6feb"/>
+   <path d="M257.47 438L257.47 355.52C257.47 353.31 259.26 351.52 261.47 351.52L287.89 351.52C290.1 351.52 291.89 353.31 291.89 355.52L291.89 438Z" fill="#e8730c"/>
+   <path d="M368.73 438L368.73 350C368.73 347.79 370.52 346 372.73 346L399.15 346C401.36 346 403.15 347.79 403.15 350L403.15 438Z" fill="#2f6feb"/>
+   <path d="M411.16 438L411.16 366.56C411.16 364.35 412.95 362.56 415.16 362.56L441.58 362.56C443.79 362.56 445.58 364.35 445.58 366.56L445.58 438Z" fill="#e8730c"/>
+   <path d="M2 472L6 472C7.1 472 8 472.9 8 474L8 478C8 479.1 7.1 480 6 480L2 480C0.9 480 0 479.1 0 478L0 474C0 472.9 0.9 472 2 472Z" fill="#2f6feb"/>
+   <text x="14" y="480.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Plan</text>
+   <path d="M54.46 472L58.46 472C59.57 472 60.46 472.9 60.46 474L60.46 478C60.46 479.1 59.57 480 58.46 480L54.46 480C53.36 480 52.46 479.1 52.46 478L52.46 474C52.46 472.9 53.36 472 54.46 472Z" fill="#e8730c"/>
+   <text x="66.46" y="480.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Done</text>
+  </g>
+ </g>
+</g>
+</svg>

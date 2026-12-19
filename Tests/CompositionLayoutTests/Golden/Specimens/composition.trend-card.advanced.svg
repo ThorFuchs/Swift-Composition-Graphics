@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="172" viewBox="0 0 640 172">
+<rect width="640" height="172" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 156C640 164.84 632.84 172 624 172L16 172C7.16 172 0 164.84 0 156L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="cbd9e9ee9-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 156C640 164.84 632.84 172 624 172L16 172C7.16 172 0 164.84 0 156L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cbd9e9ee9-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/caption[0]">
+   <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Volume</text>
+  </g>
+  <g data-source="box/col[0]/title[0]">
+   <text x="20" y="61.74" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="20" font-weight="600" fill="#1d1f23" xml:space="preserve">12</text>
+  </g>
+  <g data-source="box/col[0]/chart[0]">
+   <path d="M20 130L620 130" fill="none" stroke="#dadde2" stroke-width="1"/>
+   <path d="M20 121.33L620 121.33" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <path d="M20 112.67L620 112.67" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <path d="M20 104L620 104" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <path d="M20 95.33L620 95.33" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <path d="M20 86.67L620 86.67" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <path d="M20 78L620 78" fill="none" stroke="#e9ebee" stroke-width="1"/>
+   <text x="77.27" y="146" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">0</text>
+   <text x="197.27" y="146" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">1</text>
+   <text x="317.27" y="146" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">2</text>
+   <text x="437.27" y="146" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">3</text>
+   <text x="557.27" y="146" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">4</text>
+   <path d="M80 95.33L200 95.33L200 125.67L320 125.67L320 99.67L440 99.67L440 117L560 117L560 78" fill="none" stroke="#2f6feb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M80 92.33L80 92.33C81.66 92.33 83 93.67 83 95.33L83 95.33C83 96.99 81.66 98.33 80 98.33L80 98.33C78.34 98.33 77 96.99 77 95.33L77 95.33C77 93.67 78.34 92.33 80 92.33Z" fill="#2f6feb"/>
+   <path d="M200 122.67L200 122.67C201.66 122.67 203 124.01 203 125.67L203 125.67C203 127.33 201.66 128.67 200 128.67L200 128.67C198.34 128.67 197 127.33 197 125.67L197 125.67C197 124.01 198.34 122.67 200 122.67Z" fill="#2f6feb"/>
+   <path d="M320 96.67L320 96.67C321.66 96.67 323 98.01 323 99.67L323 99.67C323 101.33 321.66 102.67 320 102.67L320 102.67C318.34 102.67 317 101.33 317 99.67L317 99.67C317 98.01 318.34 96.67 320 96.67Z" fill="#2f6feb"/>
+   <path d="M440 114L440 114C441.66 114 443 115.34 443 117L443 117C443 118.66 441.66 120 440 120L440 120C438.34 120 437 118.66 437 117L437 117C437 115.34 438.34 114 440 114Z" fill="#2f6feb"/>
+   <path d="M560 75L560 75C561.66 75 563 76.34 563 78L563 78C563 79.66 561.66 81 560 81L560 81C558.34 81 557 79.66 557 78L557 78C557 76.34 558.34 75 560 75Z" fill="#2f6feb"/>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 156C639.5 164.56 632.56 171.5 624 171.5L16 171.5C7.44 171.5 0.5 164.56 0.5 156L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

@@ -33,6 +33,15 @@ final class LayoutEngine {
             if w["border"] == nil { s.border = Stroke(color: theme.border, width: 1) }
             if w["radius"] == nil { s.radius = 16 }
             if w["gap"] == nil { s.gap = 8 }
+            // ChatKit's card sizes, as a largest width; `full` takes the whole width.
+            if w["maxWidth"] == nil, w["width"] == nil {
+                switch w.string("size") {
+                case "sm": s.maxWidth = .points(360)
+                case "md": s.maxWidth = .points(480)
+                case "lg": s.maxWidth = .points(640)
+                default: break
+                }
+            }
         case "listview":
             if w["gap"] == nil { s.gap = 4 }
         default: break
@@ -148,7 +157,9 @@ final class LayoutEngine {
             return Size(width: layout.width, height: layout.rows.reduce(0) { $0 + $1.height } + gapTotal(layout.rowGap, layout.rows.count))
         case .text(let role):
             let block = textBlock(w, role: role, width: available)
-            return Size(width: block.width, height: block.height)
+            // `minLines` reserves the height of that many lines.
+            let minLines = Double(min(50, max(0, Int(w["minLines"]?.number ?? 0))))
+            return Size(width: block.width, height: max(block.height, minLines * block.lineHeight))
         case .badge:
             let m = badgeMetrics(w)
             let text = breaker(w, font: m.font).maximumWidth(w.runs)
@@ -360,8 +371,9 @@ final class LayoutEngine {
 
     func buttonMetrics(_ w: Widget) -> ButtonMetrics {
         let height = theme.controlHeight(w.string("size"), default: 32)
+        let iconSize = w.string("iconSize").map { theme.iconSize($0) } ?? (height <= 28 ? 14 : 16)
         return ButtonMetrics(font: FontSpec(size: height <= 28 ? 13 : 14, weight: .semibold), height: height,
-                             padding: (height * 0.4).rounded(), iconSize: height <= 28 ? 14 : 16)
+                             padding: (height * 0.4).rounded(), iconSize: iconSize)
     }
 
     struct SegmentedMetrics { var labels: [String]; var selected: Int?; var widths: [Double]; var height: Double; var font: FontSpec }

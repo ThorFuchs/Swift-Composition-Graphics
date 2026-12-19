@@ -1,0 +1,50 @@
+<Basic>
+  <Col gap={4}>
+    <Chart
+      height={140}
+      data={[
+        { q: "q1", web: 12, app: 8, store: 4 },
+        { q: "q2", web: 18, app: 11, store: 6 },
+        { q: "q3", web: 15, app: 16, store: 5 },
+        { q: "q4", web: 22, app: 19, store: 9 },
+      ]}
+      series={[
+        { type: "area", dataKey: "store", label: "Store", stack: "all", curveType: "linear" },
+        { type: "area", dataKey: "app", label: "App", stack: "all", curveType: "linear" },
+        { type: "area", dataKey: "web", label: "Web", stack: "all", curveType: "linear" },
+      ]}
+      xAxis={{ dataKey: "q", labels: { q1: "Q1", q2: "Q2", q3: "Q3", q4: "Q4" } }}
+    />
+    <Chart
+      height={120}
+      data={[
+        { t: "1", a: 3, b: 5, c: 1 },
+        { t: "2", a: 7, b: 2, c: 4 },
+        { t: "3", a: 4, b: 6, c: 8 },
+        { t: "4", a: 9, b: 3, c: 5 },
+        { t: "5", a: 6, b: 7, c: 2 },
+      ]}
+      series={[
+        { type: "line", dataKey: "a", label: "Step", curveType: "step", color: "green" },
+        { type: "line", dataKey: "b", label: "Natural", curveType: "natural", color: "purple" },
+        { type: "line", dataKey: "c", label: "Basis", curveType: "basis", color: "red" },
+      ]}
+      xAxis={{ dataKey: "t", hide: true }}
+    />
+    <Chart
+      height={120}
+      barGap={8}
+      barCategoryGap="25%"
+      data={[
+        { m: "Jan", plan: 40, done: 32 },
+        { m: "Feb", plan: 45, done: 47 },
+        { m: "Mar", plan: 50, done: 41 },
+      ]}
+      series={[
+        { type: "bar", dataKey: "plan", label: "Plan", color: "blue" },
+        { type: "bar", dataKey: "done", label: "Done", color: "orange" },
+      ]}
+      xAxis="m"
+    />
+  </Col>
+</Basic>

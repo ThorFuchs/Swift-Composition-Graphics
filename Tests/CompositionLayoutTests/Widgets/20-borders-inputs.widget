@@ -1,0 +1,22 @@
+<Card>
+  <Box padding={3} border={{ left: { size: 3, color: "blue-500" }, bottom: 1 }}>
+    <Text value="A note with a rule on its left edge." minLines={2} />
+  </Box>
+  <Box padding={3} border={{ size: 2, style: "double" }} radius="md">
+    <Text value="A double border is drawn solid." size="sm" />
+  </Box>
+  <Input name="secret" inputType="password" defaultValue="hunter22" />
+  <RadioGroup
+    name="plan"
+    defaultValue="pro"
+    options={[
+      { label: "Free", value: "free" },
+      { label: "Pro", value: "pro" },
+      { label: "Enterprise", value: "enterprise", disabled: true },
+    ]}
+  />
+  <Row gap={2} wrap="wrap-reverse">
+    <Button label="Download" iconStart="download" iconSize="lg" style="secondary" />
+    <Button label="Share" iconStart="lucide:share-2" />
+  </Row>
+</Card>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="185" viewBox="0 0 480 185">
+<rect width="480" height="185" fill="#ffffff"/>
+<g data-source="card/#frame">
+ <g data-source="card/#status">
+  <g data-source="card/#status/icon">
+   <path d="M4.67 4.17L4.67 5.92" fill="none" stroke="#5e636e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M9.33 4.17L9.33 5.92" fill="none" stroke="#5e636e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M2.92 4.75L11.08 4.75C11.73 4.75 12.25 5.27 12.25 5.92L12.25 14.08C12.25 14.73 11.73 15.25 11.08 15.25L2.92 15.25C2.27 15.25 1.75 14.73 1.75 14.08L1.75 5.92C1.75 5.27 2.27 4.75 2.92 4.75Z" fill="none" stroke="#5e636e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M1.75 8.25L12.25 8.25" fill="none" stroke="#5e636e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-source="card/#status/text">
+   <text x="20" y="14.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="500" fill="#5e636e" xml:space="preserve">Calendar updated</text>
+  </g>
+ </g>
+ <path d="M16 28L344 28C352.84 28 360 35.16 360 44L360 169C360 177.84 352.84 185 344 185L16 185C7.16 185 0 177.84 0 169L0 44C0 35.16 7.16 28 16 28Z" fill="#ffffff"/>
+ <clipPath id="ce4255a15-1"><path d="M16 28L344 28C352.84 28 360 35.16 360 44L360 169C360 177.84 352.84 185 344 185L16 185C7.16 185 0 177.84 0 169L0 44C0 35.16 7.16 28 16 28Z"/></clipPath>
+ <g data-source="card" clip-path="url(#ce4255a15-1)">
+  <g data-source="card/title[0]">
+   <text x="16" y="60.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">Room 4.12</text>
+  </g>
+  <g data-source="card/caption[0]">
+   <text x="16" y="87.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Thursday, 14:00 to 15:30</text>
+  </g>
+  <g data-source="card/divider[0]">
+   <path d="M0 100L360 100L360 101L0 101Z" fill="#e9ebee"/>
+  </g>
+  <g data-source="card/row[0]">
+   <g data-source="card/row[0]/icon[0]">
+    <path d="M26.67 125L26.67 123.67C26.67 122.19 25.47 121 24 121L20 121C18.53 121 17.33 122.19 17.33 123.67L17.33 125" fill="none" stroke="#5e636e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26.67 113.09C27.84 113.39 28.66 114.45 28.66 115.67C28.66 116.88 27.84 117.94 26.67 118.25" fill="none" stroke="#5e636e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30.67 125L30.67 123.67C30.67 122.45 29.84 121.39 28.67 121.09" fill="none" stroke="#5e636e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24.67 115.67C24.67 117.14 23.47 118.33 22 118.33C20.53 118.33 19.33 117.14 19.33 115.67C19.33 114.19 20.53 113 22 113C23.47 113 24.67 114.19 24.67 115.67Z" fill="none" stroke="#5e636e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+   <g data-source="card/row[0]/text[0]">
+    <text x="40" y="123.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Projector, whiteboard, 8 seats</text>
+   </g>
+  </g>
+  <g data-source="card/#actions">
+   <g data-source="card/#cancel">
+    <path d="M183.03 137L227.77 137C236.6 137 243.77 144.16 243.77 153L243.77 153C243.77 161.84 236.6 169 227.77 169L183.03 169C174.19 169 167.03 161.84 167.03 153L167.03 153C167.03 144.16 174.19 137 183.03 137Z" fill="none" stroke="#1d1f23" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="180.03" y="157.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" xml:space="preserve">Not now</text>
+   </g>
+   <g data-source="card/#confirm">
+    <path d="M267.77 137L328 137C336.84 137 344 144.16 344 153L344 153C344 161.84 336.84 169 328 169L267.77 169C258.93 169 251.77 161.84 251.77 153L251.77 153C251.77 144.16 258.93 137 267.77 137Z" fill="#1d1f23"/>
+    <text x="264.77" y="157.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#ffffff" xml:space="preserve">Book room</text>
+   </g>
+  </g>
+ </g>
+ <path d="M16 28.5L344 28.5C352.56 28.5 359.5 35.44 359.5 44L359.5 169C359.5 177.56 352.56 184.5 344 184.5L16 184.5C7.44 184.5 0.5 177.56 0.5 169L0.5 44C0.5 35.44 7.44 28.5 16 28.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</g>
+</svg>

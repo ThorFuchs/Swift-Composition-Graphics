@@ -10,6 +10,7 @@ let package = Package(
         .library(name: "CompositionSVG", targets: ["CompositionSVG"]),
         .library(name: "CompositionPDF", targets: ["CompositionPDF"]),
         .library(name: "CompositionTokens", targets: ["CompositionTokens"]),
+        .library(name: "CompositionTemplates", targets: ["CompositionTemplates"]),
         .executable(name: "composition-render", targets: ["CompositionRenderTool"]),
     ],
     dependencies: [
@@ -36,14 +37,15 @@ let package = Package(
             .product(name: "DesignTokens", package: "Swift-DesignTokens"),
             .product(name: "ColorKit", package: "Swift-Color"),
         ]),
+        .target(name: "CompositionTemplates", dependencies: ["CompositionCore", "CompositionMarkup"]),
         .executableTarget(name: "CompositionRenderTool", dependencies: [
-            "CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens",
+            "CompositionTemplates", "CompositionCore", "CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens",
             .product(name: "DesignTokens", package: "Swift-DesignTokens"),
         ]),
         .testTarget(name: "CompositionCoreTests", dependencies: ["CompositionCore"], resources: [.copy("Fixtures")]),
         .testTarget(
             name: "CompositionLayoutTests",
-            dependencies: ["CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens"],
+            dependencies: ["CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens", "CompositionTemplates", "CompositionCore"],
             resources: [.copy("Widgets"), .copy("Golden")]
         ),
     ]

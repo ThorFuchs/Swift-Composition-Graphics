@@ -4,7 +4,7 @@
 public enum WidgetVocabulary {
     /// Canonical names of tags that start a widget when they open a line of Markdown.
     public static let rootTags: Set<String> = [
-        "box", "row", "col", "card", "grid", "list", "table", "listview", "text", "title", "caption",
+        "basic", "box", "row", "col", "card", "grid", "list", "table", "listview", "text", "title", "caption",
         "badge", "divider", "spacer", "icon", "button", "select", "label", "checkbox", "radio-group",
         "chart", "markdown", "form", "image", "input", "textarea", "date-picker", "transition",
         "pressable", "segmented-control",

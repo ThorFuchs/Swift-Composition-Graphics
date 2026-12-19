@@ -146,6 +146,44 @@ import Testing
         #expect(svg.contains("fill=\"#ffffff\""))
     }
 
+    @Test func lucidePrefixReachesAnyLucideIcon() {
+        #expect(IconCatalog.icon(named: "lucide:share-2").isKnown)
+        #expect(IconCatalog.icon(named: "lucide:share-2").lucideName == "share-2")
+    }
+
+    @Test func cardStatusAndActionsBecomeWidgets() throws {
+        let result = try renderer.layout(markup: #"""
+            <Card status={{ text: "Saved", icon: "check" }} confirm={{ label: "Send", action: { type: "x" } }} cancel={{ label: "Back" }}>
+              <Text value="Body"/>
+            </Card>
+            """#)
+        let shown = texts(result.scene.items).map(\.text)
+        #expect(shown == ["Saved", "Body", "Back", "Send"])
+        let collapsed = try renderer.layout(markup: #"<Card collapsed status={{ text: "Done" }}><Text value="Body"/></Card>"#)
+        #expect(texts(collapsed.scene.items).map(\.text) == ["Done"])
+    }
+
+    @Test func listViewLimitShowsTheFirstItems() throws {
+        let result = try renderer.layout(markup: #"""
+            <ListView limit={2}><ListViewItem><Text value="A"/></ListViewItem><ListViewItem><Text value="B"/></ListViewItem><ListViewItem><Text value="C"/></ListViewItem></ListView>
+            """#)
+        #expect(texts(result.scene.items).map(\.text).joined(separator: " ") == "A B Show more (1)")
+    }
+
+    @Test func curveTypesFollowD3() {
+        let points = [Point(x: 0, y: 0), Point(x: 10, y: 10), Point(x: 20, y: 0)]
+        #expect(ScenePath.curve(points, type: "linear").commands.count == 3)
+        // step: two corners per segment, then the last point.
+        #expect(ScenePath.curve(points, type: "step").commands.count == 6)
+        #expect(ScenePath.curve(points, type: "stepAfter").commands.count == 5)
+        // natural and bump pass through every point.
+        for type in ["natural", "bumpX", "monotone"] {
+            let path = ScenePath.curve(points, type: type)
+            guard case .curve(_, _, let end)? = path.commands.last else { Issue.record("\(type) ends without a curve"); continue }
+            #expect(end == points[2])
+        }
+    }
+
     @Test func tickLabelsAreNice() {
         let axis = Ticks.nice(0, 22.8)
         #expect(axis.ticks == [0, 5, 10, 15, 20, 25])

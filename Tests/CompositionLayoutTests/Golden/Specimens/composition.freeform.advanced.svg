@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="228" viewBox="0 0 640 228">
+<rect width="640" height="228" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 212C640 220.84 632.84 228 624 228L16 228C7.16 228 0 220.84 0 212L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c85f93a34-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 212C640 220.84 632.84 228 624 228L16 228C7.16 228 0 220.84 0 212L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c85f93a34-1)">
+ <g data-source="box/col[0]">
+  <path d="M60 20.5L60 20.5C81.82 20.5 99.5 38.18 99.5 60L99.5 60C99.5 81.82 81.82 99.5 60 99.5L60 99.5C38.18 99.5 20.5 81.82 20.5 60L20.5 60C20.5 38.18 38.18 20.5 60 20.5Z" fill="none" stroke="#b4b9c2" stroke-width="1"/>
+  <path d="M60 104.5L60 104.5C81.82 104.5 99.5 122.18 99.5 144L99.5 144C99.5 165.82 81.82 183.5 60 183.5L60 183.5C38.18 183.5 20.5 165.82 20.5 144L20.5 144C20.5 122.18 38.18 104.5 60 104.5Z" fill="none" stroke="#b4b9c2" stroke-width="1"/>
+  <g data-source="box/col[0]/text[0]">
+   <text x="20" y="202.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Shared context</text>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 212C639.5 220.56 632.56 227.5 624 227.5L16 227.5C7.44 227.5 0.5 220.56 0.5 212L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>
