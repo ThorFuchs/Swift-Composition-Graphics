@@ -14,9 +14,15 @@ let result = try renderer.layout(markup: #"<Card><Title value="Hello"/><Badge la
 let svg = SVGWriter().svg(result.scene)          // CompositionPDF: PDFWriter().pdf(result.scene)
 ```
 
-Status: waves W1 to W3 of the [widget engine](Design/Widget-Engine.md) are done: widget markup in
+Status: waves W1 to W4 of the [widget engine](Design/Widget-Engine.md) are done: widget markup in
 both dialects, tables, charts, the remaining ChatKit props, a DTCG theme, and the 29 R0 profiles
-as templates. Third-party material: [ThirdPartyNotices.md](ThirdPartyNotices.md).
+as templates, and `CompositionDiagrams`, the engine adapter for Swift-Diagrams (languages `widget`
+and `composition`). Third-party material: [ThirdPartyNotices.md](ThirdPartyNotices.md).
+
+## Releases
+
+`VERSION` holds the package version. A pull request that changes it creates the tag and the
+GitHub release when it is merged (`.github/workflows/release.yml`).
 
 ## Documentation
 
@@ -28,6 +34,7 @@ symbol has a documentation comment. The reference for the language the engine re
 - [Styling and units](Sources/CompositionLayout/Documentation.docc/StylingAndUnits.md): spacing, sizes, flex layout, borders, colors and themes.
 - [Charts and tables](Sources/CompositionLayout/Documentation.docc/ChartsAndTables.md): both chart spellings, series, axes, stacking and table layout.
 - [The request format](Sources/CompositionCore/Documentation.docc/RequestFormat.md) and the [profile catalogue](Sources/CompositionCore/Documentation.docc/ProfileCatalog.md) (generated) for R0 profile requests.
+- [Swift-Diagrams adapter](Sources/CompositionDiagrams/Documentation.docc/CompositionDiagrams.md): the `widget` and `composition` languages.
 - [Theme tokens](Sources/CompositionTokens/Documentation.docc/CompositionTokens.md) and [profile templates](Sources/CompositionTemplates/Documentation.docc/CompositionTemplates.md).
 
 `Tools/check_docs.sh` builds every catalogue with DocC, fails on any warning and on any public

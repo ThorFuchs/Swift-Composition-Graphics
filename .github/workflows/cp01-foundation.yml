@@ -63,7 +63,7 @@ jobs:
           set -euo pipefail
           xcodebuild -list
           # With several library products SwiftPM makes one scheme per product.
-          for scheme in CompositionCore CompositionPDF; do
+          for scheme in CompositionCore CompositionPDF CompositionDiagrams; do
             echo "Building scheme: $scheme"
             xcodebuild build -scheme "$scheme" -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
           done
