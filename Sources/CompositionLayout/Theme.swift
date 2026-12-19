@@ -9,8 +9,8 @@ public enum Appearance: String, Hashable, Sendable, CaseIterable { case light, d
 /// values are this project's own. A later wave reads them from design tokens.
 public struct WidgetTheme: Hashable, Sendable {
     public var appearance: Appearance
-    public var fontFamily: String = "Helvetica"
-    public var monoFamily: String = "Courier"
+    public var fontFamily: String = "Source Sans 3"
+    public var monoFamily: String = "Cascadia Mono"
 
     public var prose: RGBA
     public var secondary: RGBA

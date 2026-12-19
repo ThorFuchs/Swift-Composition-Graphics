@@ -5,11 +5,12 @@ import Foundation
 /// Writes a scene as a static SVG document: paths, text and clip groups only, with no scripts,
 /// links or external references. Output is deterministic: equal scenes give equal bytes.
 public struct SVGWriter: Sendable {
-    /// CSS font stacks for the scene's font families. Arial shares Helvetica's metrics.
+    /// CSS font stacks for the scene's font families: the faces the layout measured
+    /// (`UIFontMetrics`). A viewer without them falls back, and its widths differ.
     public var sansFamily: String
     public var monoFamily: String
 
-    public init(sansFamily: String = "Helvetica, Arial, sans-serif", monoFamily: String = "Courier, 'Courier New', monospace") {
+    public init(sansFamily: String = "'Source Sans 3', 'Source Sans Pro', sans-serif", monoFamily: String = "'Cascadia Mono', 'Cascadia Code', monospace") {
         self.sansFamily = sansFamily
         self.monoFamily = monoFamily
     }
@@ -49,7 +50,7 @@ public struct SVGWriter: Sendable {
                 out += indent + "<text x=\"\(number(text.origin.x))\" y=\"\(number(text.origin.y))\""
                 out += " font-family=\"\(escape(text.font.family == .mono ? monoFamily : sansFamily))\""
                 out += " font-size=\"\(number(text.font.size))\""
-                if text.font.weight.usesBoldFace { out += " font-weight=\"bold\"" }
+                if text.font.family == .sans, text.font.weight != .regular { out += " font-weight=\"\(text.font.weight.rawValue)\"" }
                 if text.font.italic { out += " font-style=\"italic\"" }
                 out += paint("fill", text.color)
                 out += " xml:space=\"preserve\">\(escape(text.text))</text>\n"

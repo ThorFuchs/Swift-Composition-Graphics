@@ -16,6 +16,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-DesignTokens.git", from: "0.2.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.2.0"),
     ],
     targets: [
         .target(
@@ -26,7 +27,10 @@ let package = Package(
         .target(name: "CompositionMarkup"),
         .target(name: "CompositionLayout", dependencies: ["CompositionMarkup"]),
         .target(name: "CompositionSVG", dependencies: ["CompositionLayout"]),
-        .target(name: "CompositionPDF", dependencies: ["CompositionLayout"]),
+        .target(name: "CompositionPDF", dependencies: [
+            "CompositionLayout",
+            .product(name: "Fonts", package: "Swift-Fonts", condition: .when(platforms: [.macOS, .iOS, .visionOS, .tvOS, .watchOS, .macCatalyst])),
+        ]),
         .target(name: "CompositionTokens", dependencies: [
             "CompositionLayout",
             .product(name: "DesignTokens", package: "Swift-DesignTokens"),

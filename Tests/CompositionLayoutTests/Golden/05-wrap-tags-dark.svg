@@ -2,36 +2,36 @@
 <rect width="320" height="118" fill="#1b1c1f"/>
 <g data-source="box">
  <g data-source="box/caption[0]">
-  <text x="12" y="24.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#a7abb3" xml:space="preserve">Topics</text>
+  <text x="12" y="25.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#a7abb3" xml:space="preserve">Topics</text>
  </g>
  <g data-source="box/row[0]">
   <g data-source="box/row[0]/badge[0]">
-   <path d="M22 38L48.02 38C53.54 38 58.02 42.48 58.02 48L58.02 48C58.02 53.52 53.54 58 48.02 58L22 58C16.48 58 12 53.52 12 48L12 48C12 42.48 16.48 38 22 38Z" fill="#a7abb3" fill-opacity="0.2"/>
-   <text x="19" y="51.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#a7abb3" xml:space="preserve">layout</text>
+   <path d="M22 38L48.4 38C53.92 38 58.4 42.48 58.4 48L58.4 48C58.4 53.52 53.92 58 48.4 58L22 58C16.48 58 12 53.52 12 48L12 48C12 42.48 16.48 38 22 38Z" fill="#a7abb3" fill-opacity="0.2"/>
+   <text x="19" y="52.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#a7abb3" xml:space="preserve">layout</text>
   </g>
   <g data-source="box/row[0]/badge[1]">
-   <path d="M72.02 38L125.38 38C130.9 38 135.38 42.48 135.38 48L135.38 48C135.38 53.52 130.9 58 125.38 58L72.02 58C66.49 58 62.02 53.52 62.02 48L62.02 48C62.02 42.48 66.49 38 72.02 38Z" fill="#6ea3ff" fill-opacity="0.2"/>
-   <text x="69.02" y="51.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#6ea3ff" xml:space="preserve">typography</text>
+   <path d="M72.4 38L125.31 38C130.83 38 135.31 42.48 135.31 48L135.31 48C135.31 53.52 130.83 58 125.31 58L72.4 58C66.88 58 62.4 53.52 62.4 48L62.4 48C62.4 42.48 66.88 38 72.4 38Z" fill="#6ea3ff" fill-opacity="0.2"/>
+   <text x="69.4" y="52.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#6ea3ff" xml:space="preserve">typography</text>
   </g>
   <g data-source="box/row[0]/badge[2]">
-   <path d="M149.38 38L224.74 38C230.26 38 234.74 42.48 234.74 48L234.74 48C234.74 53.52 230.26 58 224.74 58L149.38 58C143.86 58 139.38 53.52 139.38 48L139.38 48C139.38 42.48 143.86 38 149.38 38Z" fill="none" stroke="#a98bfa" stroke-opacity="0.55" stroke-width="1"/>
-   <text x="146.38" y="51.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#a98bfa" xml:space="preserve">vector graphics</text>
+   <path d="M149.31 38L221.63 38C227.15 38 231.63 42.48 231.63 48L231.63 48C231.63 53.52 227.15 58 221.63 58L149.31 58C143.79 58 139.31 53.52 139.31 48L139.31 48C139.31 42.48 143.79 38 149.31 38Z" fill="none" stroke="#a98bfa" stroke-opacity="0.55" stroke-width="1"/>
+   <text x="146.31" y="52.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#a98bfa" xml:space="preserve">vector graphics</text>
   </g>
   <g data-source="box/row[0]/badge[3]">
-   <path d="M22 62L80.01 62C85.53 62 90.01 66.48 90.01 72L90.01 72C90.01 77.52 85.53 82 80.01 82L22 82C16.48 82 12 77.52 12 72L12 72C12 66.48 16.48 62 22 62Z" fill="#4cc38a" fill-opacity="0.2"/>
-   <text x="19" y="75.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#4cc38a" xml:space="preserve">accessibility</text>
+   <path d="M22 62L78.32 62C83.84 62 88.32 66.48 88.32 72L88.32 72C88.32 77.52 83.84 82 78.32 82L22 82C16.48 82 12 77.52 12 72L12 72C12 66.48 16.48 62 22 62Z" fill="#4cc38a" fill-opacity="0.2"/>
+   <text x="19" y="76.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#4cc38a" xml:space="preserve">accessibility</text>
   </g>
   <g data-source="box/row[0]/badge[4]">
-   <path d="M104.01 62L186.72 62C192.25 62 196.72 66.48 196.72 72L196.72 72C196.72 77.52 192.25 82 186.72 82L104.01 82C98.49 82 94.01 77.52 94.01 72L94.01 72C94.01 66.48 98.49 62 104.01 62Z" fill="#f2706b"/>
-   <text x="101.01" y="75.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" xml:space="preserve">breaking change</text>
+   <path d="M102.32 62L180.82 62C186.34 62 190.82 66.48 190.82 72L190.82 72C190.82 77.52 186.34 82 180.82 82L102.32 82C96.79 82 92.32 77.52 92.32 72L92.32 72C92.32 66.48 96.79 62 102.32 62Z" fill="#f2706b"/>
+   <text x="99.32" y="76.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#ffffff" xml:space="preserve">breaking change</text>
   </g>
   <g data-source="box/row[0]/badge[5]">
-   <path d="M210.72 62L290.76 62C296.29 62 300.76 66.48 300.76 72L300.76 72C300.76 77.52 296.29 82 290.76 82L210.72 82C205.2 82 200.72 77.52 200.72 72L200.72 72C200.72 66.48 205.2 62 210.72 62Z" fill="#a7abb3" fill-opacity="0.2"/>
-   <text x="207.72" y="75.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#a7abb3" xml:space="preserve">offline rendering</text>
+   <path d="M204.82 62L283.76 62C289.28 62 293.76 66.48 293.76 72L293.76 72C293.76 77.52 289.28 82 283.76 82L204.82 82C199.3 82 194.82 77.52 194.82 72L194.82 72C194.82 66.48 199.3 62 204.82 62Z" fill="#a7abb3" fill-opacity="0.2"/>
+   <text x="201.82" y="76.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#a7abb3" xml:space="preserve">offline rendering</text>
   </g>
   <g data-source="box/row[0]/badge[6]">
-   <path d="M22 86L83.36 86C88.88 86 93.36 90.48 93.36 96L93.36 96C93.36 101.52 88.88 106 83.36 106L22 106C16.48 106 12 101.52 12 96L12 96C12 90.48 16.48 86 22 86Z" fill="#f0a04b" fill-opacity="0.2"/>
-   <text x="19" y="99.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#f0a04b" xml:space="preserve">performance</text>
+   <path d="M22 86L81.87 86C87.39 86 91.87 90.48 91.87 96L91.87 96C91.87 101.52 87.39 106 81.87 106L22 106C16.48 106 12 101.52 12 96L12 96C12 90.48 16.48 86 22 86Z" fill="#f0a04b" fill-opacity="0.2"/>
+   <text x="19" y="100.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#f0a04b" xml:space="preserve">performance</text>
   </g>
  </g>
 </g>

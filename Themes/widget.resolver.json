@@ -133,11 +133,11 @@
               "font" : {
                 "mono" : {
                   "$type" : "fontFamily",
-                  "$value" : "Courier"
+                  "$value" : "Cascadia Mono"
                 },
                 "sans" : {
                   "$type" : "fontFamily",
-                  "$value" : "Helvetica"
+                  "$value" : "Source Sans 3"
                 }
               },
               "hue" : {
@@ -737,11 +737,11 @@
               "font" : {
                 "mono" : {
                   "$type" : "fontFamily",
-                  "$value" : "Courier"
+                  "$value" : "Cascadia Mono"
                 },
                 "sans" : {
                   "$type" : "fontFamily",
-                  "$value" : "Helvetica"
+                  "$value" : "Source Sans 3"
                 }
               },
               "hue" : {

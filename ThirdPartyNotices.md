@@ -56,3 +56,11 @@ SOFTWARE.
 `Sources/CompositionLayout/GeneratedFontMetrics.swift` holds the advance widths of the PDF
 standard fonts Helvetica and Helvetica-Bold from Adobe's Font Metrics (AFM) files, as distributed
 with ReportLab. Adobe permits copying and distributing these metrics. No font files are included.
+
+## Source Sans 3 and Cascadia Mono metrics
+
+`Sources/CompositionLayout/GeneratedUIFontMetrics.swift` holds advance widths and vertical metrics
+read by `Tools/build_ui_metrics.py` from Source Sans 3 (Adobe, release 3.052R) and Cascadia Mono
+(Microsoft, release v2407.24), both under the SIL Open Font License 1.1. The font files themselves,
+with their licence texts, are vendored in [Swift-Fonts](https://github.com/ThorFuchs/Swift-Fonts)
+0.2.0, which the PDF writer uses on Apple platforms.

@@ -1,51 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="340" viewBox="0 0 480 340">
 <rect width="480" height="340" fill="#1b1c1f"/>
 <path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 324C480 332.84 472.84 340 464 340L16 340C7.16 340 0 332.84 0 324L0 16C0 7.16 7.16 0 16 0Z" fill="#232428"/>
-<clipPath id="c23a58795-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 324C480 332.84 472.84 340 464 340L16 340C7.16 340 0 332.84 0 324L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="card" clip-path="url(#c23a58795-1)">
+<clipPath id="c6a7d13e9-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 324C480 332.84 472.84 340 464 340L16 340C7.16 340 0 332.84 0 324L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="card" clip-path="url(#c6a7d13e9-1)">
  <g data-source="card/title[0]">
-  <text x="16" y="31.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ecedef" xml:space="preserve">Request time off</text>
+  <text x="16" y="32.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#ecedef" xml:space="preserve">Request time off</text>
  </g>
  <g data-source="card/col[0]">
   <g data-source="card/col[0]/label[0]">
-   <text x="16" y="58.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#a7abb3" xml:space="preserve">Type</text>
+   <text x="16" y="59.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#a7abb3" xml:space="preserve">Type</text>
   </g>
   <g data-source="card/col[0]/select[0]">
    <path d="M24.5 72.5L455.5 72.5C459.92 72.5 463.5 76.08 463.5 80.5L463.5 95.5C463.5 99.92 459.92 103.5 455.5 103.5L24.5 103.5C20.08 103.5 16.5 99.92 16.5 95.5L16.5 80.5C16.5 76.08 20.08 72.5 24.5 72.5Z" fill="#1b1c1f" stroke="#3a3d44" stroke-width="1"/>
-   <text x="28" y="91.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#ecedef" xml:space="preserve">Vacation</text>
+   <text x="28" y="92.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#ecedef" xml:space="preserve">Vacation</text>
    <path d="M440 86L444 90L448 86" fill="none" stroke="#a7abb3" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-source="card/col[0]/label[1]">
-   <text x="16" y="124.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#a7abb3" xml:space="preserve">First day</text>
+   <text x="16" y="125.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#a7abb3" xml:space="preserve">First day</text>
   </g>
   <g data-source="card/col[0]/date-picker[0]">
    <path d="M24.5 138.5L455.5 138.5C459.92 138.5 463.5 142.08 463.5 146.5L463.5 161.5C463.5 165.92 459.92 169.5 455.5 169.5L24.5 169.5C20.08 169.5 16.5 165.92 16.5 161.5L16.5 146.5C16.5 142.08 20.08 138.5 24.5 138.5Z" fill="#1b1c1f" stroke="#3a3d44" stroke-width="1"/>
-   <text x="28" y="157.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#7e838c" xml:space="preserve">Pick a date</text>
+   <text x="28" y="158.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#7e838c" xml:space="preserve">Pick a date</text>
    <path d="M441.33 147.33L441.33 149.33" fill="none" stroke="#a7abb3" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
    <path d="M446.67 147.33L446.67 149.33" fill="none" stroke="#a7abb3" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
    <path d="M439.33 148L448.67 148C449.4 148 450 148.6 450 149.33L450 158.67C450 159.4 449.4 160 448.67 160L439.33 160C438.6 160 438 159.4 438 158.67L438 149.33C438 148.6 438.6 148 439.33 148Z" fill="none" stroke="#a7abb3" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
    <path d="M438 152L450 152" fill="none" stroke="#a7abb3" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-source="card/col[0]/label[2]">
-   <text x="16" y="190.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#a7abb3" xml:space="preserve">Note</text>
+   <text x="16" y="191.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#a7abb3" xml:space="preserve">Note</text>
   </g>
   <g data-source="card/col[0]/textarea[0]">
    <path d="M24.5 204.5L455.5 204.5C459.92 204.5 463.5 208.08 463.5 212.5L463.5 247.5C463.5 251.92 459.92 255.5 455.5 255.5L24.5 255.5C20.08 255.5 16.5 251.92 16.5 247.5L16.5 212.5C16.5 208.08 20.08 204.5 24.5 204.5Z" fill="#1b1c1f" stroke="#3a3d44" stroke-width="1"/>
-   <text x="28" y="223.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#7e838c" xml:space="preserve">Optional</text>
+   <text x="28" y="224.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#7e838c" xml:space="preserve">Optional</text>
   </g>
   <g data-source="card/col[0]/checkbox[0]">
    <path d="M20 266L28 266C30.21 266 32 267.79 32 270L32 278C32 280.21 30.21 282 28 282L20 282C17.79 282 16 280.21 16 278L16 270C16 267.79 17.79 266 20 266Z" fill="#6ea3ff"/>
    <path d="M28 271L22.5 276.5L20 274" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-   <text x="40" y="277.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#ecedef" xml:space="preserve">Notify my team</text>
+   <text x="40" y="278.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#ecedef" xml:space="preserve">Notify my team</text>
   </g>
  </g>
  <g data-source="card/row[0]">
   <g data-source="card/row[0]/button[0]">
-   <text x="323.65" y="311.78" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ecedef" xml:space="preserve">Cancel</text>
+   <text x="332.69" y="312.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#ecedef" xml:space="preserve">Cancel</text>
   </g>
   <g data-source="card/row[0]/button[1]">
-   <path d="M406.55 292L448 292C456.84 292 464 299.16 464 308L464 308C464 316.84 456.84 324 448 324L406.55 324C397.72 324 390.55 316.84 390.55 308L390.55 308C390.55 299.16 397.72 292 406.55 292Z" fill="#6ea3ff"/>
-   <text x="403.55" y="311.78" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff" xml:space="preserve">Submit</text>
+   <path d="M410.18 292L448 292C456.84 292 464 299.16 464 308L464 308C464 316.84 456.84 324 448 324L410.18 324C401.34 324 394.18 316.84 394.18 308L394.18 308C394.18 299.16 401.34 292 410.18 292Z" fill="#6ea3ff"/>
+   <text x="407.18" y="312.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#ffffff" xml:space="preserve">Submit</text>
   </g>
  </g>
 </g>

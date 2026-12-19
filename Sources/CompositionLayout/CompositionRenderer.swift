@@ -23,7 +23,7 @@ public struct CompositionRenderer: Sendable {
     /// Whether the scene starts with the theme's surface color instead of a transparent background.
     public var drawsBackground: Bool
 
-    public init(theme: WidgetTheme = .light, measurer: any TextMeasurer = StandardFontMetrics(), width: Double = 480, drawsBackground: Bool = false) {
+    public init(theme: WidgetTheme = .light, measurer: any TextMeasurer = UIFontMetrics(), width: Double = 480, drawsBackground: Bool = false) {
         self.theme = theme
         self.measurer = measurer
         self.width = width
