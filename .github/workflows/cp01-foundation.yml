@@ -26,6 +26,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/lucide"
           (cd "$RUNNER_TEMP/lucide" && npm pack lucide-static@1.94.0 --silent && tar xzf lucide-static-1.94.0.tgz)
           python Tools/build_icons.py "$RUNNER_TEMP/lucide/package" --check
+          python -m pip install fonttools==4.69.1
+          git clone --quiet --depth 1 --branch 0.2.0 https://github.com/ThorFuchs/Swift-Fonts.git "$RUNNER_TEMP/fonts"
+          python Tools/build_ui_metrics.py "$RUNNER_TEMP/fonts/Sources/Fonts/Resources/Fonts" --check
   linux:
     runs-on: ubuntu-latest
     container: swift:6.4.3-bookworm

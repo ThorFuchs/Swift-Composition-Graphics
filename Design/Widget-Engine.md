@@ -26,13 +26,26 @@ widget markup ──► CompositionMarkup ──► CompositionLayout ───�
   justify, wrap, flex growth, shrink to the longest word, fixed, fractional, min and max sizes,
   aspect ratio, equal-column grids with spans), breaks lines over inline Markdown runs with
   `truncate` and `maxLines`, and emits a `Scene`. Text widths always come from an injected
-  `TextMeasurer`; the default `StandardFontMetrics` uses Adobe's Helvetica widths, so layout is
-  identical on Linux, Apple platforms and WebAssembly.
+  `TextMeasurer`; the default `UIFontMetrics` holds the advance widths of Source Sans 3 (seven
+  faces) and Cascadia Mono from Swift-Fonts, generated from the font files by
+  `Tools/build_ui_metrics.py`, so layout is identical on Linux, Apple platforms and WebAssembly.
+  `StandardFontMetrics` (Adobe's Helvetica widths) remains available.
 - **CompositionSVG**: static SVG, no scripts or links, deterministic bytes, content-derived clip ids.
 - **CompositionPDF**: one vector PDF page with CoreGraphics and CoreText, real text in the faces
-  the layout measured (Helvetica, Courier), kerning off so advances match.
+  the layout measured, kerning and ligatures off so advances match: by default the Swift-Fonts
+  files themselves (embedded in the PDF), or Helvetica and Courier with `PDFWriter(faces: .standard)`.
+- **CompositionTokens**: the widget theme as W3C design tokens (DTCG 2025.10), read with
+  Swift-DesignTokens' resolver. Paths `widget.text.*`, `widget.status.*`, `widget.surface.*`,
+  `widget.border.*`, `widget.chart.*`, `widget.hue.*` and `widget.font.{sans,mono}`; an
+  `appearance` modifier with contexts `light` and `dark` selects the appearance; absent paths keep
+  the built-in values. `Themes/widget.resolver.json` is the built-in theme in this form and
+  resolves back to it exactly (tested), so a designer can start from it. `widget.font.*` is
+  carried on the theme only: layout and output use the faces whose metrics the engine has.
 - **composition-render**: command-line tool, `composition-render [--width N] [--dark]
-  [--background] [--pdf OUT] [--diagnostics] FILE`.
+  [--tokens RESOLVER.json] [--background] [--pdf OUT] [--diagnostics] FILE`; `--export-tokens`
+  prints the built-in theme as a resolver document. `--corpus PATH…` lays out every widget in
+  Markdown, text and JSON files (such as an export's `conversations.json`) and prints counts only:
+  tags, diagnostic codes, placeholders, unknown tags and icons, layout time. No content is printed.
 
 ## Coverage (W1 and W2a)
 
@@ -54,14 +67,15 @@ and truncation produce `Diagnostic` values with the widget's path.
 - `Tests/CompositionLayoutTests/Widgets`: synthetic widgets in both spellings, drawn at 480 pt in
   light and dark and compared byte for byte with `Golden/` (`UPDATE_GOLDEN=1 swift test` rewrites).
 - Parser, literal, layout, color and icon unit tests; on Apple platforms a PDF test and a check
-  that CoreText's Helvetica advances match the layout's metrics.
+  that CoreText's advances for the bundled Source Sans 3 and Cascadia Mono files (and for
+  Helvetica) match the layout's metrics.
 - CI: Linux debug and release, macOS tests, iOS Simulator build, WebAssembly build, and checks
   that the generated icons (`Tools/build_icons.py`) and metrics (`Tools/build_metrics.py`) are current.
 
 ## Next waves
 
-- **W2**: ~~tables, charts, radio groups, segmented controls~~ (done in W2a); theme from DTCG tokens in Swift-Graphics-Design; fonts from Swift-Fonts with a
-  CoreText measurer; a local run over the private export corpus counting diagnostics.
+- **W2**: ~~tables, charts, radio groups, segmented controls~~ (done in W2a); ~~theme from DTCG tokens~~ (W2b: `CompositionTokens`); ~~fonts from Swift-Fonts~~ (W2c: Source Sans 3 and Cascadia Mono); a local run over the private export corpus counting diagnostics
+  (`composition-render --corpus`, run where the exports are).
 - **W3**: the 29 profiles as templates producing widget trees; the 87 specimens as a gallery.
 - **W4**: `DiagramEngine` adapter (`chatkit-widget`, fences `widget` and `chatkit`), Swift-Diagrams
   and gallery integration, chat-library reader on this engine, Liquid templates.

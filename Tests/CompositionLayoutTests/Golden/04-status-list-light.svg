@@ -3,11 +3,11 @@
 <g data-source="box">
  <g data-source="box/row[0]">
   <g data-source="box/row[0]/text[0]">
-   <text x="12" y="28.32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1d1f23" xml:space="preserve">Build pipeline</text>
+   <text x="12" y="29.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">Build pipeline</text>
   </g>
   <g data-source="box/row[0]/badge[0]">
-   <path d="M385.29 14L462 14C465.31 14 468 16.69 468 20L468 28C468 31.31 465.31 34 462 34L385.29 34C381.97 34 379.29 31.31 379.29 28L379.29 20C379.29 16.69 381.97 14 385.29 14Z" fill="#b4580a" fill-opacity="0.12"/>
-   <text x="386.29" y="27.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#b4580a" xml:space="preserve">2 of 4 passing</text>
+   <path d="M391.62 14L462 14C465.31 14 468 16.69 468 20L468 28C468 31.31 465.31 34 462 34L391.62 34C388.31 34 385.62 31.31 385.62 28L385.62 20C385.62 16.69 388.31 14 391.62 14Z" fill="#b4580a" fill-opacity="0.12"/>
+   <text x="392.62" y="28.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#b4580a" xml:space="preserve">2 of 4 passing</text>
   </g>
  </g>
  <g data-source="box/divider[0]">
@@ -19,10 +19,10 @@
    <path d="M21.33 69.25L18.13 72.46L16.67 71" fill="none" stroke="#18794e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-source="box/row[1]/text[0]">
-   <text x="34" y="74.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Lint</text>
+   <text x="34" y="75.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Lint</text>
   </g>
   <g data-source="box/row[1]/caption[0]">
-   <text x="443.43" y="74.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">12 s</text>
+   <text x="447.03" y="75.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">12 s</text>
   </g>
  </g>
  <g data-source="box/row[2]">
@@ -31,10 +31,10 @@
    <path d="M21.33 97.25L18.13 100.46L16.67 99" fill="none" stroke="#18794e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-source="box/row[2]/text[0]">
-   <text x="34" y="102.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Unit tests</text>
+   <text x="34" y="103.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Unit tests</text>
   </g>
   <g data-source="box/row[2]/caption[0]">
-   <text x="408.03" y="102.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">1 min 40 s</text>
+   <text x="414.28" y="103.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">1 min 40 s</text>
   </g>
  </g>
  <g data-source="box/row[3]">
@@ -44,11 +44,11 @@
    <path d="M17.25 125.25L20.75 128.75" fill="none" stroke="#cb2e2e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-source="box/row[3]/text[0]">
-   <text x="34" y="130.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Integration tests</text>
-   <path d="M34 126.58L133.61 126.58" fill="none" stroke="#1d1f23" stroke-width="0.88"/>
+   <text x="34" y="131.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Integration tests</text>
+   <path d="M34 127.52L130.35 127.52" fill="none" stroke="#1d1f23" stroke-width="0.88"/>
   </g>
   <g data-source="box/row[3]/caption[0]">
-   <text x="436.93" y="130.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">failed</text>
+   <text x="437.48" y="131.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">failed</text>
   </g>
  </g>
  <g data-source="box/row[4]">
@@ -63,10 +63,10 @@
    <path d="M15.73 159.83C15.11 159.41 14.58 158.88 14.16 158.25" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-source="box/row[4]/text[0]">
-   <text x="34" y="158.78" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#8b909a" xml:space="preserve">Deploy</text>
+   <text x="34" y="159.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#8b909a" xml:space="preserve">Deploy</text>
   </g>
   <g data-source="box/row[4]/caption[0]">
-   <text x="427.54" y="158.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">waiting</text>
+   <text x="427.65" y="159.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">waiting</text>
   </g>
  </g>
 </g>

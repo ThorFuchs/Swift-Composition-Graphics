@@ -4,12 +4,19 @@ import CoreGraphics
 import CoreText
 import Foundation
 import CompositionLayout
+import Fonts
 
 /// Draws a scene into a one-page vector PDF with CoreGraphics and CoreText. Text stays text
-/// (searchable and selectable), drawn without kerning in the standard faces that
-/// ``StandardFontMetrics`` measures, so the PDF matches the layout exactly.
+/// (searchable and selectable) and is drawn without kerning or ligatures in the faces the layout
+/// measured, so the PDF matches the layout exactly: by default Source Sans 3 and Cascadia Mono
+/// from Swift-Fonts (``UIFontMetrics``), embedded in the PDF; with `.standard`, Helvetica and
+/// Courier (``StandardFontMetrics``).
 public struct PDFWriter: Sendable {
-    public init() {}
+    public enum Faces: Sendable { case ui, standard }
+
+    public var faces: Faces
+
+    public init(faces: Faces = .ui) { self.faces = faces }
 
     public enum Failure: Error { case context }
 
@@ -72,7 +79,7 @@ public struct PDFWriter: Sendable {
     }
 
     func drawText(_ text: SceneText, in context: CGContext) {
-        let font = CTFontCreateWithName(Self.postScriptName(text.font) as CFString, text.font.size, nil)
+        let font = ctFont(text.font)
         let attributes: [CFString: Any] = [
             kCTFontAttributeName: font,
             kCTForegroundColorAttributeName: cgColor(text.color),
@@ -89,6 +96,37 @@ public struct PDFWriter: Sendable {
         CTLineDraw(line, context)
         context.restoreGState()
     }
+
+    /// The CoreText font that draws `font`.
+    public func ctFont(_ font: FontSpec) -> CTFont {
+        switch faces {
+        case .standard:
+            return CTFontCreateWithName(Self.postScriptName(font) as CFString, font.size, nil)
+        case .ui:
+            let name = UIFontMetrics.face(font).postScriptName
+            if let descriptor = Self.bundledDescriptors[name] {
+                return CTFontCreateWithFontDescriptor(descriptor, font.size, nil)
+            }
+            return CTFontCreateWithName(name as CFString, font.size, nil)
+        }
+    }
+
+    /// The faces in Swift-Fonts, by PostScript name, read from the package's files without
+    /// registering them with the system.
+    nonisolated(unsafe) static let bundledDescriptors: [String: CTFontDescriptor] = {
+        var out: [String: CTFontDescriptor] = [:]
+        let families = (try? FontLibrary.families()) ?? []
+        for family in families where family.id == "source-sans-3" || family.id == "cascadia-mono" {
+            for file in family.files {
+                let url = FontLibrary.url(of: file) as CFURL
+                guard let list = CTFontManagerCreateFontDescriptorsFromURL(url) as? [CTFontDescriptor] else { continue }
+                for descriptor in list {
+                    if let name = CTFontDescriptorCopyAttribute(descriptor, kCTFontNameAttribute) as? String { out[name] = descriptor }
+                }
+            }
+        }
+        return out
+    }()
 
     static func postScriptName(_ font: FontSpec) -> String {
         switch (font.family, font.weight.usesBoldFace, font.italic) {

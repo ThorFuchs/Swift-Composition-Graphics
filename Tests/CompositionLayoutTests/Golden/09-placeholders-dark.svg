@@ -2,11 +2,11 @@
 <rect width="480" height="184" fill="#1b1c1f"/>
 <g data-source="box">
  <g data-source="box/text[0]">
-  <text x="12" y="28.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">Inline graphics stay placeholders for now:</text>
+  <text x="12" y="29.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">Inline graphics stay placeholders for now:</text>
  </g>
  <g data-source="box/svg[0]">
   <path d="M20.5 48.5L123.5 48.5C127.92 48.5 131.5 52.08 131.5 56.5L131.5 87.5C131.5 91.92 127.92 95.5 123.5 95.5L20.5 95.5C16.08 95.5 12.5 91.92 12.5 87.5L12.5 56.5C12.5 52.08 16.08 48.5 20.5 48.5Z" fill="#24262a" stroke="#3a3d44" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="54" y="75.24" font-family="Courier, &#39;Courier New&#39;, monospace" font-size="12" fill="#a7abb3" xml:space="preserve">&lt;svg&gt;</text>
+  <text x="54.42" y="76.16" font-family="&#39;Cascadia Mono&#39;, &#39;Cascadia Code&#39;, monospace" font-size="12" fill="#a7abb3" xml:space="preserve">&lt;svg&gt;</text>
  </g>
  <g data-source="box/row[0]">
   <g data-source="box/row[0]/image[0]">
@@ -17,10 +17,10 @@
   </g>
   <g data-source="box/row[0]/col[0]">
    <g data-source="box/row[0]/col[0]/text[0]">
-    <text x="84" y="133.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#ecedef" xml:space="preserve">Images are never fetched</text>
+    <text x="84" y="134.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="500" fill="#ecedef" xml:space="preserve">Images are never fetched</text>
    </g>
    <g data-source="box/row[0]/col[0]/caption[0]">
-    <text x="84" y="157.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#a7abb3" xml:space="preserve">A neutral frame stands in for</text>
+    <text x="84" y="158.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#a7abb3" xml:space="preserve">A neutral frame stands in for</text>
    </g>
   </g>
  </g>
