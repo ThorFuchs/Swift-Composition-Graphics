@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="256" viewBox="0 0 480 256">
+<rect width="480" height="256" fill="#ffffff"/>
+<path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 240C480 248.84 472.84 256 464 256L16 256C7.16 256 0 248.84 0 240L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="cd4330c35-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 240C480 248.84 472.84 256 464 256L16 256C7.16 256 0 248.84 0 240L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="card" clip-path="url(#cd4330c35-1)">
+ <g data-source="card/chart[0]">
+  <path d="M36.23 176L464 176" fill="none" stroke="#dadde2" stroke-width="1"/>
+  <text x="22.12" y="180" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">0</text>
+  <path d="M36.23 145.2L464 145.2" fill="none" stroke="#e9ebee" stroke-width="1"/>
+  <text x="22.12" y="149.2" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">5</text>
+  <path d="M36.23 114.4L464 114.4" fill="none" stroke="#e9ebee" stroke-width="1"/>
+  <text x="16" y="118.4" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">10</text>
+  <path d="M36.23 83.6L464 83.6" fill="none" stroke="#e9ebee" stroke-width="1"/>
+  <text x="16" y="87.6" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">15</text>
+  <path d="M36.23 52.8L464 52.8" fill="none" stroke="#e9ebee" stroke-width="1"/>
+  <text x="16" y="56.8" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">20</text>
+  <path d="M36.23 22L464 22" fill="none" stroke="#e9ebee" stroke-width="1"/>
+  <text x="16" y="26" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">25</text>
+  <text x="56.09" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Mon</text>
+  <text x="118.42" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Tue</text>
+  <text x="177.7" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Wed</text>
+  <text x="240.64" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Thu</text>
+  <text x="304.81" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Fri</text>
+  <text x="364.08" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Sat</text>
+  <text x="423.66" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Sun</text>
+  <text x="207.1" y="212" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Day of the week</text>
+  <path d="M66.79 163.68C87.16 167.79 107.53 176 127.9 176C148.27 176 168.64 176 189.01 176C209.38 176 229.75 150.21 250.12 139.04C270.49 127.87 290.86 108.24 311.23 108.24C331.6 108.24 351.97 143.17 372.34 151.36C392.71 159.55 413.08 163.68 433.45 169.84L433.45 176L66.79 176Z" fill="#2f6feb" fill-opacity="0.25"/>
+  <path d="M66.79 163.68C87.16 167.79 107.53 176 127.9 176C148.27 176 168.64 176 189.01 176C209.38 176 229.75 150.21 250.12 139.04C270.49 127.87 290.86 108.24 311.23 108.24C331.6 108.24 351.97 143.17 372.34 151.36C392.71 159.55 413.08 163.68 433.45 169.84" fill="none" stroke="#2f6feb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66.79 89.76C87.16 83.6 107.53 78.27 127.9 71.28C148.27 64.29 168.64 46.64 189.01 46.64C209.38 46.64 229.75 53.17 250.12 58.96C270.49 64.75 290.86 99.05 311.23 102.08C331.6 105.11 351.97 108.24 372.34 108.24C392.71 108.24 413.08 91.81 433.45 83.6" fill="none" stroke="#e8730c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66.79 86.76L66.79 86.76C68.45 86.76 69.79 88.1 69.79 89.76L69.79 89.76C69.79 91.42 68.45 92.76 66.79 92.76L66.79 92.76C65.13 92.76 63.79 91.42 63.79 89.76L63.79 89.76C63.79 88.1 65.13 86.76 66.79 86.76Z" fill="#e8730c"/>
+  <path d="M127.9 68.28L127.9 68.28C129.56 68.28 130.9 69.62 130.9 71.28L130.9 71.28C130.9 72.94 129.56 74.28 127.9 74.28L127.9 74.28C126.24 74.28 124.9 72.94 124.9 71.28L124.9 71.28C124.9 69.62 126.24 68.28 127.9 68.28Z" fill="#e8730c"/>
+  <path d="M189.01 43.64L189.01 43.64C190.67 43.64 192.01 44.98 192.01 46.64L192.01 46.64C192.01 48.3 190.67 49.64 189.01 49.64L189.01 49.64C187.35 49.64 186.01 48.3 186.01 46.64L186.01 46.64C186.01 44.98 187.35 43.64 189.01 43.64Z" fill="#e8730c"/>
+  <path d="M250.12 55.96L250.12 55.96C251.78 55.96 253.12 57.3 253.12 58.96L253.12 58.96C253.12 60.62 251.78 61.96 250.12 61.96L250.12 61.96C248.46 61.96 247.12 60.62 247.12 58.96L247.12 58.96C247.12 57.3 248.46 55.96 250.12 55.96Z" fill="#e8730c"/>
+  <path d="M311.23 99.08L311.23 99.08C312.89 99.08 314.23 100.42 314.23 102.08L314.23 102.08C314.23 103.74 312.89 105.08 311.23 105.08L311.23 105.08C309.57 105.08 308.23 103.74 308.23 102.08L308.23 102.08C308.23 100.42 309.57 99.08 311.23 99.08Z" fill="#e8730c"/>
+  <path d="M372.34 105.24L372.34 105.24C374 105.24 375.34 106.58 375.34 108.24L375.34 108.24C375.34 109.9 374 111.24 372.34 111.24L372.34 111.24C370.68 111.24 369.34 109.9 369.34 108.24L369.34 108.24C369.34 106.58 370.68 105.24 372.34 105.24Z" fill="#e8730c"/>
+  <path d="M433.45 80.6L433.45 80.6C435.11 80.6 436.45 81.94 436.45 83.6L436.45 83.6C436.45 85.26 435.11 86.6 433.45 86.6L433.45 86.6C431.79 86.6 430.45 85.26 430.45 83.6L430.45 83.6C430.45 81.94 431.79 80.6 433.45 80.6Z" fill="#e8730c"/>
+  <path d="M20 228L20 228C22.21 228 24 229.79 24 232L24 232C24 234.21 22.21 236 20 236L20 236C17.79 236 16 234.21 16 232L16 232C16 229.79 17.79 228 20 228Z" fill="#2f6feb"/>
+  <text x="30" y="235.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Rain (mm)</text>
+  <path d="M105.99 228L105.99 228C108.2 228 109.99 229.79 109.99 232L109.99 232C109.99 234.21 108.2 236 105.99 236L105.99 236C103.78 236 101.99 234.21 101.99 232L101.99 232C101.99 229.79 103.78 228 105.99 228Z" fill="#e8730c"/>
+  <text x="115.99" y="235.24" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Temperature (°C)</text>
+ </g>
+</g>
+<path d="M16 0.5L464 0.5C472.56 0.5 479.5 7.44 479.5 16L479.5 240C479.5 248.56 472.56 255.5 464 255.5L16 255.5C7.44 255.5 0.5 248.56 0.5 240L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

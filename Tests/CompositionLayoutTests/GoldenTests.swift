@@ -14,7 +14,7 @@ import Testing
         return files.filter { $0.pathExtension == "widget" }.sorted { $0.lastPathComponent < $1.lastPathComponent }
     }()
 
-    @Test func hasFixtures() { #expect(Self.widgets.count >= 10) }
+    @Test func hasFixtures() { #expect(Self.widgets.count >= 16) }
 
     @Test(arguments: widgets, Appearance.allCases)
     func matchesGolden(_ file: URL, _ appearance: Appearance) throws {

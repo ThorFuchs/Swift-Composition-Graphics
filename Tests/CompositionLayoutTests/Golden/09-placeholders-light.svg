@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="256" viewBox="0 0 480 256">
-<rect width="480" height="256" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="184" viewBox="0 0 480 184">
+<rect width="480" height="184" fill="#ffffff"/>
 <g data-source="box">
  <g data-source="box/text[0]">
-  <text x="12" y="28.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Charts and tables arrive in the next wave:</text>
+  <text x="12" y="28.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Inline graphics stay placeholders for now:</text>
  </g>
- <g data-source="box/chart[0]">
-  <path d="M20.5 48.5L459.5 48.5C463.92 48.5 467.5 52.08 467.5 56.5L467.5 159.5C467.5 163.92 463.92 167.5 459.5 167.5L20.5 167.5C16.08 167.5 12.5 163.92 12.5 159.5L12.5 56.5C12.5 52.08 16.08 48.5 20.5 48.5Z" fill="#f5f6f8" stroke="#dadde2" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="214.8" y="111.24" font-family="Courier, &#39;Courier New&#39;, monospace" font-size="12" fill="#5e636e" xml:space="preserve">&lt;chart&gt;</text>
+ <g data-source="box/svg[0]">
+  <path d="M20.5 48.5L123.5 48.5C127.92 48.5 131.5 52.08 131.5 56.5L131.5 87.5C131.5 91.92 127.92 95.5 123.5 95.5L20.5 95.5C16.08 95.5 12.5 91.92 12.5 87.5L12.5 56.5C12.5 52.08 16.08 48.5 20.5 48.5Z" fill="#f5f6f8" stroke="#dadde2" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="54" y="75.24" font-family="Courier, &#39;Courier New&#39;, monospace" font-size="12" fill="#5e636e" xml:space="preserve">&lt;svg&gt;</text>
  </g>
  <g data-source="box/row[0]">
   <g data-source="box/row[0]/image[0]">
-   <path d="M20 180L68 180C72.42 180 76 183.58 76 188L76 236C76 240.42 72.42 244 68 244L20 244C15.58 244 12 240.42 12 236L12 188C12 183.58 15.58 180 20 180Z" fill="#eceef1"/>
-   <path d="M37 203L51 203C52.11 203 53 203.9 53 205L53 219C53 220.11 52.11 221 51 221L37 221C35.9 221 35 220.11 35 219L35 205C35 203.9 35.9 203 37 203Z" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M43 209C43 210.11 42.11 211 41 211C39.89 211 39 210.11 39 209C39 207.9 39.89 207 41 207C42.11 207 43 207.9 43 209Z" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M53 215L49.91 211.91C49.13 211.13 47.87 211.13 47.09 211.91L38 221" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M20 108L68 108C72.42 108 76 111.58 76 116L76 164C76 168.42 72.42 172 68 172L20 172C15.58 172 12 168.42 12 164L12 116C12 111.58 15.58 108 20 108Z" fill="#eceef1"/>
+   <path d="M37 131L51 131C52.11 131 53 131.9 53 133L53 147C53 148.1 52.11 149 51 149L37 149C35.9 149 35 148.1 35 147L35 133C35 131.9 35.9 131 37 131Z" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M43 137C43 138.1 42.11 139 41 139C39.89 139 39 138.1 39 137C39 135.9 39.89 135 41 135C42.11 135 43 135.9 43 137Z" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M53 143L49.91 139.91C49.13 139.13 47.87 139.13 47.09 139.91L38 149" fill="none" stroke="#8b909a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-source="box/row[0]/col[0]">
    <g data-source="box/row[0]/col[0]/text[0]">
-    <text x="84" y="205.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Images are never fetched</text>
+    <text x="84" y="133.32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Images are never fetched</text>
    </g>
    <g data-source="box/row[0]/col[0]/caption[0]">
-    <text x="84" y="229.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">A neutral frame stands in for</text>
+    <text x="84" y="157.51" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">A neutral frame stands in for</text>
    </g>
   </g>
  </g>

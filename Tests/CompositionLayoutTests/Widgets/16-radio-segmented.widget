@@ -1,0 +1,9 @@
+<box gap={4} padding={4}>
+  <segmented-control options={[{ value: "d", label: "Day" }, { value: "w", label: "Week" }, { value: "m", label: "Month" }]} defaultValue="w" />
+  <SegmentedControl block size="sm" options={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} value="board" />
+  <RadioGroup direction="row" defaultValue="std" options={[{ value: "std", label: "Standard shipping" }, { value: "exp", label: "Express" }, { value: "pick", label: "Pick up" }]} />
+  <radio-group>
+    <radio value="a" checked><text weight="medium">Keep the draft</text><caption>until Friday</caption></radio>
+    <radio value="b"><text>Discard it</text></radio>
+  </radio-group>
+</box>

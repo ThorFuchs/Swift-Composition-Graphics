@@ -1,0 +1,18 @@
+<Card>
+  <Title value="Energy mix" size="sm" />
+  <Chart
+    height={180}
+    data={[
+      { year: "2021", solar: 8, wind: 21, gas: -3 },
+      { year: "2022", solar: 11, wind: 24, gas: -2 },
+      { year: "2023", solar: 14, wind: 27, gas: -1.5 },
+      { year: "2024", solar: 19, wind: 28, gas: -0.5 },
+    ]}
+    series={[
+      { type: "bar", dataKey: "solar", label: "Solar", color: "yellow", stack: "a" },
+      { type: "bar", dataKey: "wind", label: "Wind", color: "green", stack: "a" },
+      { type: "bar", dataKey: "gas", label: "Gas (change)", color: "red" },
+    ]}
+    xAxis="year"
+  />
+</Card>

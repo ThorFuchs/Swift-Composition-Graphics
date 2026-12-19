@@ -25,6 +25,10 @@ extension LayoutEngine {
         case .button: inner = drawButton(w, in: content)
         case .checkbox: inner = drawCheckbox(w, in: content)
         case .field: inner = drawField(w, in: content)
+        case .table: inner = placeTable(w, content)
+        case .chart: inner = chart(w, width: content.width, origin: Point(x: content.x, y: content.y)).items
+        case .radio(let selected): inner = drawRadio(selected, in: content)
+        case .segmented: inner = drawSegmented(w, in: content)
         case .placeholder: inner = drawPlaceholder(w, in: content)
         }
         let clips = s.radius > 0 && (s.background != nil || s.border != nil) && isContainer(w)
@@ -376,6 +380,41 @@ extension LayoutEngine {
         items += label([InlineRun(text)], font: FontSpec(size: 14), color: display == nil ? theme.tertiary : theme.prose, in: textRect)
         if let icon {
             items += drawIcon(icon, color: theme.secondary, in: Rect(x: box.maxX - 28, y: box.y, width: 16, height: box.height), size: 16)
+        }
+        return items
+    }
+
+    func drawRadio(_ selected: Bool, in rect: Rect) -> [SceneItem] {
+        let box = Rect(x: rect.x, y: rect.y + (rect.height - 16) / 2, width: 16, height: 16)
+        let center = Point(x: box.x + 8, y: box.y + 8)
+        if selected {
+            return [.path(.circle(center: center, radius: 8), fill: theme.info, stroke: nil),
+                    .path(.circle(center: center, radius: 3), fill: .white, stroke: nil)]
+        }
+        return [.path(.circle(center: center, radius: 7.5), fill: nil, stroke: Stroke(color: theme.borderStrong, width: 1))]
+    }
+
+    func drawSegmented(_ w: Widget, in rect: Rect) -> [SceneItem] {
+        let m = segmentedMetrics(w)
+        let box = Rect(x: rect.x, y: rect.y + (rect.height - m.height) / 2, width: rect.width, height: m.height)
+        var items: [SceneItem] = [.path(.roundedRect(box, radius: 8), fill: theme.surfaceTertiary, stroke: nil)]
+        let natural = m.widths.reduce(0, +)
+        let extra = max(0, box.width - 4 - natural) / Double(max(1, m.widths.count))
+        var x = box.x + 2
+        for (i, text) in m.labels.enumerated() {
+            let width = m.widths[i] + extra
+            let segment = Rect(x: x, y: box.y + 2, width: width, height: box.height - 4)
+            let isOn = i == m.selected
+            if isOn {
+                let fill = theme.appearance == .light ? theme.surface : theme.border
+                items.append(.path(.roundedRect(segment, radius: 6), fill: fill, stroke: Stroke(color: theme.borderSubtle, width: 0.5)))
+            }
+            var font = m.font
+            if !isOn { font.weight = .medium }
+            let textWidth = measurer.width(of: text, font: font)
+            items += label([InlineRun(text)], font: font, color: isOn ? theme.prose : theme.secondary,
+                           in: Rect(x: segment.x + (segment.width - textWidth) / 2, y: segment.y, width: textWidth, height: segment.height))
+            x += width
         }
         return items
     }

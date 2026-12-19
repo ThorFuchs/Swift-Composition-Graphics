@@ -36,6 +36,14 @@ public struct Widget: Hashable, Sendable {
         case button
         case checkbox
         case field
+        /// Rows of cells whose columns line up; children are `table-row` stacks of cells.
+        case table
+        /// A bar, line or area chart read from `content={{…}}` or ChatKit's props.
+        case chart
+        /// The circle of one radio option, selected or not.
+        case radio(selected: Bool)
+        /// A row of options with one selected.
+        case segmented
         /// A tag that this wave does not draw yet: a labeled frame stands in.
         case placeholder
     }
@@ -61,10 +69,10 @@ struct WidgetBuilder {
 
     static let verticalContainers: Set<String> = [
         "box", "col", "card", "listview", "form", "pressable", "list-item", "grid-item", "transition",
-        "thead", "tbody", "tfoot", "span", "p", "main", "article", "nav", "section", "div", "escape", "kbd", "math",
+        "thead", "tbody", "tfoot", "table-cell", "td", "th", "span", "p", "main", "article", "nav", "section", "div", "escape", "kbd", "math",
     ]
     static let fields: Set<String> = ["select", "input", "textarea", "date-picker"]
-    static let deferred: Set<String> = ["table", "chart", "radio-group", "segmented-control", "svg", "entity"]
+    static let deferred: Set<String> = ["svg", "entity"]
 
     mutating func build(_ element: MarkupElement, path: String, parentAxis: Widget.Axis = .vertical) -> Widget {
         let name = element.canonicalName
@@ -86,6 +94,29 @@ struct WidgetBuilder {
             widget.kind = .stack(.vertical)
         case "grid":
             widget.kind = .grid
+        case "table":
+            widget.kind = .table
+            widget.children = tableRows(element.children, path: path)
+            return widget
+        case "chart":
+            if ChartSpec(widget) == nil {
+                widget.kind = .placeholder
+                note(.warning, .notYetSupported, "the chart has no data, series or x key that can be read", path)
+            } else {
+                widget.kind = .chart
+            }
+            return widget
+        case "radio-group":
+            return radioGroup(element, widget: widget, path: path)
+        case "segmented-control":
+            note(.info, .archivedControl, "<\(element.name)> is drawn in its saved state", path)
+            if widget["options"]?.array?.isEmpty ?? true {
+                widget.kind = .placeholder
+                note(.warning, .notYetSupported, "the segmented control has no options", path)
+            } else {
+                widget.kind = .segmented
+            }
+            return widget
         case "text", "title", "caption", "label", "markdown", "link", "a", "codeblock", "b", "strong", "em", "i":
             let role: Widget.TextRole = switch name {
             case "title": .title
@@ -157,9 +188,17 @@ struct WidgetBuilder {
         }
 
         let axis: Widget.Axis = if case .stack(let a) = widget.kind { a } else { .vertical }
+        var children = buildChildren(element.children, path: path, axis: axis)
+        if name == "list" { children = children.map { listItem($0, element: element) } }
+        widget.children = children
+        return widget
+    }
+
+    /// Widgets for child nodes: elements, and text as inline text widgets.
+    mutating func buildChildren(_ nodes: [MarkupNode], path: String, axis: Widget.Axis) -> [Widget] {
         var counts: [String: Int] = [:]
         var children: [Widget] = []
-        for child in element.children {
+        for child in nodes {
             switch child {
             case .element(let e):
                 let childName = e.canonicalName
@@ -177,9 +216,127 @@ struct WidgetBuilder {
                 note(.info, .expressionNotEvaluated, "{\(source.prefix(40))} is template code and is left out", path)
             }
         }
-        if name == "list" { children = children.map { listItem($0, element: element) } }
-        widget.children = children
-        return widget
+        return children
+    }
+
+    // MARK: Tables
+
+    /// Rows directly under the table or inside `thead`, `tbody` and `tfoot`. A row is a horizontal
+    /// stack named `table-row` whose children are its cells; anything else becomes a one-cell row.
+    mutating func tableRows(_ nodes: [MarkupNode], path: String) -> [Widget] {
+        var rows: [Widget] = []
+        func collect(_ nodes: [MarkupNode], header: Bool, into rows: inout [Widget], builder: inout WidgetBuilder) {
+            for node in nodes {
+                guard case .element(let e) = node else {
+                    if case .expression(let source) = node {
+                        builder.note(.info, .expressionNotEvaluated, "{\(source.prefix(40))} is template code and is left out", path)
+                    }
+                    continue
+                }
+                switch e.canonicalName {
+                case "thead": collect(e.children, header: true, into: &rows, builder: &builder)
+                case "tbody", "tfoot": collect(e.children, header: false, into: &rows, builder: &builder)
+                case "table-row", "tr":
+                    let rowPath = "\(path)/table-row[\(rows.count)]"
+                    var attributes: [String: MarkupValue] = [:]
+                    for attribute in e.attributes { attributes[attribute.name] = attribute.value }
+                    let isHeader = header || attributes["header"]?.isTrue == true
+                    var cells: [Widget] = []
+                    for child in e.children {
+                        switch child {
+                        case .element(let c):
+                            var cell = builder.build(c, path: "\(rowPath)/table-cell[\(cells.count)]", parentAxis: .horizontal)
+                            if isHeader || c.canonicalName == "th" { cell = Self.header(cell) }
+                            cells.append(cell)
+                        case .text(let raw):
+                            let text = Self.clean(MarkupEntities.decode(raw))
+                            guard !text.isEmpty else { continue }
+                            var cell = Widget(kind: .text(.text), name: "#text", attributes: [:], runs: InlineMarkdown.parse(text), children: [],
+                                              path: "\(rowPath)/table-cell[\(cells.count)]", parentAxis: .horizontal)
+                            if isHeader { cell = Self.header(cell) }
+                            cells.append(cell)
+                        case .expression(let source):
+                            builder.note(.info, .expressionNotEvaluated, "{\(source.prefix(40))} is template code and is left out", rowPath)
+                        }
+                    }
+                    attributes["header"] = .bool(isHeader)
+                    rows.append(Widget(kind: .stack(.horizontal), name: "table-row", attributes: attributes, runs: [], children: cells,
+                                       path: rowPath, parentAxis: .vertical))
+                default:
+                    let rowPath = "\(path)/table-row[\(rows.count)]"
+                    let cell = builder.build(e, path: "\(rowPath)/table-cell[0]", parentAxis: .horizontal)
+                    rows.append(Widget(kind: .stack(.horizontal), name: "table-row", attributes: ["header": .bool(header)], runs: [],
+                                       children: [header ? Self.header(cell) : cell], path: rowPath, parentAxis: .vertical))
+                }
+            }
+        }
+        collect(nodes, header: false, into: &rows, builder: &self)
+        return rows
+    }
+
+    /// Header cells: text is semibold and secondary unless the markup says otherwise.
+    static func header(_ w: Widget) -> Widget {
+        var w = w
+        if case .text = w.kind {
+            if w.attributes["weight"] == nil { w.attributes["weight"] = .string("semibold") }
+            if w.attributes["color"] == nil { w.attributes["color"] = .string("secondary") }
+        }
+        w.children = w.children.map(header)
+        return w
+    }
+
+    // MARK: Radio groups
+
+    /// Options from `options` (ChatKit) or `<radio>` children (exports), each a row of its circle and label.
+    mutating func radioGroup(_ element: MarkupElement, widget: Widget, path: String) -> Widget {
+        var group = widget
+        note(.info, .archivedControl, "<\(element.name)> is drawn in its saved state", path)
+        let selected = widget.string("defaultValue") ?? widget.string("value")
+        let options = widget["options"]?.array
+        let horizontal = options != nil && widget.string("direction") == "row"
+        group.kind = .stack(horizontal ? .horizontal : .vertical)
+        if group.attributes["gap"] == nil { group.attributes["gap"] = .number(horizontal ? 4 : 2) }
+        if horizontal, group.attributes["wrap"] == nil { group.attributes["wrap"] = .string("wrap") }
+        var items: [(label: [Widget], isOn: Bool, path: String)] = []
+        func text(_ text: String, _ itemPath: String) -> Widget {
+            Widget(kind: .text(.text), name: "#text", attributes: [:], runs: InlineMarkdown.parse(text), children: [],
+                   path: itemPath + "/#text[0]", parentAxis: .horizontal)
+        }
+        if let options {
+            for (index, option) in options.enumerated() {
+                let itemPath = "\(path)/radio[\(index)]"
+                let value = option["value"]?.string
+                items.append(([text(option["label"]?.string ?? value ?? "", itemPath)], value != nil && value == selected, itemPath))
+            }
+        } else {
+            var index = 0
+            for child in element.children {
+                guard case .element(let e) = child else { continue }
+                let itemPath = "\(path)/radio[\(index)]"
+                index += 1
+                if e.canonicalName == "radio" {
+                    var content = buildChildren(e.children, path: itemPath, axis: .horizontal)
+                    if content.isEmpty, let label = e["label"]?.string { content = [text(label, itemPath)] }
+                    let value = e["value"]?.string
+                    let isOn = selected.map { value == $0 } ?? (e["checked"]?.isTrue == true || e["defaultChecked"]?.isTrue == true)
+                    items.append((content, isOn, itemPath))
+                } else {
+                    items.append(([build(e, path: itemPath + "/" + e.canonicalName + "[0]", parentAxis: .horizontal)], false, itemPath))
+                }
+            }
+        }
+        group.children = items.map { item in
+            let dot = Widget(kind: .radio(selected: item.isOn), name: "#radio", attributes: [:], runs: [], children: [],
+                             path: item.path + "/#radio", parentAxis: .horizontal)
+            var label = item.label
+            for i in label.indices { label[i].parentAxis = .horizontal }
+            let content: [Widget] = label.count == 1 ? label
+                : [Widget(kind: .stack(.horizontal), name: "#radio-label", attributes: ["gap": .number(1)], runs: [], children: label,
+                          path: item.path + "/#label", parentAxis: .horizontal)]
+            return Widget(kind: .stack(.horizontal), name: "#radio-item", attributes: ["gap": .number(2)], runs: [],
+                          children: [dot] + content, path: item.path, parentAxis: horizontal ? .horizontal : .vertical)
+        }
+        return group
     }
 
     /// A list item drawn as a row of its marker and its content.

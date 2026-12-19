@@ -73,7 +73,8 @@ struct BoxStyle {
         if w["grow"]?.number ?? 0 > 0 { flex = max(flex, w["grow"]?.number ?? 0) }
         let size = Dimension(w["size"])
         width = Dimension(w["width"]) ?? size
-        height = Dimension(w["height"]) ?? size
+        // A chart's `height` is the height of its plot, not of the whole widget.
+        height = w.kind == .chart ? nil : Dimension(w["height"]) ?? size
         minWidth = Dimension(w["minWidth"]) ?? Dimension(w["minSize"])
         maxWidth = Dimension(w["maxWidth"]) ?? Dimension(w["maxSize"])
         minHeight = Dimension(w["minHeight"]) ?? Dimension(w["minSize"])

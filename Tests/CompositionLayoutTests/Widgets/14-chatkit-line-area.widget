@@ -1,0 +1,19 @@
+<Card>
+  <Chart
+    height={200}
+    data={[
+      { day: "Mon", temp: 14, rain: 2 },
+      { day: "Tue", temp: 17, rain: 0 },
+      { day: "Wed", temp: 21, rain: 0 },
+      { day: "Thu", temp: 19, rain: 6 },
+      { day: "Fri", temp: 12, rain: 11 },
+      { day: "Sat", temp: 11, rain: 4 },
+      { day: "Sun", temp: 15, rain: 1 },
+    ]}
+    series={[
+      { type: "area", dataKey: "rain", label: "Rain (mm)", color: "blue" },
+      { type: "line", dataKey: "temp", label: "Temperature (°C)", color: "orange" },
+    ]}
+    xAxis={{ dataKey: "day", label: "Day of the week" }}
+  />
+</Card>

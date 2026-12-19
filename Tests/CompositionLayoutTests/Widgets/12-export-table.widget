@@ -1,0 +1,29 @@
+<box padding={4} gap={3} background="surface-secondary" radius="xl">
+  <title size="sm">Plan comparison</title>
+  <table>
+    <thead>
+      <table-row>
+        <table-cell><text>Plan</text></table-cell>
+        <table-cell align="center"><text>Seats</text></table-cell>
+        <table-cell align="end"><text>Price</text></table-cell>
+      </table-row>
+    </thead>
+    <tbody>
+      <table-row>
+        <table-cell><row gap={2}><icon name="user" color="secondary" /><text>Solo</text></row></table-cell>
+        <table-cell align="center"><text>1</text></table-cell>
+        <table-cell align="end"><text>€9</text></table-cell>
+      </table-row>
+      <table-row>
+        <table-cell><row gap={2}><icon name="users" color="secondary" /><text>Team</text></row></table-cell>
+        <table-cell align="center"><text>10</text></table-cell>
+        <table-cell align="end"><text>€79</text></table-cell>
+      </table-row>
+      <table-row>
+        <table-cell vAlign="center"><row gap={2}><icon name="building" color="secondary" /><text>Company</text></row></table-cell>
+        <table-cell align="center" vAlign="center"><text>unlimited</text></table-cell>
+        <table-cell align="end"><col align="end"><text>on request</text><caption>billed yearly</caption></col></table-cell>
+      </table-row>
+    </tbody>
+  </table>
+</box>
