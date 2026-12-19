@@ -8,13 +8,32 @@ public struct SVGWriter: Sendable {
     /// CSS font stacks for the scene's font families: the faces the layout measured
     /// (`UIFontMetrics`). A viewer without them falls back, and its widths differ.
     public var sansFamily: String
+    /// The CSS font stack of code.
     public var monoFamily: String
 
+    /// A writer with the given font stacks.
     public init(sansFamily: String = "'Source Sans 3', 'Source Sans Pro', sans-serif", monoFamily: String = "'Cascadia Mono', 'Cascadia Code', monospace") {
         self.sansFamily = sansFamily
         self.monoFamily = monoFamily
     }
 
+    /// The scene as an SVG document with clip ids that start with `idPrefix`, so that several
+    /// documents can share one HTML page under ids the caller chooses. Use a prefix that is a
+    /// valid XML name start, such as ``isValidIDPrefix(_:)`` accepts.
+    public func svg(_ scene: Scene, idPrefix: String) -> String {
+        document(scene, idPrefix: idPrefix + "-")
+    }
+
+    /// Whether `prefix` can start the ids of ``svg(_:idPrefix:)``: 1 to 64 ASCII letters, digits,
+    /// `-` or `_`, starting with a letter.
+    public static func isValidIDPrefix(_ prefix: String) -> Bool {
+        let bytes = Array(prefix.utf8)
+        func isLetter(_ b: UInt8) -> Bool { (0x61...0x7A).contains(b) || (0x41...0x5A).contains(b) }
+        guard (1...64).contains(bytes.count), let first = bytes.first, isLetter(first) else { return false }
+        return bytes.allSatisfy { isLetter($0) || (0x30...0x39).contains($0) || $0 == 0x2D || $0 == 0x5F }
+    }
+
+    /// The scene as an SVG document of its size in points, with a `viewBox`.
     public func svg(_ scene: Scene) -> String {
         let body = document(scene, idPrefix: "\u{1}")
         guard body.contains("\u{1}") else { return body }

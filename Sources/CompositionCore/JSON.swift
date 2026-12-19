@@ -2,25 +2,45 @@ import Foundation
 
 /// Stable stage/code/pointer. Byte offsets are UTF-8 byte offsets when available.
 public struct CompositionError: Error, Equatable, Sendable, CustomStringConvertible {
-    public enum Stage: String, Sendable { case decoding, schema, semantic, registry, encoding }
+    /// Where admission failed.
+    public enum Stage: String, Sendable {
+        /// Reading JSON bytes (syntax, duplicates, budgets).
+        case decoding
+        /// Checking the schema.
+        case schema
+        /// Cross-field checks and asset bindings.
+        case semantic
+        /// Loading the registry itself.
+        case registry
+        /// Writing JSON.
+        case encoding
+    }
+    /// The stage that failed.
     public let stage: Stage
+    /// A stable code, such as `required` or `type.number`.
     public let code: String
+    /// The JSON pointer of the offending value; empty for the root.
     public let pointer: String
+    /// The UTF-8 byte offset in the input, when known.
     public let byteOffset: Int?
+    /// An error at `stage` with `code`.
     public init(_ stage: Stage, _ code: String, pointer: String = "", byteOffset: Int? = nil) {
         self.stage = stage; self.code = code; self.pointer = pointer; self.byteOffset = byteOffset
     }
+    /// `stage:code at /pointer`, with the byte offset when known.
     public var description: String { "\(stage.rawValue):\(code) at \(pointer.isEmpty ? "/" : pointer)" + (byteOffset.map { " byte \($0)" } ?? "") }
 }
 
 /// R0 finite JSON number. Retains the exact input lexeme and compares its decimal value
 /// without converting to binary64. Native geometry conversion is an explicit later step.
 public struct JSONNumber: Sendable, Comparable, Codable {
+    /// The number exactly as written.
     public let lexeme: String
     private let negative: Bool
     private let digits: String
     private let exponent: Int
 
+    /// The number of an integer.
     public init(_ integer: Int) { self.init(validatedInteger: integer) }
     private init(validatedInteger integer: Int) {
         let s = String(integer)
@@ -30,6 +50,7 @@ public struct JSONNumber: Sendable, Comparable, Codable {
         else { while d.last == "0" { d.removeLast(); e += 1 } }
         digits = d; exponent = e
     }
+    /// Reads a JSON number lexeme; throws for anything that is not a finite JSON number.
     public init(lexeme s: String) throws {
         let b = Array(s.utf8)
         func invalid() -> CompositionError { .init(.decoding, "number.invalid") }
@@ -78,12 +99,16 @@ public struct JSONNumber: Sendable, Comparable, Codable {
         while d.last == "0" { d.removeLast();e+=1 }
         return Self(normalizedDigits:d,exponent:e,negative:negative)
     }
+    /// Whether the value is a whole number (`1.0` and `1e2` are).
     public var isInteger: Bool { exponent >= 0 }
+    /// The nearest `Double`; the one lossy step, taken explicitly.
     public var doubleValue: Double? { Double(lexeme) }
+    /// The value as `Int` when it is whole and fits.
     public var intValue: Int? {
         guard isInteger, digits.count + exponent <= 20 else { return nil }
         return Int((negative ? "-" : "") + digits + String(repeating: "0", count: exponent))
     }
+    /// Equal decimal values, whatever their spelling (`1`, `1.0`, `10e-1`).
     public static func == (a: Self, b: Self) -> Bool { a.negative == b.negative && a.digits == b.digits && a.exponent == b.exponent }
     private static func magnitudeLess(_ a: Self, _ b: Self) -> Bool {
         if a.digits == "0" { return b.digits != "0" }; if b.digits == "0" { return false }
@@ -92,16 +117,19 @@ public struct JSONNumber: Sendable, Comparable, Codable {
         let n = max(a.digits.count,b.digits.count)
         return a.digits + String(repeating:"0",count:n-a.digits.count) < b.digits + String(repeating:"0",count:n-b.digits.count)
     }
+    /// Compares decimal values exactly.
     public static func < (a: Self, b: Self) -> Bool {
         if a == b { return false }; if a.negative != b.negative { return a.negative }
         return a.negative ? magnitudeLess(b,a) : magnitudeLess(a,b)
     }
     // Codable compatibility is intentionally narrower than strict lexical transport.
+    /// Decodes from a trusted decoder; use ``CompositionJSON`` at the trust boundary.
     public init(from decoder: any Decoder) throws {
         let c = try decoder.singleValueContainer()
         if let n = try? c.decode(Int.self) { self.init(n); return }
         try self.init(lexeme: String(c.decode(Double.self)))
     }
+    /// Encodes the value.
     public func encode(to encoder: any Encoder) throws {
         var c = encoder.singleValueContainer()
         if let i = intValue { try c.encode(i); return }
@@ -112,13 +140,31 @@ public struct JSONNumber: Sendable, Comparable, Codable {
 
 /// Lossless number lexemes, explicit null, ordered arrays. Object insertion order is nonsemantic.
 public indirect enum JSONValue: Sendable, Equatable, Codable {
-    case null, bool(Bool), number(JSONNumber), string(String), array([JSONValue]), object([String:JSONValue])
+    /// `null`: a value that is explicitly unavailable, unlike an absent member.
+    case null
+    /// `true` or `false`.
+    case bool(Bool)
+    /// A finite number with its exact lexeme.
+    case number(JSONNumber)
+    /// A string.
+    case string(String)
+    /// An array, in order.
+    case array([JSONValue])
+    /// An object; member order carries no meaning.
+    case object([String:JSONValue])
+    /// The members, when the value is an object.
     public var object: [String:JSONValue]? { if case let .object(v) = self { v } else { nil } }
+    /// The items, when the value is an array.
     public var array: [JSONValue]? { if case let .array(v) = self { v } else { nil } }
+    /// The text, when the value is a string.
     public var string: String? { if case let .string(v) = self { v } else { nil } }
+    /// The number, when the value is a number.
     public var number: JSONNumber? { if case let .number(v) = self { v } else { nil } }
+    /// The Boolean, when the value is `true` or `false`.
     public var bool: Bool? { if case let .bool(v) = self { v } else { nil } }
+    /// The member `key`, when the value is an object.
     public subscript(_ key: String) -> JSONValue? { object?[key] }
+    /// Decodes from a trusted decoder; use ``CompositionJSON`` at the trust boundary.
     public init(from decoder: any Decoder) throws {
         let c = try decoder.singleValueContainer()
         if c.decodeNil() { self = .null }
@@ -128,17 +174,26 @@ public indirect enum JSONValue: Sendable, Equatable, Codable {
         else if let x = try? c.decode([JSONValue].self) { self = .array(x) }
         else { self = .object(try c.decode([String:JSONValue].self)) }
     }
+    /// Encodes the value.
     public func encode(to encoder: any Encoder) throws {
         var c = encoder.singleValueContainer()
         switch self { case .null: try c.encodeNil(); case .bool(let v): try c.encode(v); case .number(let v): try c.encode(v); case .string(let v): try c.encode(v); case .array(let v): try c.encode(v); case .object(let v): try c.encode(v) }
     }
 }
 
+/// Budgets for JSON input, capped at the R0 maxima.
 public struct JSONLimits: Sendable, Equatable {
-    public let maxBytes: Int, maxDepth: Int, maxItems: Int
+    /// The largest input, in bytes (at most 1 MiB).
+    public let maxBytes: Int
+    /// The deepest nesting (at most 48).
+    public let maxDepth: Int
+    /// The most values in total (at most 25,000).
+    public let maxItems: Int
+    /// Budgets, each clamped to 1 … the R0 maximum.
     public init(maxBytes: Int = 1_048_576, maxDepth: Int = 48, maxItems: Int = 25_000) {
         self.maxBytes = max(1,min(maxBytes,1_048_576)); self.maxDepth = max(1,min(maxDepth,48)); self.maxItems = max(1,min(maxItems,25_000))
     }
+    /// The R0 maxima.
     public static let r0 = Self()
 }
 
@@ -146,11 +201,14 @@ func pointer(_ base: String, _ key: String) -> String { base + "/" + key.replaci
 
 /// The strict trust boundary, unlike Foundation JSONDecoder (which may coalesce duplicate keys).
 public enum CompositionJSON {
+    /// Strict JSON: rejects duplicate keys, non-finite numbers, invalid UTF-8, trailing content and
+    /// anything over `limits`.
     public static func decode(_ data: Data, limits: JSONLimits = .r0) throws -> JSONValue {
         guard data.count <= limits.maxBytes else { throw CompositionError(.decoding,"budget.bytes") }
         var p = Parser(bytes:Array(data), limits:limits); let v = try p.value(0, ""); p.space()
         guard p.i == p.bytes.count else { throw p.error("trailingContent", "") }; return v
     }
+    /// Canonical JSON: sorted keys, numbers as their lexemes, no insignificant whitespace.
     public static func encode(_ value: JSONValue, limits: JSONLimits = .r0) throws -> Data {
         var w = Writer(limits:limits); try w.value(value,0,""); return Data(w.out)
     }

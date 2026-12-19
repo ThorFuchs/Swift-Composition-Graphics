@@ -11,19 +11,24 @@ import Foundation
 /// and leave assets as framed placeholders with their alternative text, since images are never
 /// fetched.
 public struct ProfileTemplates: Sendable {
+    /// The registry whose schema defaults fill omitted parameters.
     public let registry: ProfileRegistry
 
+    /// Templates over `registry`.
     public init(registry: ProfileRegistry) { self.registry = registry }
 
+    /// Templates over the bundled R0 registry.
     public static func bundled() throws -> Self { Self(registry: try ProfileRegistry.bundled()) }
 
     /// A lowered request: the widget tree and what the template could not show as asked.
     public struct Result: Sendable {
+        /// The widget tree, ready for CompositionLayout's `CompositionRenderer`.
         public let element: MarkupElement
         /// The tree written as widget markup.
         public let markup: String
         /// The frame's width in points (pixels count as points).
         public let width: Double
+        /// Sentences about what could not be shown as asked.
         public let notes: [String]
     }
 
@@ -193,13 +198,19 @@ extension ProfileID {
 
 /// The specimen catalogue (`Examples/Catalog/R0/specimens.json`): its asset bindings and requests.
 public struct SpecimenCatalog: Sendable {
+    /// One specimen: its ID, tier and admitted request.
     public struct Specimen: Sendable {
+        /// The specimen ID, such as `composition.scalar-card.simple`.
         public let id: String
+        /// `simple`, `advanced` or `showcase`.
         public let tier: String
+        /// The admitted request.
         public let request: CompositionRequest
     }
 
+    /// The catalogue's asset bindings.
     public let bindings: AssetBindings
+    /// The specimens, in catalogue order.
     public let specimens: [Specimen]
 
     /// Reads the catalogue and admits every request with the strict codec.

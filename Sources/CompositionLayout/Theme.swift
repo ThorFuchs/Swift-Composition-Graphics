@@ -2,34 +2,60 @@
 import CompositionMarkup
 import Foundation
 
-public enum Appearance: String, Hashable, Sendable, CaseIterable { case light, dark }
+/// Light or dark: which set of theme colors is used.
+public enum Appearance: String, Hashable, Sendable, CaseIterable {
+    /// Dark text on light surfaces.
+    case light
+    /// Light text on dark surfaces.
+    case dark
+}
 
 /// The engine's own look for the widget vocabulary: colors for the semantic color names, the
 /// type, radius and control scales. The names follow the public ChatKit widget reference; the
 /// values are this project's own. A later wave reads them from design tokens.
 public struct WidgetTheme: Hashable, Sendable {
+    /// Light or dark.
     public var appearance: Appearance
+    /// The family name of proportional text.
     public var fontFamily: String = "Source Sans 3"
+    /// The family name of code.
     public var monoFamily: String = "Cascadia Mono"
 
+    /// Body text (`prose`, `primary`, `emphasis`).
     public var prose: RGBA
+    /// Secondary text.
     public var secondary: RGBA
+    /// Tertiary text and axis labels.
     public var tertiary: RGBA
+    /// Positive status.
     public var success: RGBA
+    /// Warning status.
     public var warning: RGBA
+    /// Errors and destructive status (`danger`, `error`).
     public var danger: RGBA
+    /// Informational status and selection.
     public var info: RGBA
+    /// New or highlighted things.
     public var discovery: RGBA
+    /// Caution, between warning and danger.
     public var caution: RGBA
 
+    /// The base surface.
     public var surface: RGBA
+    /// A recessed surface.
     public var surfaceSecondary: RGBA
+    /// A more recessed surface (tracks, placeholders).
     public var surfaceTertiary: RGBA
+    /// A raised surface (cards).
     public var surfaceElevated: RGBA
+    /// A raised secondary surface.
     public var surfaceElevatedSecondary: RGBA
 
+    /// The default border.
     public var border: RGBA
+    /// A subtle border and grid lines.
     public var borderSubtle: RGBA
+    /// A strong border.
     public var borderStrong: RGBA
 
     /// Shade-500 colors of the primitive hues (`blue-500` …).
@@ -37,6 +63,7 @@ public struct WidgetTheme: Hashable, Sendable {
     /// Series colors, in the order of ChatKit's chart color names.
     public var chart: [RGBA]
 
+    /// The built-in light theme.
     public static let light = WidgetTheme(
         appearance: .light,
         prose: RGBA(0x1D1F23), secondary: RGBA(0x5E636E), tertiary: RGBA(0x8B909A),
@@ -48,6 +75,7 @@ public struct WidgetTheme: Hashable, Sendable {
         hues: WidgetTheme.baseHues,
         chart: [RGBA(0x2F6FEB), RGBA(0x8250DF), RGBA(0xE8730C), RGBA(0x1F9D55), RGBA(0xD93636), RGBA(0xD4A20B), RGBA(0xD9488F)])
 
+    /// The built-in dark theme.
     public static let dark = WidgetTheme(
         appearance: .dark,
         prose: RGBA(0xECEDEF), secondary: RGBA(0xA7ABB3), tertiary: RGBA(0x7E838C),
@@ -59,6 +87,7 @@ public struct WidgetTheme: Hashable, Sendable {
         hues: WidgetTheme.baseHues,
         chart: [RGBA(0x5B8DEF), RGBA(0xA27FEA), RGBA(0xF08D3A), RGBA(0x44B87A), RGBA(0xEC6363), RGBA(0xE6BE3A), RGBA(0xE76FAA)])
 
+    /// The built-in theme of `appearance`.
     public static func standard(_ appearance: Appearance) -> WidgetTheme { appearance == .light ? .light : .dark }
 
     static let baseHues: [String: RGBA] = {
@@ -145,11 +174,15 @@ public struct WidgetTheme: Hashable, Sendable {
 
     // MARK: Type
 
+    /// A size and line height, in points.
     public struct TypeStyle: Hashable, Sendable {
+        /// The font size.
         public var size: Double
+        /// The distance between baselines.
         public var lineHeight: Double
     }
 
+    /// `Text` sizes: `3xs` 9 … `xl` 20 points; 16 by default.
     public func textStyle(_ token: String?) -> TypeStyle {
         switch token {
         case "3xs": TypeStyle(size: 9, lineHeight: 12)
@@ -162,6 +195,7 @@ public struct WidgetTheme: Hashable, Sendable {
         }
     }
 
+    /// `Title` sizes: `sm` 16 … `5xl` 48 points; 20 by default.
     public func titleStyle(_ token: String?) -> TypeStyle {
         switch token {
         case "xs", "sm": TypeStyle(size: 16, lineHeight: 22)
@@ -175,6 +209,7 @@ public struct WidgetTheme: Hashable, Sendable {
         }
     }
 
+    /// `Caption` sizes: `sm` 12, `md` 13, `lg` 14 points.
     public func captionStyle(_ token: String?) -> TypeStyle {
         switch token {
         case "xs", "sm": TypeStyle(size: 12, lineHeight: 16)
@@ -183,6 +218,7 @@ public struct WidgetTheme: Hashable, Sendable {
         }
     }
 
+    /// `Label` sizes.
     public func labelStyle(_ token: String?) -> TypeStyle {
         switch token {
         case "xs": TypeStyle(size: 12, lineHeight: 16)
@@ -231,6 +267,7 @@ public struct WidgetTheme: Hashable, Sendable {
         }
     }
 
+    /// Icon sizes: `3xs` 10 … `3xl` 32 points; 16 by default.
     public func iconSize(_ token: String?) -> Double {
         switch token {
         case "3xs": 10

@@ -1,22 +1,73 @@
 import Foundation
 
-public enum ProfileKind: String, Codable, Sendable, CaseIterable { case component, composite, freeform }
-public struct ProfileDescriptor: Codable, Equatable, Sendable {
-    public let id:ProfileID, name:String, modelID:String, familyID:String, kind:ProfileKind, intent:String
-    public let inputSchema:String, parametersSchema:String, instanceSchema:String, recipe:String
-    public let styleRoles:[String], semanticChecks:[String], specimenTiers:[String], status:String
+/// How a profile is built: one self-contained graphic, an arrangement of slots, or free nodes.
+public enum ProfileKind: String, Codable, Sendable, CaseIterable {
+    /// One self-contained card, such as a scalar or a status.
+    case component
+    /// An arrangement of components and assets in named slots, such as a grid or a board.
+    case composite
+    /// Explicit layout and shape nodes (``FreeformNode``).
+    case freeform
 }
-public struct ProfileFamily: Codable, Equatable, Sendable { public let id:String, name:String, intent:String }
+
+/// One profile of the R0 catalogue (`Catalogue/R0/profiles.json`).
+public struct ProfileDescriptor: Codable, Equatable, Sendable {
+    /// The profile's ID, such as `composition.scalar-card`.
+    public let id: ProfileID
+    /// The display name, such as `Scalar Card`.
+    public let name: String
+    /// The model the profile belongs to; always `composition`.
+    public let modelID: String
+    /// The ID of the profile's ``ProfileFamily``.
+    public let familyID: String
+    /// Whether the profile is a component, a composite or freeform.
+    public let kind: ProfileKind
+    /// What the profile shows, in one sentence.
+    public let intent: String
+    /// The schema reference of the profile's input.
+    public let inputSchema: String
+    /// The schema reference of the profile's parameters.
+    public let parametersSchema: String
+    /// The schema reference of a whole instance (profile, input, parameters, style).
+    public let instanceSchema: String
+    /// How the profile is drawn, in short.
+    public let recipe: String
+    /// The style roles the profile's drawing uses, such as `label` or `surface`.
+    public let styleRoles: [String]
+    /// The cross-field checks ``CompositionCodec`` applies beyond the schema.
+    public let semanticChecks: [String]
+    /// The specimen tiers of the catalogue: `simple`, `advanced`, `showcase`.
+    public let specimenTiers: [String]
+    /// The design status, such as `design-profile-not-admitted`.
+    public let status: String
+}
+
+/// A semantic family of profiles, such as scalar or record.
+public struct ProfileFamily: Codable, Equatable, Sendable {
+    /// The family's ID.
+    public let id: String
+    /// The display name.
+    public let name: String
+    /// What the family's profiles have in common.
+    public let intent: String
+}
 private struct Catalogue: Decodable { let version:String, profiles:[ProfileDescriptor], families:[ProfileFamily] }
 
 /// Registry of exactly the R0 wire contract, not a general JSON Schema implementation.
 /// No schema fetch, plugins, remote $refs, or mutable global registry.
 public struct ProfileRegistry: Sendable {
+    /// The catalogue version, `R0` or `CP-R0`.
     public let version:String
+    /// The 29 profiles, in catalogue order.
     public let profiles:[ProfileDescriptor]
+    /// The 11 families, in catalogue order.
     public let families:[ProfileFamily]
     private let byID:[ProfileID:ProfileDescriptor]
     fileprivate let schema:SchemaRegistry
+    /// The registry of the pinned R0 catalogue and schemas shipped in the package's resources.
+    ///
+    /// Loading checks the catalogue's identity, every schema reference and that only the
+    /// supported subset of JSON Schema keywords and patterns is used.
     public static func bundled() throws -> Self {
         guard let folder=Bundle.module.url(forResource:"R0",withExtension:nil) else { throw CompositionError(.registry,"missingBundle") }
         func bytes(_ filename:String) throws -> Data { try Data(contentsOf:folder.appendingPathComponent(filename)) }
@@ -38,12 +89,17 @@ public struct ProfileRegistry: Sendable {
         guard Set(byID.keys)==Set(ProfileID.allCases), Set(cat.profiles.map(\.familyID))==familySet else { throw CompositionError(.registry,"profileCoverage") }
         return Self(version:cat.version,profiles:cat.profiles,families:cat.families,byID:byID,schema:registry)
     }
+    /// The descriptor of a profile.
     public func descriptor(for id:ProfileID) -> ProfileDescriptor? { byID[id] }
+    /// The profiles of one family, in catalogue order.
     public func profiles(inFamily id:String) -> [ProfileDescriptor] { profiles.filter{$0.familyID==id} }
+    /// The profiles of one kind, in catalogue order.
     public func profiles(ofKind kind:ProfileKind) -> [ProfileDescriptor] { profiles.filter{$0.kind==kind} }
+    /// Checks `value` against the input schema of `id`; throws the first violation with its JSON pointer.
     public func validateInput(_ value:JSONValue,for id:ProfileID) throws {
         guard let p=byID[id] else { throw CompositionError(.registry,"unknownProfile") };_ = try CompositionJSON.encode(value);try schema.validate(value,ref:p.inputSchema,path:"/input")
     }
+    /// Checks `value` against the parameters schema of `id`; throws the first violation with its JSON pointer.
     public func validateParameters(_ value:JSONValue,for id:ProfileID) throws {
         guard let p=byID[id] else { throw CompositionError(.registry,"unknownProfile") };_ = try CompositionJSON.encode(value);try schema.validate(value,ref:p.parametersSchema,path:"/parameters")
     }
@@ -136,26 +192,64 @@ private struct SchemaRegistry: Sendable {
     }
 }
 
-public enum AssetKind:String,Codable,Sendable { case image,graphic }
-public struct AssetBinding:Equatable,Sendable { public let id:String,kind:AssetKind;public init(id:String,kind:AssetKind){self.id=id;self.kind=kind} }
+/// What a bound asset is.
+public enum AssetKind:String,Codable,Sendable {
+    /// A raster image.
+    case image
+    /// A static vector graphic.
+    case graphic
+}
+
+/// The caller's statement that an asset ID exists and is of a kind.
+public struct AssetBinding:Equatable,Sendable {
+    /// The asset ID that requests name.
+    public let id:String
+    /// The kind the asset is bound as.
+    public let kind:AssetKind
+    /// Binds `id` as `kind`.
+    public init(id:String,kind:AssetKind){self.id=id;self.kind=kind}
+}
 /// Caller supplies identity/kind only; content bytes, hashes, codecs and geometry are future resolver gates.
 public struct AssetBindings:Sendable {
     private let byID:[String:AssetKind]
+    /// The bindings; IDs must be unique and match `^[A-Za-z][A-Za-z0-9._-]{0,127}$`.
     public init(_ bindings:[AssetBinding] = []) throws {
         var x=[String:AssetKind]();for b in bindings { guard SchemaRegistry.matches(b.id,"^[A-Za-z][A-Za-z0-9._-]{0,127}$"),x[b.id]==nil else { throw CompositionError(.semantic,"asset.bindingIdentity") };x[b.id]=b.kind };byID=x
     }
+    /// The kind `id` is bound as, or nil when it is not bound.
     public func kind(for id:String)->AssetKind?{byID[id]}
 }
 
 /// Validated native value. Only CompositionCodec manufactures this wrapper.
-public struct ValidatedComposition:Sendable,Equatable { public let request:CompositionRequest; fileprivate init(_ request:CompositionRequest){self.request=request} }
+public struct ValidatedComposition:Sendable,Equatable {
+    /// The admitted request.
+    public let request:CompositionRequest
+    fileprivate init(_ request:CompositionRequest){self.request=request}
+}
+
+/// The admission boundary: strict JSON, schema validation, semantic checks and asset bindings.
+///
+/// ```swift
+/// let codec = CompositionCodec(registry: try .bundled(), bindings: try AssetBindings())
+/// let validated = try codec.decode(data)          // ValidatedComposition
+/// let bytes = try codec.encode(validated)         // canonical JSON
+/// ```
 public struct CompositionCodec:Sendable {
-    public let registry:ProfileRegistry,bindings:AssetBindings,limits:JSONLimits
+    /// The profile registry requests are checked against.
+    public let registry:ProfileRegistry
+    /// The assets requests may name.
+    public let bindings:AssetBindings
+    /// Size, depth and item budgets for JSON.
+    public let limits:JSONLimits
+    /// A codec over `registry` and `bindings`.
     public init(registry:ProfileRegistry,bindings:AssetBindings,limits:JSONLimits = .r0){self.registry=registry;self.bindings=bindings;self.limits=limits}
+    /// Decodes and admits request JSON; throws a ``CompositionError`` with stage, code and pointer.
     public func decode(_ data:Data)throws->ValidatedComposition { try admitWire(CompositionJSON.decode(data,limits:limits)) }
+    /// Admits a natively built request.
     public func validate(_ request:CompositionRequest)throws->ValidatedComposition { let v=request.wireValue;_ = try CompositionJSON.encode(v,limits:limits);return try admitWire(v) }
     private func admitWire(_ v:JSONValue)throws->ValidatedComposition {
         try registry.validateRoot(v);try SemanticValidator(registry:registry,bindings:bindings).validate(v);return ValidatedComposition(try CompositionRequest(wire:v))
     }
+    /// Canonical JSON of an admitted request, checked again on the way out.
     public func encode(_ validated:ValidatedComposition)throws->Data { let v=try validate(validated.request);return try CompositionJSON.encode(v.request.wireValue,limits:limits) }
 }

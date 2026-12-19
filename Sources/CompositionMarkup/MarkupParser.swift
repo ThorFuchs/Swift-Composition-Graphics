@@ -3,36 +3,72 @@ import Foundation
 
 /// Why markup did not parse, and where.
 public struct MarkupError: Error, Hashable, Sendable, CustomStringConvertible {
+    /// Why parsing stopped.
     public enum Code: String, Hashable, Sendable {
-        case empty, tooLarge, tooDeep, tooManyNodes
-        case expectedElement, missingTagName, unterminatedStartTag, badAttribute, badAttributeValue
-        case duplicateAttribute, closeMismatch, unclosedElement, strayText, trailingContent
+        /// The source has no element.
+        case empty
+        /// The source exceeds ``MarkupLimits/maximumScalars``.
+        case tooLarge
+        /// Elements nest deeper than ``MarkupLimits/maximumDepth``.
+        case tooDeep
+        /// The source has more than ``MarkupLimits/maximumNodes`` nodes.
+        case tooManyNodes
+        /// Something other than `<` where an element must start.
+        case expectedElement
+        /// `<` without a tag name.
+        case missingTagName
+        /// A start tag without `>` or `/>`.
+        case unterminatedStartTag
+        /// An attribute name that cannot be read.
+        case badAttribute
+        /// An attribute value that is not quoted, braced or a plain token.
+        case badAttributeValue
+        /// The same attribute twice on one element.
+        case duplicateAttribute
+        /// A closing tag that does not match the open element.
+        case closeMismatch
+        /// The source ends inside an element.
+        case unclosedElement
+        /// Text outside the root element.
+        case strayText
+        /// More content after the root element.
+        case trailingContent
     }
 
+    /// Why parsing stopped.
     public let code: Code
+    /// A sentence for people.
     public let message: String
+    /// Where in the source.
     public let location: SourceLocation
 
+    /// `line:column: message`.
     public var description: String { "\(location): \(message)" }
 }
 
 /// Limits that bound parsing work before anything is allocated for layout.
 public struct MarkupLimits: Hashable, Sendable {
+    /// The largest source, in Unicode scalars.
     public var maximumScalars: Int
+    /// The deepest element nesting.
     public var maximumDepth: Int
+    /// The most nodes in one tree.
     public var maximumNodes: Int
 
+    /// Limits; the defaults are 1 Mi scalars, depth 64 and 50,000 nodes.
     public init(maximumScalars: Int = 1 << 20, maximumDepth: Int = 64, maximumNodes: Int = 50_000) {
         self.maximumScalars = maximumScalars
         self.maximumDepth = maximumDepth
         self.maximumNodes = maximumNodes
     }
 
+    /// The default limits.
     public static let standard = MarkupLimits()
 }
 
 /// A piece of Markdown that may carry widgets.
 public enum MarkupSegment: Hashable, Sendable {
+    /// Markdown text between widgets, exactly as written.
     case markdown(String)
     /// A parsed widget with its exact source text.
     case widget(MarkupElement, source: String)

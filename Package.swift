@@ -11,10 +11,11 @@ let package = Package(
         .library(name: "CompositionPDF", targets: ["CompositionPDF"]),
         .library(name: "CompositionTokens", targets: ["CompositionTokens"]),
         .library(name: "CompositionTemplates", targets: ["CompositionTemplates"]),
+        .library(name: "CompositionDiagrams", targets: ["CompositionDiagrams"]),
         .executable(name: "composition-render", targets: ["CompositionRenderTool"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.2.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-DesignTokens.git", from: "0.2.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.2.0"),
@@ -22,7 +23,6 @@ let package = Package(
     targets: [
         .target(
             name: "CompositionCore",
-            dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")],
             resources: [.copy("Resources/R0")]
         ),
         .target(name: "CompositionMarkup"),
@@ -38,6 +38,10 @@ let package = Package(
             .product(name: "ColorKit", package: "Swift-Color"),
         ]),
         .target(name: "CompositionTemplates", dependencies: ["CompositionCore", "CompositionMarkup"]),
+        .target(name: "CompositionDiagrams", dependencies: [
+            "CompositionCore", "CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTemplates",
+            .product(name: "DiagramKit", package: "Swift-DiagramKit"),
+        ]),
         .executableTarget(name: "CompositionRenderTool", dependencies: [
             "CompositionTemplates", "CompositionCore", "CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens",
             .product(name: "DesignTokens", package: "Swift-DesignTokens"),
@@ -45,7 +49,7 @@ let package = Package(
         .testTarget(name: "CompositionCoreTests", dependencies: ["CompositionCore"], resources: [.copy("Fixtures")]),
         .testTarget(
             name: "CompositionLayoutTests",
-            dependencies: ["CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens", "CompositionTemplates", "CompositionCore"],
+            dependencies: ["CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens", "CompositionTemplates", "CompositionCore", "CompositionDiagrams"],
             resources: [.copy("Widgets"), .copy("Golden")]
         ),
     ]

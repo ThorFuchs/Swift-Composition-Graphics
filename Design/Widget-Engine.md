@@ -1,4 +1,4 @@
-# Widget engine (wave W1)
+# Widget engine (waves W1 to W4)
 
 Date: 2026-12-19. Decision (Thorsten): **widget markup first, profiles as templates.** The
 JSX-like widget markup that conversation exports contain, following the public ChatKit widget
@@ -46,6 +46,25 @@ widget markup ──► CompositionMarkup ──► CompositionLayout ───�
   prints the built-in theme as a resolver document. `--corpus PATH…` lays out every widget in
   Markdown, text and JSON files (such as an export's `conversations.json`) and prints counts only:
   tags, diagnostic codes, placeholders, unknown tags and icons, layout time. No content is printed.
+
+## Swift-Diagrams adapter (W4)
+
+`CompositionDiagrams` makes the engine a Swift-DiagramKit `DiagramEngine` in two languages:
+`widget` (fence `widget`, files `*.widget`, one widget; `chartSize` width sets the layout width,
+default 480 pt) and `composition` (fence `composition`, files `*.composition.json`, an R0 request
+laid out in its frame's width). `CompositionDiagramEngine.registrations` registers both. Artwork
+is the PDF of CompositionPDF and the SVG of CompositionSVG, drawn off the main actor and cached
+like the Plot engine; `drawing(for:options:)` gives the SVG on every platform. Parse and
+admission errors become `DiagramError.parse` with line, column and UTF-16 offset. Swift-Diagrams
+adds both registrations to `standardRegistrations` once a tag of this package exists.
+
+## Reference
+
+The language and every tag and attribute are documented in the DocC catalogues:
+[the widget markup language](../Sources/CompositionMarkup/Documentation.docc/WidgetMarkupLanguage.md),
+[widget reference](../Sources/CompositionLayout/Documentation.docc/WidgetReference.md),
+[styling and units](../Sources/CompositionLayout/Documentation.docc/StylingAndUnits.md) and
+[charts and tables](../Sources/CompositionLayout/Documentation.docc/ChartsAndTables.md).
 
 ## Coverage (W1, W2a and W2d)
 

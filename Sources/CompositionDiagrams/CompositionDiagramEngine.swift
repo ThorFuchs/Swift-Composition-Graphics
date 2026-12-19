@@ -1,0 +1,274 @@
+// SPDX-License-Identifier: Apache-2.0
+import CompositionCore
+import CompositionLayout
+import CompositionMarkup
+import CompositionSVG
+import CompositionTemplates
+import DiagramKit
+import Foundation
+#if canImport(CoreGraphics) && canImport(CoreText)
+import CompositionPDF
+#endif
+
+extension DiagramLanguage {
+    /// Widget markup: one ChatKit or export-dialect widget, such as `<Card>…</Card>`.
+    public static let widget = DiagramLanguage(id: "widget")!
+    /// An R0 composition request in JSON, such as a `composition.scalar-card`.
+    public static let composition = DiagramLanguage(id: "composition")!
+}
+
+/// How a ``CompositionDiagramEngine`` draws: the themes, the default width and the assets that
+/// composition requests may name.
+public struct CompositionDiagramOptions: Sendable {
+    /// The theme for `DiagramAppearance/light`.
+    public var lightTheme: WidgetTheme
+    /// The theme for `DiagramAppearance/dark`.
+    public var darkTheme: WidgetTheme
+    /// The width a widget is laid out in when the request sets no `chartSize`, in points.
+    /// Composition requests use their frame's width instead.
+    public var defaultWidth: Double
+    /// The assets that composition requests may name. Assets are never fetched: they are drawn
+    /// as framed placeholders with their alternative text.
+    public var bindings: AssetBindings
+
+    /// Options; by default the built-in themes, 480 points and no assets.
+    public init(lightTheme: WidgetTheme = .light, darkTheme: WidgetTheme = .dark, defaultWidth: Double = 480,
+                bindings: AssetBindings = .none) {
+        self.lightTheme = lightTheme
+        self.darkTheme = darkTheme
+        self.defaultWidth = defaultWidth
+        self.bindings = bindings
+    }
+
+    /// The theme for `appearance`.
+    public func theme(for appearance: DiagramAppearance) -> WidgetTheme {
+        appearance == .dark ? darkTheme : lightTheme
+    }
+}
+
+extension AssetBindings {
+    /// No bindings: a request that names an asset is rejected.
+    public static var none: AssetBindings { try! AssetBindings([]) }
+}
+
+/// A drawn widget before it becomes artwork: the scene, its SVG and the layout's notes.
+/// Available on every platform; ``CompositionDiagramEngine/artwork(for:options:)`` adds the PDF
+/// on Apple platforms.
+public struct CompositionDrawing: Sendable {
+    /// The laid-out scene.
+    public let scene: Scene
+    /// The scene as SVG, with the request's id prefix.
+    public let svg: String
+    /// What the layout could not draw as written, and what the profile template noted.
+    public let diagnostics: [Diagnostic]
+    /// Notes of the profile template, for composition requests.
+    public let templateNotes: [String]
+    /// The widget markup that was laid out: the source itself, or what a profile template made.
+    public let markup: String?
+}
+
+/// Widget markup and R0 composition requests as Swift-DiagramKit engines, so that Swift-Diagrams
+/// draws them next to Mermaid, Vega-Lite and the other engines.
+///
+/// One class serves both languages; each registration creates an engine for its language.
+///
+/// ```swift
+/// let registry = try DiagramRegistry(CompositionDiagramEngine.registrations)
+/// let request = DiagramRequest(language: .widget, source: #"<Card><Text value="Hi"/></Card>"#)
+/// let artwork = try await registry.render(request)
+/// ```
+///
+/// - `DiagramLanguage/widget`: fence `widget`, files `*.widget`. The source is exactly one
+///   widget; `DiagramRequest/chartSize` sets the width it is laid out in.
+/// - `DiagramLanguage/composition`: fence `composition`, files `*.composition.json`. The source
+///   is an R0 request; its frame sets the width.
+///
+/// Everything is drawn natively, off the main actor: no WebKit, JavaScript or network. Both
+/// appearances are drawn with the theme of ``CompositionDiagramOptions``.
+@MainActor
+public final class CompositionDiagramEngine: DiagramEngine {
+    /// The version of the engine's output. It changes whenever the artwork for an equal request
+    /// can change, so it belongs in every persistent cache key.
+    public nonisolated static let engineVersion = "composition-graphics-0.1.0"
+    /// The package that provides the engine.
+    public nonisolated static let packageName = "Swift-Composition-Graphics"
+
+    /// The descriptor of the widget markup engine.
+    public nonisolated static let widgetDescriptor = DiagramEngineDescriptor(
+        language: .widget, displayName: "Widget", engineVersion: engineVersion, upstreamVersion: "chatkit-widgets",
+        package: packageName, fenceNames: ["widget"], fileExtensions: ["widget"], sourceFormat: .text,
+        maximumSourceLength: MarkupLimits.standard.maximumScalars, supportsDarkAppearance: true)
+
+    /// The descriptor of the composition request engine.
+    public nonisolated static let compositionDescriptor = DiagramEngineDescriptor(
+        language: .composition, displayName: "Composition", engineVersion: engineVersion, upstreamVersion: "r0",
+        package: packageName, fenceNames: ["composition"], fileExtensions: ["composition.json"], sourceFormat: .json,
+        maximumSourceLength: JSONLimits.r0.maxBytes, supportsDarkAppearance: true)
+
+    /// Registrations for both languages with `options`.
+    public nonisolated static func registrations(options: CompositionDiagramOptions = CompositionDiagramOptions())
+        -> [DiagramRegistry.Registration] {
+        [widgetDescriptor, compositionDescriptor].map { descriptor in
+            DiagramRegistry.Registration(descriptor: descriptor) {
+                CompositionDiagramEngine(language: descriptor.language, options: options)
+            }
+        }
+    }
+
+    /// Registrations for both languages with the default options.
+    public nonisolated static var registrations: [DiagramRegistry.Registration] { registrations() }
+
+    /// The language this engine draws.
+    public nonisolated let language: DiagramLanguage
+    /// How it draws.
+    public nonisolated let options: CompositionDiagramOptions
+
+    /// Results that depend on the request alone: artwork and rejected sources.
+    private var cache: [DiagramRequest: Result<DiagramArtwork, DiagramError>] = [:]
+    private var cacheOrder: [DiagramRequest] = []
+    /// The most results ``cached(_:)`` keeps.
+    public var cacheLimit = 64
+
+    /// An engine for `language`, which must be `DiagramLanguage/widget` or
+    /// `DiagramLanguage/composition`.
+    public init(language: DiagramLanguage = .widget, options: CompositionDiagramOptions = CompositionDiagramOptions()) {
+        self.language = language
+        self.options = options
+    }
+
+    /// Draws the request off the main actor.
+    public func render(_ request: DiagramRequest) async throws -> DiagramArtwork {
+        guard request.language == language else { throw DiagramError.unsupportedLanguage(request.language) }
+        if let cached = cache[request] { return try cached.get() }
+        let options = options
+        let result = await Task.detached(priority: Task.currentPriority) {
+            Self.artwork(for: request, options: options)
+        }.value
+        try Task.checkCancellation()
+        if case .failure(let error) = result, error.isTransient { throw error }
+        store(result, for: request)
+        return try result.get()
+    }
+
+    /// The result of an earlier render of an equal request.
+    public func cached(_ request: DiagramRequest) -> Result<DiagramArtwork, DiagramError>? {
+        cache[request]
+    }
+
+    /// Empties the cache.
+    public func reset() {
+        cache.removeAll()
+        cacheOrder.removeAll()
+    }
+
+    private func store(_ result: Result<DiagramArtwork, DiagramError>, for request: DiagramRequest) {
+        guard cacheLimit > 0 else { return }
+        if cache.updateValue(result, forKey: request) == nil { cacheOrder.append(request) }
+        while cacheOrder.count > cacheLimit { cache[cacheOrder.removeFirst()] = nil }
+    }
+
+    // MARK: Drawing
+
+    /// The registry of R0 profiles, loaded once.
+    nonisolated static let registry: Result<ProfileRegistry, DiagramError> = {
+        do { return .success(try ProfileRegistry.bundled()) } catch { return .failure(.engine("loading the R0 registry: \(error)")) }
+    }()
+
+    /// Lays out and draws a request as SVG, synchronously on the calling thread. Available on
+    /// every platform.
+    public nonisolated static func drawing(for request: DiagramRequest,
+                                           options: CompositionDiagramOptions = CompositionDiagramOptions())
+        throws(DiagramError) -> CompositionDrawing {
+        if let prefix = request.idPrefix, !SVGWriter.isValidIDPrefix(prefix) {
+            throw .invalidOptions("idPrefix must be 1 to 64 ASCII letters, digits, - or _, starting with a letter")
+        }
+        let theme = options.theme(for: request.appearance)
+        let rendered: RenderedWidget
+        var notes: [String] = []
+        var markup: String?
+        switch request.language {
+        case .widget:
+            guard request.source.unicodeScalars.count <= MarkupLimits.standard.maximumScalars else {
+                throw .tooLong(limit: MarkupLimits.standard.maximumScalars)
+            }
+            let width = request.chartSize?.width ?? options.defaultWidth
+            guard width.isFinite, width > 0, width <= 16_384 else { throw .invalidOptions("the width must be between 0 and 16384 points") }
+            let renderer = CompositionRenderer(theme: theme, width: width)
+            do {
+                rendered = try renderer.layout(markup: request.source)
+            } catch {
+                throw .parse(diagnostic(error, in: request.source))
+            }
+            markup = request.source
+        case .composition:
+            let data = Data(request.source.utf8)
+            guard data.count <= JSONLimits.r0.maxBytes else { throw .tooLong(limit: JSONLimits.r0.maxBytes) }
+            let registry = try registry.get()
+            let lowered: ProfileTemplates.Result
+            do {
+                lowered = try ProfileTemplates(registry: registry).lower(json: data, bindings: options.bindings)
+            } catch let error as CompositionError {
+                throw .parse(diagnostic(error, in: request.source))
+            } catch {
+                throw .engine("lowering the request: \(error)")
+            }
+            rendered = CompositionRenderer(theme: theme, width: lowered.width).layout(lowered.element)
+            notes = lowered.notes
+            markup = lowered.markup
+        default:
+            throw .unsupportedLanguage(request.language)
+        }
+        let writer = SVGWriter()
+        let svg = request.idPrefix.map { writer.svg(rendered.scene, idPrefix: $0) } ?? writer.svg(rendered.scene)
+        return CompositionDrawing(scene: rendered.scene, svg: svg, diagnostics: rendered.diagnostics, templateNotes: notes, markup: markup)
+    }
+
+    /// Draws a request synchronously on the calling thread: SVG everywhere, the PDF with
+    /// CoreGraphics. Without CoreGraphics the result is `DiagramError/engine(_:)`.
+    public nonisolated static func artwork(for request: DiagramRequest,
+                                           options: CompositionDiagramOptions = CompositionDiagramOptions())
+        -> Result<DiagramArtwork, DiagramError> {
+        do throws(DiagramError) {
+            let drawing = try drawing(for: request, options: options)
+            #if canImport(CoreGraphics) && canImport(CoreText)
+            let pdf: Data
+            do {
+                pdf = try PDFWriter().pdf(drawing.scene)
+            } catch {
+                throw DiagramError.engine("drawing the PDF: \(error)")
+            }
+            return .success(DiagramArtwork(language: request.language, pdf: pdf, svg: drawing.svg,
+                                           width: drawing.scene.size.width, height: drawing.scene.size.height,
+                                           engineVersion: engineVersion))
+            #else
+            _ = drawing
+            throw DiagramError.engine("PDF output needs CoreGraphics; use drawing(for:options:) for SVG")
+            #endif
+        } catch {
+            return .failure(error)
+        }
+    }
+
+    // MARK: Diagnostics
+
+    /// A markup error at its line and column, with the UTF-16 offset DiagramKit counts in.
+    nonisolated static func diagnostic(_ error: MarkupError, in source: String) -> DiagramDiagnostic {
+        let scalars = source.unicodeScalars
+        let end = scalars.index(scalars.startIndex, offsetBy: min(error.location.offset, scalars.count))
+        let utf16 = source.utf16.distance(from: source.utf16.startIndex, to: end.samePosition(in: source.utf16) ?? source.utf16.endIndex)
+        return DiagramDiagnostic(message: error.message, line: error.location.line, column: error.location.column, utf16Offset: utf16)
+    }
+
+    /// A request error with its JSON pointer, and its position when the decoder knows it.
+    nonisolated static func diagnostic(_ error: CompositionError, in source: String) -> DiagramDiagnostic {
+        var message = "\(error.stage.rawValue) \(error.code)"
+        if !error.pointer.isEmpty { message += " at \(error.pointer)" }
+        guard let byteOffset = error.byteOffset else { return DiagramDiagnostic(message: message) }
+        let utf8 = source.utf8
+        let end = utf8.index(utf8.startIndex, offsetBy: min(byteOffset, utf8.count))
+        let prefix = String(decoding: utf8[utf8.startIndex..<end], as: UTF8.self)
+        let line = prefix.reduce(1) { $1 == "\n" ? $0 + 1 : $0 }
+        let column = prefix.unicodeScalars.count - (prefix.unicodeScalars.lastIndex(of: "\n").map { prefix.unicodeScalars.distance(from: prefix.unicodeScalars.startIndex, to: $0) + 1 } ?? 0) + 1
+        return DiagramDiagnostic(message: message, line: line, column: column, utf16Offset: prefix.utf16.count)
+    }
+}

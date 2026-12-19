@@ -3,11 +3,16 @@ import Foundation
 
 /// An sRGB color with straight alpha, components in 0…1.
 public struct RGBA: Hashable, Sendable {
+    /// Red, 0…1.
     public var red: Double
+    /// Green, 0…1.
     public var green: Double
+    /// Blue, 0…1.
     public var blue: Double
+    /// Opacity, 0…1.
     public var alpha: Double
 
+    /// A color from components, each clamped to 0…1.
     public init(red: Double, green: Double, blue: Double, alpha: Double = 1) {
         self.red = min(1, max(0, red)); self.green = min(1, max(0, green))
         self.blue = min(1, max(0, blue)); self.alpha = min(1, max(0, alpha))
@@ -19,10 +24,14 @@ public struct RGBA: Hashable, Sendable {
                   blue: Double(hex & 255) / 255, alpha: alpha)
     }
 
+    /// Opaque white.
     public static let white = RGBA(0xFFFFFF)
+    /// Opaque black.
     public static let black = RGBA(0x000000)
+    /// Fully transparent.
     public static let clear = RGBA(0x000000, alpha: 0)
 
+    /// The color with its alpha multiplied by `factor`.
     public func opacity(_ factor: Double) -> RGBA { RGBA(red: red, green: green, blue: blue, alpha: alpha * factor) }
 
     /// Linear blend in sRGB: `fraction` 0 is self, 1 is `other`.

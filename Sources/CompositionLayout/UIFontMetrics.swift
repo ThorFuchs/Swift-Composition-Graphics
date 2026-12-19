@@ -5,13 +5,18 @@
 /// kerning. The tables come from the font files (`Tools/build_ui_metrics.py`), so layout is the
 /// same on every platform and matches the PDF writer, which draws those files.
 public struct UIFontMetrics: TextMeasurer {
+    /// The metrics of the bundled faces.
     public init() {}
 
     /// One face: its PostScript name, vertical metrics and advance widths in font units.
     public struct Face: Sendable {
+        /// The PostScript name, such as `SourceSans3-Semibold`.
         public let postScriptName: String
+        /// Font units per em.
         public let unitsPerEm: Double
+        /// The typographic ascender, in font units.
         public let ascent: Double
+        /// The typographic descender, positive, in font units.
         public let descent: Double
         let widths: [UInt32: UInt16]
 
@@ -50,6 +55,7 @@ public struct UIFontMetrics: TextMeasurer {
         }
     }
 
+    /// The advance width of `text`, in points, without kerning or ligatures.
     public func width(of text: String, font: FontSpec) -> Double {
         let face = Self.face(font)
         var units = 0.0
@@ -60,11 +66,13 @@ public struct UIFontMetrics: TextMeasurer {
         return units / face.unitsPerEm * font.size
     }
 
+    /// The face's ascender at the font's size.
     public func ascent(_ font: FontSpec) -> Double {
         let face = Self.face(font)
         return face.ascent / face.unitsPerEm * font.size
     }
 
+    /// The face's descender at the font's size.
     public func descent(_ font: FontSpec) -> Double {
         let face = Self.face(font)
         return face.descent / face.unitsPerEm * font.size

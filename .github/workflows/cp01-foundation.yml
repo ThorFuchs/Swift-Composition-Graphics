@@ -38,6 +38,15 @@ jobs:
       - run: swift --version
       - run: swift test --jobs 2
       - run: swift test -c release --jobs 2
+  docs:
+    runs-on: ubuntu-latest
+    container: swift:6.4.3-bookworm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v python3 || (apt-get update && apt-get install -y --no-install-recommends python3)
+      - name: DocC builds without warnings and every public symbol is documented
+        run: Tools/check_docs.sh
   apple:
     runs-on: xcode-27
     timeout-minutes: 25
@@ -47,12 +56,14 @@ jobs:
       - uses: actions/checkout@v4
       - run: swift --version
       - run: swift test --jobs 2
+      - name: DocC, including CompositionPDF
+        run: Tools/check_docs.sh
       - name: iOS Simulator build
         run: |
           set -euo pipefail
           xcodebuild -list
           # With several library products SwiftPM makes one scheme per product.
-          for scheme in CompositionCore CompositionPDF; do
+          for scheme in CompositionCore CompositionPDF CompositionDiagrams; do
             echo "Building scheme: $scheme"
             xcodebuild build -scheme "$scheme" -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
           done

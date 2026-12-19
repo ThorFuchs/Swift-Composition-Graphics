@@ -5,36 +5,93 @@ import Foundation
 /// Something the engine could not draw as written. Nothing is dropped silently: unknown tags,
 /// unevaluated expressions, unknown icons and overflow are reported here.
 public struct Diagnostic: Hashable, Sendable, CustomStringConvertible {
-    public enum Severity: String, Hashable, Sendable { case info, warning }
+    /// How much a diagnostic matters for the drawing.
+    public enum Severity: String, Hashable, Sendable {
+        /// The drawing is as intended; something was simplified or left out by design.
+        case info
+        /// The drawing differs from what the markup asks for.
+        case warning
+    }
+    /// What kind of thing the engine could not draw as written.
     public enum Code: String, Hashable, Sendable {
-        case unknownTag, notYetSupported, expressionNotEvaluated, unknownIcon, imageNotLoaded
-        case overflow, truncated, archivedControl
+        /// A tag outside the vocabulary; it is drawn as a vertical box of its children.
+        case unknownTag
+        /// A known tag or prop that this version does not draw; a placeholder stands in.
+        case notYetSupported
+        /// Template code (`{count}`, `{#if}`, `x ? a : b`) was kept as source and not run.
+        case expressionNotEvaluated
+        /// An icon name outside the catalogue; a neutral symbol stands in.
+        case unknownIcon
+        /// An image or favicon; images are never fetched, a frame stands in.
+        case imageNotLoaded
+        /// Content needs more room than it has.
+        case overflow
+        /// Text or labels were cut or thinned to fit.
+        case truncated
+        /// An interactive control drawn in its saved state; actions never run.
+        case archivedControl
     }
 
+    /// Whether the drawing differs from the markup.
     public let severity: Severity
+    /// The kind of problem.
     public let code: Code
+    /// A sentence for people.
     public let message: String
     /// The widget's path in the tree, such as `box/row[1]/text[0]`.
     public let path: String
 
+    /// `severity code at path: message`.
     public var description: String { "\(severity.rawValue) \(code.rawValue) at \(path): \(message)" }
 }
 
 /// A node of the normalized widget tree: one canonical kind, its attributes, inline text and children.
 public struct Widget: Hashable, Sendable {
-    public enum Axis: Hashable, Sendable { case vertical, horizontal }
-    public enum TextRole: Hashable, Sendable { case text, title, caption, label, markdown, code }
+    /// The main axis of a stack.
+    public enum Axis: Hashable, Sendable {
+        /// Children top to bottom (`Col`, `Box`, `Card`).
+        case vertical
+        /// Children left to right (`Row`).
+        case horizontal
+    }
+    /// The type scale a text widget uses.
+    public enum TextRole: Hashable, Sendable {
+        /// Body text (`Text`, plain text children, links).
+        case text
+        /// A heading (`Title`).
+        case title
+        /// Small secondary text (`Caption`).
+        case caption
+        /// A form or field label (`Label`).
+        case label
+        /// Text read as inline Markdown (`Markdown`).
+        case markdown
+        /// Monospaced code (`codeblock`).
+        case code
+    }
+    /// What a widget draws.
     public enum Kind: Hashable, Sendable {
+        /// A flex container along an axis.
         case stack(Axis)
+        /// Equal columns, filled row by row.
         case grid
+        /// Text in a role.
         case text(TextRole)
+        /// A pill or tag with a label.
         case badge
+        /// A Lucide icon.
         case icon
+        /// A rule across the parent's cross axis.
         case divider
+        /// Flexible or fixed empty space.
         case spacer
+        /// A placeholder frame for an image.
         case image
+        /// A button in its saved state.
         case button
+        /// A checkbox with its label.
         case checkbox
+        /// An input, textarea, select or date picker in its saved state.
         case field
         /// Rows of cells whose columns line up; children are `table-row` stacks of cells.
         case table
@@ -48,18 +105,26 @@ public struct Widget: Hashable, Sendable {
         case placeholder
     }
 
+    /// What the widget draws.
     public var kind: Kind
     /// The canonical tag name, such as `row` or `table-row`.
     public var name: String
+    /// The attributes as written; templates and container props may add some.
     public var attributes: [String: MarkupValue]
+    /// The inline text of text, badge, button and checkbox widgets.
     public var runs: [InlineRun]
+    /// Child widgets, in order.
     public var children: [Widget]
+    /// The widget's path in the tree, such as `card/row[0]/text[1]`; diagnostics name it.
     public var path: String
     /// The axis of the parent stack (dividers and spacers follow it).
     public var parentAxis: Axis
 
+    /// The attribute `key` as a data literal.
     public subscript(_ key: String) -> MarkupLiteral? { attributes[key]?.literal }
+    /// The attribute `key` as text.
     public func string(_ key: String) -> String? { attributes[key]?.string }
+    /// Whether the attribute `key` is `true` (or present without a value).
     public func isTrue(_ key: String) -> Bool { attributes[key]?.isTrue ?? false }
 }
 

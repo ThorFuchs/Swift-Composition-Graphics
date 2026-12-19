@@ -6,10 +6,26 @@ import Foundation
 /// `de` use a decimal comma and grouping dots; `fr` a decimal comma and thin-space grouping;
 /// every other locale is written as English.
 public struct NumberText: Sendable, Equatable {
-    public enum Format: String, Sendable, CaseIterable { case decimal, integer, percent, scientific, compact, currency }
+    /// The R0 `numberFormat` values.
+    public enum Format: String, Sendable, CaseIterable {
+        /// Up to two fraction digits, trailing zeros dropped: `12.5`.
+        case decimal
+        /// Rounded to a whole number: `1,280`.
+        case integer
+        /// A fraction times 100: `0.96` is `96%`.
+        case percent
+        /// Mantissa and exponent: `1.28E3`.
+        case scientific
+        /// Thousands, millions, billions, trillions: `2.8M` (`2,8 Mio.` in German).
+        case compact
+        /// Two fraction digits (none for JPY and similar) and the currency symbol.
+        case currency
+    }
 
+    /// The BCP 47 tag that selects separators, such as `de-DE`.
     public var locale: String
 
+    /// Number text for `locale`; English when nil.
     public init(locale: String? = nil) { self.locale = locale ?? "en" }
 
     var language: String { String(locale.lowercased().prefix(2)) }

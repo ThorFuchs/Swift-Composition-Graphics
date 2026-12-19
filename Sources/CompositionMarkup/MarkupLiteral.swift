@@ -9,9 +9,13 @@ import Foundation
 /// trailing commas and comments, and never evaluates code. Anything else, such as
 /// `i === 3 ? "a" : "b"` or `${…}`, stays ``code(_:)`` so the caller can fall back to a default.
 public indirect enum MarkupLiteral: Hashable, Sendable {
+    /// One member of an object literal, in source order.
     public struct Member: Hashable, Sendable {
+        /// The key, unquoted.
         public let key: String
+        /// The value.
         public let value: MarkupLiteral
+        /// A member `key: value`.
         public init(key: String, value: MarkupLiteral) {
             self.key = key
             self.value = value
@@ -20,19 +24,26 @@ public indirect enum MarkupLiteral: Hashable, Sendable {
 
     /// Members in source order.
     case object([Member])
+    /// Items in source order.
     case array([MarkupLiteral])
+    /// A string in any of the three quote styles, with escapes resolved.
     case string(String)
+    /// A finite number.
     case number(Double)
+    /// `true` or `false`.
     case bool(Bool)
+    /// `null` or `undefined`.
     case null
     /// Source that is not a plain literal: an expression, an identifier or markup.
     case code(String)
 
+    /// The last member named `key`, when the literal is an object.
     public subscript(key: String) -> MarkupLiteral? {
         if case .object(let members) = self { return members.last { $0.key == key }?.value }
         return nil
     }
 
+    /// The text of a string, or a number or Boolean written as text.
     public var string: String? {
         switch self {
         case .string(let s): s
@@ -41,6 +52,7 @@ public indirect enum MarkupLiteral: Hashable, Sendable {
         }
     }
 
+    /// The number, or a string that reads as one.
     public var number: Double? {
         switch self {
         case .number(let n): n
@@ -49,9 +61,13 @@ public indirect enum MarkupLiteral: Hashable, Sendable {
         }
     }
 
+    /// The Boolean, when the literal is `true` or `false`.
     public var bool: Bool? { if case .bool(let b) = self { return b }; return nil }
+    /// The items, when the literal is an array.
     public var array: [MarkupLiteral]? { if case .array(let a) = self { return a }; return nil }
+    /// The members, when the literal is an object.
     public var members: [Member]? { if case .object(let m) = self { return m }; return nil }
+    /// Whether the literal is an object.
     public var isObject: Bool { members != nil }
 
     /// Parses a whole literal. Input that is not a complete literal becomes ``code(_:)``.
