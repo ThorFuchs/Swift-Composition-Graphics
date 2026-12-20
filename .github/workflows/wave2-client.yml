@@ -1,0 +1,39 @@
+# Wave 2 direct-consumer check (Swift-Typography#22): the isolated client in Integration/Wave2
+# on the candidate tuple, and the root package on its own ranges for comparison. The Apple job
+# is the only place where the PDF path (CoreGraphics, CoreText) and its loaded faces are checked.
+name: Wave 2 client
+on:
+  pull_request:
+    paths: ['Integration/Wave2/**', '.github/workflows/wave2-client.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    container: swift:6.4.3-bookworm
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y --no-install-recommends python3 pkg-config libharfbuzz-dev libfreetype-dev
+      - run: Integration/Wave2/verify.sh baseline
+      - run: Integration/Wave2/verify.sh candidate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wave2-linux
+          path: Integration/Wave2/results
+  apple:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - run: Integration/Wave2/verify.sh baseline
+      - run: Integration/Wave2/verify.sh candidate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wave2-apple
+          path: Integration/Wave2/results

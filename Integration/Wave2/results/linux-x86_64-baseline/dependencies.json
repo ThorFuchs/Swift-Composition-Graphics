@@ -1,0 +1,151 @@
+{
+  "identity": "swift-composition-graphics",
+  "name": "Swift-Composition-Graphics",
+  "url": "/home/user/swift-composition-graphics",
+  "version": "unspecified",
+  "path": "/home/user/swift-composition-graphics",
+  "traits": [
+    "default"
+  ],
+  "dependencies": [
+    {
+      "identity": "swift-diagramkit",
+      "name": "Swift-DiagramKit",
+      "url": "https://github.com/ThorFuchs/Swift-DiagramKit.git",
+      "version": "0.3.1",
+      "path": "/tmp/tmp.cVvnD34a8u/checkouts/Swift-DiagramKit",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+        {
+          "identity": "swift-designtokens",
+          "name": "Swift-DesignTokens",
+          "url": "https://github.com/ThorFuchs/Swift-DesignTokens.git",
+          "version": "0.2.1",
+          "path": "/tmp/tmp.cVvnD34a8u/checkouts/Swift-DesignTokens",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-typography",
+              "name": "Swift-Typography",
+              "url": "https://github.com/ThorFuchs/Swift-Typography.git",
+              "version": "0.1.1",
+              "path": "/tmp/tmp.cVvnD34a8u/checkouts/Swift-Typography",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-fonts",
+                  "name": "Swift-Fonts",
+                  "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
+                  "version": "0.2.0",
+                  "path": "/tmp/tmp.cVvnD34a8u/checkouts/Swift-Fonts",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-color",
+              "name": "Swift-Color",
+              "url": "https://github.com/ThorFuchs/Swift-Color.git",
+              "version": "0.1.1",
+              "path": "/tmp/tmp.cVvnD34a8u/checkouts/Swift-Color",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": "swift-designtokens",
+      "name": "Swift-DesignTokens",
+      "url": "https://github.com/ThorFuchs/Swift-DesignTokens.git",
+      "version": "0.2.1",
+      "path": "/tmp/tmp.cVvnD34a8u/checkouts/Swift-DesignTokens",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+        {
+          "identity": "swift-typography",
+          "name": "Swift-Typography",
+          "url": "https://github.com/ThorFuchs/Swift-Typography.git",
+          "version": "0.1.1",
+          "path": "/tmp/tmp.cVvnD34a8u/checkouts/Swift-Typography",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-fonts",
+              "name": "Swift-Fonts",
+              "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
+              "version": "0.2.0",
+              "path": "/tmp/tmp.cVvnD34a8u/checkouts/Swift-Fonts",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-color",
+          "name": "Swift-Color",
+          "url": "https://github.com/ThorFuchs/Swift-Color.git",
+          "version": "0.1.1",
+          "path": "/tmp/tmp.cVvnD34a8u/checkouts/Swift-Color",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        }
+      ]
+    },
+    {
+      "identity": "swift-color",
+      "name": "Swift-Color",
+      "url": "https://github.com/ThorFuchs/Swift-Color.git",
+      "version": "0.1.1",
+      "path": "/tmp/tmp.cVvnD34a8u/checkouts/Swift-Color",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+
+      ]
+    },
+    {
+      "identity": "swift-fonts",
+      "name": "Swift-Fonts",
+      "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
+      "version": "0.2.0",
+      "path": "/tmp/tmp.cVvnD34a8u/checkouts/Swift-Fonts",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+
+      ]
+    }
+  ]
+}
+

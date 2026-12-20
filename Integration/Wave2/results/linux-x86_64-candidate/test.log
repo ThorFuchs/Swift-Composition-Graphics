@@ -1,0 +1,285 @@
+Test Suite 'All tests' started at 2026-12-20 21:05:22.403
+Test Suite 'Debug-linux-x86_64.xctest' started at 2026-12-20 21:05:22.407
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-20 21:05:22.407
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'All tests' passed at 2026-12-20 21:05:22.407
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'All tests' started at 2026-12-20 21:05:22.417
+Test Suite 'Debug-linux-x86_64.xctest' started at 2026-12-20 21:05:22.418
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-20 21:05:22.418
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'All tests' passed at 2026-12-20 21:05:22.418
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.4.2 (288a2328ff84644)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite Wave2CompositionTests started.
+◇ Test oneFontsProjection() started.
+◇ Test familyTokensDoNotSelectTheDrawnFace() started.
+◇ Test explicitOverrideAndOmittedPaths(_:) started.
+◇ Test everyTextRunIsMeasuredInTheResolvedFace() started.
+◇ Test widgetProfileIsIndependentOfDocumentRoles(_:) started.
+◇ Test widgetMatchesGoldenOnCandidate(_:) started.
+◇ Test shippedResolverRoundTrips(_:) started.
+◇ Test directRendererAndDiagramAdapterAgree(_:) started.
+◇ Test case passing 1 argument appearance → .light to explicitOverrideAndOmittedPaths(_:) started.
+◇ Test case passing 1 argument appearance → .dark to explicitOverrideAndOmittedPaths(_:) started.
+◇ Test case passing 1 argument appearance → .light to widgetProfileIsIndependentOfDocumentRoles(_:) started.
+◇ Test case passing 1 argument appearance → .light to widgetMatchesGoldenOnCandidate(_:) started.
+◇ Test case passing 1 argument appearance → .dark to widgetProfileIsIndependentOfDocumentRoles(_:) started.
+◇ Test case passing 1 argument appearance → .dark to widgetMatchesGoldenOnCandidate(_:) started.
+◇ Test case passing 1 argument appearance → .light to shippedResolverRoundTrips(_:) started.
+◇ Test case passing 1 argument appearance → .dark to shippedResolverRoundTrips(_:) started.
+◇ Test case passing 1 argument appearance → .light to directRendererAndDiagramAdapterAgree(_:) started.
+◇ Test case passing 1 argument appearance → .dark to directRendererAndDiagramAdapterAgree(_:) started.
+✔ Test oneFontsProjection() passed after 0.091 seconds.
+✔ Test explicitOverrideAndOmittedPaths(_:) with 2 test cases passed after 0.091 seconds.
+✔ Test familyTokensDoNotSelectTheDrawnFace() passed after 0.092 seconds.
+✔ Test widgetMatchesGoldenOnCandidate(_:) with 2 test cases passed after 0.092 seconds.
+✔ Test directRendererAndDiagramAdapterAgree(_:) with 2 test cases passed after 0.092 seconds.
+✔ Test shippedResolverRoundTrips(_:) with 2 test cases passed after 0.094 seconds.
+✔ Test widgetProfileIsIndependentOfDocumentRoles(_:) with 2 test cases passed after 0.096 seconds.
+✔ Test everyTextRunIsMeasuredInTheResolvedFace() passed after 0.352 seconds.
+✔ Suite Wave2CompositionTests passed after 0.352 seconds.
+✔ Test run with 8 tests in 1 suite passed after 0.353 seconds.
+◇ Test run started.
+↳ Testing Library Version: 6.4.2 (288a2328ff84644)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite DiagramEngineTests started.
+◇ Suite GoldenTests started.
+◇ Suite SpecimenTests started.
+◇ Suite TokenThemeTests started.
+◇ Suite LayoutTests started.
+◇ Suite MarkupParserTests started.
+◇ Suite DocumentationExampleTests started.
+◇ Test idPrefixNamesTheClipIDs() started.
+◇ Test chartSizeSetsTheWidth() started.
+◇ Test markupErrorsCarryTheirPosition() started.
+◇ Test requestErrorsNameTheirStage() started.
+◇ Test descriptorsRegisterWithoutConflicts() started.
+◇ Test darkAppearanceUsesTheDarkTheme() started.
+◇ Test widgetMarkupDraws() started.
+◇ Test compositionRequestDraws() started.
+◇ Test matchesGolden(_:_:) started.
+◇ Test hasFixtures() started.
+◇ Test readsTheWholeCatalogue() started.
+◇ Test lowersAndLaysOut(_:) started.
+◇ Test numberTextIsDeterministic() started.
+◇ Test absentPathsKeepTheBuiltInValues() started.
+◇ Test shippedResolverIsCurrent() started.
+◇ Test builtInThemeRoundTripsExactly(_:) started.
+◇ Test chartReadsTheExportContentForm() started.
+◇ Test radioGroupMarksTheSelectedOption() started.
+◇ Test curveTypesFollowD3() started.
+◇ Test lucidePrefixReachesAnyLucideIcon() started.
+◇ Test listViewLimitShowsTheFirstItems() started.
+◇ Test spacerPushesToTheEnd() started.
+◇ Test svgIsStaticAndEscaped() started.
+◇ Test reportsStrictErrorsWithLocation() started.
+◇ Test parsesChatKitSpelling() started.
+◇ Test decodesEntities() started.
+◇ Test tableColumnsLineUpAcrossRows() started.
+◇ Test tickLabelsAreNice() started.
+◇ Test knowsEveryChatKitIcon() started.
+◇ Test chartWithoutDataIsAPlaceholder() started.
+◇ Test splitsMarkdownAndWidgets() started.
+◇ Test rowsShrinkToTheLongestWord() started.
+◇ Test readsMarkupInAttributes() started.
+◇ Test cardStatusAndActionsBecomeWidgets() started.
+◇ Test keepsExpressionsUnevaluated() started.
+◇ Test measuresStandardFontsDeterministically() started.
+◇ Test wrapsAndTruncatesText() started.
+◇ Test reportsWhatItCannotDraw() started.
+◇ Test boundsDepth() started.
+◇ Test resolvesColors() started.
+◇ Test parsesExportDialect() started.
+◇ Test paddingAndGapUseFourPointUnits() started.
+◇ Test readsLiterals() started.
+◇ Test literalExamples() started.
+◇ Test nativeRequest() started.
+◇ Test layoutOverview() started.
+◇ Test markupOverview() started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/01-chatkit-card.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.scalar-card.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.scalar-card.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/01-chatkit-card.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.scalar-card.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.delta-card.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.delta-card.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.delta-card.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.progress-card.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument appearance → .light to builtInThemeRoundTripsExactly(_:) started.
+◇ Test case passing 1 argument id → "composition.progress-card.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument appearance → .dark to builtInThemeRoundTripsExactly(_:) started.
+◇ Test case passing 1 argument id → "composition.progress-card.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/02-export-metrics.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.range-card.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.range-card.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.range-card.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/02-export-metrics.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.trend-card.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.trend-card.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.trend-card.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/03-export-steps.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.comparison-card.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.comparison-card.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.comparison-card.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/03-export-steps.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.key-value-card.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.key-value-card.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.key-value-card.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/04-status-list.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.fact-sheet.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.fact-sheet.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.fact-sheet.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/04-status-list.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.status-card.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.status-card.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.status-card.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.checklist-card.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/05-wrap-tags.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.checklist-card.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.checklist-card.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.quotation-card.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/05-wrap-tags.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.quotation-card.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.quotation-card.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.definition-card.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.definition-card.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.definition-card.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.callout-card.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.callout-card.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.callout-card.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.figure-card.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.figure-card.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.figure-card.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.metric-strip.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.metric-strip.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.metric-strip.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.metric-grid.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.metric-grid.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.metric-grid.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.card-collection.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.card-collection.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.card-collection.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.side-by-side.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.side-by-side.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.side-by-side.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.before-after.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.before-after.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.before-after.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.scorecard.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.scorecard.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.scorecard.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.fact-board.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.fact-board.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.fact-board.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/06-truncation.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.executive-summary.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.executive-summary.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.executive-summary.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.profile-sheet.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.profile-sheet.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/06-truncation.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.profile-sheet.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.explanatory-figure.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.explanatory-figure.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.explanatory-figure.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.figure-grid.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/07-fields.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.figure-grid.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.figure-grid.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.small-multiples.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/07-fields.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.small-multiples.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.small-multiples.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/08-list-markdown.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.multi-panel-figure.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.multi-panel-figure.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.multi-panel-figure.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.dashboard-board.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/08-list-markdown.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.dashboard-board.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.dashboard-board.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/09-placeholders.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 1 argument id → "composition.freeform.simple" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.freeform.advanced" to lowersAndLaysOut(_:) started.
+◇ Test case passing 1 argument id → "composition.freeform.showcase" to lowersAndLaysOut(_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/09-placeholders.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/10-baseline-justify.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/10-baseline-justify.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/11-chatkit-table.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/11-chatkit-table.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/12-export-table.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/12-export-table.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/13-export-bar-chart.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/13-export-bar-chart.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/14-chatkit-line-area.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/14-chatkit-line-area.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/15-stacked-bars.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/15-stacked-bars.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/16-radio-segmented.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/16-radio-segmented.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/17-chatkit-card-chrome.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/17-chatkit-card-chrome.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/18-chatkit-chart-curves.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/18-chatkit-chart-curves.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/19-listview-limit-status.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/19-listview-limit-status.widget, appearance → .dark to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/20-borders-inputs.widget, appearance → .light to matchesGolden(_:_:) started.
+◇ Test case passing 2 arguments file → file:///tmp/tmp.XUKlO2CDmS/out/Products/Debug-linux-x86_64/Wave2CompositionClient_RepositoryLayoutTests.bundle/Widgets/20-borders-inputs.widget, appearance → .dark to matchesGolden(_:_:) started.
+✔ Test markupErrorsCarryTheirPosition() passed after 1.427 seconds.
+✔ Test idPrefixNamesTheClipIDs() passed after 1.428 seconds.
+✔ Test chartSizeSetsTheWidth() passed after 1.431 seconds.
+✔ Test widgetMarkupDraws() passed after 1.431 seconds.
+✔ Test hasFixtures() passed after 1.431 seconds.
+✔ Test darkAppearanceUsesTheDarkTheme() passed after 1.431 seconds.
+✔ Test readsTheWholeCatalogue() passed after 1.431 seconds.
+✔ Test numberTextIsDeterministic() passed after 1.431 seconds.
+✔ Test matchesGolden(_:_:) with 40 test cases passed after 1.432 seconds.
+✔ Test absentPathsKeepTheBuiltInValues() passed after 1.432 seconds.
+✔ Test requestErrorsNameTheirStage() passed after 1.432 seconds.
+✔ Test compositionRequestDraws() passed after 1.432 seconds.
+✔ Test shippedResolverIsCurrent() passed after 1.432 seconds.
+✔ Test builtInThemeRoundTripsExactly(_:) with 2 test cases passed after 1.432 seconds.
+✔ Test chartReadsTheExportContentForm() passed after 1.431 seconds.
+✔ Test radioGroupMarksTheSelectedOption() passed after 1.431 seconds.
+✔ Test curveTypesFollowD3() passed after 1.431 seconds.
+✔ Test lucidePrefixReachesAnyLucideIcon() passed after 1.430 seconds.
+✔ Test spacerPushesToTheEnd() passed after 1.430 seconds.
+✔ Test listViewLimitShowsTheFirstItems() passed after 1.430 seconds.
+✔ Test reportsStrictErrorsWithLocation() passed after 1.430 seconds.
+✔ Test svgIsStaticAndEscaped() passed after 1.430 seconds.
+✔ Test parsesChatKitSpelling() passed after 1.430 seconds.
+✔ Test decodesEntities() passed after 1.430 seconds.
+✔ Test descriptorsRegisterWithoutConflicts() passed after 1.432 seconds.
+✔ Test tickLabelsAreNice() passed after 1.430 seconds.
+✔ Test tableColumnsLineUpAcrossRows() passed after 1.430 seconds.
+✔ Test chartWithoutDataIsAPlaceholder() passed after 1.430 seconds.
+✔ Test splitsMarkdownAndWidgets() passed after 1.430 seconds.
+✔ Test rowsShrinkToTheLongestWord() passed after 1.430 seconds.
+✔ Test readsMarkupInAttributes() passed after 1.430 seconds.
+✔ Test keepsExpressionsUnevaluated() passed after 1.430 seconds.
+✔ Test measuresStandardFontsDeterministically() passed after 1.430 seconds.
+✔ Test cardStatusAndActionsBecomeWidgets() passed after 1.430 seconds.
+✔ Test reportsWhatItCannotDraw() passed after 1.430 seconds.
+✔ Test knowsEveryChatKitIcon() passed after 1.430 seconds.
+✔ Test resolvesColors() passed after 1.430 seconds.
+✔ Test parsesExportDialect() passed after 1.430 seconds.
+✔ Test boundsDepth() passed after 1.430 seconds.
+✔ Test paddingAndGapUseFourPointUnits() passed after 1.430 seconds.
+✔ Test wrapsAndTruncatesText() passed after 1.430 seconds.
+✔ Test literalExamples() passed after 1.430 seconds.
+✔ Test readsLiterals() passed after 1.430 seconds.
+✔ Test markupOverview() passed after 1.420 seconds.
+✔ Test layoutOverview() passed after 1.430 seconds.
+✔ Suite TokenThemeTests passed after 1.433 seconds.
+✔ Suite GoldenTests passed after 1.433 seconds.
+✔ Suite MarkupParserTests passed after 1.433 seconds.
+✔ Suite LayoutTests passed after 1.434 seconds.
+✔ Suite DiagramEngineTests passed after 1.434 seconds.
+✔ Test lowersAndLaysOut(_:) with 87 test cases passed after 1.452 seconds.
+✔ Suite SpecimenTests passed after 1.453 seconds.
+✔ Test nativeRequest() passed after 1.477 seconds.
+✔ Suite DocumentationExampleTests passed after 1.480 seconds.
+✔ Test run with 47 tests in 7 suites passed after 1.481 seconds.

@@ -1,0 +1,8 @@
+Swift-Composition-Graphics: tools 6.4; platforms .macOS(.v15), .iOS(.v18)
+Swift-Color: tools 6.0; platforms .macOS(.v15), .iOS(.v18), .visionOS(.v2)
+Swift-DesignTokens: tools 6.0; platforms .macOS(.v15), .iOS(.v18), .visionOS(.v2)
+Swift-DiagramKit: tools 6.0; platforms .macOS(.v15), .iOS(.v18), .visionOS(.v2)
+Swift-Fonts: tools 6.0; platforms .macOS(.v15), .iOS(.v18), .visionOS(.v2)
+Swift-Typography: tools 6.0; platforms .macOS(.v15), .iOS(.v18), .visionOS(.v2)
+swift-asn1: tools 6.2; platforms -
+swift-crypto: tools 6.2; platforms Platform.windows
