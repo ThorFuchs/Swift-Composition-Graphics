@@ -24,8 +24,8 @@ import CoreText
 let sourceSansRegular = "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
 let sourceSansItalic = "430b9f0eb1170be0981706d14b6cf87122efba9d86c373bbdf69daf276421462"
 let cascadiaRegular = "7498d9174e5d41203ed3025415ee5a19069f4bb87b06828596991e4c8ced67d1"
-/// Projection of Swift-Fonts 8411d3c.
-let selectedCatalogCommit = "49a17f4f2601bcc36b8e88850b3eb9649c833251"
+/// Projection of Swift-Fonts main 4173189 (W23).
+let selectedCatalogCommit = "6d96a3b469caa506ffcbc41188710e6172b652b0"
 
 let repository = URL(fileURLWithPath: #filePath)
     .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()

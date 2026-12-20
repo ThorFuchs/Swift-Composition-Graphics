@@ -23,7 +23,7 @@
           "name": "Swift-DiagramKit",
           "url": "https://github.com/ThorFuchs/Swift-DiagramKit.git",
           "version": "0.3.1",
-          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-DiagramKit",
+          "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-DiagramKit",
           "traits": [
             "default"
           ],
@@ -33,7 +33,7 @@
               "name": "Swift-DesignTokens",
               "url": "https://github.com/ThorFuchs/Swift-DesignTokens.git",
               "version": "unspecified",
-              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-DesignTokens",
+              "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-DesignTokens",
               "traits": [
                 "default"
               ],
@@ -43,7 +43,7 @@
                   "name": "Swift-Typography",
                   "url": "https://github.com/ThorFuchs/Swift-Typography.git",
                   "version": "unspecified",
-                  "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Typography",
+                  "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Typography",
                   "traits": [
                     "default"
                   ],
@@ -53,7 +53,7 @@
                       "name": "Swift-Fonts",
                       "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
                       "version": "unspecified",
-                      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Fonts",
+                      "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Fonts",
                       "traits": [
                         "default"
                       ],
@@ -66,7 +66,7 @@
                       "name": "swift-crypto",
                       "url": "https://github.com/apple/swift-crypto.git",
                       "version": "5.4.0",
-                      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-crypto",
+                      "path": "/tmp/tmp.XUKlO2CDmS/checkouts/swift-crypto",
                       "traits": [
                         "default"
                       ],
@@ -76,7 +76,7 @@
                           "name": "swift-asn1",
                           "url": "https://github.com/apple/swift-asn1.git",
                           "version": "1.8.1",
-                          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-asn1",
+                          "path": "/tmp/tmp.XUKlO2CDmS/checkouts/swift-asn1",
                           "traits": [
                             "default"
                           ],
@@ -93,7 +93,7 @@
                   "name": "Swift-Color",
                   "url": "https://github.com/ThorFuchs/Swift-Color.git",
                   "version": "0.1.1",
-                  "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Color",
+                  "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Color",
                   "traits": [
                     "default"
                   ],
@@ -110,7 +110,7 @@
           "name": "Swift-DesignTokens",
           "url": "https://github.com/ThorFuchs/Swift-DesignTokens.git",
           "version": "unspecified",
-          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-DesignTokens",
+          "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-DesignTokens",
           "traits": [
             "default"
           ],
@@ -120,7 +120,7 @@
               "name": "Swift-Typography",
               "url": "https://github.com/ThorFuchs/Swift-Typography.git",
               "version": "unspecified",
-              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Typography",
+              "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Typography",
               "traits": [
                 "default"
               ],
@@ -130,7 +130,7 @@
                   "name": "Swift-Fonts",
                   "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
                   "version": "unspecified",
-                  "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Fonts",
+                  "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Fonts",
                   "traits": [
                     "default"
                   ],
@@ -143,7 +143,7 @@
                   "name": "swift-crypto",
                   "url": "https://github.com/apple/swift-crypto.git",
                   "version": "5.4.0",
-                  "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-crypto",
+                  "path": "/tmp/tmp.XUKlO2CDmS/checkouts/swift-crypto",
                   "traits": [
                     "default"
                   ],
@@ -153,7 +153,7 @@
                       "name": "swift-asn1",
                       "url": "https://github.com/apple/swift-asn1.git",
                       "version": "1.8.1",
-                      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-asn1",
+                      "path": "/tmp/tmp.XUKlO2CDmS/checkouts/swift-asn1",
                       "traits": [
                         "default"
                       ],
@@ -170,7 +170,7 @@
               "name": "Swift-Color",
               "url": "https://github.com/ThorFuchs/Swift-Color.git",
               "version": "0.1.1",
-              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Color",
+              "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Color",
               "traits": [
                 "default"
               ],
@@ -185,7 +185,7 @@
           "name": "Swift-Color",
           "url": "https://github.com/ThorFuchs/Swift-Color.git",
           "version": "0.1.1",
-          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Color",
+          "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Color",
           "traits": [
             "default"
           ],
@@ -198,7 +198,7 @@
           "name": "Swift-Fonts",
           "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
           "version": "unspecified",
-          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Fonts",
+          "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Fonts",
           "traits": [
             "default"
           ],
@@ -213,7 +213,7 @@
       "name": "Swift-Fonts",
       "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
       "version": "unspecified",
-      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Fonts",
+      "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Fonts",
       "traits": [
         "default"
       ],
@@ -226,7 +226,7 @@
       "name": "Swift-Typography",
       "url": "https://github.com/ThorFuchs/Swift-Typography.git",
       "version": "unspecified",
-      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Typography",
+      "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Typography",
       "traits": [
         "default"
       ],
@@ -236,7 +236,7 @@
           "name": "Swift-Fonts",
           "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
           "version": "unspecified",
-          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Fonts",
+          "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Fonts",
           "traits": [
             "default"
           ],
@@ -249,7 +249,7 @@
           "name": "swift-crypto",
           "url": "https://github.com/apple/swift-crypto.git",
           "version": "5.4.0",
-          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-crypto",
+          "path": "/tmp/tmp.XUKlO2CDmS/checkouts/swift-crypto",
           "traits": [
             "default"
           ],
@@ -259,7 +259,7 @@
               "name": "swift-asn1",
               "url": "https://github.com/apple/swift-asn1.git",
               "version": "1.8.1",
-              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-asn1",
+              "path": "/tmp/tmp.XUKlO2CDmS/checkouts/swift-asn1",
               "traits": [
                 "default"
               ],
@@ -276,7 +276,7 @@
       "name": "Swift-Color",
       "url": "https://github.com/ThorFuchs/Swift-Color.git",
       "version": "0.1.1",
-      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Color",
+      "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Color",
       "traits": [
         "default"
       ],
@@ -289,7 +289,7 @@
       "name": "Swift-DesignTokens",
       "url": "https://github.com/ThorFuchs/Swift-DesignTokens.git",
       "version": "unspecified",
-      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-DesignTokens",
+      "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-DesignTokens",
       "traits": [
         "default"
       ],
@@ -299,7 +299,7 @@
           "name": "Swift-Typography",
           "url": "https://github.com/ThorFuchs/Swift-Typography.git",
           "version": "unspecified",
-          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Typography",
+          "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Typography",
           "traits": [
             "default"
           ],
@@ -309,7 +309,7 @@
               "name": "Swift-Fonts",
               "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
               "version": "unspecified",
-              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Fonts",
+              "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Fonts",
               "traits": [
                 "default"
               ],
@@ -322,7 +322,7 @@
               "name": "swift-crypto",
               "url": "https://github.com/apple/swift-crypto.git",
               "version": "5.4.0",
-              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-crypto",
+              "path": "/tmp/tmp.XUKlO2CDmS/checkouts/swift-crypto",
               "traits": [
                 "default"
               ],
@@ -332,7 +332,7 @@
                   "name": "swift-asn1",
                   "url": "https://github.com/apple/swift-asn1.git",
                   "version": "1.8.1",
-                  "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-asn1",
+                  "path": "/tmp/tmp.XUKlO2CDmS/checkouts/swift-asn1",
                   "traits": [
                     "default"
                   ],
@@ -349,7 +349,7 @@
           "name": "Swift-Color",
           "url": "https://github.com/ThorFuchs/Swift-Color.git",
           "version": "0.1.1",
-          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Color",
+          "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Color",
           "traits": [
             "default"
           ],
@@ -364,7 +364,7 @@
       "name": "Swift-DiagramKit",
       "url": "https://github.com/ThorFuchs/Swift-DiagramKit.git",
       "version": "0.3.1",
-      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-DiagramKit",
+      "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-DiagramKit",
       "traits": [
         "default"
       ],
@@ -374,7 +374,7 @@
           "name": "Swift-DesignTokens",
           "url": "https://github.com/ThorFuchs/Swift-DesignTokens.git",
           "version": "unspecified",
-          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-DesignTokens",
+          "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-DesignTokens",
           "traits": [
             "default"
           ],
@@ -384,7 +384,7 @@
               "name": "Swift-Typography",
               "url": "https://github.com/ThorFuchs/Swift-Typography.git",
               "version": "unspecified",
-              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Typography",
+              "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Typography",
               "traits": [
                 "default"
               ],
@@ -394,7 +394,7 @@
                   "name": "Swift-Fonts",
                   "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
                   "version": "unspecified",
-                  "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Fonts",
+                  "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Fonts",
                   "traits": [
                     "default"
                   ],
@@ -407,7 +407,7 @@
                   "name": "swift-crypto",
                   "url": "https://github.com/apple/swift-crypto.git",
                   "version": "5.4.0",
-                  "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-crypto",
+                  "path": "/tmp/tmp.XUKlO2CDmS/checkouts/swift-crypto",
                   "traits": [
                     "default"
                   ],
@@ -417,7 +417,7 @@
                       "name": "swift-asn1",
                       "url": "https://github.com/apple/swift-asn1.git",
                       "version": "1.8.1",
-                      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-asn1",
+                      "path": "/tmp/tmp.XUKlO2CDmS/checkouts/swift-asn1",
                       "traits": [
                         "default"
                       ],
@@ -434,7 +434,7 @@
               "name": "Swift-Color",
               "url": "https://github.com/ThorFuchs/Swift-Color.git",
               "version": "0.1.1",
-              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Color",
+              "path": "/tmp/tmp.XUKlO2CDmS/checkouts/Swift-Color",
               "traits": [
                 "default"
               ],
@@ -451,7 +451,7 @@
       "name": "swift-crypto",
       "url": "https://github.com/apple/swift-crypto.git",
       "version": "5.4.0",
-      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-crypto",
+      "path": "/tmp/tmp.XUKlO2CDmS/checkouts/swift-crypto",
       "traits": [
         "default"
       ],
@@ -461,7 +461,7 @@
           "name": "swift-asn1",
           "url": "https://github.com/apple/swift-asn1.git",
           "version": "1.8.1",
-          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-asn1",
+          "path": "/tmp/tmp.XUKlO2CDmS/checkouts/swift-asn1",
           "traits": [
             "default"
           ],
