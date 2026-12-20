@@ -1,0 +1,71 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 973]
+[Planning 937 / 973]
+[Planning deferred tasks]
+[Constructing 1563 / 1964]
+[121 / 302] CompositionCoreTests-test-runner
+[158 / 302]
+[166 / 306] Fonts
+[175 / 313] CompositionMarkup
+[179 / 313] CompositionMarkup
+[184 / 313] CompositionMarkup
+[185 / 313] CompositionMarkup-product
+[188 / 316] Typography
+[189 / 316] Typography
+[196 / 317]
+[201 / 330] CompositionLayout
+[204 / 330] Typography
+[215 / 330] CompositionLayout
+[216 / 330] CompositionLayout
+[217 / 330] CompositionSVG
+[219 / 331] CompositionTemplates
+[222 / 331] CompositionLayout
+[223 / 331]
+[226 / 337] ColorKit
+[227 / 337] ColorKit
+[229 / 337] ColorKit
+[233 / 337] ColorKit
+[234 / 337] Paint
+[240 / 344] Paint
+[241 / 344] Paint
+[243 / 344] Paint
+[248 / 345] Paint-product
+[251 / 345]
+[254 / 352] CompositionSVG
+[262 / 355] Paint
+[269 / 355] CompositionTemplates-product
+[270 / 355] CompositionTemplates-product
+[271 / 355] CompositionTemplates
+[277 / 365] CompositionPDF
+[288 / 365] CompositionSVG
+[289 / 366] DesignTokens
+[290 / 366] DesignTokens
+[291 / 366] DesignTokens-product
+[296 / 367] CompositionPDF-product
+[303 / 375] CompositionCoreTests-product
+[306 / 379] DiagramKit
+[315 / 379] DiagramKit
+[316 / 379] DiagramKit-product
+[319 / 380] CompositionMarkup-product
+[323 / 380] CompositionCoreTests-product
+[328 / 384] CompositionTokens
+[337 / 388] composition-render-product
+[338 / 389] composition-render-product
+[345 / 393] CompositionDiagrams
+[357 / 393]
+[360 / 399] CompositionLayoutTests-product
+[361 / 400] CompositionLayoutTests-product
+[362 / 400] CompositionLayoutTests-product
+[364 / 400] CompositionLayoutTests-product
+[367 / 400] CompositionLayoutTests-product
+[371 / 400] CompositionCore-product
+[375 / 400]
+[381 / 403] CompositionCoreTests-test-runner
+[382 / 404] CompositionLayoutTests-product
+[387 / 405] CompositionTokens-product
+[395 / 405]
+[397 / 405] CompositionLayoutTests-product
+[405 / 408] CompositionLayoutTests-test-runner
+[409 / 409] CompositionLayoutTests-test-runner
+Build complete! (26.52 secs)

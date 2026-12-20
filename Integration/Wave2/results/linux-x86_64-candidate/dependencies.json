@@ -1,0 +1,476 @@
+{
+  "identity": "wave2",
+  "name": "Wave2CompositionClient",
+  "url": "/home/user/swift-composition-graphics/Integration/Wave2",
+  "version": "unspecified",
+  "path": "/home/user/swift-composition-graphics/Integration/Wave2",
+  "traits": [
+    "default"
+  ],
+  "dependencies": [
+    {
+      "identity": "swift-composition-graphics",
+      "name": "Swift-Composition-Graphics",
+      "url": "/home/user/swift-composition-graphics",
+      "version": "unspecified",
+      "path": "/home/user/swift-composition-graphics",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+        {
+          "identity": "swift-diagramkit",
+          "name": "Swift-DiagramKit",
+          "url": "https://github.com/ThorFuchs/Swift-DiagramKit.git",
+          "version": "0.3.1",
+          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-DiagramKit",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-designtokens",
+              "name": "Swift-DesignTokens",
+              "url": "https://github.com/ThorFuchs/Swift-DesignTokens.git",
+              "version": "unspecified",
+              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-DesignTokens",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-typography",
+                  "name": "Swift-Typography",
+                  "url": "https://github.com/ThorFuchs/Swift-Typography.git",
+                  "version": "unspecified",
+                  "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Typography",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-fonts",
+                      "name": "Swift-Fonts",
+                      "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
+                      "version": "unspecified",
+                      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Fonts",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    },
+                    {
+                      "identity": "swift-crypto",
+                      "name": "swift-crypto",
+                      "url": "https://github.com/apple/swift-crypto.git",
+                      "version": "5.4.0",
+                      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-crypto",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+                        {
+                          "identity": "swift-asn1",
+                          "name": "swift-asn1",
+                          "url": "https://github.com/apple/swift-asn1.git",
+                          "version": "1.8.1",
+                          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-asn1",
+                          "traits": [
+                            "default"
+                          ],
+                          "dependencies": [
+
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "identity": "swift-color",
+                  "name": "Swift-Color",
+                  "url": "https://github.com/ThorFuchs/Swift-Color.git",
+                  "version": "0.1.1",
+                  "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Color",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-designtokens",
+          "name": "Swift-DesignTokens",
+          "url": "https://github.com/ThorFuchs/Swift-DesignTokens.git",
+          "version": "unspecified",
+          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-DesignTokens",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-typography",
+              "name": "Swift-Typography",
+              "url": "https://github.com/ThorFuchs/Swift-Typography.git",
+              "version": "unspecified",
+              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Typography",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-fonts",
+                  "name": "Swift-Fonts",
+                  "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
+                  "version": "unspecified",
+                  "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Fonts",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-crypto",
+                  "name": "swift-crypto",
+                  "url": "https://github.com/apple/swift-crypto.git",
+                  "version": "5.4.0",
+                  "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-crypto",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-asn1",
+                      "name": "swift-asn1",
+                      "url": "https://github.com/apple/swift-asn1.git",
+                      "version": "1.8.1",
+                      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-asn1",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-color",
+              "name": "Swift-Color",
+              "url": "https://github.com/ThorFuchs/Swift-Color.git",
+              "version": "0.1.1",
+              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Color",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-color",
+          "name": "Swift-Color",
+          "url": "https://github.com/ThorFuchs/Swift-Color.git",
+          "version": "0.1.1",
+          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Color",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        },
+        {
+          "identity": "swift-fonts",
+          "name": "Swift-Fonts",
+          "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
+          "version": "unspecified",
+          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Fonts",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        }
+      ]
+    },
+    {
+      "identity": "swift-fonts",
+      "name": "Swift-Fonts",
+      "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
+      "version": "unspecified",
+      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Fonts",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+
+      ]
+    },
+    {
+      "identity": "swift-typography",
+      "name": "Swift-Typography",
+      "url": "https://github.com/ThorFuchs/Swift-Typography.git",
+      "version": "unspecified",
+      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Typography",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+        {
+          "identity": "swift-fonts",
+          "name": "Swift-Fonts",
+          "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
+          "version": "unspecified",
+          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Fonts",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        },
+        {
+          "identity": "swift-crypto",
+          "name": "swift-crypto",
+          "url": "https://github.com/apple/swift-crypto.git",
+          "version": "5.4.0",
+          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-crypto",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-asn1",
+              "name": "swift-asn1",
+              "url": "https://github.com/apple/swift-asn1.git",
+              "version": "1.8.1",
+              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-asn1",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": "swift-color",
+      "name": "Swift-Color",
+      "url": "https://github.com/ThorFuchs/Swift-Color.git",
+      "version": "0.1.1",
+      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Color",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+
+      ]
+    },
+    {
+      "identity": "swift-designtokens",
+      "name": "Swift-DesignTokens",
+      "url": "https://github.com/ThorFuchs/Swift-DesignTokens.git",
+      "version": "unspecified",
+      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-DesignTokens",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+        {
+          "identity": "swift-typography",
+          "name": "Swift-Typography",
+          "url": "https://github.com/ThorFuchs/Swift-Typography.git",
+          "version": "unspecified",
+          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Typography",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-fonts",
+              "name": "Swift-Fonts",
+              "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
+              "version": "unspecified",
+              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Fonts",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "swift-crypto",
+              "name": "swift-crypto",
+              "url": "https://github.com/apple/swift-crypto.git",
+              "version": "5.4.0",
+              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-crypto",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-asn1",
+                  "name": "swift-asn1",
+                  "url": "https://github.com/apple/swift-asn1.git",
+                  "version": "1.8.1",
+                  "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-asn1",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-color",
+          "name": "Swift-Color",
+          "url": "https://github.com/ThorFuchs/Swift-Color.git",
+          "version": "0.1.1",
+          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Color",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        }
+      ]
+    },
+    {
+      "identity": "swift-diagramkit",
+      "name": "Swift-DiagramKit",
+      "url": "https://github.com/ThorFuchs/Swift-DiagramKit.git",
+      "version": "0.3.1",
+      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-DiagramKit",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+        {
+          "identity": "swift-designtokens",
+          "name": "Swift-DesignTokens",
+          "url": "https://github.com/ThorFuchs/Swift-DesignTokens.git",
+          "version": "unspecified",
+          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-DesignTokens",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-typography",
+              "name": "Swift-Typography",
+              "url": "https://github.com/ThorFuchs/Swift-Typography.git",
+              "version": "unspecified",
+              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Typography",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-fonts",
+                  "name": "Swift-Fonts",
+                  "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
+                  "version": "unspecified",
+                  "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Fonts",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-crypto",
+                  "name": "swift-crypto",
+                  "url": "https://github.com/apple/swift-crypto.git",
+                  "version": "5.4.0",
+                  "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-crypto",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-asn1",
+                      "name": "swift-asn1",
+                      "url": "https://github.com/apple/swift-asn1.git",
+                      "version": "1.8.1",
+                      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-asn1",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-color",
+              "name": "Swift-Color",
+              "url": "https://github.com/ThorFuchs/Swift-Color.git",
+              "version": "0.1.1",
+              "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/Swift-Color",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": "swift-crypto",
+      "name": "swift-crypto",
+      "url": "https://github.com/apple/swift-crypto.git",
+      "version": "5.4.0",
+      "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-crypto",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+        {
+          "identity": "swift-asn1",
+          "name": "swift-asn1",
+          "url": "https://github.com/apple/swift-asn1.git",
+          "version": "1.8.1",
+          "path": "/tmp/tmp.ZUjVOGRvxQ/checkouts/swift-asn1",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        }
+      ]
+    }
+  ]
+}
+
