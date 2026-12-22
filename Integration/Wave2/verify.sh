@@ -3,25 +3,32 @@
 # actually resolved, fetched and built. Usage:
 #   Integration/Wave2/verify.sh baseline    # the root package on its own declared ranges
 #   Integration/Wave2/verify.sh [candidate] # this client: the Wave 2 candidate tuple
+# Both run the tree this qualification was made for (commit 3947afb), cloned fresh: later trees
+# take DesignTokens from Swift-Styles and cannot share a graph with the pins used here. For the
+# current tree see ../verify.sh.
 # Writes Integration/Wave2/results/<platform>-<mode>/: resolution, dependency graph, checkouts,
 # manifests, duplicate check, digests of the bundled faces, test log and, for the candidate,
 # the drawn SVGs (and PDFs on Apple) and text-runs.json. Needs swift and python3 on PATH; on
 # Linux pkg-config, libharfbuzz-dev and libfreetype-dev for the candidate.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
-root="$(cd "$here/../.." && pwd)"
+qualified=3947afbce4c4e4fa5a63c50d415a7608e5e08821
 mode="${1:-candidate}"
 platform="$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m)"
 out="$here/results/$platform-$mode"
 scratch="$(mktemp -d)"
 cache="$(mktemp -d)"
+clone="$(mktemp -d)"
+trap 'rm -rf "$scratch" "$cache" "$clone"' EXIT
+root="$clone/Swift-Composition-Graphics"
+git clone -q --no-checkout https://github.com/ThorFuchs/Swift-Composition-Graphics.git "$root"
+git -C "$root" checkout -q "$qualified"
 case "$mode" in
   baseline) package="$root" ;;
-  candidate) package="$here" ;;
+  candidate) package="$root/Integration/Wave2" ;;
   *) echo "usage: $0 [baseline|candidate]" >&2; exit 2 ;;
 esac
 rm -rf "$out"; mkdir -p "$out"
-trap 'rm -rf "$scratch" "$cache" "$package/Package.resolved"' EXIT
 swift --version > "$out/toolchain.txt" 2>&1
 rm -f "$package/Package.resolved"
 spm=(--package-path "$package" --scratch-path "$scratch" --cache-path "$cache" --disable-dependency-cache)

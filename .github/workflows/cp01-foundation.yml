@@ -27,7 +27,7 @@ jobs:
           (cd "$RUNNER_TEMP/lucide" && npm pack lucide-static@1.94.0 --silent && tar xzf lucide-static-1.94.0.tgz)
           python Tools/build_icons.py "$RUNNER_TEMP/lucide/package" --check
           python -m pip install fonttools==4.69.1
-          git clone --quiet --depth 1 --branch 0.2.0 https://github.com/ThorFuchs/Swift-Fonts.git "$RUNNER_TEMP/fonts"
+          git clone --quiet --depth 1 --branch 0.3.1 https://github.com/ThorFuchs/Swift-Fonts.git "$RUNNER_TEMP/fonts"
           python Tools/build_ui_metrics.py "$RUNNER_TEMP/fonts/Sources/Fonts/Resources/Fonts" --check
   linux:
     runs-on: ubuntu-latest
@@ -35,6 +35,10 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      # Swift-Typography, behind Swift-Styles' trait FontResolution, needs HarfBuzz and FreeType on Linux.
+      - run: apt-get update && apt-get install -y --no-install-recommends pkg-config libharfbuzz-dev libfreetype-dev
+      - name: DiagramKit candidate, until its release without dependencies is published
+        run: Integration/use-diagramkit-candidate.sh
       - run: swift --version
       - run: swift test --jobs 2
       - run: swift test -c release --jobs 2
@@ -44,7 +48,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: command -v python3 || (apt-get update && apt-get install -y --no-install-recommends python3)
+      # Swift-Typography, behind Swift-Styles' trait FontResolution, needs HarfBuzz and FreeType on Linux.
+      - run: apt-get update && apt-get install -y --no-install-recommends python3 pkg-config libharfbuzz-dev libfreetype-dev
+      - name: DiagramKit candidate, until its release without dependencies is published
+        run: Integration/use-diagramkit-candidate.sh
       - name: DocC builds without warnings and every public symbol is documented
         run: Tools/check_docs.sh
   apple:
@@ -54,6 +61,8 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
+      - name: DiagramKit candidate, until its release without dependencies is published
+        run: Integration/use-diagramkit-candidate.sh
       - run: swift --version
       - run: swift test --jobs 2
       - name: DocC, including CompositionPDF
@@ -65,7 +74,7 @@ jobs:
           # With several library products SwiftPM makes one scheme per product.
           for scheme in CompositionCore CompositionPDF CompositionDiagrams; do
             echo "Building scheme: $scheme"
-            xcodebuild build -scheme "$scheme" -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+            xcodebuild build -scheme "$scheme" -destination 'generic/platform=iOS Simulator' -scmProvider system CODE_SIGNING_ALLOWED=NO
           done
   wasi:
     runs-on: ubuntu-latest
@@ -73,6 +82,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: DiagramKit candidate, until its release without dependencies is published
+        run: Integration/use-diagramkit-candidate.sh
       - run: swift --version
       - run: swift sdk install https://download.swift.org/swift-6.4.3-release/wasm-sdk/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE_wasm.artifactbundle.tar.gz --checksum 5f24408dc9737ce4cb23b7e3ed4306cabfa02cc02f22ab260b14579b955d4b12
       - run: swift build --swift-sdk swift-6.4.3-RELEASE_wasm --jobs 2
