@@ -85,8 +85,10 @@ let drawnFaces = [
             .layout(markup: widgetSource).scene)
         for pdf in [adapter, direct] {
             let fonts = try embeddedFonts(pdf)
-            #expect(Set(fonts.map(\.name)) == Set(drawnFaces.keys))
-            #expect(fonts.allSatisfy(\.embedded), "\(fonts)")
+            let names = Set(fonts.map { $0.name })
+            let missing = fonts.filter { !$0.embedded }.map { $0.name }
+            #expect(names == Set(drawnFaces.keys))
+            #expect(missing.isEmpty)
         }
     }
 
