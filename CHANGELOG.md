@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 - 2026-12-23
 
-These changes need a new minor version: an app that switches over `SceneItem` has to handle its new
-case, and SVG output differs from 0.2.0.
+An app that switches over `SceneItem` or `Widget.Kind` has to handle their new cases, and SVG output
+differs from 0.2.0.
 
 ### Added
 

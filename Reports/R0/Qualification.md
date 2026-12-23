@@ -6,7 +6,7 @@ What was checked of the drawings of all 29 profiles in Simple, Advanced and Show
 
 ## Result
 
-| | 0.2.0 | Now |
+| | 0.2.0 | 0.3.0 |
 | --- | --- | --- |
 | Originals drawn completely | 66 of 87 | 87 of 87 |
 | With a placeholder frame | 20 | 0 |
@@ -58,7 +58,7 @@ swift package diagnose-api-breaking-changes 0.2.0 --breakage-allowlist-path Inte
 
 ## Limits
 
-- Labels of a trend's observations are not drawn: the card shows a line, and the title and last value as text.
+- Trend cards label the points of their line only with `showEndpoints`; small multiples never do.
 - librsvg up to 2.58 ignores `textLength`. For such viewers there is `CompositionDiagramOptions.svgTextOutliner`.
 - Images are PNG. A graphic with text, gradients, clips, group opacity or `evenodd` is refused, not simplified.
 - Pictures keep their own colors in dark appearance.
@@ -73,6 +73,8 @@ Requests, schemas and profile IDs are unchanged. Two things can affect a consume
 `image` and `Widget.Kind` has `overlay` and `shape`, so an exhaustive `switch` needs them; and SVG output differs from 0.2.0 in text widths,
 some theme colors and the drawings that had placeholders. No declaration was removed or changed.
 
-Recommendation: release as **0.3.0**, a minor version, with the notes under *Unreleased* in `CHANGELOG.md`. `VERSION` is untouched here, and
-there is no tag. In the release, set `CompositionDiagramEngine.engineVersion` to `composition-graphics-0.3.0`, run
-`Tools/update_examples.sh`, and delete `Integration/api-changes-since-0.2.0.txt`.
+So this is a minor version, **0.3.0**. Its notes are in `CHANGELOG.md`. `Integration/api-changes-since-0.2.0.txt` lists the accepted
+changes for the comparison with 0.2.0 and has no effect once the tag 0.3.0 exists.
+
+The macOS run for the merged state drew all 87 originals in both appearances as SVG and PDF; the light SVG files were also compared byte by byte
+with those from Linux.
