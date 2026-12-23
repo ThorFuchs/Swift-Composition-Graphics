@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="92" viewBox="0 0 640 92">
 <rect width="640" height="92" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 76C640 84.84 632.84 92 624 92L16 92C7.16 92 0 84.84 0 76L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="c52262947-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 76C640 84.84 632.84 92 624 92L16 92C7.16 92 0 84.84 0 76L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#c52262947-1)">
+<clipPath id="c1fa17297-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 76C640 84.84 632.84 92 624 92L16 92C7.16 92 0 84.84 0 76L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c1fa17297-1)">
  <g data-source="box/col[0]">
   <g data-source="box/col[0]/caption[0]">
-   <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Revenue</text>
+   <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="47" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Revenue</text>
   </g>
   <g data-source="box/col[0]/title[0]">
-   <text x="20" y="65.09" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="24" font-weight="600" fill="#1d1f23" xml:space="preserve">2.840.000,00 €</text>
+   <text x="20" y="65.09" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="24" font-weight="600" fill="#1d1f23" textLength="147.72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2.840.000,00 €</text>
   </g>
  </g>
 </g>

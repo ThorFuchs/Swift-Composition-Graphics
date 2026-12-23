@@ -2,11 +2,11 @@
 <rect width="480" height="184" fill="#ffffff"/>
 <g data-source="box">
  <g data-source="box/text[0]">
-  <text x="12" y="29.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Inline graphics stay placeholders for now:</text>
+  <text x="12" y="29.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="277.1" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Inline graphics stay placeholders for now:</text>
  </g>
  <g data-source="box/svg[0]">
   <path d="M20.5 48.5L123.5 48.5C127.92 48.5 131.5 52.08 131.5 56.5L131.5 87.5C131.5 91.92 127.92 95.5 123.5 95.5L20.5 95.5C16.08 95.5 12.5 91.92 12.5 87.5L12.5 56.5C12.5 52.08 16.08 48.5 20.5 48.5Z" fill="#f5f6f8" stroke="#dadde2" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="54.42" y="76.16" font-family="&#39;Cascadia Mono&#39;, &#39;Cascadia Code&#39;, monospace" font-size="12" fill="#5e636e" xml:space="preserve">&lt;svg&gt;</text>
+  <text x="54.42" y="76.16" font-family="&#39;Cascadia Mono&#39;, &#39;Cascadia Code&#39;, monospace" font-size="12" fill="#5e636e" textLength="35.16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">&lt;svg&gt;</text>
  </g>
  <g data-source="box/row[0]">
   <g data-source="box/row[0]/image[0]">
@@ -17,10 +17,10 @@
   </g>
   <g data-source="box/row[0]/col[0]">
    <g data-source="box/row[0]/col[0]/text[0]">
-    <text x="84" y="134.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="500" fill="#1d1f23" xml:space="preserve">Images are never fetched</text>
+    <text x="84" y="134.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="500" fill="#1d1f23" textLength="170.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Images are never fetched</text>
    </g>
    <g data-source="box/row[0]/col[0]/caption[0]">
-    <text x="84" y="158.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">A neutral frame stands in for</text>
+    <text x="84" y="158.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="153.39" lengthAdjust="spacingAndGlyphs" xml:space="preserve">A neutral frame stands in for</text>
    </g>
   </g>
  </g>

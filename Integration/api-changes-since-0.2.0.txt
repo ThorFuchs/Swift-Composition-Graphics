@@ -1,0 +1,1 @@
+API breakage: enumelement SceneItem.labeled has been added as a new enum case

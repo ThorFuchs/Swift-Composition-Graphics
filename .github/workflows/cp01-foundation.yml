@@ -40,6 +40,10 @@ jobs:
       - run: swift --version
       - run: swift test --jobs 2
       - run: Tools/update_examples.sh --check
+      - name: Text stays inside its measured width in a browser without the fonts
+        run: |
+          apt-get install -y --no-install-recommends python3 chromium fonts-dejavu-core
+          python3 Tools/check_text_fit.py --render "$(swift build --show-bin-path)/composition-render" --browser chromium
       - run: swift test -c release --jobs 2
   docs:
     runs-on: ubuntu-latest

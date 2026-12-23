@@ -14,6 +14,11 @@ let result = try renderer.layout(markup: #"<Card><Title value="Hello"/><Badge la
 let svg = SVGWriter().svg(result.scene)          // CompositionPDF: PDFWriter().pdf(result.scene)
 ```
 
+An SVG names its fonts but does not embed them. For a drawing that looks the same in every viewer,
+write `SVGWriter().svg(TextOutliner().outlined(result.scene))` with `CompositionOutlines`, or
+`composition-render --outlines`. [Text and fonts](Sources/CompositionSVG/Documentation.docc/CompositionSVG.md#text-and-fonts)
+compares the two.
+
 Status: waves W1 to W4 of the [widget engine](Design/Widget-Engine.md) are done: widget markup in
 both dialects, tables, charts, the remaining ChatKit props, a DTCG theme, and the 29 R0 profiles
 as templates, and `CompositionDiagrams`, the engine adapter for Swift-Diagrams (languages `widget`
@@ -22,7 +27,8 @@ and `composition`). Third-party material: [ThirdPartyNotices.md](ThirdPartyNotic
 ## Releases
 
 `VERSION` holds the package version. A pull request that changes it creates the tag and the
-GitHub release when it is merged (`.github/workflows/release.yml`).
+GitHub release when it is merged (`.github/workflows/release.yml`). [CHANGELOG.md](CHANGELOG.md) lists
+what changed.
 
 ## Dependencies
 

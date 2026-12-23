@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="238" viewBox="0 0 640 238">
 <rect width="640" height="238" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 222C640 230.84 632.84 238 624 238L16 238C7.16 238 0 230.84 0 222L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="c281a1c0a-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 222C640 230.84 632.84 238 624 238L16 238C7.16 238 0 230.84 0 222L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#c281a1c0a-1)">
+<clipPath id="cddd7f760-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 222C640 230.84 632.84 238 624 238L16 238C7.16 238 0 230.84 0 222L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cddd7f760-1)">
  <g data-source="box/col[0]">
   <g data-source="box/col[0]/title[0]">
-   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">Trend</text>
+   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="40.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Trend</text>
   </g>
   <g data-source="box/col[0]/row[0]">
    <g data-source="box/col[0]/row[0]/col[0]">
@@ -18,29 +18,29 @@
    </g>
    <g data-source="box/col[0]/row[0]/col[1]">
     <path d="M379.75 54L608 54C614.63 54 620 59.37 620 66L620 118C620 124.63 614.63 130 608 130L379.75 130C373.13 130 367.75 124.63 367.75 118L367.75 66C367.75 59.37 373.13 54 379.75 54Z" fill="#ffffff"/>
-    <clipPath id="c281a1c0a-2"><path d="M379.75 54L608 54C614.63 54 620 59.37 620 66L620 118C620 124.63 614.63 130 608 130L379.75 130C373.13 130 367.75 124.63 367.75 118L367.75 66C367.75 59.37 373.13 54 379.75 54Z"/></clipPath>
-    <g data-source="box/col[0]/row[0]/col[1]/box[0]" clip-path="url(#c281a1c0a-2)">
+    <clipPath id="cddd7f760-2"><path d="M379.75 54L608 54C614.63 54 620 59.37 620 66L620 118C620 124.63 614.63 130 608 130L379.75 130C373.13 130 367.75 124.63 367.75 118L367.75 66C367.75 59.37 373.13 54 379.75 54Z"/></clipPath>
+    <g data-source="box/col[0]/row[0]/col[1]/box[0]" clip-path="url(#cddd7f760-2)">
      <g data-source="box/col[0]/row[0]/col[1]/box[0]/col[0]">
       <g data-source="box/col[0]/row[0]/col[1]/box[0]/col[0]/caption[0]">
-       <text x="379.75" y="79.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Change</text>
+       <text x="379.75" y="79.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="41.16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Change</text>
       </g>
       <g data-source="box/col[0]/row[0]/col[1]/box[0]/col[0]/title[0]">
-       <text x="379.75" y="111.09" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="24" font-weight="600" fill="#1d1f23" xml:space="preserve">12</text>
+       <text x="379.75" y="111.09" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="24" font-weight="600" fill="#1d1f23" textLength="24.62" lengthAdjust="spacingAndGlyphs" xml:space="preserve">12</text>
       </g>
      </g>
     </g>
     <path d="M379.75 54.5L608 54.5C614.35 54.5 619.5 59.65 619.5 66L619.5 118C619.5 124.35 614.35 129.5 608 129.5L379.75 129.5C373.4 129.5 368.25 124.35 368.25 118L368.25 66C368.25 59.65 373.4 54.5 379.75 54.5Z" fill="none" stroke="#e9ebee" stroke-width="1"/>
     <path d="M379.75 142L608 142C614.63 142 620 147.37 620 154L620 176C620 182.63 614.63 188 608 188L379.75 188C373.13 188 367.75 182.63 367.75 176L367.75 154C367.75 147.37 373.13 142 379.75 142Z" fill="#ffffff"/>
-    <clipPath id="c281a1c0a-3"><path d="M379.75 142L608 142C614.63 142 620 147.37 620 154L620 176C620 182.63 614.63 188 608 188L379.75 188C373.13 188 367.75 182.63 367.75 176L367.75 154C367.75 147.37 373.13 142 379.75 142Z"/></clipPath>
-    <g data-source="box/col[0]/row[0]/col[1]/box[1]" clip-path="url(#c281a1c0a-3)">
+    <clipPath id="cddd7f760-3"><path d="M379.75 142L608 142C614.63 142 620 147.37 620 154L620 176C620 182.63 614.63 188 608 188L379.75 188C373.13 188 367.75 182.63 367.75 176L367.75 154C367.75 147.37 373.13 142 379.75 142Z"/></clipPath>
+    <g data-source="box/col[0]/row[0]/col[1]/box[1]" clip-path="url(#cddd7f760-3)">
      <g data-source="box/col[0]/row[0]/col[1]/box[1]/col[0]">
       <g data-source="box/col[0]/row[0]/col[1]/box[1]/col[0]/row[0]">
        <g data-source="box/col[0]/row[0]/col[1]/box[1]/col[0]/row[0]/title[0]">
-        <text x="379.75" y="170.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">Release</text>
+        <text x="379.75" y="170.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="53.3" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Release</text>
        </g>
        <g data-source="box/col[0]/row[0]/col[1]/box[1]/col[0]/row[0]/badge[0]">
         <path d="M467.05 155L507.42 155C512.94 155 517.42 159.48 517.42 165L517.42 165C517.42 170.52 512.94 175 507.42 175L467.05 175C461.53 175 457.05 170.52 457.05 165L457.05 165C457.05 159.48 461.53 155 467.05 155Z" fill="#18794e" fill-opacity="0.12"/>
-        <text x="464.05" y="169.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#18794e" xml:space="preserve">Qualified</text>
+        <text x="464.05" y="169.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#18794e" textLength="46.37" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Qualified</text>
        </g>
       </g>
      </g>
@@ -49,7 +49,7 @@
    </g>
   </g>
   <g data-source="box/col[0]/caption[0]">
-   <text x="20" y="213.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Synthetic example</text>
+   <text x="20" y="213.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="100.71" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Synthetic example</text>
   </g>
  </g>
 </g>

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="186" viewBox="0 0 640 186">
 <rect width="640" height="186" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 170C640 178.84 632.84 186 624 186L16 186C7.16 186 0 178.84 0 170L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="c40c873d2-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 170C640 178.84 632.84 186 624 186L16 186C7.16 186 0 178.84 0 170L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#c40c873d2-1)">
+<clipPath id="c76209fbc-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 170C640 178.84 632.84 186 624 186L16 186C7.16 186 0 178.84 0 170L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c76209fbc-1)">
  <g data-source="box/row[0]">
   <g data-source="box/row[0]/col[0]">
    <g data-source="box/row[0]/col[0]/label[0]">
-    <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" xml:space="preserve">A</text>
+    <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" textLength="7.16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">A</text>
    </g>
    <g data-source="box/row[0]/col[0]/col[0]">
     <g data-source="box/row[0]/col[0]/col[0]/image[0]">
@@ -19,7 +19,7 @@
   </g>
   <g data-source="box/row[0]/col[1]">
    <g data-source="box/row[0]/col[1]/label[0]">
-    <text x="329.73" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" xml:space="preserve">B</text>
+    <text x="329.73" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" textLength="7.7" lengthAdjust="spacingAndGlyphs" xml:space="preserve">B</text>
    </g>
    <g data-source="box/row[0]/col[1]/col[0]">
     <g data-source="box/row[0]/col[1]/col[0]/image[0]">

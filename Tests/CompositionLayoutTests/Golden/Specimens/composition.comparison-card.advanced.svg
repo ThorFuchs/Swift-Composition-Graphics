@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="156" viewBox="0 0 640 156">
 <rect width="640" height="156" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 140C640 148.84 632.84 156 624 156L16 156C7.16 156 0 148.84 0 140L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="c548c3ba3-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 140C640 148.84 632.84 156 624 156L16 156C7.16 156 0 148.84 0 140L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#c548c3ba3-1)">
+<clipPath id="c0b16c888-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 140C640 148.84 632.84 156 624 156L16 156C7.16 156 0 148.84 0 140L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c0b16c888-1)">
  <g data-source="box/col[0]">
   <g data-source="box/col[0]/col[0]">
    <g data-source="box/col[0]/col[0]/col[0]">
     <g data-source="box/col[0]/col[0]/col[0]/caption[0]">
-     <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">A</text>
+     <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="7.07" lengthAdjust="spacingAndGlyphs" xml:space="preserve">A</text>
     </g>
     <g data-source="box/col[0]/col[0]/col[0]/title[0]">
-     <text x="20" y="65.09" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="24" font-weight="600" fill="#1d1f23" xml:space="preserve">40%</text>
+     <text x="20" y="65.09" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="24" font-weight="600" fill="#1d1f23" textLength="44.81" lengthAdjust="spacingAndGlyphs" xml:space="preserve">40%</text>
     </g>
    </g>
    <g data-source="box/col[0]/col[0]/col[1]">
     <g data-source="box/col[0]/col[0]/col[1]/caption[0]">
-     <text x="20" y="97.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">B</text>
+     <text x="20" y="97.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="7.64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">B</text>
     </g>
     <g data-source="box/col[0]/col[0]/col[1]/title[0]">
-     <text x="20" y="129.09" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="24" font-weight="600" fill="#1d1f23" xml:space="preserve">60%</text>
+     <text x="20" y="129.09" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="24" font-weight="600" fill="#1d1f23" textLength="44.81" lengthAdjust="spacingAndGlyphs" xml:space="preserve">60%</text>
     </g>
    </g>
   </g>

@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="248" viewBox="0 0 640 248">
 <rect width="640" height="248" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 232C640 240.84 632.84 248 624 248L16 248C7.16 248 0 240.84 0 232L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="c643e3b99-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 232C640 240.84 632.84 248 624 248L16 248C7.16 248 0 240.84 0 232L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#c643e3b99-1)">
+<clipPath id="c3ae9f8ad-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 232C640 240.84 632.84 248 624 248L16 248C7.16 248 0 240.84 0 232L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c3ae9f8ad-1)">
  <g data-source="box/col[0]">
   <g data-source="box/col[0]/title[0]">
-   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">Analysis</text>
+   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="56.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Analysis</text>
   </g>
   <g data-source="box/col[0]/grid[0]">
    <g data-source="box/col[0]/grid[0]/col[0]">
     <g data-source="box/col[0]/grid[0]/col[0]/text[0]">
-     <text x="20" y="68.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="700" fill="#1d1f23" xml:space="preserve">a</text>
+     <text x="20" y="68.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="700" fill="#1d1f23" textLength="7.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">a</text>
     </g>
     <path d="M32 78L200 78C206.63 78 212 83.37 212 90L212 142C212 148.63 206.63 154 200 154L32 154C25.37 154 20 148.63 20 142L20 90C20 83.37 25.37 78 32 78Z" fill="#ffffff"/>
-    <clipPath id="c643e3b99-2"><path d="M32 78L200 78C206.63 78 212 83.37 212 90L212 142C212 148.63 206.63 154 200 154L32 154C25.37 154 20 148.63 20 142L20 90C20 83.37 25.37 78 32 78Z"/></clipPath>
-    <g data-source="box/col[0]/grid[0]/col[0]/box[0]" clip-path="url(#c643e3b99-2)">
+    <clipPath id="c3ae9f8ad-2"><path d="M32 78L200 78C206.63 78 212 83.37 212 90L212 142C212 148.63 206.63 154 200 154L32 154C25.37 154 20 148.63 20 142L20 90C20 83.37 25.37 78 32 78Z"/></clipPath>
+    <g data-source="box/col[0]/grid[0]/col[0]/box[0]" clip-path="url(#c3ae9f8ad-2)">
      <g data-source="box/col[0]/grid[0]/col[0]/box[0]/col[0]">
       <g data-source="box/col[0]/grid[0]/col[0]/box[0]/col[0]/caption[0]">
-       <text x="32" y="103.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Users</text>
+       <text x="32" y="103.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="30.24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Users</text>
       </g>
       <g data-source="box/col[0]/grid[0]/col[0]/box[0]/col[0]/title[0]">
-       <text x="32" y="135.09" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="24" font-weight="600" fill="#1d1f23" xml:space="preserve">1,280</text>
+       <text x="32" y="135.09" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="24" font-weight="600" fill="#1d1f23" textLength="55.85" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1,280</text>
       </g>
      </g>
     </g>
@@ -28,19 +28,19 @@
    </g>
    <g data-source="box/col[0]/grid[0]/col[1]">
     <g data-source="box/col[0]/grid[0]/col[1]/text[0]">
-     <text x="224" y="68.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="700" fill="#1d1f23" xml:space="preserve">b</text>
+     <text x="224" y="68.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="700" fill="#1d1f23" textLength="8.02" lengthAdjust="spacingAndGlyphs" xml:space="preserve">b</text>
     </g>
     <path d="M236 78L404 78C410.63 78 416 83.37 416 90L416 112C416 118.63 410.63 124 404 124L236 124C229.37 124 224 118.63 224 112L224 90C224 83.37 229.37 78 236 78Z" fill="#ffffff"/>
-    <clipPath id="c643e3b99-3"><path d="M236 78L404 78C410.63 78 416 83.37 416 90L416 112C416 118.63 410.63 124 404 124L236 124C229.37 124 224 118.63 224 112L224 90C224 83.37 229.37 78 236 78Z"/></clipPath>
-    <g data-source="box/col[0]/grid[0]/col[1]/box[0]" clip-path="url(#c643e3b99-3)">
+    <clipPath id="c3ae9f8ad-3"><path d="M236 78L404 78C410.63 78 416 83.37 416 90L416 112C416 118.63 410.63 124 404 124L236 124C229.37 124 224 118.63 224 112L224 90C224 83.37 229.37 78 236 78Z"/></clipPath>
+    <g data-source="box/col[0]/grid[0]/col[1]/box[0]" clip-path="url(#c3ae9f8ad-3)">
      <g data-source="box/col[0]/grid[0]/col[1]/box[0]/col[0]">
       <g data-source="box/col[0]/grid[0]/col[1]/box[0]/col[0]/row[0]">
        <g data-source="box/col[0]/grid[0]/col[1]/box[0]/col[0]/row[0]/title[0]">
-        <text x="236" y="106.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">Release</text>
+        <text x="236" y="106.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="53.3" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Release</text>
        </g>
        <g data-source="box/col[0]/grid[0]/col[1]/box[0]/col[0]/row[0]/badge[0]">
         <path d="M323.3 91L363.66 91C369.19 91 373.66 95.48 373.66 101L373.66 101C373.66 106.52 369.19 111 363.66 111L323.3 111C317.77 111 313.3 106.52 313.3 101L313.3 101C313.3 95.48 317.77 91 323.3 91Z" fill="#18794e" fill-opacity="0.12"/>
-        <text x="320.3" y="105.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#18794e" xml:space="preserve">Qualified</text>
+        <text x="320.3" y="105.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#18794e" textLength="46.37" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Qualified</text>
        </g>
       </g>
      </g>
@@ -49,7 +49,7 @@
    </g>
    <g data-source="box/col[0]/grid[0]/col[2]">
     <g data-source="box/col[0]/grid[0]/col[2]/text[0]">
-     <text x="428" y="68.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="700" fill="#1d1f23" xml:space="preserve">c</text>
+     <text x="428" y="68.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="700" fill="#1d1f23" textLength="6.54" lengthAdjust="spacingAndGlyphs" xml:space="preserve">c</text>
     </g>
     <g data-source="box/col[0]/grid[0]/col[2]/col[0]">
      <g data-source="box/col[0]/grid[0]/col[2]/col[0]/image[0]">
@@ -62,7 +62,7 @@
    </g>
   </g>
   <g data-source="box/col[0]/caption[0]">
-   <text x="20" y="223.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Independent panels</text>
+   <text x="20" y="223.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="108.82" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Independent panels</text>
   </g>
  </g>
 </g>

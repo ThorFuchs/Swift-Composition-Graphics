@@ -79,6 +79,8 @@ public struct PDFWriter: Sendable {
                 }
             case .text(let text):
                 drawText(text, in: context)
+            case .labeled(let children, _):
+                draw(children, in: context)
             case .group(let children, let clip, _):
                 context.saveGState()
                 if let clip {

@@ -40,5 +40,12 @@ jobs:
         with:
           name: integration-apple
           path: Integration/results
+      # Integration/api-changes-since-<tag>.txt lists the accepted changes, such as a new enum case; they
+      # need a new minor version. After a release there is no such file, and every change fails again.
       - name: Public API against the last release tag
-        run: swift package diagnose-api-breaking-changes "$(git describe --tags --abbrev=0)"
+        run: |
+          tag="$(git describe --tags --abbrev=0)"
+          accepted="$PWD/Integration/api-changes-since-$tag.txt"
+          options=()
+          if [[ -f "$accepted" ]]; then options=(--breakage-allowlist-path "$accepted"); fi
+          swift package diagnose-api-breaking-changes "$tag" ${options[@]+"${options[@]}"}

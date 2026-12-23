@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.side-by-side",
+  "input": {
+    "leftLabel": "Lokal",
+    "left": { "id": "a", "content": { "kind": "component", "request": { "profile": "composition.definition-card", "parameters": {},
+      "input": { "term": "Archiv auf dem Gerät", "definition": "Das Archiv bleibt auf dem Gerät. Die Suche funktioniert auch unterwegs ohne Netz.", "context": "Größe, Übersicht und Prüfung wie gewohnt" } } } },
+    "rightLabel": "Extern",
+    "right": { "id": "b", "content": { "kind": "component", "request": { "profile": "composition.definition-card", "parameters": {},
+      "input": { "term": "Archiv im Netz", "definition": "Das Archiv liegt auf einem Server. Donaudampfschifffahrtsgesellschaftskapitänsmützenabzeichen bleiben auffindbar.", "context": "Ein sehr langes Wort ohne Trennstelle" } } } }
+  },
+  "parameters": { "gap": 20 },
+  "frame": { "width": 640, "height": 440, "unit": "pt", "padding": 16 },
+  "style": { "variant": "outlined" }
+}

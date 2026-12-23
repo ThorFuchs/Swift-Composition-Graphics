@@ -13,7 +13,7 @@ out="$(swift package dump-symbol-graph | sed -n 's/^Files written to //p' | tail
 cp "$out"/*.symbols.json "$work/graphs/"
 docc=(docc)
 if [[ "$(uname)" == "Darwin" ]]; then docc=(xcrun docc); fi
-modules=(CompositionCore CompositionMarkup CompositionLayout CompositionSVG CompositionTokens CompositionTemplates CompositionDiagrams)
+modules=(CompositionCore CompositionMarkup CompositionLayout CompositionSVG CompositionOutlines CompositionTokens CompositionTemplates CompositionDiagrams)
 if [[ "$(uname)" == "Darwin" ]]; then modules+=(CompositionPDF); fi
 status=0
 for module in "${modules[@]}"; do

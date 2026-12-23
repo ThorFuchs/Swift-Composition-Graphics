@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="116" viewBox="0 0 640 116">
 <rect width="640" height="116" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 100C640 108.84 632.84 116 624 116L16 116C7.16 116 0 108.84 0 100L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="cdb642897-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 100C640 108.84 632.84 116 624 116L16 116C7.16 116 0 108.84 0 100L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#cdb642897-1)">
+<clipPath id="cd5f4fa54-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 100C640 108.84 632.84 116 624 116L16 116C7.16 116 0 108.84 0 100L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cd5f4fa54-1)">
  <g data-source="box/col[0]">
   <g data-source="box/col[0]/caption[0]">
-   <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Cost</text>
+   <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="24.31" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Cost</text>
   </g>
   <g data-source="box/col[0]/title[0]">
-   <text x="20" y="65.09" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="24" font-weight="600" fill="#1d1f23" xml:space="preserve">€80.00</text>
+   <text x="20" y="65.09" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="24" font-weight="600" fill="#1d1f23" textLength="68.16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">€80.00</text>
   </g>
   <g data-source="box/col[0]/row[0]">
    <g data-source="box/col[0]/row[0]/badge[0]">
     <path d="M30 76L52.18 76C57.7 76 62.18 80.48 62.18 86L62.18 86C62.18 91.52 57.7 96 52.18 96L30 96C24.48 96 20 91.52 20 86L20 86C20 80.48 24.48 76 30 76Z" fill="#18794e" fill-opacity="0.12"/>
-    <text x="27" y="90.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#18794e" xml:space="preserve">−20%</text>
+    <text x="27" y="90.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#18794e" textLength="28.18" lengthAdjust="spacingAndGlyphs" xml:space="preserve">−20%</text>
    </g>
    <g data-source="box/col[0]/row[0]/caption[0]">
-    <text x="70.18" y="90.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">vs Prior €100.00</text>
+    <text x="70.18" y="90.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="85.35" lengthAdjust="spacingAndGlyphs" xml:space="preserve">vs Prior €100.00</text>
    </g>
   </g>
  </g>

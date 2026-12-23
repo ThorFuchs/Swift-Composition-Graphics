@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="108" viewBox="0 0 640 108">
 <rect width="640" height="108" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 92C640 100.84 632.84 108 624 108L16 108C7.16 108 0 100.84 0 92L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="c37528091-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 92C640 100.84 632.84 108 624 108L16 108C7.16 108 0 100.84 0 92L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#c37528091-1)">
+<clipPath id="cd3a5193e-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 92C640 100.84 632.84 108 624 108L16 108C7.16 108 0 100.84 0 92L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cd3a5193e-1)">
  <g data-source="box/col[0]">
   <g data-source="box/col[0]/title[0]">
-   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">Profile</text>
+   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="45.78" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Profile</text>
   </g>
   <g data-source="box/col[0]/text[0]">
-   <text x="20" y="60.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">A named projection contract.</text>
+   <text x="20" y="60.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="170.35" lengthAdjust="spacingAndGlyphs" xml:space="preserve">A named projection contract.</text>
   </g>
   <g data-source="box/col[0]/caption[0]">
-   <text x="20" y="83.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Graphics</text>
+   <text x="20" y="83.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="47.94" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Graphics</text>
   </g>
  </g>
 </g>

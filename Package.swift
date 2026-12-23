@@ -9,6 +9,10 @@ let designTokens: [Target.Dependency] = [
     .product(name: "DesignTokensCore", package: "Swift-Styles", condition: .when(platforms: [.wasi])),
 ]
 
+/// Every platform Swift-Typography builds for.
+let typography = Target.Dependency.product(name: "Typography", package: "Swift-Typography",
+    condition: .when(platforms: [.macOS, .iOS, .visionOS, .tvOS, .watchOS, .macCatalyst, .linux]))
+
 let package = Package(
     name: "Swift-Composition-Graphics",
     platforms: [.macOS(.v15), .iOS(.v18)],
@@ -18,6 +22,7 @@ let package = Package(
         .library(name: "CompositionLayout", targets: ["CompositionLayout"]),
         .library(name: "CompositionSVG", targets: ["CompositionSVG"]),
         .library(name: "CompositionPDF", targets: ["CompositionPDF"]),
+        .library(name: "CompositionOutlines", targets: ["CompositionOutlines"]),
         .library(name: "CompositionTokens", targets: ["CompositionTokens"]),
         .library(name: "CompositionTemplates", targets: ["CompositionTemplates"]),
         .library(name: "CompositionDiagrams", targets: ["CompositionDiagrams"]),
@@ -32,6 +37,8 @@ let package = Package(
                  traits: ["FontResolution"]),
         // Swift-Styles 0.1.x needs Swift-Color 0.2 and, through Swift-Typography, Swift-Fonts 0.3.
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
+        // Glyph outlines for CompositionOutlines; already in the graph through Swift-Styles, same range.
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", "0.3.1"..<"0.4.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", .upToNextMinor(from: "0.3.1")),
     ],
     targets: [
@@ -46,6 +53,7 @@ let package = Package(
             "CompositionLayout",
             .product(name: "Fonts", package: "Swift-Fonts", condition: .when(platforms: [.macOS, .iOS, .visionOS, .tvOS, .watchOS, .macCatalyst])),
         ]),
+        .target(name: "CompositionOutlines", dependencies: ["CompositionLayout", "CompositionSVG", typography]),
         .target(name: "CompositionTokens", dependencies: [
             "CompositionLayout",
             .product(name: "ColorKit", package: "Swift-Color"),
@@ -62,7 +70,7 @@ let package = Package(
         ]),
         .executableTarget(name: "CompositionRenderTool", dependencies: [
             "CompositionReadiness",
-            "CompositionTemplates", "CompositionCore", "CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens",
+            "CompositionTemplates", "CompositionCore", "CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens", "CompositionOutlines",
         ] + designTokens),
         .testTarget(name: "CompositionCoreTests", dependencies: ["CompositionCore"], resources: [.copy("Fixtures")]),
         .testTarget(name: "CompositionReadinessTests", dependencies: ["CompositionReadiness", "CompositionCore", "CompositionTemplates"]),
@@ -72,5 +80,9 @@ let package = Package(
                            .product(name: "DesignTokens", package: "Swift-Styles"), .product(name: "ColorKit", package: "Swift-Color")],
             resources: [.copy("Widgets"), .copy("Golden")]
         ),
+        .testTarget(name: "CompositionOutlinesTests", dependencies: [
+            "CompositionOutlines", "CompositionLayout", "CompositionSVG", "CompositionDiagrams",
+            .product(name: "DiagramKit", package: "Swift-DiagramKit"),
+        ]),
     ]
 )

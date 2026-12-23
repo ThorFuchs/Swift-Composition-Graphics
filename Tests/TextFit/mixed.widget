@@ -1,0 +1,10 @@
+<Card>
+  <Title value="Überschrift mit Umlauten: Größe, Öffnung, Maß" size="sm" />
+  <Text value="**Fett gesetzter Text** neben *kursivem Text* und `Code im Satz`, damit jeder Schnitt einmal am Zeilenende steht." />
+  <Row gap={2} wrap="wrap">
+    <Badge label="Ohne Netz nutzbar" color="success" />
+    <Badge label="Prüfung ausstehend" color="warning" />
+  </Row>
+  <Text value="Donaudampfschifffahrtsgesellschaftskapitänsmützenabzeichenverleihungszeremonienprotokoll" />
+  <Caption value="Quelle: synthetischer Text für die Prüfung der Zeilenbreiten" />
+</Card>

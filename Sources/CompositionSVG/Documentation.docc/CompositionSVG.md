@@ -20,12 +20,31 @@ Output is deterministic: equal scenes give equal bytes. Numbers are written with
 fraction digits, and clip ids are derived from the document's content, so several SVGs can share
 one HTML page without clashing ids.
 
-Text keeps the widths the layout measured. The writer names the measured faces in CSS font stacks
-(Source Sans 3 and Cascadia Mono by default); a viewer that lacks them falls back to another face
-whose widths differ. For pixel-exact output, use CompositionPDF, which embeds the faces, or set
-``SVGWriter/sansFamily`` and ``SVGWriter/monoFamily`` to faces the viewer has.
+## Text and fonts
+
+The writer names the measured faces in CSS font stacks, Source Sans 3 and Cascadia Mono by
+default, and embeds no font. Each run of text also states the width the layout measured
+(`textLength`). A viewer without the faces fits its own font into that width, so the text looks
+narrower or wider but does not run past a card's edge. ``SVGWriter/fitsText`` turns this off.
+
+| Viewer without the faces | Result |
+| --- | --- |
+| Chromium, Inkscape 1.2 | Fits the replacement font into the measured width |
+| librsvg 2.58 | Ignores `textLength`; a wider replacement font can still be clipped |
+
+Choose by where the drawing goes:
+
+| Need | Use |
+| --- | --- |
+| Selectable text, small files | The default |
+| The same picture in every viewer | `TextOutliner` from CompositionOutlines, which draws the glyphs as paths |
+| Print, or selectable text with the right font | CompositionPDF on Apple platforms, which embeds the faces |
+
+Set ``SVGWriter/sansFamily`` and ``SVGWriter/monoFamily`` when the viewer has the faces under
+another name.
 
 ## Topics
 
 ### Writing SVG
 - ``SVGWriter``
+- ``TextOutlining``

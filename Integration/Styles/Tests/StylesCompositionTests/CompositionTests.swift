@@ -46,7 +46,7 @@ func texts(_ items: [SceneItem]) -> [SceneText] {
     items.flatMap { item -> [SceneText] in
         switch item {
         case .text(let text): [text]
-        case .group(let children, _, _): texts(children)
+        case .group(let children, _, _), .labeled(let children, _): texts(children)
         case .path: []
         }
     }

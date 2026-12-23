@@ -2,6 +2,13 @@
 import CompositionLayout
 import Foundation
 
+/// Turns the text of a scene into paths, so that a drawing looks the same without its fonts.
+/// `TextOutliner` in CompositionOutlines does it with the faces of `UIFontMetrics`.
+public protocol TextOutlining: Sendable {
+    /// `scene` with its text drawn as paths where the faces have the glyphs.
+    func outlined(_ scene: Scene) -> Scene
+}
+
 /// Writes a scene as a static SVG document: paths, text and clip groups only, with no scripts,
 /// links or external references. Output is deterministic: equal scenes give equal bytes.
 public struct SVGWriter: Sendable {
@@ -10,6 +17,10 @@ public struct SVGWriter: Sendable {
     public var sansFamily: String
     /// The CSS font stack of code.
     public var monoFamily: String
+    /// Whether every run of text states the width the layout measured (`textLength`), so that a
+    /// viewer without the faces fits its own font into that width instead of running past the
+    /// edge or a clip. With the measured faces it changes nothing visible. On by default.
+    public var fitsText = true
 
     /// A writer with the given font stacks.
     public init(sansFamily: String = "'Source Sans 3', 'Source Sans Pro', sans-serif", monoFamily: String = "'Cascadia Mono', 'Cascadia Code', monospace") {
@@ -72,7 +83,13 @@ public struct SVGWriter: Sendable {
                 if text.font.family == .sans, text.font.weight != .regular { out += " font-weight=\"\(text.font.weight.rawValue)\"" }
                 if text.font.italic { out += " font-style=\"italic\"" }
                 out += paint("fill", text.color)
+                if fitsText, text.width > 0 { out += " textLength=\"\(number(text.width))\" lengthAdjust=\"spacingAndGlyphs\"" }
                 out += " xml:space=\"preserve\">\(escape(text.text))</text>\n"
+            case .labeled(let children, let label):
+                guard !children.isEmpty else { continue }
+                out += indent + "<g role=\"img\" aria-label=\"\(escape(label))\">\n"
+                write(children, into: &out, indent: indent + " ", prefix: prefix, clipCount: &clipCount)
+                out += indent + "</g>\n"
             case .group(let children, let clip, let source):
                 guard !children.isEmpty else { continue }
                 var open = indent + "<g"

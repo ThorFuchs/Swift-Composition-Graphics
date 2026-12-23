@@ -30,6 +30,10 @@ public struct CompositionDiagramOptions: Sendable {
     /// The assets that composition requests may name. Assets are never fetched: they are drawn
     /// as framed placeholders with their alternative text.
     public var bindings: AssetBindings
+    /// Draws the text of the SVG as paths, so that it looks the same in viewers without the fonts;
+    /// CompositionOutlines provides one. Nil, the default, keeps selectable text. The PDF always
+    /// embeds its fonts and keeps text.
+    public var svgTextOutliner: (any TextOutlining)?
 
     /// Options; by default the built-in themes, 480 points and no assets.
     public init(lightTheme: WidgetTheme = .light, darkTheme: WidgetTheme = .dark, defaultWidth: Double = 480,
@@ -93,7 +97,7 @@ public struct CompositionDrawing: Sendable {
 public final class CompositionDiagramEngine: DiagramEngine {
     /// The version of the engine's output. It changes whenever the artwork for an equal request
     /// can change, so it belongs in every persistent cache key.
-    public nonisolated static let engineVersion = "composition-graphics-0.2.0"
+    public nonisolated static let engineVersion = "composition-graphics-0.3.0-dev"
     /// The package that provides the engine.
     public nonisolated static let packageName = "Swift-Composition-Graphics"
 
@@ -225,7 +229,8 @@ public final class CompositionDiagramEngine: DiagramEngine {
             throw .unsupportedLanguage(request.language)
         }
         let writer = SVGWriter()
-        let svg = request.idPrefix.map { writer.svg(rendered.scene, idPrefix: $0) } ?? writer.svg(rendered.scene)
+        let svgScene = options.svgTextOutliner?.outlined(rendered.scene) ?? rendered.scene
+        let svg = request.idPrefix.map { writer.svg(svgScene, idPrefix: $0) } ?? writer.svg(svgScene)
         return CompositionDrawing(scene: rendered.scene, svg: svg, diagnostics: rendered.diagnostics, templateNotes: notes, markup: markup,
                                   limitations: limitations, widget: rendered.widget)
     }

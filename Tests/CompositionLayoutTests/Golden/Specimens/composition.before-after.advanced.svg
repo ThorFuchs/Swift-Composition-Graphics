@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220">
 <rect width="640" height="220" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 204C640 212.84 632.84 220 624 220L16 220C7.16 220 0 212.84 0 204L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="cd3633d0a-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 204C640 212.84 632.84 220 624 220L16 220C7.16 220 0 212.84 0 204L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#cd3633d0a-1)">
+<clipPath id="c4b07c4e8-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 204C640 212.84 632.84 220 624 220L16 220C7.16 220 0 212.84 0 204L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c4b07c4e8-1)">
  <g data-source="box/col[0]">
   <g data-source="box/col[0]/title[0]">
-   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">Layout</text>
+   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="47.66" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Layout</text>
   </g>
   <g data-source="box/col[0]/row[0]">
    <g data-source="box/col[0]/row[0]/col[0]">
     <g data-source="box/col[0]/row[0]/col[0]/label[0]">
-     <text x="20" y="67.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" xml:space="preserve">Before</text>
+     <text x="20" y="67.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" textLength="36.45" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Before</text>
     </g>
     <g data-source="box/col[0]/row[0]/col[0]/col[0]">
      <g data-source="box/col[0]/row[0]/col[0]/col[0]/image[0]">
@@ -23,7 +23,7 @@
    </g>
    <g data-source="box/col[0]/row[0]/col[1]">
     <g data-source="box/col[0]/row[0]/col[1]/label[0]">
-     <text x="334.8" y="67.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" xml:space="preserve">After</text>
+     <text x="334.8" y="67.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" textLength="26.86" lengthAdjust="spacingAndGlyphs" xml:space="preserve">After</text>
     </g>
     <g data-source="box/col[0]/row[0]/col[1]/col[0]">
      <g data-source="box/col[0]/row[0]/col[1]/col[0]/image[0]">
