@@ -4,7 +4,7 @@
 #   Integration/verify.sh consumer   # a client that declares only this package
 # Writes Integration/results/<platform>-<client>/ (not checked in); `styles` adds the drawn SVGs
 # (and PDFs on Apple) and text-runs.json. Needs swift and python3; on Linux also pkg-config,
-# libharfbuzz-dev and libfreetype-dev. Leaves the user's git configuration and SwiftPM state alone.
+# libharfbuzz-dev and libfreetype-dev. Uses its own SwiftPM caches, so it sees published tags only.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 client="${1:-}"
@@ -17,10 +17,6 @@ out="$here/results/$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m)-$client"
 work="$(mktemp -d)"
 trap 'rm -rf "$work" "$package/Package.resolved"' EXIT
 rm -rf "$out" "$package/Package.resolved"; mkdir -p "$out"
-global="${GIT_CONFIG_GLOBAL:-$HOME/.gitconfig}"
-if [ -e "$global" ]; then cp "$global" "$work/gitconfig"; else touch "$work/gitconfig"; fi
-export GIT_CONFIG_GLOBAL="$work/gitconfig"
-"$here/use-diagramkit-candidate.sh" | tee "$out/diagramkit.txt"
 spm=(--package-path "$package" --scratch-path "$work/build" --cache-path "$work/cache"
      --security-path "$work/security" --disable-dependency-cache)
 # On failure the log is all there is to go by, so print it.

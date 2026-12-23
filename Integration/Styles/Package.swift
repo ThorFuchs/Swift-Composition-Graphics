@@ -14,7 +14,6 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", exact: "0.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", exact: "0.3.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", exact: "0.3.1"),
-        // The first release without dependencies; see ../use-diagramkit-candidate.sh.
         .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.2")),
         // Already in the graph through Swift-Typography (same range); declared only so the
         // tests can digest the face bytes the renderers load.
