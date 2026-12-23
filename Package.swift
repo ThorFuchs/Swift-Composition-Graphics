@@ -24,7 +24,8 @@ let package = Package(
         .executable(name: "composition-render", targets: ["CompositionRenderTool"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.0")),
+        // 0.3.2 is the first DiagramKit without Swift-DesignTokens, which shares a module name with Swift-Styles.
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.2")),
         // The `DesignTokens` module. Its `Theme`, `TokenValue` and `resolve(context:)` exist only with
         // the trait FontResolution, so every package that uses them has to request it itself.
         .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", .upToNextMinor(from: "0.1.0"),
