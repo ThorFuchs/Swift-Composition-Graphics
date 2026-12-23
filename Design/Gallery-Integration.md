@@ -8,13 +8,13 @@ Checked against [Swift-Diagram-Engine 0.6.0 (`21f6cc8`)](https://github.com/Thor
 
 | | Today | With this package |
 | --- | --- | --- |
-| Engine dependency | `.upToNextMinor(from: "0.2.0")` | `.upToNextMinor(from: "0.3.0")`, after that release exists |
+| Engine dependency | `.upToNextMinor(from: "0.2.0")` | `.upToNextMinor(from: "0.3.0")` |
 | Gallery example source | `ref` 0.1.0 | the same tag as the engine's dependency |
 | Composition profiles in the gallery | 18 with 54 examples | 29 with 87 examples |
 | Assets | none registered | two sample files, handed over by the gallery |
 | Explanatory answers | none | seven, five of them widgets, apart from the originals |
 
-0.3.0 is needed because `SceneItem` and `Widget.Kind` have new cases and SVG output differs from 0.2.0. Until it is
+0.3.0 is a new minor version because `SceneItem` and `Widget.Kind` have new cases and SVG output differs from 0.2.0. Until it is
 released, a branch can pin a commit of this repository with `.package(url:revision:)`; do not release the engine
 with such a pin.
 
