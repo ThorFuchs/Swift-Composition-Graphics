@@ -89,7 +89,7 @@ public struct CompositionDrawing: Sendable {
 public final class CompositionDiagramEngine: DiagramEngine {
     /// The version of the engine's output. It changes whenever the artwork for an equal request
     /// can change, so it belongs in every persistent cache key.
-    public nonisolated static let engineVersion = "composition-graphics-0.1.0"
+    public nonisolated static let engineVersion = "composition-graphics-0.2.0"
     /// The package that provides the engine.
     public nonisolated static let packageName = "Swift-Composition-Graphics"
 
