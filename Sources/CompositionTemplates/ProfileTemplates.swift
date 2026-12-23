@@ -30,6 +30,20 @@ public struct ProfileTemplates: Sendable {
         public let width: Double
         /// Sentences about what could not be shown as asked.
         public let notes: [String]
+        /// The kind of each note, in the same order.
+        public let limitations: [Limitation]
+    }
+
+    /// Something a template could not show as the request asks.
+    public enum Limitation: String, Sendable, CaseIterable {
+        /// An asset is drawn as a placeholder frame.
+        case assetPlaceholder
+        /// A freeform overlay is drawn as a column, without its positions.
+        case overlayAsColumn
+        /// A freeform vector shape is drawn as a placeholder frame.
+        case shapePlaceholder
+        /// Slots nest deeper than the template draws; the rest is left out.
+        case nestingLimit
     }
 
     /// Lowers a whole request, with its frame and style, to one widget tree.
@@ -50,7 +64,7 @@ public struct ProfileTemplates: Sendable {
             attributes["background"] = "surface"
         }
         let root = Node("Box", attributes, [body])
-        return Result(element: root.element, markup: root.markup, width: request.frame.width.doubleValue ?? 480, notes: context.notes)
+        return Result(element: root.element, markup: root.markup, width: request.frame.width.doubleValue ?? 480, notes: context.notes.map(\.text), limitations: context.notes.map(\.kind))
     }
 
     /// Decodes request JSON with the strict codec of `CompositionCore` and lowers it.
@@ -64,13 +78,15 @@ public struct ProfileTemplates: Sendable {
 struct Context {
     let templates: ProfileTemplates
     let frame: CompositionFrame
-    var notes: [String] = []
+    var notes: [(kind: ProfileTemplates.Limitation, text: String)] = []
     var depth = 0
 
-    mutating func note(_ text: String) { if !notes.contains(text) { notes.append(text) } }
+    mutating func note(_ kind: ProfileTemplates.Limitation, _ text: String) {
+        if !notes.contains(where: { $0.text == text }) { notes.append((kind, text)) }
+    }
 
     mutating func instance(_ instance: CompositionInstance, nested: Bool) throws -> Node {
-        guard depth < 8 else { note("slots nest deeper than 8 levels; the rest is left out"); return Node("Caption", ["value": "\u{2026}"]) }
+        guard depth < 8 else { note(.nestingLimit, "slots nest deeper than 8 levels; the rest is left out"); return Node("Caption", ["value": "\u{2026}"]) }
         depth += 1
         defer { depth -= 1 }
         let parameters = try templates.registry.effectiveParameters(CompositionRequest(instance: instance, frame: frame))
@@ -120,7 +136,7 @@ struct Context {
 
     /// A placeholder frame for an asset; its alternative text is its caption.
     mutating func asset(_ a: JSONValue, height: Double = 120, width: Attr = "100%") -> Node {
-        note("assets are drawn as placeholder frames; images are never fetched")
+        note(.assetPlaceholder, "assets are drawn as placeholder frames; images are never fetched")
         return col([Node("Image", ["src": .text("asset:" + (a.string("assetID") ?? "")), "alt": .text(a.string("alt") ?? ""),
                                    "width": width, "height": .number(height), "radius": "md"])], gap: 1)
     }
@@ -233,14 +249,14 @@ public struct SpecimenCatalog: Sendable {
 
 extension AssetBindings {
     /// Bindings for every asset a request names, taking each at its stated kind. For drawing a
-    /// request on its own, where no resolver supplies the assets.
+    /// request on its own, where no resolver supplies the assets. Only the positions where the
+    /// contract declares an asset count (`CompositionInstance.assetReferences`).
     public init(declaredIn value: JSONValue) throws {
         var found: [String: AssetKind] = [:]
-        func visit(_ v: JSONValue) {
-            if let id = v["assetID"]?.string, let kind = v["kind"]?.string.flatMap(AssetKind.init(rawValue:)) { found[id] = found[id] ?? kind }
-            for child in v.object?.values.map({ $0 }) ?? v.array ?? [] { visit(child) }
+        let instance = value.object.flatMap { try? CompositionInstance(wire: .object($0.filter { !["schemaVersion", "frame"].contains($0.key) })) }
+        for reference in instance?.assetReferences ?? [] where found[reference.assetID] == nil {
+            found[reference.assetID] = AssetKind(rawValue: reference.kind.rawValue)
         }
-        visit(value)
         try self.init(found.keys.sorted().map { AssetBinding(id: $0, kind: found[$0]!) })
     }
 }

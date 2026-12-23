@@ -1,0 +1,31 @@
+{
+  "frame": {
+    "height": 440,
+    "padding": 20,
+    "unit": "pt",
+    "width": 640
+  },
+  "input": {
+    "items": [
+      {
+        "id": "a",
+        "label": "Source",
+        "state": "complete"
+      },
+      {
+        "id": "b",
+        "label": "Tests",
+        "state": "blocked"
+      }
+    ],
+    "title": "Review"
+  },
+  "parameters": {
+    "showSummary": true
+  },
+  "profile": "composition.checklist-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "outlined"
+  }
+}

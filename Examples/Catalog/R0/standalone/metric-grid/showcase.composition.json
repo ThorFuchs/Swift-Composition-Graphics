@@ -1,0 +1,45 @@
+{
+  "frame": {
+    "height": 600,
+    "padding": 24,
+    "unit": "pt",
+    "width": 840
+  },
+  "input": {
+    "metrics": [
+      {
+        "title": "Users",
+        "value": 1280
+      },
+      {
+        "title": "Teams",
+        "value": 42
+      },
+      {
+        "title": "Projects",
+        "value": 18
+      },
+      {
+        "title": "Regions",
+        "value": 6
+      },
+      {
+        "title": "Sites",
+        "value": 12
+      },
+      {
+        "title": "Products",
+        "value": 8
+      }
+    ]
+  },
+  "parameters": {
+    "columns": 3,
+    "gap": 16
+  },
+  "profile": "composition.metric-grid",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "filled"
+  }
+}

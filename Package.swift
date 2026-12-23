@@ -55,10 +55,17 @@ let package = Package(
             "CompositionCore", "CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTemplates",
             .product(name: "DiagramKit", package: "Swift-DiagramKit"),
         ]),
+        // Not a product: the measured inventory of the example catalogue, for the tool and the tests.
+        .target(name: "CompositionReadiness", dependencies: [
+            "CompositionCore", "CompositionLayout", "CompositionTemplates", "CompositionDiagrams",
+            .product(name: "DiagramKit", package: "Swift-DiagramKit"),
+        ]),
         .executableTarget(name: "CompositionRenderTool", dependencies: [
+            "CompositionReadiness",
             "CompositionTemplates", "CompositionCore", "CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens",
         ] + designTokens),
         .testTarget(name: "CompositionCoreTests", dependencies: ["CompositionCore"], resources: [.copy("Fixtures")]),
+        .testTarget(name: "CompositionReadinessTests", dependencies: ["CompositionReadiness", "CompositionCore", "CompositionTemplates"]),
         .testTarget(
             name: "CompositionLayoutTests",
             dependencies: ["CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens", "CompositionTemplates", "CompositionCore", "CompositionDiagrams",

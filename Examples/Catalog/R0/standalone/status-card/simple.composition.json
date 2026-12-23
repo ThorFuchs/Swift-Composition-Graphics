@@ -1,0 +1,19 @@
+{
+  "frame": {
+    "height": 200,
+    "padding": 12,
+    "unit": "pt",
+    "width": 320
+  },
+  "input": {
+    "status": "success",
+    "statusLabel": "Qualified",
+    "title": "Release"
+  },
+  "parameters": {},
+  "profile": "composition.status-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "plain"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "frame": {
+    "height": 200,
+    "padding": 12,
+    "unit": "pt",
+    "width": 320
+  },
+  "input": {
+    "after": {
+      "content": {
+        "kind": "component",
+        "request": {
+          "input": {
+            "title": "ms",
+            "value": 8
+          },
+          "parameters": {},
+          "profile": "composition.scalar-card"
+        }
+      },
+      "id": "b"
+    },
+    "afterLabel": "February",
+    "before": {
+      "content": {
+        "kind": "component",
+        "request": {
+          "input": {
+            "title": "ms",
+            "value": 12
+          },
+          "parameters": {},
+          "profile": "composition.scalar-card"
+        }
+      },
+      "id": "a"
+    },
+    "beforeLabel": "January",
+    "subject": "Latency"
+  },
+  "parameters": {},
+  "profile": "composition.before-after",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "plain"
+  }
+}

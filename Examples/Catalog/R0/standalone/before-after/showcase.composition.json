@@ -1,0 +1,51 @@
+{
+  "frame": {
+    "height": 600,
+    "padding": 24,
+    "unit": "pt",
+    "width": 840
+  },
+  "input": {
+    "after": {
+      "content": {
+        "kind": "component",
+        "request": {
+          "input": {
+            "status": "success",
+            "statusLabel": "Qualified",
+            "title": "Release"
+          },
+          "parameters": {},
+          "profile": "composition.status-card"
+        }
+      },
+      "id": "b"
+    },
+    "afterLabel": "Final",
+    "before": {
+      "content": {
+        "kind": "component",
+        "request": {
+          "input": {
+            "status": "pending",
+            "statusLabel": "Draft",
+            "title": "Release"
+          },
+          "parameters": {},
+          "profile": "composition.status-card"
+        }
+      },
+      "id": "a"
+    },
+    "beforeLabel": "Draft",
+    "subject": "Release"
+  },
+  "parameters": {
+    "orientation": "vertical"
+  },
+  "profile": "composition.before-after",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "filled"
+  }
+}

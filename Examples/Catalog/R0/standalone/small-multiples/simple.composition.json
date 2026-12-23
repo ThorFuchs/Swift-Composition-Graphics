@@ -1,0 +1,55 @@
+{
+  "frame": {
+    "height": 200,
+    "padding": 12,
+    "unit": "pt",
+    "width": 320
+  },
+  "input": {
+    "domain": {
+      "maximum": 20,
+      "minimum": 0
+    },
+    "panelProfile": "composition.trend-card",
+    "panels": [
+      {
+        "data": {
+          "observations": [
+            {
+              "label": "Mon",
+              "value": 10
+            },
+            {
+              "label": "Tue",
+              "value": 16
+            }
+          ],
+          "title": "Visits"
+        },
+        "id": "a"
+      },
+      {
+        "data": {
+          "observations": [
+            {
+              "label": "Mon",
+              "value": 4
+            },
+            {
+              "label": "Tue",
+              "value": 12
+            }
+          ],
+          "title": "Other"
+        },
+        "id": "b"
+      }
+    ]
+  },
+  "parameters": {},
+  "profile": "composition.small-multiples",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "plain"
+  }
+}

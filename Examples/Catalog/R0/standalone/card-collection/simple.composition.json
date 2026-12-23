@@ -1,0 +1,47 @@
+{
+  "frame": {
+    "height": 200,
+    "padding": 12,
+    "unit": "pt",
+    "width": 320
+  },
+  "input": {
+    "cards": [
+      {
+        "content": {
+          "kind": "component",
+          "request": {
+            "input": {
+              "title": "Users",
+              "value": 1280
+            },
+            "parameters": {},
+            "profile": "composition.scalar-card"
+          }
+        },
+        "id": "a"
+      },
+      {
+        "content": {
+          "kind": "component",
+          "request": {
+            "input": {
+              "status": "success",
+              "statusLabel": "Qualified",
+              "title": "Release"
+            },
+            "parameters": {},
+            "profile": "composition.status-card"
+          }
+        },
+        "id": "b"
+      }
+    ]
+  },
+  "parameters": {},
+  "profile": "composition.card-collection",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "plain"
+  }
+}

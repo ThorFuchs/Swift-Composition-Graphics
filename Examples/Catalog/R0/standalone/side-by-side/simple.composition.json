@@ -1,0 +1,46 @@
+{
+  "frame": {
+    "height": 200,
+    "padding": 12,
+    "unit": "pt",
+    "width": 320
+  },
+  "input": {
+    "left": {
+      "content": {
+        "kind": "component",
+        "request": {
+          "input": {
+            "title": "Users",
+            "value": 100
+          },
+          "parameters": {},
+          "profile": "composition.scalar-card"
+        }
+      },
+      "id": "a"
+    },
+    "leftLabel": "Plan",
+    "right": {
+      "content": {
+        "kind": "component",
+        "request": {
+          "input": {
+            "title": "Users",
+            "value": 110
+          },
+          "parameters": {},
+          "profile": "composition.scalar-card"
+        }
+      },
+      "id": "b"
+    },
+    "rightLabel": "Actual"
+  },
+  "parameters": {},
+  "profile": "composition.side-by-side",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "plain"
+  }
+}

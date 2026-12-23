@@ -1,0 +1,22 @@
+{
+  "frame": {
+    "height": 600,
+    "padding": 24,
+    "unit": "pt",
+    "width": 840
+  },
+  "input": {
+    "maximum": 100,
+    "minimum": 0,
+    "title": "Completed",
+    "value": 100
+  },
+  "parameters": {
+    "showValue": false
+  },
+  "profile": "composition.progress-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "filled"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "frame": {
+    "height": 200,
+    "padding": 12,
+    "unit": "pt",
+    "width": 320
+  },
+  "input": {
+    "metrics": [
+      {
+        "title": "Users",
+        "value": 1280
+      },
+      {
+        "title": "Teams",
+        "value": 42
+      }
+    ]
+  },
+  "parameters": {},
+  "profile": "composition.metric-strip",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "plain"
+  }
+}

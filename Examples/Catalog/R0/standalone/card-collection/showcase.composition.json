@@ -1,0 +1,49 @@
+{
+  "frame": {
+    "height": 600,
+    "padding": 24,
+    "unit": "pt",
+    "width": 840
+  },
+  "input": {
+    "cards": [
+      {
+        "content": {
+          "kind": "component",
+          "request": {
+            "input": {
+              "definition": "A projection contract.",
+              "term": "Profile"
+            },
+            "parameters": {},
+            "profile": "composition.definition-card"
+          }
+        },
+        "id": "d"
+      },
+      {
+        "content": {
+          "kind": "component",
+          "request": {
+            "input": {
+              "title": "Users",
+              "value": 1280
+            },
+            "parameters": {},
+            "profile": "composition.scalar-card"
+          }
+        },
+        "id": "a"
+      }
+    ]
+  },
+  "parameters": {
+    "columns": 1,
+    "gap": 6
+  },
+  "profile": "composition.card-collection",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "filled"
+  }
+}

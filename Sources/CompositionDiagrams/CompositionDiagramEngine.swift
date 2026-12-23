@@ -65,6 +65,10 @@ public struct CompositionDrawing: Sendable {
     public let templateNotes: [String]
     /// The widget markup that was laid out: the source itself, or what a profile template made.
     public let markup: String?
+    /// The kinds of the template's notes, for composition requests.
+    public let limitations: [ProfileTemplates.Limitation]
+    /// The widget tree that was laid out.
+    public let widget: Widget
 }
 
 /// Widget markup and R0 composition requests as Swift-DiagramKit engines, so that Swift-Diagrams
@@ -185,6 +189,7 @@ public final class CompositionDiagramEngine: DiagramEngine {
         let theme = options.theme(for: request.appearance)
         let rendered: RenderedWidget
         var notes: [String] = []
+        var limitations: [ProfileTemplates.Limitation] = []
         var markup: String?
         switch request.language {
         case .widget:
@@ -214,13 +219,15 @@ public final class CompositionDiagramEngine: DiagramEngine {
             }
             rendered = CompositionRenderer(theme: theme, width: lowered.width).layout(lowered.element)
             notes = lowered.notes
+            limitations = lowered.limitations
             markup = lowered.markup
         default:
             throw .unsupportedLanguage(request.language)
         }
         let writer = SVGWriter()
         let svg = request.idPrefix.map { writer.svg(rendered.scene, idPrefix: $0) } ?? writer.svg(rendered.scene)
-        return CompositionDrawing(scene: rendered.scene, svg: svg, diagnostics: rendered.diagnostics, templateNotes: notes, markup: markup)
+        return CompositionDrawing(scene: rendered.scene, svg: svg, diagnostics: rendered.diagnostics, templateNotes: notes, markup: markup,
+                                  limitations: limitations, widget: rendered.widget)
     }
 
     /// Draws a request synchronously on the calling thread: SVG everywhere, the PDF with

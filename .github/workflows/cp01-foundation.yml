@@ -39,6 +39,7 @@ jobs:
       - run: apt-get update && apt-get install -y --no-install-recommends pkg-config libharfbuzz-dev libfreetype-dev
       - run: swift --version
       - run: swift test --jobs 2
+      - run: Tools/update_examples.sh --check
       - run: swift test -c release --jobs 2
   docs:
     runs-on: ubuntu-latest

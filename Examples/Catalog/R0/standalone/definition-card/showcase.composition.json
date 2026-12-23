@@ -1,0 +1,20 @@
+{
+  "frame": {
+    "height": 600,
+    "padding": 24,
+    "unit": "pt",
+    "width": 840
+  },
+  "input": {
+    "definition": "A named design value.",
+    "term": "Token"
+  },
+  "parameters": {
+    "alignment": "center"
+  },
+  "profile": "composition.definition-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "filled"
+  }
+}

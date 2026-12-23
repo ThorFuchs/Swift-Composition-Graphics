@@ -1,0 +1,21 @@
+{
+  "frame": {
+    "height": 440,
+    "padding": 20,
+    "unit": "pt",
+    "width": 640
+  },
+  "input": {
+    "meaning": "tip",
+    "message": "Keep labels concise.",
+    "title": "Tip"
+  },
+  "parameters": {
+    "indicator": "bar"
+  },
+  "profile": "composition.callout-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "outlined"
+  }
+}

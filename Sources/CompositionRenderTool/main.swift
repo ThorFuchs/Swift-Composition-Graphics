@@ -8,12 +8,15 @@
 //   --markup prints the widget markup the template writes instead of drawing it.
 // --specimens CATALOG.json OUTDIR draws every specimen of the catalogue into OUTDIR (SVG, widget
 //   markup and an index.html gallery).
+// --inventory CATALOG.json prints what every specimen really draws, as JSON; --standalone DIR also
+//   writes the requests that need no asset into DIR, one file each.
 // --export-tokens prints the built-in theme as a resolver document.
 // --tokens reads the widget theme from a DTCG resolver document (see Themes/widget.resolver.json).
 import CompositionCore
 import CompositionLayout
 import CompositionMarkup
 import CompositionPDF
+import CompositionReadiness
 import CompositionSVG
 import CompositionTemplates
 import CompositionTokens
@@ -37,6 +40,8 @@ var requestMode = false
 var printMarkup = false
 var specimensPath: String?
 var galleryPath: String?
+var inventoryPath: String?
+var standalonePath: String?
 var input: String?
 while !arguments.isEmpty {
     let argument = arguments.removeFirst()
@@ -55,6 +60,8 @@ while !arguments.isEmpty {
     case "--specimens":
         specimensPath = arguments.isEmpty ? nil : arguments.removeFirst()
         galleryPath = arguments.isEmpty ? nil : arguments.removeFirst()
+    case "--inventory": inventoryPath = arguments.isEmpty ? nil : arguments.removeFirst()
+    case "--standalone": standalonePath = arguments.isEmpty ? nil : arguments.removeFirst()
     case "--tokens": tokensPath = arguments.isEmpty ? nil : arguments.removeFirst()
     default: input = argument; inputs.append(argument)
     }
@@ -64,6 +71,24 @@ if corpus {
     report.scan(inputs, renderer: CompositionRenderer(theme: .standard(appearance), width: width))
     print(report.text(), terminator: "")
     exit(0)
+}
+if let inventoryPath {
+    do {
+        let inventory = try SpecimenInventory(catalogue: Data(contentsOf: URL(fileURLWithPath: inventoryPath)))
+        let folder = standalonePath ?? (inventoryPath as NSString).deletingLastPathComponent + "/standalone"
+        if let standalonePath {
+            for (path, data) in try inventory.standaloneRequests() {
+                let file = URL(fileURLWithPath: standalonePath).appendingPathComponent(path)
+                try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try data.write(to: file)
+            }
+        }
+        FileHandle.standardOutput.write(try inventory.json(catalogue: inventoryPath, standalone: folder))
+        exit(0)
+    } catch {
+        FileHandle.standardError.write(Data("\(error)\n".utf8))
+        exit(1)
+    }
 }
 if let specimensPath, let galleryPath {
     do {
@@ -89,7 +114,7 @@ if let specimensPath, let galleryPath {
     }
 }
 guard let input else {
-    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--pdf OUT] [--diagnostics] [--request [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR\n".utf8))
+    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--pdf OUT] [--diagnostics] [--request [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR\n       composition-render --inventory CATALOG.json [--standalone DIR]\n".utf8))
     exit(2)
 }
 let source: String

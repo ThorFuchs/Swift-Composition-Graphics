@@ -1,0 +1,29 @@
+{
+  "frame": {
+    "height": 200,
+    "padding": 12,
+    "unit": "pt",
+    "width": 320
+  },
+  "input": {
+    "children": [
+      {
+        "kind": "text",
+        "role": "heading",
+        "value": "System Architecture"
+      },
+      {
+        "height": 80,
+        "kind": "rectangle",
+        "width": 160
+      }
+    ],
+    "kind": "column"
+  },
+  "parameters": {},
+  "profile": "composition.freeform",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "plain"
+  }
+}

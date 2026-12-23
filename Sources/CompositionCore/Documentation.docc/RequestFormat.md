@@ -109,4 +109,5 @@ on the way out.
 ## Specimens
 
 `Examples/Catalog/R0/specimens.json` in the repository holds 87 synthetic requests, a simple, an
-advanced and a showcase example for each profile, which the tests admit and render.
+advanced and a showcase example for each profile, which the tests admit and render. `readiness.json` next to it lists what
+each one really draws, and `standalone/` holds the requests that need no asset, one file each.

@@ -1,0 +1,26 @@
+{
+  "frame": {
+    "height": 200,
+    "padding": 12,
+    "unit": "pt",
+    "width": 320
+  },
+  "input": {
+    "baseline": {
+      "title": "Prior",
+      "value": 100
+    },
+    "current": {
+      "title": "Revenue",
+      "value": 120
+    }
+  },
+  "parameters": {
+    "deltaMode": "relative"
+  },
+  "profile": "composition.delta-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "plain"
+  }
+}
