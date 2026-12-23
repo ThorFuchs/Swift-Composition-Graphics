@@ -42,8 +42,26 @@ import Testing
         }
     }
 
-    @Test func aRegistryWithAssetsHasItsOwnVersion() throws {
-        let plain = CompositionDiagramEngine.registrations(options: CompositionDiagramOptions()), pictures = CompositionDiagramEngine.registrations(options: try Self.options())
-        #expect(zip(plain, pictures).allSatisfy { $0.descriptor.engineVersion != $1.descriptor.engineVersion })
+    /// A cache as hosts keep one: by request and engine version. New bytes under an old ID must miss it.
+    @Test func aCacheNeverShowsAnOldPicture() throws {
+        var cache: [String: String] = [:], drawn = 0
+        func render(_ options: CompositionDiagramOptions) throws -> String {
+            let request = DiagramRequest(language: .widget, source: #"<Image src="asset:logo" alt="Logo"/>"#)
+            let registration = try #require(CompositionDiagramEngine.registrations(options: options).first { $0.descriptor.language == .widget })
+            let key = registration.descriptor.engineVersion + "\n" + request.source
+            if let known = cache[key] { return known }
+            drawn += 1
+            let svg = try CompositionDiagramEngine.drawing(for: request, options: options).svg
+            cache[key] = svg
+            return svg
+        }
+        func options(_ color: String) throws -> CompositionDiagramOptions {
+            var options = CompositionDiagramOptions()
+            try options.assets.addGraphic("logo", svg: #"<svg viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" fill="\#(color)"/></svg>"#)
+            return options
+        }
+        let framed = try render(CompositionDiagramOptions()), red = try render(options("red")), blue = try render(options("blue"))
+        #expect(Set([framed, red, blue]).count == 3)
+        #expect(try render(options("red")) == red && drawn == 3)
     }
 }

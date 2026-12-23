@@ -9,10 +9,11 @@
 // --asset ID=FILE hands over a PNG image or a static SVG graphic; repeat it for more.
 // --request treats FILE as an R0 composition request and draws it through its profile's template;
 //   --markup prints the widget markup the template writes instead of drawing it.
-// --specimens CATALOG.json OUTDIR draws every specimen of the catalogue into OUTDIR (SVG, widget
-//   markup and an index.html gallery).
+// --specimens CATALOG.json OUTDIR draws every specimen of the catalogue into OUTDIR (SVG, on
+//   Apple platforms also PDF, widget markup and an index.html gallery).
 // --inventory CATALOG.json prints what every specimen really draws, as JSON; --standalone DIR also
-//   writes the requests that need no asset into DIR, one file each.
+//   writes the requests that need no asset into DIR, one file each, and --qualification OUT.json
+//   writes what was found in the drawings themselves.
 // --export-tokens prints the built-in theme as a resolver document.
 // --tokens reads the widget theme from a DTCG resolver document (see Themes/widget.resolver.json).
 import CompositionCore
@@ -49,6 +50,7 @@ var inventoryPath: String?
 var standalonePath: String?
 var answersPath: String?
 var tierSetsPath: String?
+var qualificationPath: String?
 var outlines = false
 var assetFiles: [String] = []
 var input: String?
@@ -61,6 +63,7 @@ while !arguments.isEmpty {
     case "--asset": if !arguments.isEmpty { assetFiles.append(arguments.removeFirst()) }
     case "--outlines": outlines = true
     case "--tier-sets": tierSetsPath = arguments.isEmpty ? nil : arguments.removeFirst()
+    case "--qualification": qualificationPath = arguments.isEmpty ? nil : arguments.removeFirst()
     case "--answers": answersPath = arguments.isEmpty ? nil : arguments.removeFirst()
     case "--pdf": pdfPath = arguments.isEmpty ? nil : arguments.removeFirst()
     case "--diagnostics": showDiagnostics = true
@@ -103,6 +106,10 @@ if let inventoryPath {
                 try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
                 try data.write(to: file)
             }
+        }
+        if let qualificationPath {
+            let assets = try LocalAssets(catalogue: data, folder: file.deletingLastPathComponent())
+            try Qualification(inventory, assets: assets).json().write(to: URL(fileURLWithPath: qualificationPath))
         }
         if let tierSetsPath {
             let variants = try VariantCatalog(contentsOf: URL(fileURLWithPath: inventoryPath).deletingLastPathComponent().appendingPathComponent("variants.json"), inventory: inventory)
@@ -150,6 +157,9 @@ if let specimensPath, let galleryPath {
             let result = renderer.layout(lowered.element)
             let svg = svgText(result.scene)
             try svg.write(to: folder.appendingPathComponent(specimen.id + ".svg"), atomically: true, encoding: .utf8)
+            #if canImport(CoreGraphics)
+            try PDFWriter().pdf(result.scene).write(to: folder.appendingPathComponent(specimen.id + ".pdf"))
+            #endif
             try (lowered.markup + "\n").write(to: folder.appendingPathComponent(specimen.id + ".widget"), atomically: true, encoding: .utf8)
             html += "<figure style=\"display:inline-block;vertical-align:top;margin:8px\"><figcaption>\(specimen.id)</figcaption><img src=\"\(specimen.id).svg\"></figure>\n"
         }
@@ -162,7 +172,7 @@ if let specimensPath, let galleryPath {
     }
 }
 guard let input else {
-    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--outlines] [--pdf OUT] [--diagnostics] [--asset ID=FILE]... [--request [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR\n       composition-render --inventory CATALOG.json [--standalone DIR] [--tier-sets OUT.json]\n       composition-render --answers CATALOG.json [--outlines] OUTDIR\n".utf8))
+    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--outlines] [--pdf OUT] [--diagnostics] [--asset ID=FILE]... [--request [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR\n       composition-render --inventory CATALOG.json [--standalone DIR] [--tier-sets OUT.json] [--qualification OUT.json]\n       composition-render --answers CATALOG.json [--outlines] OUTDIR\n".utf8))
     exit(2)
 }
 let source: String

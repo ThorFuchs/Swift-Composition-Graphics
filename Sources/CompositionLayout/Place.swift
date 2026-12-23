@@ -4,6 +4,9 @@ extension LayoutEngine {
     /// Places `w` in its margin box `frame` and returns its drawing.
     func place(_ w: Widget, in frame: Rect) -> [SceneItem] {
         let s = style(w)
+        if isRigid(w), case let needed = minimumWidth(w), needed - frame.width > 0.5 {
+            note(.overflow, "it needs \(Int(needed.rounded(.up))) pt but has \(Int(frame.width)) pt", w)
+        }
         let box = frame.inset(by: s.margin)
         let content = box.inset(by: s.padding)
         var items: [SceneItem] = []
@@ -152,6 +155,7 @@ extension LayoutEngine {
             if rect.width - used > 0.001 {
                 (x, spacing) = distribute(s.justify, extra: rect.width - used, count: line.items.count, start: rect.x, gap: columnGap)
             }
+            if used - rect.width > 0.5 { note(.overflow, "the row needs \(Int(used.rounded(.up))) pt but has \(Int(rect.width)) pt", w) }
             for (child, width) in line.items {
                 let height = measure(child, width).height
                 let dy: Double = switch s.align ?? .center {

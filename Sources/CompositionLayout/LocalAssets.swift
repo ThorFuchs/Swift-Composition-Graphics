@@ -13,7 +13,9 @@ public struct SceneImage: Hashable, Sendable {
     /// The SHA-256 of ``png``, in hexadecimal.
     public let digest: String
 
+    /// Whether both hold the same file.
     public static func == (a: SceneImage, b: SceneImage) -> Bool { a.digest == b.digest }
+    /// Hashes the digest.
     public func hash(into hasher: inout Hasher) { hasher.combine(digest) }
 }
 
@@ -155,6 +157,9 @@ public struct LocalAssets: Hashable, Sendable {
         guard new <= limits.bytes else { throw .oversized("the file has more than \(limits.bytes) bytes") }
         guard sizes.values.reduce(new, +) <= limits.totalBytes else { throw .oversized("the assets have more than \(limits.totalBytes) bytes together") }
     }
+
+    /// The SHA-256 of `data` in hexadecimal.
+    package static func digest(_ data: Data) -> String { SHA256.hex([UInt8](data)) }
 
     /// A digest of what the scene draws. The SVG source is not part of it, so equal drawings match.
     private static func digest(_ scene: Scene) -> String { SHA256.hex(Array("\(scene)".utf8)) }

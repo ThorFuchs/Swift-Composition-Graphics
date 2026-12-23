@@ -191,4 +191,13 @@ import Testing
         #expect(Ticks.format(0.25, step: 0.05) == "0.25")
         #expect(Ticks.format(-10, step: 10) == "\u{2212}10")
     }
+
+    /// A control or badge that cannot shrink says so in every container.
+    @Test(arguments: ["Row", "Row wrap", "Col", "Card", "Grid columns={2}"], ["Badge", "Button"])
+    func rigidContentReportsLackOfRoom(_ container: String, _ tag: String) throws {
+        let name = container.prefix { $0 != " " }
+        let markup = "<\(container)><\(tag) label=\"Qualified by three people\"/></\(name)>"
+        #expect(try CompositionRenderer(width: 90).layout(markup: markup).diagnostics.contains { $0.code == .overflow })
+        #expect(try CompositionRenderer(width: 480).layout(markup: markup).diagnostics.allSatisfy { $0.code != .overflow })
+    }
 }

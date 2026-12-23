@@ -27,6 +27,8 @@ case, and SVG output differs from 0.2.0.
   fingerprint, so that caches keyed by it stay right (#18).
 - `Overlay`, `OverlayItem` and `Shape` in widget markup (#19).
 - `AssetBindings.all`.
+- `Reports/R0/qualification.json`: for each original, what was found in its drawings, with digests that
+  Linux and Apple tests compare (#21).
 
 ### Changed
 
@@ -41,4 +43,5 @@ case, and SVG output differs from 0.2.0.
 
 ### Fixed
 
+- A badge, button or wrapped row wider than its place is reported as `overflow` in every container (#21).
 - `side-by-side` with `equalWidth` and horizontal `before-after` draw both panels equally wide (#17).

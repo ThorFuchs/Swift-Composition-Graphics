@@ -73,7 +73,8 @@ let package = Package(
             "CompositionTemplates", "CompositionCore", "CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens", "CompositionOutlines",
         ] + designTokens),
         .testTarget(name: "CompositionCoreTests", dependencies: ["CompositionCore"], resources: [.copy("Fixtures")]),
-        .testTarget(name: "CompositionReadinessTests", dependencies: ["CompositionReadiness", "CompositionCore", "CompositionTemplates", "CompositionLayout", "CompositionMarkup"]),
+        .testTarget(name: "CompositionReadinessTests", dependencies: ["CompositionReadiness", "CompositionCore", "CompositionTemplates", "CompositionLayout", "CompositionMarkup", "CompositionDiagrams", "CompositionPDF",
+                                                                         .product(name: "DiagramKit", package: "Swift-DiagramKit")]),
         .testTarget(
             name: "CompositionLayoutTests",
             dependencies: ["CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens", "CompositionTemplates", "CompositionCore", "CompositionDiagrams",
