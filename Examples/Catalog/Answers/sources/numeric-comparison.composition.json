@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.comparison-card",
+  "input": {
+    "left": {
+      "title": "Paper form",
+      "value": 14,
+      "unit": "min"
+    },
+    "right": {
+      "title": "Online form",
+      "value": 5,
+      "unit": "min"
+    }
+  },
+  "parameters": {
+    "showDifference": true
+  },
+  "style": {
+    "variant": "outlined"
+  },
+  "frame": {
+    "width": 640,
+    "height": 200,
+    "unit": "pt",
+    "padding": 20
+  }
+}

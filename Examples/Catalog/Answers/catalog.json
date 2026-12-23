@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "widths": [320, 640],
+  "answers": [
+    {
+      "id": "two-options",
+      "title": "Two options with their trade-offs",
+      "question": "Should I keep files on my device or in a shared folder?",
+      "shows": "A grid of two cards, gains and costs with icons, and when to choose each",
+      "language": "widget",
+      "sources": [{ "file": "sources/two-options.narrow.widget", "maxWidth": 479 }, { "file": "sources/two-options.wide.widget" }],
+      "reads": ["Keep files", "On the device", "You take care of backups", "In a shared folder", "Large files need a fast connection"]
+    },
+    {
+      "id": "three-steps",
+      "title": "A process in three steps",
+      "question": "How do I plan my week?",
+      "shows": "Numbered cards with arrows, in a row or stacked in a narrow column",
+      "language": "widget",
+      "sources": [{ "file": "sources/three-steps.narrow.widget", "maxWidth": 479 }, { "file": "sources/three-steps.wide.widget" }],
+      "reads": ["Plan the week", "1", "Collect", "2", "Decide", "3", "Schedule"]
+    },
+    {
+      "id": "decision",
+      "title": "A question with two branches",
+      "question": "Should I send a link or a PDF?",
+      "shows": "A decision with two labeled branches; larger graphs belong to Mermaid or Graphviz",
+      "language": "widget",
+      "sources": [{ "file": "sources/decision.narrow.widget", "maxWidth": 479 }, { "file": "sources/decision.wide.widget" }],
+      "reads": ["Does the text change", "Yes"]
+    },
+    {
+      "id": "combined-answer",
+      "title": "A figure, a chart and the conclusion",
+      "question": "Did the shorter form help?",
+      "shows": "One metric, a bar chart and a takeaway; also the same drawing in the ChatKit and the export spelling",
+      "language": "widget",
+      "sources": [{ "file": "sources/combined-answer.narrow.widget", "maxWidth": 479 }, { "file": "sources/combined-answer.wide.widget" }],
+      "equivalent": "sources/combined-answer.wide.export.widget",
+      "reads": ["Did the shorter form help?", "Completed forms, June", "78 %", "Jan", "Jun", "Yes."]
+    },
+    {
+      "id": "strengths-limitations",
+      "title": "Strengths and limitations",
+      "question": "Is a cargo bike a good way to commute?",
+      "shows": "Two tinted lists that differ by heading and icon, not by color alone",
+      "language": "widget",
+      "sources": [{ "file": "sources/strengths-limitations.narrow.widget", "maxWidth": 479 }, { "file": "sources/strengths-limitations.wide.widget" }],
+      "reads": ["Commuting by cargo bike", "Strengths", "Predictable travel time", "Limitations", "Slow beyond 12 km"]
+    },
+    {
+      "id": "numeric-comparison",
+      "title": "Two numbers and their difference",
+      "question": "How much faster is the online form?",
+      "shows": "The R0 profile comparison-card with its difference",
+      "language": "composition",
+      "profile": "composition.comparison-card",
+      "sources": [{ "file": "sources/numeric-comparison.composition.json" }],
+      "reads": ["Paper form", "14 min", "Online form", "5 min", "Difference 9 min"]
+    },
+    {
+      "id": "before-after",
+      "title": "Before and after",
+      "question": "What changed at the reception desk?",
+      "shows": "The R0 profile before-after with a component in each slot",
+      "language": "composition",
+      "profile": "composition.before-after",
+      "sources": [{ "file": "sources/before-after.composition.json" }],
+      "reads": ["Reception desk", "Two queues", "18 min", "One queue", "7 min"]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="260" height="184" viewBox="0 0 260 184">
 <rect width="260" height="184" fill="#1b1c1f"/>
-<clipPath id="ce30f272e-1"><path d="M8 0L252 0C256.42 0 260 3.58 260 8L260 176C260 180.42 256.42 184 252 184L8 184C3.58 184 0 180.42 0 176L0 8C0 3.58 3.58 0 8 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#ce30f272e-1)">
+<clipPath id="ccbaa38c6-1"><path d="M8 0L252 0C256.42 0 260 3.58 260 8L260 176C260 180.42 256.42 184 252 184L8 184C3.58 184 0 180.42 0 176L0 8C0 3.58 3.58 0 8 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#ccbaa38c6-1)">
  <g data-source="box/text[0]">
   <text x="12" y="29.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#ecedef" textLength="227.89" lengthAdjust="spacingAndGlyphs" xml:space="preserve">A single line that is far too long t…</text>
  </g>
@@ -10,10 +10,10 @@
   <text x="12" y="78.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#ecedef" textLength="231.32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">going well beyond the second line, so…</text>
  </g>
  <g data-source="box/text[2]">
-  <text x="12" y="106.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#a7abb3" textLength="75.78" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Wraps freely:</text>
-  <text x="12" y="126.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#a7abb3" textLength="224.98" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Supercalifragilisticexpialidocious-and-</text>
-  <text x="12" y="146.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#a7abb3" textLength="221.19" lengthAdjust="spacingAndGlyphs" xml:space="preserve">even-longer-compound-words-break-</text>
-  <text x="12" y="166.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#a7abb3" textLength="78.01" lengthAdjust="spacingAndGlyphs" xml:space="preserve">by-character.</text>
+  <text x="12" y="106.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#b3b7bf" textLength="75.78" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Wraps freely:</text>
+  <text x="12" y="126.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#b3b7bf" textLength="224.98" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Supercalifragilisticexpialidocious-and-</text>
+  <text x="12" y="146.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#b3b7bf" textLength="221.19" lengthAdjust="spacingAndGlyphs" xml:space="preserve">even-longer-compound-words-break-</text>
+  <text x="12" y="166.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#b3b7bf" textLength="78.01" lengthAdjust="spacingAndGlyphs" xml:space="preserve">by-character.</text>
  </g>
 </g>
 <path d="M8 0.5L252 0.5C256.14 0.5 259.5 3.86 259.5 8L259.5 176C259.5 180.14 256.14 183.5 252 183.5L8 183.5C3.86 183.5 0.5 180.14 0.5 176L0.5 8C0.5 3.86 3.86 0.5 8 0.5Z" fill="none" stroke="#3a3d44" stroke-width="1"/>

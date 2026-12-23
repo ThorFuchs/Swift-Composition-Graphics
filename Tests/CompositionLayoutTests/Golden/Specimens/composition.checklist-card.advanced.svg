@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="144" viewBox="0 0 640 144">
 <rect width="640" height="144" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 128C640 136.84 632.84 144 624 144L16 144C7.16 144 0 136.84 0 128L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="cb5c6da7e-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 128C640 136.84 632.84 144 624 144L16 144C7.16 144 0 136.84 0 128L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#cb5c6da7e-1)">
+<clipPath id="c6ffc0d42-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 128C640 136.84 632.84 144 624 144L16 144C7.16 144 0 136.84 0 128L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c6ffc0d42-1)">
  <g data-source="box/col[0]">
   <g data-source="box/col[0]/title[0]">
    <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="49.78" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Review</text>
@@ -18,15 +18,15 @@
   </g>
   <g data-source="box/col[0]/row[1]">
    <g data-source="box/col[0]/row[1]/icon[0]">
-    <path d="M34.67 88C34.67 91.68 31.68 94.67 28 94.67C24.32 94.67 21.33 91.68 21.33 88C21.33 84.32 24.32 81.33 28 81.33C31.68 81.33 34.67 84.32 34.67 88Z" fill="none" stroke="#cb2e2e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M30 86L26 90" fill="none" stroke="#cb2e2e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M26 86L30 90" fill="none" stroke="#cb2e2e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M34.67 88C34.67 91.68 31.68 94.67 28 94.67C24.32 94.67 21.33 91.68 21.33 88C21.33 84.32 24.32 81.33 28 81.33C31.68 81.33 34.67 84.32 34.67 88Z" fill="none" stroke="#c42b2b" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 86L26 90" fill="none" stroke="#c42b2b" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 86L30 90" fill="none" stroke="#c42b2b" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
    </g>
    <g data-source="box/col[0]/row[1]/text[0]">
     <text x="44" y="92.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="30.91" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Tests</text>
    </g>
    <g data-source="box/col[0]/row[1]/caption[0]">
-    <text x="575.97" y="92.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#cb2e2e" textLength="44.03" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Blocked</text>
+    <text x="575.97" y="92.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#c42b2b" textLength="44.03" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Blocked</text>
    </g>
   </g>
   <g data-source="box/col[0]/caption[0]">

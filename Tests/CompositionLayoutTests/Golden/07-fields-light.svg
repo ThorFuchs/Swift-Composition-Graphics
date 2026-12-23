@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="340" viewBox="0 0 480 340">
 <rect width="480" height="340" fill="#ffffff"/>
 <path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 324C480 332.84 472.84 340 464 340L16 340C7.16 340 0 332.84 0 324L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="cec5e73b5-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 324C480 332.84 472.84 340 464 340L16 340C7.16 340 0 332.84 0 324L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="card" clip-path="url(#cec5e73b5-1)">
+<clipPath id="ccbfaff43-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 324C480 332.84 472.84 340 464 340L16 340C7.16 340 0 332.84 0 324L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="card" clip-path="url(#ccbfaff43-1)">
  <g data-source="card/title[0]">
   <text x="16" y="32.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="113.18" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Request time off</text>
  </g>
@@ -20,7 +20,7 @@
   </g>
   <g data-source="card/col[0]/date-picker[0]">
    <path d="M24.5 138.5L455.5 138.5C459.92 138.5 463.5 142.08 463.5 146.5L463.5 161.5C463.5 165.92 459.92 169.5 455.5 169.5L24.5 169.5C20.08 169.5 16.5 165.92 16.5 161.5L16.5 146.5C16.5 142.08 20.08 138.5 24.5 138.5Z" fill="#ffffff" stroke="#dadde2" stroke-width="1"/>
-   <text x="28" y="158.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#8b909a" textLength="63.84" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Pick a date</text>
+   <text x="28" y="158.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#6b707b" textLength="63.84" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Pick a date</text>
    <path d="M441.33 147.33L441.33 149.33" fill="none" stroke="#5e636e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
    <path d="M446.67 147.33L446.67 149.33" fill="none" stroke="#5e636e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
    <path d="M439.33 148L448.67 148C449.4 148 450 148.6 450 149.33L450 158.67C450 159.4 449.4 160 448.67 160L439.33 160C438.6 160 438 159.4 438 158.67L438 149.33C438 148.6 438.6 148 439.33 148Z" fill="none" stroke="#5e636e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
@@ -31,7 +31,7 @@
   </g>
   <g data-source="card/col[0]/textarea[0]">
    <path d="M24.5 204.5L455.5 204.5C459.92 204.5 463.5 208.08 463.5 212.5L463.5 247.5C463.5 251.92 459.92 255.5 455.5 255.5L24.5 255.5C20.08 255.5 16.5 251.92 16.5 247.5L16.5 212.5C16.5 208.08 20.08 204.5 24.5 204.5Z" fill="#ffffff" stroke="#dadde2" stroke-width="1"/>
-   <text x="28" y="224.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#8b909a" textLength="51.11" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Optional</text>
+   <text x="28" y="224.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#6b707b" textLength="51.11" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Optional</text>
   </g>
   <g data-source="card/col[0]/checkbox[0]">
    <path d="M20 266L28 266C30.21 266 32 267.79 32 270L32 278C32 280.21 30.21 282 28 282L20 282C17.79 282 16 280.21 16 278L16 270C16 267.79 17.79 266 20 266Z" fill="#1f63d6"/>

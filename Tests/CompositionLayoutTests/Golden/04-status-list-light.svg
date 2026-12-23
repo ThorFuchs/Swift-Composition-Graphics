@@ -6,8 +6,8 @@
    <text x="12" y="29.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="95.15" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Build pipeline</text>
   </g>
   <g data-source="box/row[0]/badge[0]">
-   <path d="M391.62 14L462 14C465.31 14 468 16.69 468 20L468 28C468 31.31 465.31 34 462 34L391.62 34C388.31 34 385.62 31.31 385.62 28L385.62 20C385.62 16.69 388.31 14 391.62 14Z" fill="#b4580a" fill-opacity="0.12"/>
-   <text x="392.62" y="28.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#b4580a" textLength="68.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2 of 4 passing</text>
+   <path d="M391.62 14L462 14C465.31 14 468 16.69 468 20L468 28C468 31.31 465.31 34 462 34L391.62 34C388.31 34 385.62 31.31 385.62 28L385.62 20C385.62 16.69 388.31 14 391.62 14Z" fill="#9c4a07" fill-opacity="0.12"/>
+   <text x="392.62" y="28.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#9c4a07" textLength="68.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2 of 4 passing</text>
   </g>
  </g>
  <g data-source="box/divider[0]">
@@ -39,9 +39,9 @@
  </g>
  <g data-source="box/row[3]">
   <g data-source="box/row[3]/icon[0]">
-   <path d="M24.83 127C24.83 130.22 22.22 132.83 19 132.83C15.78 132.83 13.17 130.22 13.17 127C13.17 123.78 15.78 121.17 19 121.17C22.22 121.17 24.83 123.78 24.83 127Z" fill="none" stroke="#cb2e2e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M20.75 125.25L17.25 128.75" fill="none" stroke="#cb2e2e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M17.25 125.25L20.75 128.75" fill="none" stroke="#cb2e2e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M24.83 127C24.83 130.22 22.22 132.83 19 132.83C15.78 132.83 13.17 130.22 13.17 127C13.17 123.78 15.78 121.17 19 121.17C22.22 121.17 24.83 123.78 24.83 127Z" fill="none" stroke="#c42b2b" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M20.75 125.25L17.25 128.75" fill="none" stroke="#c42b2b" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M17.25 125.25L20.75 128.75" fill="none" stroke="#c42b2b" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-source="box/row[3]/text[0]">
    <text x="34" y="131.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="96.35" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Integration tests</text>
@@ -53,17 +53,17 @@
  </g>
  <g data-source="box/row[4]">
   <g data-source="box/row[4]/icon[0]">
-   <path d="M17.89 149.27C18.62 149.13 19.38 149.13 20.11 149.27" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M20.11 160.73C19.38 160.87 18.62 160.87 17.89 160.73" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M22.27 150.17C22.89 150.59 23.42 151.12 23.84 151.75" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M13.27 156.11C13.13 155.38 13.13 154.62 13.27 153.89" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M23.83 158.27C23.41 158.89 22.88 159.42 22.25 159.84" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M24.73 153.89C24.87 154.62 24.87 155.38 24.73 156.11" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M14.17 151.73C14.59 151.11 15.12 150.58 15.75 150.16" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M15.73 159.83C15.11 159.41 14.58 158.88 14.16 158.25" fill="none" stroke="#8b909a" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M17.89 149.27C18.62 149.13 19.38 149.13 20.11 149.27" fill="none" stroke="#6b707b" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M20.11 160.73C19.38 160.87 18.62 160.87 17.89 160.73" fill="none" stroke="#6b707b" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M22.27 150.17C22.89 150.59 23.42 151.12 23.84 151.75" fill="none" stroke="#6b707b" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M13.27 156.11C13.13 155.38 13.13 154.62 13.27 153.89" fill="none" stroke="#6b707b" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M23.83 158.27C23.41 158.89 22.88 159.42 22.25 159.84" fill="none" stroke="#6b707b" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M24.73 153.89C24.87 154.62 24.87 155.38 24.73 156.11" fill="none" stroke="#6b707b" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M14.17 151.73C14.59 151.11 15.12 150.58 15.75 150.16" fill="none" stroke="#6b707b" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M15.73 159.83C15.11 159.41 14.58 158.88 14.16 158.25" fill="none" stroke="#6b707b" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-source="box/row[4]/text[0]">
-   <text x="34" y="159.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#8b909a" textLength="41.02" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Deploy</text>
+   <text x="34" y="159.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#6b707b" textLength="41.02" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Deploy</text>
   </g>
   <g data-source="box/row[4]/caption[0]">
    <text x="427.65" y="159.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="40.35" lengthAdjust="spacingAndGlyphs" xml:space="preserve">waiting</text>

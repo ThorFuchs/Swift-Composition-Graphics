@@ -6,21 +6,21 @@
  </g>
  <g data-source="box/svg[0]">
   <path d="M20.5 48.5L123.5 48.5C127.92 48.5 131.5 52.08 131.5 56.5L131.5 87.5C131.5 91.92 127.92 95.5 123.5 95.5L20.5 95.5C16.08 95.5 12.5 91.92 12.5 87.5L12.5 56.5C12.5 52.08 16.08 48.5 20.5 48.5Z" fill="#24262a" stroke="#3a3d44" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="54.42" y="76.16" font-family="&#39;Cascadia Mono&#39;, &#39;Cascadia Code&#39;, monospace" font-size="12" fill="#a7abb3" textLength="35.16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">&lt;svg&gt;</text>
+  <text x="54.42" y="76.16" font-family="&#39;Cascadia Mono&#39;, &#39;Cascadia Code&#39;, monospace" font-size="12" fill="#b3b7bf" textLength="35.16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">&lt;svg&gt;</text>
  </g>
  <g data-source="box/row[0]">
   <g data-source="box/row[0]/image[0]">
    <path d="M20 108L68 108C72.42 108 76 111.58 76 116L76 164C76 168.42 72.42 172 68 172L20 172C15.58 172 12 168.42 12 164L12 116C12 111.58 15.58 108 20 108Z" fill="#2d2f34"/>
-   <path d="M37 131L51 131C52.11 131 53 131.9 53 133L53 147C53 148.1 52.11 149 51 149L37 149C35.9 149 35 148.1 35 147L35 133C35 131.9 35.9 131 37 131Z" fill="none" stroke="#7e838c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M43 137C43 138.1 42.11 139 41 139C39.89 139 39 138.1 39 137C39 135.9 39.89 135 41 135C42.11 135 43 135.9 43 137Z" fill="none" stroke="#7e838c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M53 143L49.91 139.91C49.13 139.13 47.87 139.13 47.09 139.91L38 149" fill="none" stroke="#7e838c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M37 131L51 131C52.11 131 53 131.9 53 133L53 147C53 148.1 52.11 149 51 149L37 149C35.9 149 35 148.1 35 147L35 133C35 131.9 35.9 131 37 131Z" fill="none" stroke="#8e939c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M43 137C43 138.1 42.11 139 41 139C39.89 139 39 138.1 39 137C39 135.9 39.89 135 41 135C42.11 135 43 135.9 43 137Z" fill="none" stroke="#8e939c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M53 143L49.91 139.91C49.13 139.13 47.87 139.13 47.09 139.91L38 149" fill="none" stroke="#8e939c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-source="box/row[0]/col[0]">
    <g data-source="box/row[0]/col[0]/text[0]">
     <text x="84" y="134.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="500" fill="#ecedef" textLength="170.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Images are never fetched</text>
    </g>
    <g data-source="box/row[0]/col[0]/caption[0]">
-    <text x="84" y="158.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#a7abb3" textLength="153.39" lengthAdjust="spacingAndGlyphs" xml:space="preserve">A neutral frame stands in for</text>
+    <text x="84" y="158.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#b3b7bf" textLength="153.39" lengthAdjust="spacingAndGlyphs" xml:space="preserve">A neutral frame stands in for</text>
    </g>
   </g>
  </g>

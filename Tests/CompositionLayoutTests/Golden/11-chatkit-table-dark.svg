@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="221" viewBox="0 0 480 221">
 <rect width="480" height="221" fill="#1b1c1f"/>
 <path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 205C480 213.84 472.84 221 464 221L16 221C7.16 221 0 213.84 0 205L0 16C0 7.16 7.16 0 16 0Z" fill="#232428"/>
-<clipPath id="c78e49cb7-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 205C480 213.84 472.84 221 464 221L16 221C7.16 221 0 213.84 0 205L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="card" clip-path="url(#c78e49cb7-1)">
+<clipPath id="c7ee37b3b-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 205C480 213.84 472.84 221 464 221L16 221C7.16 221 0 213.84 0 205L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="card" clip-path="url(#c7ee37b3b-1)">
  <g data-source="card/title[0]">
   <text x="16" y="32.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#ecedef" textLength="117.87" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Release checklist</text>
  </g>
  <g data-source="card/table[0]">
   <g data-source="card/table[0]/table-row[0]/table-cell[0]">
    <g data-source="card/table[0]/table-row[0]/table-cell[0]/text[0]">
-    <text x="16" y="63.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#a7abb3" textLength="32.24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Task</text>
+    <text x="16" y="63.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#b3b7bf" textLength="32.24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Task</text>
    </g>
   </g>
   <g data-source="card/table[0]/table-row[0]/table-cell[1]">
    <g data-source="card/table[0]/table-row[0]/table-cell[1]/text[0]">
-    <text x="337.54" y="63.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#a7abb3" textLength="45.79" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Owner</text>
+    <text x="337.54" y="63.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#b3b7bf" textLength="45.79" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Owner</text>
    </g>
   </g>
   <g data-source="card/table[0]/table-row[0]/table-cell[2]">
    <g data-source="card/table[0]/table-row[0]/table-cell[2]/text[0]">
-    <text x="422.85" y="63.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#a7abb3" textLength="41.15" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Hours</text>
+    <text x="422.85" y="63.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#b3b7bf" textLength="41.15" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Hours</text>
    </g>
   </g>
   <path d="M16 76L464 76L464 77L16 77Z" fill="#3a3d44"/>

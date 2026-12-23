@@ -22,7 +22,7 @@
    <text x="19" y="76.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#18794e" textLength="62.32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">accessibility</text>
   </g>
   <g data-source="box/row[0]/badge[4]">
-   <path d="M102.32 62L180.82 62C186.34 62 190.82 66.48 190.82 72L190.82 72C190.82 77.52 186.34 82 180.82 82L102.32 82C96.79 82 92.32 77.52 92.32 72L92.32 72C92.32 66.48 96.79 62 102.32 62Z" fill="#cb2e2e"/>
+   <path d="M102.32 62L180.82 62C186.34 62 190.82 66.48 190.82 72L190.82 72C190.82 77.52 186.34 82 180.82 82L102.32 82C96.79 82 92.32 77.52 92.32 72L92.32 72C92.32 66.48 96.79 62 102.32 62Z" fill="#c42b2b"/>
    <text x="99.32" y="76.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#ffffff" textLength="84.5" lengthAdjust="spacingAndGlyphs" xml:space="preserve">breaking change</text>
   </g>
   <g data-source="box/row[0]/badge[5]">
@@ -30,8 +30,8 @@
    <text x="201.82" y="76.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#5e636e" textLength="84.94" lengthAdjust="spacingAndGlyphs" xml:space="preserve">offline rendering</text>
   </g>
   <g data-source="box/row[0]/badge[6]">
-   <path d="M22 86L81.87 86C87.39 86 91.87 90.48 91.87 96L91.87 96C91.87 101.52 87.39 106 81.87 106L22 106C16.48 106 12 101.52 12 96L12 96C12 90.48 16.48 86 22 86Z" fill="#b4580a" fill-opacity="0.12"/>
-   <text x="19" y="100.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#b4580a" textLength="65.87" lengthAdjust="spacingAndGlyphs" xml:space="preserve">performance</text>
+   <path d="M22 86L81.87 86C87.39 86 91.87 90.48 91.87 96L91.87 96C91.87 101.52 87.39 106 81.87 106L22 106C16.48 106 12 101.52 12 96L12 96C12 90.48 16.48 86 22 86Z" fill="#9c4a07" fill-opacity="0.12"/>
+   <text x="19" y="100.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#9c4a07" textLength="65.87" lengthAdjust="spacingAndGlyphs" xml:space="preserve">performance</text>
   </g>
  </g>
 </g>

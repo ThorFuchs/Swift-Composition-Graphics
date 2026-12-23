@@ -45,6 +45,8 @@ var specimensPath: String?
 var galleryPath: String?
 var inventoryPath: String?
 var standalonePath: String?
+var answersPath: String?
+var tierSetsPath: String?
 var outlines = false
 var input: String?
 while !arguments.isEmpty {
@@ -54,6 +56,8 @@ while !arguments.isEmpty {
     case "--dark": appearance = .dark
     case "--background": background = true
     case "--outlines": outlines = true
+    case "--tier-sets": tierSetsPath = arguments.isEmpty ? nil : arguments.removeFirst()
+    case "--answers": answersPath = arguments.isEmpty ? nil : arguments.removeFirst()
     case "--pdf": pdfPath = arguments.isEmpty ? nil : arguments.removeFirst()
     case "--diagnostics": showDiagnostics = true
     case "--export-tokens":
@@ -95,7 +99,30 @@ if let inventoryPath {
                 try data.write(to: file)
             }
         }
+        if let tierSetsPath {
+            let variants = try VariantCatalog(contentsOf: URL(fileURLWithPath: inventoryPath).deletingLastPathComponent().appendingPathComponent("variants.json"), inventory: inventory)
+            try TierSets(inventory, variants: variants).json().write(to: URL(fileURLWithPath: tierSetsPath))
+        }
         FileHandle.standardOutput.write(try inventory.json(catalogue: inventoryPath, standalone: folder))
+        exit(0)
+    } catch {
+        FileHandle.standardError.write(Data("\(error)\n".utf8))
+        exit(1)
+    }
+}
+if let answersPath, let output = inputs.first {
+    do {
+        let catalog = try AnswerCatalog(contentsOf: URL(fileURLWithPath: answersPath))
+        try FileManager.default.createDirectory(atPath: output, withIntermediateDirectories: true)
+        for answer in catalog.answers {
+            for width in catalog.widths {
+                for appearance in Appearance.allCases {
+                    let svg = svgText(try catalog.drawing(answer, width: width, appearance: appearance).scene)
+                    let file = URL(fileURLWithPath: output).appendingPathComponent(AnswerCatalog.fileName(answer.id, width: width, appearance: appearance))
+                    try Data(svg.utf8).write(to: file)
+                }
+            }
+        }
         exit(0)
     } catch {
         FileHandle.standardError.write(Data("\(error)\n".utf8))
@@ -126,7 +153,7 @@ if let specimensPath, let galleryPath {
     }
 }
 guard let input else {
-    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--outlines] [--pdf OUT] [--diagnostics] [--request [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR\n       composition-render --inventory CATALOG.json [--standalone DIR]\n".utf8))
+    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--outlines] [--pdf OUT] [--diagnostics] [--request [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR\n       composition-render --inventory CATALOG.json [--standalone DIR] [--tier-sets OUT.json]\n       composition-render --answers CATALOG.json [--outlines] OUTDIR\n".utf8))
     exit(2)
 }
 let source: String

@@ -2,7 +2,12 @@
 
 Widget markup and R0 composition requests as Swift-DiagramKit engines, for Swift-Diagrams.
 
+![Two cards side by side with the gains and costs of two options](two-options-640)
+
 ## Overview
+
+Explain something with a picture: options side by side, steps, decisions, numbers with their chart. See
+<doc:VisualAnswers> for complete examples.
 
 Swift-Diagrams draws every diagram language through one protocol, `DiagramEngine`, and one
 registry. This module adapts the composition engine to it, in two languages:
@@ -54,6 +59,9 @@ CoreGraphics, so ``CompositionDiagramEngine/artwork(for:options:)`` and the engi
 produce artwork on Apple platforms only.
 
 ## Topics
+
+### Examples
+- <doc:VisualAnswers>
 
 ### Engine
 - ``CompositionDiagramEngine``

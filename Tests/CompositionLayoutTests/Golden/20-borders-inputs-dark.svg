@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="332" viewBox="0 0 480 332">
 <rect width="480" height="332" fill="#1b1c1f"/>
 <path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 316C480 324.84 472.84 332 464 332L16 332C7.16 332 0 324.84 0 316L0 16C0 7.16 7.16 0 16 0Z" fill="#232428"/>
-<clipPath id="cac090f2c-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 316C480 324.84 472.84 332 464 332L16 332C7.16 332 0 324.84 0 316L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="card" clip-path="url(#cac090f2c-1)">
+<clipPath id="cc1a7d51d-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 316C480 324.84 472.84 332 464 332L16 332C7.16 332 0 324.84 0 316L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="card" clip-path="url(#cc1a7d51d-1)">
  <g data-source="card/box[0]">
   <g data-source="card/box[0]/text[0]">
    <text x="28" y="45.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#ecedef" textLength="221.33" lengthAdjust="spacingAndGlyphs" xml:space="preserve">A note with a rule on its left edge.</text>
@@ -10,8 +10,8 @@
  </g>
  <path d="M16 87L464 87L464 88L16 88Z" fill="#3a3d44"/>
  <path d="M16 16L19 16L19 88L16 88Z" fill="#3478ee"/>
- <clipPath id="cac090f2c-2"><path d="M24 96L456 96C460.42 96 464 99.58 464 104L464 132C464 136.42 460.42 140 456 140L24 140C19.58 140 16 136.42 16 132L16 104C16 99.58 19.58 96 24 96Z"/></clipPath>
- <g data-source="card/box[1]" clip-path="url(#cac090f2c-2)">
+ <clipPath id="cc1a7d51d-2"><path d="M24 96L456 96C460.42 96 464 99.58 464 104L464 132C464 136.42 460.42 140 456 140L24 140C19.58 140 16 136.42 16 132L16 104C16 99.58 19.58 96 24 96Z"/></clipPath>
+ <g data-source="card/box[1]" clip-path="url(#cc1a7d51d-2)">
   <g data-source="card/box[1]/text[0]">
    <text x="28" y="122.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#ecedef" textLength="181.05" lengthAdjust="spacingAndGlyphs" xml:space="preserve">A double border is drawn solid.</text>
   </g>
@@ -32,7 +32,7 @@
   </g>
   <g data-source="card/radio-group[0]/radio[1]">
    <g data-source="card/radio-group[0]/radio[1]/#radio">
-    <path d="M24 224L24 224C28.42 224 32 227.58 32 232L32 232C32 236.42 28.42 240 24 240L24 240C19.58 240 16 236.42 16 232L16 232C16 227.58 19.58 224 24 224Z" fill="#6ea3ff"/>
+    <path d="M24 224L24 224C28.42 224 32 227.58 32 232L32 232C32 236.42 28.42 240 24 240L24 240C19.58 240 16 236.42 16 232L16 232C16 227.58 19.58 224 24 224Z" fill="#7aabff"/>
     <path d="M24 229L24 229C25.66 229 27 230.34 27 232L27 232C27 233.66 25.66 235 24 235L24 235C22.34 235 21 233.66 21 232L21 232C21 230.34 22.34 229 24 229Z" fill="#ffffff"/>
    </g>
    <g data-source="card/radio-group[0]/radio[1]/#text[0]">
@@ -44,7 +44,7 @@
     <path d="M24 256.5L24 256.5C28.14 256.5 31.5 259.86 31.5 264L31.5 264C31.5 268.14 28.14 271.5 24 271.5L24 271.5C19.86 271.5 16.5 268.14 16.5 264L16.5 264C16.5 259.86 19.86 256.5 24 256.5Z" fill="none" stroke="#555963" stroke-width="1"/>
    </g>
    <g data-source="card/radio-group[0]/radio[2]/#text[0]">
-    <text x="40" y="269.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#7e838c" textLength="69.09" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Enterprise</text>
+    <text x="40" y="269.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#8e939c" textLength="69.09" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Enterprise</text>
    </g>
   </g>
  </g>

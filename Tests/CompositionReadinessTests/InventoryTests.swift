@@ -98,4 +98,46 @@ import Testing
             if !entry.assets.isEmpty { #expect(entry.unconfigured.diagnostics == ["semantic asset.missing"]) }
         }
     }
+
+    // MARK: Variants
+
+    static let r0 = root.appendingPathComponent("Examples/Catalog/R0")
+    static func tierSets() throws -> TierSets {
+        try TierSets(shared.get(), variants: VariantCatalog(contentsOf: r0.appendingPathComponent("variants.json"), inventory: shared.get()))
+    }
+
+    @Test func variantsCompleteTheTwoComparisonProfiles() throws {
+        let sets = try Self.tierSets()
+        #expect(try sets.json() == Self.data("Examples/Catalog/R0/tier-sets.json"), "run Tools/update_examples.sh")
+        for profile in ["composition.side-by-side", "composition.before-after"] {
+            let choices = try #require(sets.sets.first { $0.profile.rawValue == profile }?.choices)
+            #expect(choices.map(\.tier) == ["simple", "advanced", "showcase"])
+            #expect(choices.map(\.example) == ["simple", "advanced", "showcase"].map { profile + "." + $0 })
+            #expect(choices.map(\.variant) == [nil, profile + ".advanced.asset-free", nil])
+        }
+        #expect(sets.sets.count + sets.incomplete.count == 29)
+        // The originals stay as they were, with their asset.
+        let originals = try Self.shared.get().entries.filter { ["composition.side-by-side.advanced", "composition.before-after.advanced"].contains($0.id) }
+        #expect(originals.allSatisfy { $0.assets.map(\.id) == ["sample-graphic"] && $0.unconfigured.outcome == .rejected })
+    }
+
+    @Test func variantsAreCheckedAgainstTheirOriginals() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("variants-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try Self.data("Examples/Catalog/R0/variants/side-by-side/advanced.asset-free.composition.json").write(to: folder.appendingPathComponent("a.json"))
+        func load(_ variants: String) throws {
+            let file = folder.appendingPathComponent("variants.json")
+            try Data(#"{"schemaVersion":1,"variants":[\#(variants)]}"#.utf8).write(to: file)
+            _ = try VariantCatalog(contentsOf: file, inventory: Self.shared.get())
+        }
+        func variant(_ id: String, _ replaces: String) -> String { #"{"id":"\#(id)","replaces":"\#(replaces)","selection":"asset-free","request":"a.json"}"# }
+        let good = variant("composition.side-by-side.advanced.asset-free", "composition.side-by-side.advanced")
+        try load(good)
+        #expect(throws: CompositionError.self) { try load(good + "," + good) }
+        // Another profile, an original that needs no variant, and an ID that does not name its original.
+        #expect(throws: CompositionError.self) { try load(variant("composition.before-after.advanced.asset-free", "composition.before-after.advanced")) }
+        #expect(throws: CompositionError.self) { try load(variant("composition.side-by-side.simple.asset-free", "composition.side-by-side.simple")) }
+        #expect(throws: CompositionError.self) { try load(variant("composition.side-by-side.advanced", "composition.side-by-side.advanced")) }
+    }
 }

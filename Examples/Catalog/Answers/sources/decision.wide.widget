@@ -1,0 +1,19 @@
+<Card size="full" gap={2}>
+  <Row justify="center">
+    <Box padding={{ x: 4, y: 3 }} radius="xl" background="surface-tertiary" border={{ size: 1, color: "info" }}>
+      <Row gap={2}><Icon name="circle-question" size="lg" color="info" /><Text value="Does the text change after it is sent?" weight="semibold" /></Row>
+    </Box>
+  </Row>
+  <Grid columns={2} columnGap={4} rowGap={2}>
+    <Row justify="center" gap={2}><Icon name="arrow-down" size="xl" color="secondary" /><Badge label="Yes" color="success" /></Row>
+    <Row justify="center" gap={2}><Icon name="arrow-down" size="xl" color="secondary" /><Badge label="No" color="warning" /></Row>
+    <Box padding={3} gap={1} radius="lg" background="surface" border={{ size: 1, color: "default" }}>
+      <Text value="Share a link" weight="semibold" />
+      <Text value="Readers always see the current version, and comments stay in one place." size="sm" color="secondary" />
+    </Box>
+    <Box padding={3} gap={1} radius="lg" background="surface" border={{ size: 1, color: "default" }}>
+      <Text value="Send a PDF" weight="semibold" />
+      <Text value="Everyone keeps the same copy, and it can be printed and filed." size="sm" color="secondary" />
+    </Box>
+  </Grid>
+</Card>

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="221" viewBox="0 0 480 221">
 <rect width="480" height="221" fill="#ffffff"/>
 <path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 205C480 213.84 472.84 221 464 221L16 221C7.16 221 0 213.84 0 205L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="c7c3e92d4-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 205C480 213.84 472.84 221 464 221L16 221C7.16 221 0 213.84 0 205L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="card" clip-path="url(#c7c3e92d4-1)">
+<clipPath id="cce817a04-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 205C480 213.84 472.84 221 464 221L16 221C7.16 221 0 213.84 0 205L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="card" clip-path="url(#cce817a04-1)">
  <g data-source="card/title[0]">
   <text x="16" y="32.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="117.87" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Release checklist</text>
  </g>
@@ -47,8 +47,8 @@
   </g>
   <g data-source="card/table[0]/table-row[2]/table-cell[1]">
    <g data-source="card/table[0]/table-row[2]/table-cell[1]/badge[0]">
-    <path d="M347.54 144L400.85 144C406.37 144 410.85 148.48 410.85 154L410.85 154C410.85 159.52 406.37 164 400.85 164L347.54 164C342.02 164 337.54 159.52 337.54 154L337.54 154C337.54 148.48 342.02 144 347.54 144Z" fill="#b4580a" fill-opacity="0.12"/>
-    <text x="344.54" y="158.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#b4580a" textLength="59.3" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Unassigned</text>
+    <path d="M347.54 144L400.85 144C406.37 144 410.85 148.48 410.85 154L410.85 154C410.85 159.52 406.37 164 400.85 164L347.54 164C342.02 164 337.54 159.52 337.54 154L337.54 154C337.54 148.48 342.02 144 347.54 144Z" fill="#9c4a07" fill-opacity="0.12"/>
+    <text x="344.54" y="158.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#9c4a07" textLength="59.3" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Unassigned</text>
    </g>
   </g>
   <g data-source="card/table[0]/table-row[2]/table-cell[2]">

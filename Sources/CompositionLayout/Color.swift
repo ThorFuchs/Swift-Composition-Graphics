@@ -47,6 +47,12 @@ public struct RGBA: Hashable, Sendable {
         return 0.2126 * channel(red) + 0.7152 * channel(green) + 0.0722 * channel(blue)
     }
 
+    /// The WCAG contrast ratio with `other`, 1…21; both are taken as opaque.
+    public func contrast(with other: RGBA) -> Double {
+        let a = luminance, b = other.luminance
+        return (max(a, b) + 0.05) / (min(a, b) + 0.05)
+    }
+
     /// `#rrggbb`, without alpha.
     public var hex: String {
         func byte(_ c: Double) -> String {
