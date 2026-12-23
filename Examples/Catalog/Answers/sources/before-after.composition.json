@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.before-after",
+  "input": {
+    "subject": "Reception desk after the move to one queue",
+    "beforeLabel": "Two queues",
+    "before": {
+      "id": "before",
+      "content": {
+        "kind": "component",
+        "request": {
+          "profile": "composition.key-value-card",
+          "input": {
+            "fields": [
+              {
+                "key": "wait",
+                "label": "Longest wait",
+                "value": 18,
+                "unit": "min"
+              },
+              {
+                "key": "left",
+                "label": "Left early",
+                "value": 9
+              }
+            ]
+          },
+          "parameters": {}
+        }
+      }
+    },
+    "afterLabel": "One queue",
+    "after": {
+      "id": "after",
+      "content": {
+        "kind": "component",
+        "request": {
+          "profile": "composition.key-value-card",
+          "input": {
+            "fields": [
+              {
+                "key": "wait",
+                "label": "Longest wait",
+                "value": 7,
+                "unit": "min"
+              },
+              {
+                "key": "left",
+                "label": "Left early",
+                "value": 2
+              }
+            ]
+          },
+          "parameters": {}
+        }
+      }
+    }
+  },
+  "parameters": {
+    "gap": 12
+  },
+  "style": {
+    "variant": "outlined"
+  },
+  "frame": {
+    "width": 640,
+    "height": 260,
+    "unit": "pt",
+    "padding": 20
+  }
+}

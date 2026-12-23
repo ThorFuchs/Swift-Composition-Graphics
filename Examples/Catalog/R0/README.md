@@ -6,8 +6,10 @@
 | `assets/` | The two synthetic assets some requests name. |
 | `readiness.json` | What each request really draws, measured by drawing it in light and dark. |
 | `standalone/<profile>/<tier>.composition.json` | The requests that draw completely with an engine that has no assets, one file each. |
+| `variants.json`, `variants/` | Requests that stand in for an original one when a consumer selects them by name. |
+| `tier-sets.json` | The profiles whose Simple, Advanced and Showcase requests all draw without an asset. |
 
-`readiness.json` and `standalone/` are generated. `Tools/update_examples.sh` writes them again and
+`readiness.json`, `standalone/` and `tier-sets.json` are generated. `Tools/update_examples.sh` writes them again and
 `Tools/update_examples.sh --check` fails when they are out of date. `Reports/R0/readiness-0.2.0.json`
 keeps the state of release 0.2.0 for comparison, and a test makes sure no example falls behind it.
 
@@ -30,3 +32,13 @@ options. `standalone` is the path of the exported request, or null.
 
 To pick examples, filter single entries on `standalone`, not whole profiles: a profile's Simple
 and Showcase requests stay usable when only its Advanced request needs an asset.
+
+## Complete tier sets
+
+A page that shows Simple, Advanced and Showcase together reads `tier-sets.json`. Each entry of `sets` has
+one request per tier; `incomplete` lists the other profiles with the tiers they lack.
+
+The original Advanced requests of `side-by-side` and `before-after` name a graphic. The selection
+`asset-free` puts a variant with components in the same slots in their place. Such an entry keeps the
+original ID in `example` and names the variant in `variant`. Variants are not part of the 87 originals and
+do not appear in the counts of `readiness.json`.

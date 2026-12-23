@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="177" viewBox="0 0 480 177">
 <rect width="480" height="177" fill="#1b1c1f"/>
 <path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 161C480 169.84 472.84 177 464 177L16 177C7.16 177 0 169.84 0 161L0 16C0 7.16 7.16 0 16 0Z" fill="#232428"/>
-<clipPath id="c378f0c81-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 161C480 169.84 472.84 177 464 177L16 177C7.16 177 0 169.84 0 161L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="card" clip-path="url(#c378f0c81-1)">
+<clipPath id="cd2c4dd85-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 161C480 169.84 472.84 177 464 177L16 177C7.16 177 0 169.84 0 161L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="card" clip-path="url(#cd2c4dd85-1)">
  <g data-source="card/row[0]">
   <g data-source="card/row[0]/icon[0]">
-   <path d="M24 28L24 31" fill="none" stroke="#6ea3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M32 28L32 31" fill="none" stroke="#6ea3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M21 29L35 29C36.11 29 37 29.9 37 31L37 45C37 46.11 36.11 47 35 47L21 47C19.9 47 19 46.11 19 45L19 31C19 29.9 19.9 29 21 29Z" fill="none" stroke="#6ea3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M19 35L37 35" fill="none" stroke="#6ea3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M24 28L24 31" fill="none" stroke="#7aabff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M32 28L32 31" fill="none" stroke="#7aabff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M21 29L35 29C36.11 29 37 29.9 37 31L37 45C37 46.11 36.11 47 35 47L21 47C19.9 47 19 46.11 19 45L19 31C19 29.9 19.9 29 21 29Z" fill="none" stroke="#7aabff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M19 35L37 35" fill="none" stroke="#7aabff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-source="card/row[0]/col[0]">
    <g data-source="card/row[0]/col[0]/title[0]">
     <text x="52" y="32.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#ecedef" textLength="115.49" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Quarterly review</text>
    </g>
    <g data-source="card/row[0]/col[0]/caption[0]">
-    <text x="52" y="55.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#a7abb3" textLength="188.96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Thursday, 10:00 to 11:30 · Room 4B</text>
+    <text x="52" y="55.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#b3b7bf" textLength="188.96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Thursday, 10:00 to 11:30 · Room 4B</text>
    </g>
   </g>
   <g data-source="card/row[0]/badge[0]">

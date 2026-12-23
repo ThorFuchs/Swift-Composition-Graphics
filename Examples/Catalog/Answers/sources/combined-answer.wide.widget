@@ -1,0 +1,29 @@
+<Card size="full" gap={3}>
+  <Title value="Did the shorter form help?" size="sm" />
+  <Row gap={5} align="start">
+    <Col gap={1} width={170} align="start">
+      <Caption value="Completed forms, June" />
+      <Title value="78 %" size="2xl" />
+      <Badge label="+16 points since March" color="success" iconStart="trending-up" />
+    </Col>
+    <Col flex={1}>
+      <Chart
+        height={150}
+        showLegend={false}
+        yAxis={{ domain: [0, 100] }}
+        xAxis={{ dataKey: "month" }}
+        data={[
+          { month: "Jan", share: 61 }, { month: "Feb", share: 63 }, { month: "Mar", share: 62 },
+          { month: "Apr", share: 71 }, { month: "May", share: 76 }, { month: "Jun", share: 78 }
+        ]}
+        series={[{ type: "bar", dataKey: "share", label: "Completed", color: "blue", valueSuffix: " %" }]}
+      />
+    </Col>
+  </Row>
+  <Box padding={3} radius="lg" background="surface-tertiary">
+    <Row gap={2} align="start">
+      <Icon name="lightbulb" size="lg" color="info" />
+      <Text value="**Yes.** Since the form lost three fields in April, more people finish it. The rise has slowed, so the next gain has to come from elsewhere." size="sm" flex={1} />
+    </Row>
+  </Box>
+</Card>

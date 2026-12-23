@@ -4,12 +4,12 @@
  <g data-source="listview/#status">
   <g data-source="listview/#status/favicon">
    <path d="M6 2L10 2C13.31 2 16 4.69 16 8L16 12C16 15.31 13.31 18 10 18L6 18C2.69 18 0 15.31 0 12L0 8C0 4.69 2.69 2 6 2Z" fill="#2d2f34"/>
-   <path d="M5.67 7L10.33 7C10.7 7 11 7.3 11 7.67L11 12.33C11 12.7 10.7 13 10.33 13L5.67 13C5.3 13 5 12.7 5 12.33L5 7.67C5 7.3 5.3 7 5.67 7Z" fill="none" stroke="#7e838c" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M7.67 9C7.67 9.37 7.37 9.67 7 9.67C6.63 9.67 6.33 9.37 6.33 9C6.33 8.63 6.63 8.33 7 8.33C7.37 8.33 7.67 8.63 7.67 9Z" fill="none" stroke="#7e838c" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M11 11L9.97 9.97C9.71 9.71 9.29 9.71 9.03 9.97L6 13" fill="none" stroke="#7e838c" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M5.67 7L10.33 7C10.7 7 11 7.3 11 7.67L11 12.33C11 12.7 10.7 13 10.33 13L5.67 13C5.3 13 5 12.7 5 12.33L5 7.67C5 7.3 5.3 7 5.67 7Z" fill="none" stroke="#8e939c" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M7.67 9C7.67 9.37 7.37 9.67 7 9.67C6.63 9.67 6.33 9.37 6.33 9C6.33 8.63 6.63 8.33 7 8.33C7.37 8.33 7.67 8.63 7.67 9Z" fill="none" stroke="#8e939c" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M11 11L9.97 9.97C9.71 9.71 9.29 9.71 9.03 9.97L6 13" fill="none" stroke="#8e939c" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-source="listview/#status/text">
-   <text x="22" y="14.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="500" fill="#a7abb3" textLength="33.52" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Inbox</text>
+   <text x="22" y="14.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="500" fill="#b3b7bf" textLength="33.52" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Inbox</text>
   </g>
  </g>
  <g data-source="listview">
@@ -41,7 +41,7 @@
    </g>
   </g>
   <g data-source="listview/#show-more">
-   <text x="0" y="125.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#a7abb3" textLength="79.9" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Show more (2)</text>
+   <text x="0" y="125.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#b3b7bf" textLength="79.9" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Show more (2)</text>
   </g>
  </g>
 </g>

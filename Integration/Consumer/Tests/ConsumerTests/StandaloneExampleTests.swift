@@ -27,4 +27,24 @@ import Testing
         #expect(drawing.svg.contains("<text") || drawing.svg.contains("<path"))
         #expect(drawing.templateNotes.isEmpty)
     }
+
+    struct TierSets: Decodable {
+        struct Request: Decodable { let tier: String, example: String, variant: String?, request: String }
+        struct TierSet: Decodable { let profile: String, requests: [Request] }
+        let sets: [TierSet]
+    }
+
+    /// Simple, Advanced and Showcase of the two comparison profiles, without any asset.
+    @Test(arguments: ["composition.side-by-side", "composition.before-after"], [DiagramAppearance.light, .dark])
+    func drawsACompleteTierSet(_ profile: String, _ appearance: DiagramAppearance) throws {
+        let folder = Self.root.appendingPathComponent("Examples/Catalog/R0")
+        let sets = try JSONDecoder().decode(TierSets.self, from: Data(contentsOf: folder.appendingPathComponent("tier-sets.json"))).sets
+        let set = try #require(sets.first { $0.profile == profile })
+        #expect(set.requests.map(\.tier) == ["simple", "advanced", "showcase"])
+        for request in set.requests {
+            let source = try String(contentsOf: folder.appendingPathComponent(request.request), encoding: .utf8)
+            let drawing = try CompositionDiagramEngine.drawing(for: DiagramRequest(language: .composition, source: source, appearance: appearance))
+            #expect(drawing.limitations.isEmpty && drawing.diagnostics.isEmpty, "\(request.example)")
+        }
+    }
 }

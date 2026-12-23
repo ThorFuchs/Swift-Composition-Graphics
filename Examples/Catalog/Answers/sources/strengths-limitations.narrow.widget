@@ -1,0 +1,23 @@
+<Card size="full" gap={3}>
+  <Row gap={3}>
+    <Icon name="route" size="xl" color="info" />
+    <Col gap={0.5} flex={1}>
+      <Title value="Commuting by cargo bike" size="sm" />
+      <Caption value="What speaks for it, and where it reaches its limits" />
+    </Col>
+  </Row>
+  <Grid columns={1} gap={3}>
+    <Box padding={3} gap={2} radius="lg" background="surface-tertiary">
+      <Label value="Strengths" color="success" />
+      <Row gap={2} align="start"><Icon name="circle-check" size="lg" color="success" /><Text value="Door to door, no search for parking" size="sm" flex={1} /></Row>
+      <Row gap={2} align="start"><Icon name="circle-check" size="lg" color="success" /><Text value="Carries the weekly shopping" size="sm" flex={1} /></Row>
+      <Row gap={2} align="start"><Icon name="circle-check" size="lg" color="success" /><Text value="Predictable travel time" size="sm" flex={1} /></Row>
+    </Box>
+    <Box padding={3} gap={2} radius="lg" background="surface-tertiary">
+      <Label value="Limitations" color="warning" />
+      <Row gap={2} align="start"><Icon name="alert-triangle" size="lg" color="warning" /><Text value="Less comfortable in heavy rain" size="sm" flex={1} /></Row>
+      <Row gap={2} align="start"><Icon name="alert-triangle" size="lg" color="warning" /><Text value="Needs a dry, lockable place at night" size="sm" flex={1} /></Row>
+      <Row gap={2} align="start"><Icon name="alert-triangle" size="lg" color="warning" /><Text value="Slow beyond 12 km" size="sm" flex={1} /></Row>
+    </Box>
+  </Grid>
+</Card>

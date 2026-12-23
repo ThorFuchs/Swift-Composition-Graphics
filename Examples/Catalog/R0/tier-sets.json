@@ -1,0 +1,504 @@
+{
+  "incomplete": [
+    {
+      "missing": ["simple", "advanced", "showcase"],
+      "profile": "composition.figure-card"
+    },
+    {
+      "missing": ["advanced", "showcase"],
+      "profile": "composition.fact-board"
+    },
+    {
+      "missing": ["advanced", "showcase"],
+      "profile": "composition.executive-summary"
+    },
+    {
+      "missing": ["advanced"],
+      "profile": "composition.profile-sheet"
+    },
+    {
+      "missing": ["simple", "advanced", "showcase"],
+      "profile": "composition.explanatory-figure"
+    },
+    {
+      "missing": ["simple", "advanced", "showcase"],
+      "profile": "composition.figure-grid"
+    },
+    {
+      "missing": ["advanced", "showcase"],
+      "profile": "composition.multi-panel-figure"
+    },
+    {
+      "missing": ["advanced"],
+      "profile": "composition.dashboard-board"
+    },
+    {
+      "missing": ["advanced", "showcase"],
+      "profile": "composition.freeform"
+    }
+  ],
+  "schemaVersion": 1,
+  "selection": "asset-free",
+  "sets": [
+    {
+      "profile": "composition.scalar-card",
+      "requests": [
+        {
+          "example": "composition.scalar-card.simple",
+          "request": "standalone/scalar-card/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.scalar-card.advanced",
+          "request": "standalone/scalar-card/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.scalar-card.showcase",
+          "request": "standalone/scalar-card/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.delta-card",
+      "requests": [
+        {
+          "example": "composition.delta-card.simple",
+          "request": "standalone/delta-card/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.delta-card.advanced",
+          "request": "standalone/delta-card/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.delta-card.showcase",
+          "request": "standalone/delta-card/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.progress-card",
+      "requests": [
+        {
+          "example": "composition.progress-card.simple",
+          "request": "standalone/progress-card/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.progress-card.advanced",
+          "request": "standalone/progress-card/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.progress-card.showcase",
+          "request": "standalone/progress-card/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.range-card",
+      "requests": [
+        {
+          "example": "composition.range-card.simple",
+          "request": "standalone/range-card/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.range-card.advanced",
+          "request": "standalone/range-card/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.range-card.showcase",
+          "request": "standalone/range-card/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.trend-card",
+      "requests": [
+        {
+          "example": "composition.trend-card.simple",
+          "request": "standalone/trend-card/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.trend-card.advanced",
+          "request": "standalone/trend-card/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.trend-card.showcase",
+          "request": "standalone/trend-card/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.comparison-card",
+      "requests": [
+        {
+          "example": "composition.comparison-card.simple",
+          "request": "standalone/comparison-card/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.comparison-card.advanced",
+          "request": "standalone/comparison-card/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.comparison-card.showcase",
+          "request": "standalone/comparison-card/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.key-value-card",
+      "requests": [
+        {
+          "example": "composition.key-value-card.simple",
+          "request": "standalone/key-value-card/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.key-value-card.advanced",
+          "request": "standalone/key-value-card/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.key-value-card.showcase",
+          "request": "standalone/key-value-card/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.fact-sheet",
+      "requests": [
+        {
+          "example": "composition.fact-sheet.simple",
+          "request": "standalone/fact-sheet/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.fact-sheet.advanced",
+          "request": "standalone/fact-sheet/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.fact-sheet.showcase",
+          "request": "standalone/fact-sheet/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.status-card",
+      "requests": [
+        {
+          "example": "composition.status-card.simple",
+          "request": "standalone/status-card/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.status-card.advanced",
+          "request": "standalone/status-card/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.status-card.showcase",
+          "request": "standalone/status-card/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.checklist-card",
+      "requests": [
+        {
+          "example": "composition.checklist-card.simple",
+          "request": "standalone/checklist-card/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.checklist-card.advanced",
+          "request": "standalone/checklist-card/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.checklist-card.showcase",
+          "request": "standalone/checklist-card/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.quotation-card",
+      "requests": [
+        {
+          "example": "composition.quotation-card.simple",
+          "request": "standalone/quotation-card/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.quotation-card.advanced",
+          "request": "standalone/quotation-card/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.quotation-card.showcase",
+          "request": "standalone/quotation-card/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.definition-card",
+      "requests": [
+        {
+          "example": "composition.definition-card.simple",
+          "request": "standalone/definition-card/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.definition-card.advanced",
+          "request": "standalone/definition-card/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.definition-card.showcase",
+          "request": "standalone/definition-card/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.callout-card",
+      "requests": [
+        {
+          "example": "composition.callout-card.simple",
+          "request": "standalone/callout-card/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.callout-card.advanced",
+          "request": "standalone/callout-card/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.callout-card.showcase",
+          "request": "standalone/callout-card/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.metric-strip",
+      "requests": [
+        {
+          "example": "composition.metric-strip.simple",
+          "request": "standalone/metric-strip/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.metric-strip.advanced",
+          "request": "standalone/metric-strip/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.metric-strip.showcase",
+          "request": "standalone/metric-strip/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.metric-grid",
+      "requests": [
+        {
+          "example": "composition.metric-grid.simple",
+          "request": "standalone/metric-grid/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.metric-grid.advanced",
+          "request": "standalone/metric-grid/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.metric-grid.showcase",
+          "request": "standalone/metric-grid/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.card-collection",
+      "requests": [
+        {
+          "example": "composition.card-collection.simple",
+          "request": "standalone/card-collection/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.card-collection.advanced",
+          "request": "standalone/card-collection/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.card-collection.showcase",
+          "request": "standalone/card-collection/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.side-by-side",
+      "requests": [
+        {
+          "example": "composition.side-by-side.simple",
+          "request": "standalone/side-by-side/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.side-by-side.advanced",
+          "request": "variants/side-by-side/advanced.asset-free.composition.json",
+          "tier": "advanced",
+          "variant": "composition.side-by-side.advanced.asset-free"
+        },
+        {
+          "example": "composition.side-by-side.showcase",
+          "request": "standalone/side-by-side/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.before-after",
+      "requests": [
+        {
+          "example": "composition.before-after.simple",
+          "request": "standalone/before-after/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.before-after.advanced",
+          "request": "variants/before-after/advanced.asset-free.composition.json",
+          "tier": "advanced",
+          "variant": "composition.before-after.advanced.asset-free"
+        },
+        {
+          "example": "composition.before-after.showcase",
+          "request": "standalone/before-after/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.scorecard",
+      "requests": [
+        {
+          "example": "composition.scorecard.simple",
+          "request": "standalone/scorecard/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.scorecard.advanced",
+          "request": "standalone/scorecard/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.scorecard.showcase",
+          "request": "standalone/scorecard/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    },
+    {
+      "profile": "composition.small-multiples",
+      "requests": [
+        {
+          "example": "composition.small-multiples.simple",
+          "request": "standalone/small-multiples/simple.composition.json",
+          "tier": "simple",
+          "variant": null
+        },
+        {
+          "example": "composition.small-multiples.advanced",
+          "request": "standalone/small-multiples/advanced.composition.json",
+          "tier": "advanced",
+          "variant": null
+        },
+        {
+          "example": "composition.small-multiples.showcase",
+          "request": "standalone/small-multiples/showcase.composition.json",
+          "tier": "showcase",
+          "variant": null
+        }
+      ]
+    }
+  ]
+}

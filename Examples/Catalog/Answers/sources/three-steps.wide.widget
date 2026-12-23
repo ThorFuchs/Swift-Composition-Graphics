@@ -1,0 +1,22 @@
+<Card size="full" gap={3}>
+  <Title value="Plan the week in three steps" size="sm" />
+  <Row gap={2} align="stretch">
+    <Box flex={1} width={150} padding={3} gap={2} radius="lg" background="surface" border={{ size: 1, color: "default" }}>
+      <Row gap={2}><Badge label="1" color="info" variant="solid" /><Spacer /><Icon name="inbox" size="lg" color="info" /></Row>
+      <Text value="Collect" weight="semibold" />
+      <Text value="Write every task on one list." size="sm" color="secondary" />
+    </Box>
+    <Col justify="center"><Icon name="arrow-right" size="xl" color="secondary" /></Col>
+    <Box flex={1} width={150} padding={3} gap={2} radius="lg" background="surface" border={{ size: 1, color: "default" }}>
+      <Row gap={2}><Badge label="2" color="info" variant="solid" /><Spacer /><Icon name="list-checks" size="lg" color="info" /></Row>
+      <Text value="Decide" weight="semibold" />
+      <Text value="Keep what matters this week, drop the rest." size="sm" color="secondary" />
+    </Box>
+    <Col justify="center"><Icon name="arrow-right" size="xl" color="secondary" /></Col>
+    <Box flex={1} width={150} padding={3} gap={2} radius="lg" background="surface" border={{ size: 1, color: "default" }}>
+      <Row gap={2}><Badge label="3" color="info" variant="solid" /><Spacer /><Icon name="calendar" size="lg" color="info" /></Row>
+      <Text value="Schedule" weight="semibold" />
+      <Text value="Give each task a day and a fixed slot." size="sm" color="secondary" />
+    </Box>
+  </Row>
+</Card>

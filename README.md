@@ -1,9 +1,38 @@
 # Swift-Composition-Graphics
 
-A native engine for **widget markup**: the JSX-like cards, rows, badges and icons that appear in
-conversation exports, following the public ChatKit widget vocabulary. Markup is parsed (never
-executed), laid out with a deterministic flexbox subset and drawn as static SVG or vector PDF, with
-no WebKit and no JavaScript.
+Draw an explanation instead of writing it: options side by side, steps, decisions, before and after,
+numbers with their chart. Swift-Composition-Graphics turns a few lines of markup or JSON into a static
+SVG or a vector PDF, without WebKit, JavaScript or a network.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Examples/Catalog/Answers/rendered/two-options-640~dark.svg">
+  <img src="Examples/Catalog/Answers/rendered/two-options-640.svg" width="640" alt="Two cards side by side: files on the device, with two gains and one cost, and files in a shared folder, with two gains and one cost">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Examples/Catalog/Answers/rendered/three-steps-640~dark.svg">
+  <img src="Examples/Catalog/Answers/rendered/three-steps-640.svg" width="640" alt="Three numbered cards connected by arrows: collect, decide, schedule">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Examples/Catalog/Answers/rendered/combined-answer-640~dark.svg">
+  <img src="Examples/Catalog/Answers/rendered/combined-answer-640.svg" width="640" alt="78 percent completed forms, a bar chart from January to June and the conclusion that the shorter form helped">
+</picture>
+
+[All visual answers with their sources](Examples/Catalog/Answers/README.md), at 320 and 640 points, in light
+and dark. The engine draws a composition that you write; for a graph that has to be laid out
+automatically, use Mermaid or Graphviz.
+
+| Language | Source | Use it for |
+| --- | --- | --- |
+| `widget` | JSX-like markup, one widget | Layouts of your own: rows, grids, cards, arrows, charts, tables |
+| `composition` | A JSON request | 29 checked profiles, such as `comparison-card`, `before-after` or `executive-summary` |
+
+## Widget markup
+
+The markup follows the public ChatKit widget vocabulary and the cards, rows, badges and icons that appear
+in conversation exports. It is parsed, never executed, and laid out with a deterministic flexbox subset.
+Controls are drawn in their saved state; no action runs.
 
 ```swift
 import CompositionLayout
@@ -70,6 +99,7 @@ the documentation, open the archives it writes to `$TMPDIR/composition-docs/arch
 - [R0 profile catalogue](Catalogue/R0/README.md) · [machine-readable catalogue](Catalogue/R0/profiles.json) — 11 semantic families, 29 profiles: 14 components, 14 composites, one freeform.
 - [R0 schema registry](Schemas/R0/README.md) — 29 independent input contracts and 29 independent parameter contracts, a shared request discriminator, common types and 16 freeform node kinds.
 - [R0 specimen declarations](Examples/Catalog/R0/specimens.json) — 87 original synthetic Simple, Advanced and Showcase examples covering all profiles; two tiny caller-bound asset fixtures.
+- [Complete tier sets](Examples/Catalog/R0/tier-sets.json) — Simple, Advanced and Showcase without assets for 20 profiles; [variants](Examples/Catalog/R0/variants.json) stand in for the asset-bearing Advanced requests of side-by-side and before-after.
 - [What each example draws](Examples/Catalog/R0/README.md) — [measured inventory](Examples/Catalog/R0/readiness.json) per example and appearance, and the requests that need no asset as [separate files](Examples/Catalog/R0/standalone). `Tools/update_examples.sh` writes both.
 - [Local qualification receipt](Reports/R0/validation.json) — schema and bounded reference semantics only.
 

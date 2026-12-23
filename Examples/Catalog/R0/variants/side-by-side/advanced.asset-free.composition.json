@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.side-by-side",
+  "input": {
+    "leftLabel": "Without cache",
+    "left": {
+      "id": "without",
+      "content": {
+        "kind": "component",
+        "request": {
+          "profile": "composition.trend-card",
+          "input": {
+            "title": "Response time",
+            "unit": "ms",
+            "observations": [
+              {
+                "label": "Mon",
+                "value": 210
+              },
+              {
+                "label": "Tue",
+                "value": 235
+              },
+              {
+                "label": "Wed",
+                "value": 228
+              },
+              {
+                "label": "Thu",
+                "value": 260
+              },
+              {
+                "label": "Fri",
+                "value": 248
+              }
+            ]
+          },
+          "parameters": {
+            "showEndpoints": true
+          }
+        }
+      }
+    },
+    "rightLabel": "With cache",
+    "right": {
+      "id": "with",
+      "content": {
+        "kind": "component",
+        "request": {
+          "profile": "composition.trend-card",
+          "input": {
+            "title": "Response time",
+            "unit": "ms",
+            "observations": [
+              {
+                "label": "Mon",
+                "value": 252
+              },
+              {
+                "label": "Tue",
+                "value": 180
+              },
+              {
+                "label": "Wed",
+                "value": 104
+              },
+              {
+                "label": "Thu",
+                "value": 84
+              },
+              {
+                "label": "Fri",
+                "value": 78
+              }
+            ]
+          },
+          "parameters": {
+            "showEndpoints": true
+          }
+        }
+      }
+    }
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "gap": 20
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

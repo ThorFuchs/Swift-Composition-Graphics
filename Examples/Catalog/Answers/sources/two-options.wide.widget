@@ -1,0 +1,21 @@
+<Card size="full" gap={3}>
+  <Title value="Keep files on the device or in a shared folder?" size="sm" />
+  <Grid columns={2} gap={3}>
+    <Box padding={3} gap={2} radius="lg" background="surface" border={{ size: 1, color: "default" }}>
+      <Row gap={2}><Icon name="hard-drive" size="lg" color="info" /><Text value="On the device" weight="semibold" flex={1} /></Row>
+      <Row gap={2} align="start"><Icon name="plus" size="lg" color="success" /><Text value="Opens instantly, also without a network" size="sm" flex={1} /></Row>
+      <Row gap={2} align="start"><Icon name="plus" size="lg" color="success" /><Text value="Nothing leaves your hands" size="sm" flex={1} /></Row>
+      <Row gap={2} align="start"><Icon name="minus" size="lg" color="danger" /><Text value="You take care of backups" size="sm" flex={1} /></Row>
+      <Divider />
+      <Caption value="**Choose it** when you work alone or travel often." />
+    </Box>
+    <Box padding={3} gap={2} radius="lg" background="surface" border={{ size: 1, color: "default" }}>
+      <Row gap={2}><Icon name="cloud" size="lg" color="discovery" /><Text value="In a shared folder" weight="semibold" flex={1} /></Row>
+      <Row gap={2} align="start"><Icon name="plus" size="lg" color="success" /><Text value="Everyone sees the same version" size="sm" flex={1} /></Row>
+      <Row gap={2} align="start"><Icon name="plus" size="lg" color="success" /><Text value="Older versions can be restored" size="sm" flex={1} /></Row>
+      <Row gap={2} align="start"><Icon name="minus" size="lg" color="danger" /><Text value="Large files need a fast connection" size="sm" flex={1} /></Row>
+      <Divider />
+      <Caption value="**Choose it** when several people edit the same files." />
+    </Box>
+  </Grid>
+</Card>

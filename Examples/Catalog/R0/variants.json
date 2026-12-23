@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "variants": [
+    {
+      "id": "composition.side-by-side.advanced.asset-free",
+      "replaces": "composition.side-by-side.advanced",
+      "selection": "asset-free",
+      "description": "Trend cards in both slots instead of the graphic sample-graphic",
+      "request": "variants/side-by-side/advanced.asset-free.composition.json"
+    },
+    {
+      "id": "composition.before-after.advanced.asset-free",
+      "replaces": "composition.before-after.advanced",
+      "selection": "asset-free",
+      "description": "Checklist cards in both slots instead of the graphic sample-graphic",
+      "request": "variants/before-after/advanced.asset-free.composition.json"
+    }
+  ]
+}

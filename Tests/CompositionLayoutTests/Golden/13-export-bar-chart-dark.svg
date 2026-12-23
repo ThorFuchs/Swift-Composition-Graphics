@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="344" viewBox="0 0 480 344">
 <rect width="480" height="344" fill="#1b1c1f"/>
 <path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 328C480 336.84 472.84 344 464 344L16 344C7.16 344 0 336.84 0 328L0 16C0 7.16 7.16 0 16 0Z" fill="#1b1c1f"/>
-<clipPath id="c412cdc9e-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 328C480 336.84 472.84 344 464 344L16 344C7.16 344 0 336.84 0 328L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#c412cdc9e-1)">
+<clipPath id="c647d0200-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 328C480 336.84 472.84 344 464 344L16 344C7.16 344 0 336.84 0 328L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c647d0200-1)">
  <g data-source="box/chart[0]">
   <text x="16" y="30.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#ecedef" textLength="116.19" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Visitors per quarter</text>
-  <text x="16" y="48.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#a7abb3" textLength="135.71" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Web and app, in thousands</text>
+  <text x="16" y="48.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#b3b7bf" textLength="135.71" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Web and app, in thousands</text>
   <path d="M40.38 258L464 258" fill="none" stroke="#3a3d44" stroke-width="1"/>
-  <text x="21.47" y="262" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#7e838c" textLength="10.91" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0k</text>
+  <text x="21.47" y="262" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8e939c" textLength="10.91" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0k</text>
   <path d="M40.38 219.6L464 219.6" fill="none" stroke="#2e3036" stroke-width="1"/>
-  <text x="21.47" y="223.6" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#7e838c" textLength="10.91" lengthAdjust="spacingAndGlyphs" xml:space="preserve">5k</text>
+  <text x="21.47" y="223.6" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8e939c" textLength="10.91" lengthAdjust="spacingAndGlyphs" xml:space="preserve">5k</text>
   <path d="M40.38 181.2L464 181.2" fill="none" stroke="#2e3036" stroke-width="1"/>
-  <text x="16" y="185.2" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#7e838c" textLength="16.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">10k</text>
+  <text x="16" y="185.2" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8e939c" textLength="16.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">10k</text>
   <path d="M40.38 142.8L464 142.8" fill="none" stroke="#2e3036" stroke-width="1"/>
-  <text x="16" y="146.8" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#7e838c" textLength="16.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">15k</text>
+  <text x="16" y="146.8" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8e939c" textLength="16.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">15k</text>
   <path d="M40.38 104.4L464 104.4" fill="none" stroke="#2e3036" stroke-width="1"/>
-  <text x="16" y="108.4" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#7e838c" textLength="16.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">20k</text>
+  <text x="16" y="108.4" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8e939c" textLength="16.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">20k</text>
   <path d="M40.38 66L464 66" fill="none" stroke="#2e3036" stroke-width="1"/>
-  <text x="16" y="70" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#7e838c" textLength="16.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">25k</text>
-  <text x="86.95" y="274" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#7e838c" textLength="12.77" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Q1</text>
-  <text x="192.85" y="274" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#7e838c" textLength="12.77" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Q2</text>
-  <text x="298.76" y="274" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#7e838c" textLength="12.77" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Q3</text>
-  <text x="404.66" y="274" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#7e838c" textLength="12.77" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Q4</text>
+  <text x="16" y="70" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8e939c" textLength="16.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">25k</text>
+  <text x="86.95" y="274" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8e939c" textLength="12.77" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Q1</text>
+  <text x="192.85" y="274" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8e939c" textLength="12.77" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Q2</text>
+  <text x="298.76" y="274" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8e939c" textLength="12.77" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Q3</text>
+  <text x="404.66" y="274" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8e939c" textLength="12.77" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Q4</text>
   <path d="M56.21 258L56.21 166C56.21 163.79 58 162 60.21 162L88.34 162C90.55 162 92.34 163.79 92.34 166L92.34 258Z" fill="#5b8def"/>
   <path d="M94.33 258L94.33 200.56C94.33 198.35 96.12 196.56 98.33 196.56L126.46 196.56C128.67 196.56 130.46 198.35 130.46 200.56L130.46 258Z" fill="#a27fea"/>
   <path d="M162.11 258L162.11 123.76C162.11 121.55 163.9 119.76 166.11 119.76L194.24 119.76C196.45 119.76 198.24 121.55 198.24 123.76L198.24 258Z" fill="#5b8def"/>
@@ -31,10 +31,10 @@
   <path d="M373.92 258L373.92 86.9C373.92 84.69 375.71 82.9 377.92 82.9L406.05 82.9C408.26 82.9 410.05 84.69 410.05 86.9L410.05 258Z" fill="#5b8def"/>
   <path d="M412.05 258L412.05 116.08C412.05 113.87 413.84 112.08 416.05 112.08L444.18 112.08C446.39 112.08 448.18 113.87 448.18 116.08L448.18 258Z" fill="#a27fea"/>
   <path d="M18 292L22 292C23.1 292 24 292.9 24 294L24 298C24 299.1 23.1 300 22 300L18 300C16.9 300 16 299.1 16 298L16 294C16 292.9 16.9 292 18 292Z" fill="#5b8def"/>
-  <text x="30" y="300.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#a7abb3" textLength="22.02" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Web</text>
+  <text x="30" y="300.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#b3b7bf" textLength="22.02" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Web</text>
   <path d="M70.02 292L74.02 292C75.12 292 76.02 292.9 76.02 294L76.02 298C76.02 299.1 75.12 300 74.02 300L70.02 300C68.92 300 68.02 299.1 68.02 298L68.02 294C68.02 292.9 68.92 292 70.02 292Z" fill="#a27fea"/>
-  <text x="82.02" y="300.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#a7abb3" textLength="19.85" lengthAdjust="spacingAndGlyphs" xml:space="preserve">App</text>
-  <text x="16" y="324.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#a7abb3" textLength="190.85" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Source: synthetic numbers for the test</text>
+  <text x="82.02" y="300.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#b3b7bf" textLength="19.85" lengthAdjust="spacingAndGlyphs" xml:space="preserve">App</text>
+  <text x="16" y="324.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#b3b7bf" textLength="190.85" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Source: synthetic numbers for the test</text>
  </g>
 </g>
 <path d="M16 0.5L464 0.5C472.56 0.5 479.5 7.44 479.5 16L479.5 328C479.5 336.56 472.56 343.5 464 343.5L16 343.5C7.44 343.5 0.5 336.56 0.5 328L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#2e3036" stroke-width="1"/>

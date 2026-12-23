@@ -66,9 +66,9 @@ public struct WidgetTheme: Hashable, Sendable {
     /// The built-in light theme.
     public static let light = WidgetTheme(
         appearance: .light,
-        prose: RGBA(0x1D1F23), secondary: RGBA(0x5E636E), tertiary: RGBA(0x8B909A),
-        success: RGBA(0x18794E), warning: RGBA(0xB4580A), danger: RGBA(0xCB2E2E), info: RGBA(0x1F63D6),
-        discovery: RGBA(0x7445D8), caution: RGBA(0xA16A00),
+        prose: RGBA(0x1D1F23), secondary: RGBA(0x5E636E), tertiary: RGBA(0x6B707B),
+        success: RGBA(0x18794E), warning: RGBA(0x9C4A07), danger: RGBA(0xC42B2B), info: RGBA(0x1F63D6),
+        discovery: RGBA(0x7445D8), caution: RGBA(0x8A5B00),
         surface: RGBA(0xFFFFFF), surfaceSecondary: RGBA(0xF5F6F8), surfaceTertiary: RGBA(0xECEEF1),
         surfaceElevated: RGBA(0xFFFFFF), surfaceElevatedSecondary: RGBA(0xF9FAFB),
         border: RGBA(0xDADDE2), borderSubtle: RGBA(0xE9EBEE), borderStrong: RGBA(0xB4B9C2),
@@ -78,9 +78,9 @@ public struct WidgetTheme: Hashable, Sendable {
     /// The built-in dark theme.
     public static let dark = WidgetTheme(
         appearance: .dark,
-        prose: RGBA(0xECEDEF), secondary: RGBA(0xA7ABB3), tertiary: RGBA(0x7E838C),
-        success: RGBA(0x4CC38A), warning: RGBA(0xF0A04B), danger: RGBA(0xF2706B), info: RGBA(0x6EA3FF),
-        discovery: RGBA(0xA98BFA), caution: RGBA(0xE2B53E),
+        prose: RGBA(0xECEDEF), secondary: RGBA(0xB3B7BF), tertiary: RGBA(0x8E939C),
+        success: RGBA(0x4CC38A), warning: RGBA(0xF0A04B), danger: RGBA(0xF68984), info: RGBA(0x7AABFF),
+        discovery: RGBA(0xB79EFC), caution: RGBA(0xE2B53E),
         surface: RGBA(0x1B1C1F), surfaceSecondary: RGBA(0x24262A), surfaceTertiary: RGBA(0x2D2F34),
         surfaceElevated: RGBA(0x232428), surfaceElevatedSecondary: RGBA(0x2A2C31),
         border: RGBA(0x3A3D44), borderSubtle: RGBA(0x2E3036), borderStrong: RGBA(0x555963),
@@ -167,9 +167,10 @@ public struct WidgetTheme: Hashable, Sendable {
         return base
     }
 
-    /// The color that reads on top of `fill`.
+    /// The color that reads on top of `fill`: near-black or white, whichever contrasts more.
     public func contrastingText(on fill: RGBA) -> RGBA {
-        fill.luminance > 0.45 ? RGBA(0x16181B) : .white
+        let dark = RGBA(0x16181B)
+        return dark.contrast(with: fill) > RGBA.white.contrast(with: fill) ? dark : .white
     }
 
     // MARK: Type

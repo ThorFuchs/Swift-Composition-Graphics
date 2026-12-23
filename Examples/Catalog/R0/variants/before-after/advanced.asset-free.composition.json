@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.before-after",
+  "input": {
+    "subject": "Annual report",
+    "beforeLabel": "Monday",
+    "before": {
+      "id": "before",
+      "content": {
+        "kind": "component",
+        "request": {
+          "profile": "composition.checklist-card",
+          "input": {
+            "title": "Progress",
+            "items": [
+              {
+                "id": "draft",
+                "label": "Draft written",
+                "state": "complete"
+              },
+              {
+                "id": "review",
+                "label": "Review done",
+                "state": "incomplete"
+              },
+              {
+                "id": "signoff",
+                "label": "Sign-off received",
+                "state": "blocked"
+              }
+            ]
+          },
+          "parameters": {
+            "showSummary": true
+          }
+        }
+      }
+    },
+    "afterLabel": "Friday",
+    "after": {
+      "id": "after",
+      "content": {
+        "kind": "component",
+        "request": {
+          "profile": "composition.checklist-card",
+          "input": {
+            "title": "Progress",
+            "items": [
+              {
+                "id": "draft",
+                "label": "Draft written",
+                "state": "complete"
+              },
+              {
+                "id": "review",
+                "label": "Review done",
+                "state": "complete"
+              },
+              {
+                "id": "signoff",
+                "label": "Sign-off received",
+                "state": "complete"
+              }
+            ]
+          },
+          "parameters": {
+            "showSummary": true
+          }
+        }
+      }
+    }
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "gap": 20
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

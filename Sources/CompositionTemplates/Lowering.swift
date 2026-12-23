@@ -265,11 +265,9 @@ extension Context {
     }
 
     mutating func pair(_ sides: [(String, JSONValue?)], vertical: Bool, gap: Double, equal: Bool) throws -> Node {
-        let panels = try sides.map { label, slot -> Node in
-            var c = col([Node("Label", ["value": .text(label)]), try self.slot(slot ?? .null)], gap: 2)
-            if equal, !vertical { c.attributes["flex"] = .number(1) }
-            return c
-        }
+        let panels = try sides.map { label, slot in col([Node("Label", ["value": .text(label)]), try self.slot(slot ?? .null)], gap: 2) }
+        // Grid tracks are equal; flex would share out only the space the contents leave.
+        if equal, !vertical { return grid(panels, columns: 2, gap: gap) }
         return Node(vertical ? "Col" : "Row", ["gap": .points(gap), "align": "start"], panels)
     }
 

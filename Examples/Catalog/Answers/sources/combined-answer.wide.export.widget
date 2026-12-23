@@ -1,0 +1,30 @@
+<card size="full" gap="3">
+  <title size="sm">Did the shorter form help?</title>
+  <row gap="5" align="start">
+    <col gap="1" width="170" align="start">
+      <caption>Completed forms, June</caption>
+      <title size="2xl">78 %</title>
+      <badge color="success" iconStart="trending-up">+16 points since March</badge>
+    </col>
+    <col flex="1">
+      <chart height="150" content={{
+        chartType: "bar",
+        xKey: "month",
+        yAxisMin: 0,
+        yAxisMax: 100,
+        showLegend: false,
+        data: [
+          { month: "Jan", share: 61 }, { month: "Feb", share: 63 }, { month: "Mar", share: 62 },
+          { month: "Apr", share: 71 }, { month: "May", share: 76 }, { month: "Jun", share: 78 }
+        ],
+        series: [{ dataKey: "share", label: "Completed", color: "blue", valueSuffix: " %" }]
+      }} />
+    </col>
+  </row>
+  <box padding="3" radius="lg" background="surface-tertiary">
+    <row gap="2" align="start">
+      <icon name="lightbulb" size="lg" color="info" />
+      <text size="sm" flex="1">**Yes.** Since the form lost three fields in April, more people finish it. The rise has slowed, so the next gain has to come from elsewhere.</text>
+    </row>
+  </box>
+</card>
