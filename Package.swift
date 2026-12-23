@@ -30,16 +30,16 @@ let package = Package(
     ],
     dependencies: [
         // 0.3.2 is the first DiagramKit without Swift-DesignTokens, which shares a module name with Swift-Styles.
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.2")),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.2"),
         // The `DesignTokens` module. Its `Theme`, `TokenValue` and `resolve(context:)` exist only with
         // the trait FontResolution, so every package that uses them has to request it itself.
-        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", .upToNextMinor(from: "0.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", from: "0.1.0",
                  traits: ["FontResolution"]),
-        // Swift-Styles 0.1.x needs Swift-Color 0.2 and, through Swift-Typography, Swift-Fonts 0.3.
+        // Swift-Styles 0.1 needs Swift-Color 0.2 and, through Swift-Typography, Swift-Fonts 0.3.
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
         // Glyph outlines for CompositionOutlines; already in the graph through Swift-Styles, same range.
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", "0.3.1"..<"0.4.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", .upToNextMinor(from: "0.3.1")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.1"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.1"),
     ],
     targets: [
         .target(
