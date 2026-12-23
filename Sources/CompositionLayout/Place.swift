@@ -22,6 +22,8 @@ extension LayoutEngine {
         case .divider: inner = drawDivider(w, in: content)
         case .spacer: inner = []
         case .image: inner = drawImage(w, in: content)
+        case .overlay: inner = placeOverlay(w, content)
+        case .shape: inner = drawShape(w, in: content)
         case .button: inner = drawButton(w, in: content)
         case .checkbox: inner = drawCheckbox(w, in: content)
         case .field: inner = drawField(w, in: content)
@@ -323,11 +325,12 @@ extension LayoutEngine {
     }
 
     func drawImage(_ w: Widget, in rect: Rect) -> [SceneItem] {
+        if let drawn = drawAsset(w, in: rect) { return labeled(drawn, w) }
         let radius = theme.radius(w["radius"]) ?? 8
         var items: [SceneItem] = [.path(.roundedRect(rect, radius: radius), fill: theme.surfaceTertiary, stroke: nil)]
         let size = min(24, rect.width * 0.5, rect.height * 0.5)
         if size >= 8 { items += drawIcon("image", color: theme.tertiary, in: rect, size: size) }
-        return items
+        return labeled(items, w)
     }
 
     func drawButton(_ w: Widget, in rect: Rect) -> [SceneItem] {

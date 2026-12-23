@@ -80,6 +80,7 @@ symbol has a documentation comment. The reference for the language the engine re
 - [Widget reference](Sources/CompositionLayout/Documentation.docc/WidgetReference.md): every tag, its attributes and the diagnostics.
 - [Styling and units](Sources/CompositionLayout/Documentation.docc/StylingAndUnits.md): spacing, sizes, flex layout, borders, colors and themes.
 - [Charts and tables](Sources/CompositionLayout/Documentation.docc/ChartsAndTables.md): both chart spellings, series, axes, stacking and table layout.
+- [Local pictures](Sources/CompositionLayout/Documentation.docc/LocalPictures.md) and [overlays and shapes](Sources/CompositionLayout/Documentation.docc/OverlaysAndShapes.md): images and graphics the app hands over, exact positions, lines, polygons and paths.
 - [The request format](Sources/CompositionCore/Documentation.docc/RequestFormat.md) and the [profile catalogue](Sources/CompositionCore/Documentation.docc/ProfileCatalog.md) (generated) for R0 profile requests.
 - [Swift-Diagrams adapter](Sources/CompositionDiagrams/Documentation.docc/CompositionDiagrams.md): the `widget` and `composition` languages.
 - [Theme tokens](Sources/CompositionTokens/Documentation.docc/CompositionTokens.md) and [profile templates](Sources/CompositionTemplates/Documentation.docc/CompositionTemplates.md).

@@ -87,6 +87,10 @@ fetched. Card collections hold components only; other composites may nest within
 | `image`, `graphic` | `asset`, `width`, `height`, `fit`? (image) |
 | `component` | `request` (a nested component request), `width`, `height` |
 
+An overlay draws its children in order, later ones on top, each at its `x` and `y`. Coordinates are
+points and may be negative. `overflow: "clip"` cuts what reaches past an overlay's edge; otherwise it is
+drawn and reported. In a `row`, `align` is the horizontal position of the children.
+
 Freeform has no scripts, actions, links, raw SVG or expressions.
 
 ## Admission

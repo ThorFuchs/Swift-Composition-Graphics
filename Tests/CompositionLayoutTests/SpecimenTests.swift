@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import CompositionCore
+import CompositionDiagrams
 import CompositionLayout
 import CompositionMarkup
 import CompositionSVG
@@ -28,16 +29,20 @@ import Testing
     func lowersAndLaysOut(_ id: String) throws {
         let specimen = try #require(Self.catalogue?.specimens.first { $0.id == id })
         let templates = try ProfileTemplates.bundled()
-        let lowered = try templates.lower(specimen.request)
-        let result = CompositionRenderer(theme: .light, width: lowered.width).layout(lowered.element)
-        let problems = result.diagnostics.filter { $0.severity == .warning || $0.code == .unknownTag || $0.code == .unknownIcon }
+        let lowered = try templates.lower(specimen.request, artwork: AssetTests.samples().bindings)
+        #expect(lowered.limitations.isEmpty, "\(id): \(lowered.limitations)")
+        var renderer = CompositionRenderer(theme: .light, width: lowered.width)
+        renderer.assets = try AssetTests.samples()
+        let result = renderer.layout(lowered.element)
+        let problems = result.diagnostics.filter { $0.severity == .warning || [.unknownTag, .unknownIcon, .imageNotLoaded].contains($0.code) }
         #expect(problems.isEmpty, "\(id): \(problems)")
         // The markup a template writes is itself valid widget markup that lays out the same.
-        let reparsed = try CompositionRenderer(theme: .light, width: lowered.width).layout(markup: lowered.markup)
+        let reparsed = try renderer.layout(markup: lowered.markup)
         #expect(SVGWriter().svg(reparsed.scene) == SVGWriter().svg(result.scene), "\(id): markup round trip differs")
 
         guard specimen.tier == "advanced" else { return }
-        let svg = SVGWriter().svg(CompositionRenderer(theme: .light, width: lowered.width, drawsBackground: true).layout(lowered.element).scene)
+        renderer.drawsBackground = true
+        let svg = SVGWriter().svg(renderer.layout(lowered.element).scene)
         let name = "Specimens/" + id + ".svg"
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Golden")
         if ProcessInfo.processInfo.environment["UPDATE_GOLDEN"] == "1" {

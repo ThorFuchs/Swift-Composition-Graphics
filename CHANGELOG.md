@@ -19,8 +19,19 @@ case, and SVG output differs from 0.2.0.
   `side-by-side` and `before-after` (#17).
 - `RGBA.contrast(with:)`.
 
+- `LocalAssets`: PNG images and static vector graphics that the app hands over, for
+  `CompositionRenderer.assets` and `CompositionDiagramOptions.assets`, and `composition-render --asset`.
+  Requests and `<Image src="asset:ID">` draw them; nothing is fetched (#18).
+- `SceneItem.image`: SVG embeds the PNG once, PDF draws it (#18).
+- `CompositionDiagramOptions.engineVersion`: with assets, the registered engine version holds their
+  fingerprint, so that caches keyed by it stay right (#18).
+- `Overlay`, `OverlayItem` and `Shape` in widget markup (#19).
+- `AssetBindings.all`.
+
 ### Changed
 
+- `composition.freeform` draws overlays at their positions and lines, polygons, polylines, paths, ellipses and
+  rectangles with their geometry, instead of columns and placeholders. `align` of a row is horizontal (#19).
 - Every run of SVG text states its measured width (`textLength`), so that a viewer without the fonts
   does not run it past a card's edge. `SVGWriter.fitsText` turns it off (#20).
 - Built-in themes: `tertiary`, `warning`, `caution` and `danger` are darker in light, and `secondary`,

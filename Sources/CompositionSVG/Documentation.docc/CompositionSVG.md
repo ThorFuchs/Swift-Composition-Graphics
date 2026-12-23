@@ -5,7 +5,7 @@ Write a laid-out widget scene as a static, deterministic SVG document.
 ## Overview
 
 ``SVGWriter`` turns the `Scene` that CompositionLayout produced into SVG text. The document holds
-paths, text and clip groups only: no scripts, links, external references or embedded images, so
+paths, text, clip groups and embedded PNG images only: no scripts, links or external references, so
 it is safe to show anywhere SVG is shown.
 
 ```swift

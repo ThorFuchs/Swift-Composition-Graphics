@@ -71,11 +71,15 @@ Text that has to be cut without `truncate` or `maxLines` is noted as `truncated`
 | --- | --- |
 | `Badge` / `badge` | `label` or text children. `color` (default secondary), `variant`: `soft` (default), `solid`, `outline`, `ghost`. `size`: `sm` (20 pt high), `md` 22, `lg` 26. `pill` (default true). |
 | `Icon` / `icon` | `name`: one of the 63 ChatKit icon names, a Lucide name, or `lucide:<name>`; unknown names draw a neutral symbol and note `unknownIcon`. `size`: `3xs` 10, `2xs` 11, `xs` 12, `sm` 14, `md` 16 (default), `lg` 20, `xl` 24, `2xl` 28, `3xl` 32 pt. `color` (default primary text). |
-| `Image` / `image`, `img`, `AsyncImage` | A neutral frame with an image symbol, 64 pt high unless sized. `radius` (default 8). Images are never fetched: noted as `imageNotLoaded`. `flush` images stay inside the padding. |
+| `Image` / `image`, `img`, `AsyncImage` | `src="asset:ID"` draws a picture the caller handed over, with `fit`, `alt` and `radius`: see <doc:LocalPictures>. Images are never fetched: any other source is a neutral frame, 64 pt high unless sized, noted as `imageNotLoaded`. `flush` images stay inside the padding. |
 | `Divider` / `divider`, `hr` | A rule across the parent: horizontal in a column, vertical in a row. `size` (thickness, default 1), `spacing` (space on both sides), `color` (default subtle border), `flush` (reaches a card's edges through its padding). |
 | `Spacer` / `spacer` | Takes free space along the parent's axis (`flex` 1 by default). `minSize` keeps at least that much. |
 | `br` | A 4 pt spacer. |
 | `cite`, `filecite` (export) | Citation markers; they take no space. |
+
+## Overlays and shapes
+
+`Overlay`, `OverlayItem` and `Shape` are additions of this engine: see <doc:OverlaysAndShapes>.
 
 ## Controls
 
@@ -115,7 +119,7 @@ it concerns, such as `card/row[0]/badge[2]`.
 | `notYetSupported` | warning or info | A known tag or prop that is not drawn yet; a placeholder or an approximation stands in. Table `rowSpan` and `colSize` are noted this way. |
 | `expressionNotEvaluated` | info | An attribute or child holds template code; the default is used. |
 | `unknownIcon` | info | An icon name outside the catalogue. |
-| `imageNotLoaded` | info | An image or favicon; a frame stands in. |
+| `imageNotLoaded` | info | An image without a local asset, or a favicon; a frame stands in. |
 | `overflow` | warning | Content needs more room than it has. |
 | `truncated` | info | Text or axis labels were cut or thinned to fit. |
 | `archivedControl` | info | An interactive control drawn in its saved state. |

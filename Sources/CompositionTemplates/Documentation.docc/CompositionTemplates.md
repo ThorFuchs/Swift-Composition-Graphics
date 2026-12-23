@@ -20,9 +20,12 @@ let result = CompositionRenderer(width: lowered.width).layout(lowered.element)
 
 Templates only arrange what the request states. They compute only what a profile names, such as
 a delta, a progress fraction or a count of completed items; they never infer a shared scale across
-panels; and they draw assets as framed placeholders with their alternative text. Omitted
+panels; and they draw an asset without artwork as a framed placeholder. Omitted
 parameters take the registry's schema defaults. ``ProfileTemplates/Result/notes`` lists anything
 that could not be shown as asked.
+
+Pass the kinds of the renderer's local pictures as `artwork` to draw them instead of placeholders;
+CompositionDiagrams does so with its options.
 
 The request's `style.variant` picks the outer frame: `plain` (surface), `outlined` (bordered,
 rounded) or `filled` (secondary surface, rounded). The frame's `padding` is kept.

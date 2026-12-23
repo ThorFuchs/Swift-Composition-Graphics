@@ -1,1 +1,4 @@
 API breakage: enumelement SceneItem.labeled has been added as a new enum case
+API breakage: enumelement SceneItem.image has been added as a new enum case
+API breakage: enumelement Widget.Kind.overlay has been added as a new enum case
+API breakage: enumelement Widget.Kind.shape has been added as a new enum case

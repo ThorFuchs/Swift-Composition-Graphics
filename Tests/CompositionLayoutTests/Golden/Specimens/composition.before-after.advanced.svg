@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220">
 <rect width="640" height="220" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 204C640 212.84 632.84 220 624 220L16 220C7.16 220 0 212.84 0 204L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="c8ac5671f-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 204C640 212.84 632.84 220 624 220L16 220C7.16 220 0 212.84 0 204L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#c8ac5671f-1)">
+<clipPath id="cef14abdb-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 204C640 212.84 632.84 220 624 220L16 220C7.16 220 0 212.84 0 204L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cef14abdb-1)">
  <g data-source="box/col[0]">
   <g data-source="box/col[0]/title[0]">
    <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="47.66" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Layout</text>
@@ -14,10 +14,14 @@
     </g>
     <g data-source="box/col[0]/grid[0]/col[0]/col[0]">
      <g data-source="box/col[0]/grid[0]/col[0]/col[0]/image[0]">
-      <path d="M28 80L302 80C306.42 80 310 83.58 310 88L310 192C310 196.42 306.42 200 302 200L28 200C23.58 200 20 196.42 20 192L20 88C20 83.58 23.58 80 28 80Z" fill="#eceef1"/>
-      <path d="M158 131L172 131C173.11 131 174 131.9 174 133L174 147C174 148.1 173.11 149 172 149L158 149C156.9 149 156 148.1 156 147L156 133C156 131.9 156.9 131 158 131Z" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M164 137C164 138.1 163.1 139 162 139C160.9 139 160 138.1 160 137C160 135.9 160.9 135 162 135C163.1 135 164 135.9 164 137Z" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M174 143L170.91 139.91C170.13 139.13 168.87 139.13 168.09 139.91L159 149" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <g role="img" aria-label="Two blue bars">
+       <clipPath id="cef14abdb-2"><path d="M75 80L255 80L255 200L75 200Z"/></clipPath>
+       <g clip-path="url(#cef14abdb-2)">
+        <path d="M75 80L255 80L255 200L75 200Z" fill="#f4f6fb"/>
+        <path d="M103.5 131L148.5 131C150.99 131 153 133.01 153 135.5L153 180.5C153 182.99 150.99 185 148.5 185L103.5 185C101.01 185 99 182.99 99 180.5L99 135.5C99 133.01 101.01 131 103.5 131Z" fill="#4b80ae"/>
+        <path d="M181.5 101L226.5 101C228.99 101 231 103.01 231 105.5L231 180.5C231 182.99 228.99 185 226.5 185L181.5 185C179.01 185 177 182.99 177 180.5L177 105.5C177 103.01 179.01 101 181.5 101Z" fill="#4b80ae"/>
+       </g>
+      </g>
      </g>
     </g>
    </g>
@@ -27,10 +31,14 @@
     </g>
     <g data-source="box/col[0]/grid[0]/col[1]/col[0]">
      <g data-source="box/col[0]/grid[0]/col[1]/col[0]/image[0]">
-      <path d="M338 80L612 80C616.42 80 620 83.58 620 88L620 192C620 196.42 616.42 200 612 200L338 200C333.58 200 330 196.42 330 192L330 88C330 83.58 333.58 80 338 80Z" fill="#eceef1"/>
-      <path d="M468 131L482 131C483.11 131 484 131.9 484 133L484 147C484 148.1 483.11 149 482 149L468 149C466.9 149 466 148.1 466 147L466 133C466 131.9 466.9 131 468 131Z" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M474 137C474 138.1 473.11 139 472 139C470.9 139 470 138.1 470 137C470 135.9 470.9 135 472 135C473.11 135 474 135.9 474 137Z" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M484 143L480.91 139.91C480.13 139.13 478.87 139.13 478.09 139.91L469 149" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <g role="img" aria-label="Two blue bars">
+       <clipPath id="cef14abdb-3"><path d="M385 80L565 80L565 200L385 200Z"/></clipPath>
+       <g clip-path="url(#cef14abdb-3)">
+        <path d="M385 80L565 80L565 200L385 200Z" fill="#f4f6fb"/>
+        <path d="M413.5 131L458.5 131C460.99 131 463 133.01 463 135.5L463 180.5C463 182.99 460.99 185 458.5 185L413.5 185C411.01 185 409 182.99 409 180.5L409 135.5C409 133.01 411.01 131 413.5 131Z" fill="#4b80ae"/>
+        <path d="M491.5 101L536.5 101C538.99 101 541 103.01 541 105.5L541 180.5C541 182.99 538.99 185 536.5 185L491.5 185C489.01 185 487 182.99 487 180.5L487 105.5C487 103.01 489.01 101 491.5 101Z" fill="#4b80ae"/>
+       </g>
+      </g>
      </g>
     </g>
    </g>

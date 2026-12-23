@@ -9,8 +9,8 @@ public protocol TextOutlining: Sendable {
     func outlined(_ scene: Scene) -> Scene
 }
 
-/// Writes a scene as a static SVG document: paths, text and clip groups only, with no scripts,
-/// links or external references. Output is deterministic: equal scenes give equal bytes.
+/// Writes a scene as a static SVG document: paths, text, clip groups and embedded PNG images, with no
+/// scripts, links or external references. Output is deterministic: equal scenes give equal bytes.
 public struct SVGWriter: Sendable {
     /// CSS font stacks for the scene's font families: the faces the layout measured
     /// (`UIFontMetrics`). A viewer without them falls back, and its widths differ.
@@ -57,18 +57,21 @@ public struct SVGWriter: Sendable {
 
     func document(_ scene: Scene, idPrefix: String) -> String {
         var out = ""
-        var clipCount = 0
+        var state = State()
         let w = number(scene.size.width), h = number(scene.size.height)
         out += "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\(w)\" height=\"\(h)\" viewBox=\"0 0 \(w) \(h)\">\n"
         if let background = scene.background {
             out += "<rect width=\"\(w)\" height=\"\(h)\"\(paint("fill", background))/>\n"
         }
-        write(scene.items, into: &out, indent: "", prefix: idPrefix, clipCount: &clipCount)
+        write(scene.items, into: &out, indent: "", prefix: idPrefix, state: &state)
         out += "</svg>\n"
         return out
     }
 
-    func write(_ items: [SceneItem], into out: inout String, indent: String, prefix: String, clipCount: inout Int) {
+    /// The ids given out so far.
+    struct State { var clips = 0; var images: [SceneImage: String] = [:] }
+
+    func write(_ items: [SceneItem], into out: inout String, indent: String, prefix: String, state: inout State) {
         for item in items {
             switch item {
             case .path(let path, let fill, let stroke):
@@ -85,23 +88,34 @@ public struct SVGWriter: Sendable {
                 out += paint("fill", text.color)
                 if fitsText, text.width > 0 { out += " textLength=\"\(number(text.width))\" lengthAdjust=\"spacingAndGlyphs\"" }
                 out += " xml:space=\"preserve\">\(escape(text.text))</text>\n"
+            case .image(let image, let rect):
+                // The file is written once, in its pixels; every place it is drawn at refers to it.
+                let id: String
+                if let known = state.images[image] { id = known } else {
+                    id = "\(prefix)i\(state.images.count + 1)"
+                    state.images[image] = id
+                    out += indent + "<defs><image id=\"\(id)\" width=\"\(image.pixelWidth)\" height=\"\(image.pixelHeight)\" preserveAspectRatio=\"none\""
+                    out += " href=\"data:image/png;base64,\(image.png.base64EncodedString())\"/></defs>\n"
+                }
+                let sx = precise(rect.width / Double(image.pixelWidth)), sy = precise(rect.height / Double(image.pixelHeight))
+                out += indent + "<use href=\"#\(id)\" transform=\"matrix(\(sx) 0 0 \(sy) \(number(rect.x)) \(number(rect.y)))\"/>\n"
             case .labeled(let children, let label):
                 guard !children.isEmpty else { continue }
                 out += indent + "<g role=\"img\" aria-label=\"\(escape(label))\">\n"
-                write(children, into: &out, indent: indent + " ", prefix: prefix, clipCount: &clipCount)
+                write(children, into: &out, indent: indent + " ", prefix: prefix, state: &state)
                 out += indent + "</g>\n"
             case .group(let children, let clip, let source):
                 guard !children.isEmpty else { continue }
                 var open = indent + "<g"
                 if let source { open += " data-source=\"\(escape(source))\"" }
                 if let clip {
-                    clipCount += 1
-                    let id = "\(prefix)\(clipCount)"
+                    state.clips += 1
+                    let id = "\(prefix)\(state.clips)"
                     out += indent + "<clipPath id=\"\(id)\"><path d=\"\(data(clip))\"/></clipPath>\n"
                     open += " clip-path=\"url(#\(id))\""
                 }
                 out += open + ">\n"
-                write(children, into: &out, indent: indent + " ", prefix: prefix, clipCount: &clipCount)
+                write(children, into: &out, indent: indent + " ", prefix: prefix, state: &state)
                 out += indent + "</g>\n"
             }
         }
@@ -139,6 +153,15 @@ public struct SVGWriter: Sendable {
         var s = String(format2(r))
         while s.hasSuffix("0") { s.removeLast() }
         return s
+    }
+
+    /// A positive factor with eight decimals, without trailing zeros.
+    func precise(_ v: Double) -> String {
+        let units = Int((v * 1e8).rounded())
+        var digits = String(units % 100_000_000)
+        digits = String(repeating: "0", count: 8 - digits.count) + digits
+        while digits.hasSuffix("0") { digits.removeLast() }
+        return digits.isEmpty ? "\(units / 100_000_000)" : "\(units / 100_000_000).\(digits)"
     }
 
     func format2(_ v: Double) -> String {

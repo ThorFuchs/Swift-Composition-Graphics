@@ -85,8 +85,12 @@ public struct Widget: Hashable, Sendable {
         case divider
         /// Flexible or fixed empty space.
         case spacer
-        /// A placeholder frame for an image.
+        /// A picture of the renderer's ``LocalAssets``, or a placeholder frame.
         case image
+        /// Children at fixed positions, later ones on top.
+        case overlay
+        /// A line, polygon, ellipse, rectangle or path.
+        case shape
         /// A button in its saved state.
         case button
         /// A checkbox with its label.
@@ -130,11 +134,12 @@ public struct Widget: Hashable, Sendable {
 
 /// Turns parsed markup into the normalized widget tree.
 struct WidgetBuilder {
+    var assets = LocalAssets()
     var diagnostics: [Diagnostic] = []
 
     static let verticalContainers: Set<String> = [
         "basic", "box", "col", "card", "listview", "form", "pressable", "list-item", "grid-item", "transition",
-        "thead", "tbody", "tfoot", "table-cell", "td", "th", "span", "p", "main", "article", "nav", "section", "div", "escape", "kbd", "math",
+        "thead", "tbody", "tfoot", "table-cell", "td", "th", "span", "p", "main", "article", "nav", "section", "div", "escape", "kbd", "math", "overlay-item",
     ]
     static let fields: Set<String> = ["select", "input", "textarea", "date-picker"]
     static let deferred: Set<String> = ["svg", "entity"]
@@ -233,8 +238,20 @@ struct WidgetBuilder {
             return widget
         case "image":
             widget.kind = .image
-            note(.info, .imageNotLoaded, "images are never fetched; a frame stands in", path)
+            if let problem = assets.problem(widget) { note(.info, .imageNotLoaded, problem, path) }
             if widget.isTrue("flush") { note(.info, .notYetSupported, "a flush image is drawn inside the padding", path) }
+            return widget
+        case "overlay":
+            widget.kind = .overlay
+            if Dimension(widget["width"]) == nil || Dimension(widget["height"]) == nil {
+                note(.warning, .notYetSupported, "an overlay needs a width and a height; it is drawn without its missing extent", path)
+            }
+        case "shape":
+            widget.kind = .shape
+            if ShapeSpec(widget) == nil {
+                widget.kind = .placeholder
+                note(.warning, .notYetSupported, "the shape has no geometry that can be read", path)
+            }
             return widget
         case "cite", "filecite":
             widget.kind = .spacer
@@ -493,7 +510,7 @@ struct WidgetBuilder {
         var marker = Widget(kind: .text(.text), name: "#marker", attributes: [:], runs: [InlineRun("\u{2022}")], children: [],
                             path: item.path + "/#marker", parentAxis: .horizontal)
         if case .markup(let nodes)? = element["marker"], let first = nodes.first?.element {
-            var builder = WidgetBuilder()
+            var builder = WidgetBuilder(assets: assets)
             marker = builder.build(first, path: item.path + "/#marker", parentAxis: .horizontal)
         }
         var content = item

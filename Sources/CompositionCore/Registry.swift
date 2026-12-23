@@ -218,6 +218,8 @@ public struct AssetBindings:Sendable {
     }
     /// The kind `id` is bound as, or nil when it is not bound.
     public func kind(for id:String)->AssetKind?{byID[id]}
+    /// The bindings, sorted by ID.
+    public var all:[AssetBinding]{byID.sorted{$0.key<$1.key}.map{AssetBinding(id:$0.key,kind:$0.value)}}
 }
 
 /// Validated native value. Only CompositionCodec manufactures this wrapper.

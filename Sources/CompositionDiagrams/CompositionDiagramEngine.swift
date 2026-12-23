@@ -27,9 +27,12 @@ public struct CompositionDiagramOptions: Sendable {
     /// The width a widget is laid out in when the request sets no `chartSize`, in points.
     /// Composition requests use their frame's width instead.
     public var defaultWidth: Double
-    /// The assets that composition requests may name. Assets are never fetched: they are drawn
-    /// as framed placeholders with their alternative text.
+    /// The assets that composition requests may name besides ``assets``. They have no artwork and are
+    /// drawn as framed placeholders with their alternative text; nothing is ever fetched.
     public var bindings: AssetBindings
+    /// Pictures for composition requests, by `assetID`, and for `<Image src="asset:ID">` in widgets.
+    /// They need no entry in ``bindings``.
+    public var assets = LocalAssets()
     /// Draws the text of the SVG as paths, so that it looks the same in viewers without the fonts;
     /// CompositionOutlines provides one. Nil, the default, keeps selectable text. The PDF always
     /// embeds its fonts and keeps text.
@@ -47,6 +50,21 @@ public struct CompositionDiagramOptions: Sendable {
     /// The theme for `appearance`.
     public func theme(for appearance: DiagramAppearance) -> WidgetTheme {
         appearance == .dark ? darkTheme : lightTheme
+    }
+
+    /// The version of what an engine with these options draws: ``CompositionDiagramEngine/engineVersion``,
+    /// and with ``assets`` also their fingerprint, so that a cache keyed by it never shows an older picture.
+    public var engineVersion: String {
+        assets.isEmpty ? CompositionDiagramEngine.engineVersion : CompositionDiagramEngine.engineVersion + "+assets." + assets.fingerprint
+    }
+
+    /// ``bindings`` and the kinds of ``assets``. An ID in both keeps its binding.
+    var declared: AssetBindings {
+        get throws { try AssetBindings(bindings.all + artwork.all.filter { bindings.kind(for: $0.id) == nil }) }
+    }
+    /// The kinds of ``assets``.
+    var artwork: AssetBindings {
+        get throws { try assets.bindings }
     }
 }
 
@@ -117,8 +135,10 @@ public final class CompositionDiagramEngine: DiagramEngine {
     public nonisolated static func registrations(options: CompositionDiagramOptions = CompositionDiagramOptions())
         -> [DiagramRegistry.Registration] {
         [widgetDescriptor, compositionDescriptor].map { descriptor in
-            DiagramRegistry.Registration(descriptor: descriptor) {
-                CompositionDiagramEngine(language: descriptor.language, options: options)
+            var descriptor = descriptor
+            descriptor.engineVersion = options.engineVersion
+            return DiagramRegistry.Registration(descriptor: descriptor) { [language = descriptor.language] in
+                CompositionDiagramEngine(language: language, options: options)
             }
         }
     }
@@ -202,7 +222,8 @@ public final class CompositionDiagramEngine: DiagramEngine {
             }
             let width = request.chartSize?.width ?? options.defaultWidth
             guard width.isFinite, width > 0, width <= 16_384 else { throw .invalidOptions("the width must be between 0 and 16384 points") }
-            let renderer = CompositionRenderer(theme: theme, width: width)
+            var renderer = CompositionRenderer(theme: theme, width: width)
+            renderer.assets = options.assets
             do {
                 rendered = try renderer.layout(markup: request.source)
             } catch {
@@ -215,13 +236,15 @@ public final class CompositionDiagramEngine: DiagramEngine {
             let registry = try registry.get()
             let lowered: ProfileTemplates.Result
             do {
-                lowered = try ProfileTemplates(registry: registry).lower(json: data, bindings: options.bindings)
+                lowered = try ProfileTemplates(registry: registry).lower(json: data, bindings: options.declared, artwork: options.artwork)
             } catch let error as CompositionError {
                 throw .parse(diagnostic(error, in: request.source))
             } catch {
                 throw .engine("lowering the request: \(error)")
             }
-            rendered = CompositionRenderer(theme: theme, width: lowered.width).layout(lowered.element)
+            var renderer = CompositionRenderer(theme: theme, width: lowered.width)
+            renderer.assets = options.assets
+            rendered = renderer.layout(lowered.element)
             notes = lowered.notes
             limitations = lowered.limitations
             markup = lowered.markup
@@ -251,7 +274,7 @@ public final class CompositionDiagramEngine: DiagramEngine {
             }
             return .success(DiagramArtwork(language: request.language, pdf: pdf, svg: drawing.svg,
                                            width: drawing.scene.size.width, height: drawing.scene.size.height,
-                                           engineVersion: engineVersion))
+                                           engineVersion: options.engineVersion))
             #else
             _ = drawing
             throw DiagramError.engine("PDF output needs CoreGraphics; use drawing(for:options:) for SVG")
@@ -282,5 +305,12 @@ public final class CompositionDiagramEngine: DiagramEngine {
         let line = prefix.reduce(1) { $1 == "\n" ? $0 + 1 : $0 }
         let column = prefix.unicodeScalars.count - (prefix.unicodeScalars.lastIndex(of: "\n").map { prefix.unicodeScalars.distance(from: prefix.unicodeScalars.startIndex, to: $0) + 1 } ?? 0) + 1
         return DiagramDiagnostic(message: message, line: line, column: column, utf16Offset: prefix.utf16.count)
+    }
+}
+
+extension LocalAssets {
+    /// A binding for each asset, as `ProfileTemplates.lower(_:artwork:)` takes them.
+    public var bindings: AssetBindings {
+        get throws { try AssetBindings(ids.map { AssetBinding(id: $0, kind: kind(of: $0) == .image ? .image : .graphic) }) }
     }
 }

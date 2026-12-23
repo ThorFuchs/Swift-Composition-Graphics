@@ -36,13 +36,29 @@ artwork.svg      // the same drawing as static SVG
   `chartSize` width sets the width it is laid out in, else
   ``CompositionDiagramOptions/defaultWidth`` (480 points). The widget takes the height it needs.
 - **Composition requests** are admitted by the strict codec, lowered by their profile template
-  and laid out in the width of their frame. Assets must be bound in
-  ``CompositionDiagramOptions/bindings``; they are drawn as framed placeholders.
+  and laid out in the width of their frame. Assets come from
+  ``CompositionDiagramOptions/assets``. One that is only bound in
+  ``CompositionDiagramOptions/bindings`` is a framed placeholder, and an unknown one is an error.
 - **Appearance** picks ``CompositionDiagramOptions/lightTheme`` or
   ``CompositionDiagramOptions/darkTheme``; a theme can come from design tokens with
   CompositionTokens.
 - **`idPrefix`** starts every id in the SVG; it must be 1 to 64 ASCII letters, digits, `-` or
   `_`, starting with a letter.
+
+### Pictures
+
+The app reads the files; the engine never opens or fetches anything.
+
+```swift
+var options = CompositionDiagramOptions()
+try options.assets.addImage("portrait", png: portraitData)
+try options.assets.addGraphic("trend", svg: trendSource)
+let registry = try DiagramRegistry(CompositionDiagramEngine.registrations(options: options))
+```
+
+A request names them by `assetID` and `kind`, a widget as `<Image src="asset:portrait"/>`. The engine
+version of these registrations holds a fingerprint of the content, so a cache does not show an old
+picture after an ID got a new one. ``CompositionDrawing/limitations`` says whether a frame stands in.
 
 ### Errors
 
