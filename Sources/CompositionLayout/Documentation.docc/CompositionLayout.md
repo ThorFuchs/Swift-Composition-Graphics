@@ -40,7 +40,7 @@ ships. Nothing is fetched, evaluated or run.
 3. **Place.** Containers place children along their axis with gap, alignment and justification;
    grids and tables share column widths.
 4. **Draw.** Each widget emits ``SceneItem`` values: filled and stroked ``ScenePath`` shapes,
-   ``SceneText`` runs with their measured widths, and clip groups.
+   ``SceneText`` runs with their measured widths, pictures and clip groups.
 
 The same markup, theme, width and measurer always give the same scene.
 
@@ -50,12 +50,17 @@ The same markup, theme, width and measurer always give the same scene.
 - <doc:WidgetReference>
 - <doc:StylingAndUnits>
 - <doc:ChartsAndTables>
+- <doc:LocalPictures>
+- <doc:OverlaysAndShapes>
 - ``CompositionRenderer``
 - ``RenderedWidget``
 
 ### Widgets and diagnostics
 - ``Widget``
 - ``Diagnostic``
+
+### Pictures
+- ``LocalAssets``
 
 ### Theme
 - ``WidgetTheme``
@@ -68,6 +73,7 @@ The same markup, theme, width and measurer always give the same scene.
 - ``ScenePath``
 - ``SceneText``
 - ``Stroke``
+- ``SceneImage``
 - ``Point``
 - ``Size``
 - ``Rect``

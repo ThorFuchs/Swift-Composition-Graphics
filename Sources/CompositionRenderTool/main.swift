@@ -6,15 +6,18 @@
 // --outlines draws the text of an SVG as paths, for viewers without the fonts (also with --specimens).
 //
 // --corpus PATH… lays out every widget in Markdown, text and JSON files and prints counts only.
+// --asset ID=FILE hands over a PNG image or a static SVG graphic; repeat it for more.
 // --request treats FILE as an R0 composition request and draws it through its profile's template;
 //   --markup prints the widget markup the template writes instead of drawing it.
-// --specimens CATALOG.json OUTDIR draws every specimen of the catalogue into OUTDIR (SVG, widget
-//   markup and an index.html gallery).
+// --specimens CATALOG.json OUTDIR draws every specimen of the catalogue into OUTDIR (SVG, on
+//   Apple platforms also PDF, widget markup and an index.html gallery).
 // --inventory CATALOG.json prints what every specimen really draws, as JSON; --standalone DIR also
-//   writes the requests that need no asset into DIR, one file each.
+//   writes the requests that need no asset into DIR, one file each, and --qualification OUT.json
+//   writes what was found in the drawings themselves.
 // --export-tokens prints the built-in theme as a resolver document.
 // --tokens reads the widget theme from a DTCG resolver document (see Themes/widget.resolver.json).
 import CompositionCore
+import CompositionDiagrams
 import CompositionLayout
 import CompositionMarkup
 import CompositionOutlines
@@ -47,7 +50,9 @@ var inventoryPath: String?
 var standalonePath: String?
 var answersPath: String?
 var tierSetsPath: String?
+var qualificationPath: String?
 var outlines = false
+var assetFiles: [String] = []
 var input: String?
 while !arguments.isEmpty {
     let argument = arguments.removeFirst()
@@ -55,8 +60,10 @@ while !arguments.isEmpty {
     case "--width": width = Double(arguments.isEmpty ? "" : arguments.removeFirst()) ?? width
     case "--dark": appearance = .dark
     case "--background": background = true
+    case "--asset": if !arguments.isEmpty { assetFiles.append(arguments.removeFirst()) }
     case "--outlines": outlines = true
     case "--tier-sets": tierSetsPath = arguments.isEmpty ? nil : arguments.removeFirst()
+    case "--qualification": qualificationPath = arguments.isEmpty ? nil : arguments.removeFirst()
     case "--answers": answersPath = arguments.isEmpty ? nil : arguments.removeFirst()
     case "--pdf": pdfPath = arguments.isEmpty ? nil : arguments.removeFirst()
     case "--diagnostics": showDiagnostics = true
@@ -90,7 +97,8 @@ if corpus {
 }
 if let inventoryPath {
     do {
-        let inventory = try SpecimenInventory(catalogue: Data(contentsOf: URL(fileURLWithPath: inventoryPath)))
+        let file = URL(fileURLWithPath: inventoryPath), data = try Data(contentsOf: file)
+        let inventory = try SpecimenInventory(catalogue: data, assets: LocalAssets(catalogue: data, folder: file.deletingLastPathComponent()))
         let folder = standalonePath ?? (inventoryPath as NSString).deletingLastPathComponent + "/standalone"
         if let standalonePath {
             for (path, data) in try inventory.standaloneRequests() {
@@ -98,6 +106,10 @@ if let inventoryPath {
                 try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
                 try data.write(to: file)
             }
+        }
+        if let qualificationPath {
+            let assets = try LocalAssets(catalogue: data, folder: file.deletingLastPathComponent())
+            try Qualification(inventory, assets: assets).json().write(to: URL(fileURLWithPath: qualificationPath))
         }
         if let tierSetsPath {
             let variants = try VariantCatalog(contentsOf: URL(fileURLWithPath: inventoryPath).deletingLastPathComponent().appendingPathComponent("variants.json"), inventory: inventory)
@@ -132,15 +144,22 @@ if let answersPath, let output = inputs.first {
 if let specimensPath, let galleryPath {
     do {
         let templates = try ProfileTemplates.bundled()
-        let catalogue = try SpecimenCatalog(json: Data(contentsOf: URL(fileURLWithPath: specimensPath)), registry: templates.registry)
+        let source = URL(fileURLWithPath: specimensPath), data = try Data(contentsOf: source)
+        let catalogue = try SpecimenCatalog(json: data, registry: templates.registry)
+        let assets = try LocalAssets(catalogue: data, folder: source.deletingLastPathComponent())
         let folder = URL(fileURLWithPath: galleryPath)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         var html = "<!DOCTYPE html><meta charset=\"utf-8\"><title>Composition specimens</title><body style=\"font:13px sans-serif;background:#eee\">\n"
         for specimen in catalogue.specimens {
-            let lowered = try templates.lower(specimen.request)
-            let result = CompositionRenderer(theme: .standard(appearance), width: lowered.width, drawsBackground: true).layout(lowered.element)
+            let lowered = try templates.lower(specimen.request, artwork: catalogue.bindings)
+            var renderer = CompositionRenderer(theme: .standard(appearance), width: lowered.width, drawsBackground: true)
+            renderer.assets = assets
+            let result = renderer.layout(lowered.element)
             let svg = svgText(result.scene)
             try svg.write(to: folder.appendingPathComponent(specimen.id + ".svg"), atomically: true, encoding: .utf8)
+            #if canImport(CoreGraphics)
+            try PDFWriter().pdf(result.scene).write(to: folder.appendingPathComponent(specimen.id + ".pdf"))
+            #endif
             try (lowered.markup + "\n").write(to: folder.appendingPathComponent(specimen.id + ".widget"), atomically: true, encoding: .utf8)
             html += "<figure style=\"display:inline-block;vertical-align:top;margin:8px\"><figcaption>\(specimen.id)</figcaption><img src=\"\(specimen.id).svg\"></figure>\n"
         }
@@ -153,7 +172,7 @@ if let specimensPath, let galleryPath {
     }
 }
 guard let input else {
-    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--outlines] [--pdf OUT] [--diagnostics] [--request [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR\n       composition-render --inventory CATALOG.json [--standalone DIR] [--tier-sets OUT.json]\n       composition-render --answers CATALOG.json [--outlines] OUTDIR\n".utf8))
+    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--outlines] [--pdf OUT] [--diagnostics] [--asset ID=FILE]... [--request [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR\n       composition-render --inventory CATALOG.json [--standalone DIR] [--tier-sets OUT.json] [--qualification OUT.json]\n       composition-render --answers CATALOG.json [--outlines] OUTDIR\n".utf8))
     exit(2)
 }
 let source: String
@@ -168,16 +187,31 @@ do {
         let resolver = try DTCGResolver(data: Data(contentsOf: URL(fileURLWithPath: tokensPath)))
         theme = try WidgetThemeTokens.theme(resolver: resolver, appearance: appearance)
     }
+    var assets = LocalAssets()
+    for argument in assetFiles {
+        let parts = argument.split(separator: "=", maxSplits: 1).map(String.init)
+        guard parts.count == 2 else { throw LocalAssets.Failure.invalidID(argument) }
+        let bytes = try Data(contentsOf: URL(fileURLWithPath: parts[1]))
+        if parts[1].lowercased().hasSuffix(".svg") {
+            try assets.addGraphic(parts[0], svg: String(decoding: bytes, as: UTF8.self))
+        } else {
+            try assets.addImage(parts[0], png: bytes)
+        }
+    }
     let result: RenderedWidget
     if requestMode {
         let templates = try ProfileTemplates.bundled()
         let data = Data(source.utf8)
-        let lowered = try templates.lower(json: data, bindings: try AssetBindings(declaredIn: CompositionJSON.decode(data)))
+        let lowered = try templates.lower(json: data, bindings: try AssetBindings(declaredIn: CompositionJSON.decode(data)), artwork: assets.bindings)
         if printMarkup { print(lowered.markup); exit(0) }
         if showDiagnostics { for n in lowered.notes { FileHandle.standardError.write(Data(("template " + n + "\n").utf8)) } }
-        result = CompositionRenderer(theme: theme, width: lowered.width, drawsBackground: background).layout(lowered.element)
+        var renderer = CompositionRenderer(theme: theme, width: lowered.width, drawsBackground: background)
+        renderer.assets = assets
+        result = renderer.layout(lowered.element)
     } else {
-        result = try CompositionRenderer(theme: theme, width: width, drawsBackground: background).layout(markup: source)
+        var renderer = CompositionRenderer(theme: theme, width: width, drawsBackground: background)
+        renderer.assets = assets
+        result = try renderer.layout(markup: source)
     }
     if showDiagnostics {
         for d in result.diagnostics { FileHandle.standardError.write(Data((d.description + "\n").utf8)) }

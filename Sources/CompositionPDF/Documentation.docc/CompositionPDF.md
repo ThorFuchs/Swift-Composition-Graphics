@@ -24,6 +24,8 @@ Use the faces the layout measured:
 | `UIFontMetrics` (default) | `PDFWriter(faces: .ui)` (default): Source Sans 3 and Cascadia Mono from Swift-Fonts, embedded in the PDF |
 | `StandardFontMetrics` | `PDFWriter(faces: .standard)`: Helvetica and Courier, which every PDF viewer has |
 
+Pictures keep their pixels, and their alternative text is the text of a tagged figure.
+
 To draw into an existing context, for example a multi-page document, call
 ``PDFWriter/draw(_:in:)``; the scene's top-left corner is placed at the context's origin with y
 pointing down.

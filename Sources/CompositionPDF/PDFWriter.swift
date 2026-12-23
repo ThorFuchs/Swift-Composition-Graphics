@@ -2,6 +2,7 @@
 #if canImport(CoreGraphics) && canImport(CoreText)
 import CoreGraphics
 import CoreText
+import ImageIO
 import Foundation
 import CompositionLayout
 import Fonts
@@ -79,8 +80,20 @@ public struct PDFWriter: Sendable {
                 }
             case .text(let text):
                 drawText(text, in: context)
-            case .labeled(let children, _):
+            case .image(let image, let rect):
+                guard let source = CGImageSourceCreateWithData(image.png as CFData, nil), let cg = CGImageSourceCreateImageAtIndex(source, 0, nil) else { continue }
+                context.saveGState()
+                context.translateBy(x: rect.x, y: rect.maxY)
+                context.scaleBy(x: 1, y: -1)
+                context.interpolationQuality = .high
+                context.draw(cg, in: CGRect(x: 0, y: 0, width: rect.width, height: rect.height))
+                context.restoreGState()
+            case .labeled(let children, let label):
+                // A tagged figure, so that a reader can say its alternative text.
+                let properties = [CGPDFTagProperty.alternativeText.rawValue: label] as CFDictionary
+                CGPDFContextBeginTag(context, .figure, properties)
                 draw(children, in: context)
+                CGPDFContextEndTag(context)
             case .group(let children, let clip, _):
                 context.saveGState()
                 if let clip {

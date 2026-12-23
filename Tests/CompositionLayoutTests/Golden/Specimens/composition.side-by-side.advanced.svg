@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="186" viewBox="0 0 640 186">
 <rect width="640" height="186" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 170C640 178.84 632.84 186 624 186L16 186C7.16 186 0 178.84 0 170L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="ca07fc43d-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 170C640 178.84 632.84 186 624 186L16 186C7.16 186 0 178.84 0 170L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#ca07fc43d-1)">
+<clipPath id="c76d7f427-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 170C640 178.84 632.84 186 624 186L16 186C7.16 186 0 178.84 0 170L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c76d7f427-1)">
  <g data-source="box/grid[0]">
   <g data-source="box/grid[0]/col[0]">
    <g data-source="box/grid[0]/col[0]/label[0]">
@@ -10,10 +10,14 @@
    </g>
    <g data-source="box/grid[0]/col[0]/col[0]">
     <g data-source="box/grid[0]/col[0]/col[0]/image[0]">
-     <path d="M28 46L302 46C306.42 46 310 49.58 310 54L310 158C310 162.42 306.42 166 302 166L28 166C23.58 166 20 162.42 20 158L20 54C20 49.58 23.58 46 28 46Z" fill="#eceef1"/>
-     <path d="M158 97L172 97C173.11 97 174 97.9 174 99L174 113C174 114.11 173.11 115 172 115L158 115C156.9 115 156 114.11 156 113L156 99C156 97.9 156.9 97 158 97Z" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-     <path d="M164 103C164 104.11 163.1 105 162 105C160.9 105 160 104.11 160 103C160 101.9 160.9 101 162 101C163.1 101 164 101.9 164 103Z" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-     <path d="M174 109L170.91 105.91C170.13 105.13 168.87 105.13 168.09 105.91L159 115" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+     <g role="img" aria-label="Two blue bars">
+      <clipPath id="c76d7f427-2"><path d="M75 46L255 46L255 166L75 166Z"/></clipPath>
+      <g clip-path="url(#c76d7f427-2)">
+       <path d="M75 46L255 46L255 166L75 166Z" fill="#f4f6fb"/>
+       <path d="M103.5 97L148.5 97C150.99 97 153 99.01 153 101.5L153 146.5C153 148.99 150.99 151 148.5 151L103.5 151C101.01 151 99 148.99 99 146.5L99 101.5C99 99.01 101.01 97 103.5 97Z" fill="#4b80ae"/>
+       <path d="M181.5 67L226.5 67C228.99 67 231 69.01 231 71.5L231 146.5C231 148.99 228.99 151 226.5 151L181.5 151C179.01 151 177 148.99 177 146.5L177 71.5C177 69.01 179.01 67 181.5 67Z" fill="#4b80ae"/>
+      </g>
+     </g>
     </g>
    </g>
   </g>
@@ -23,10 +27,14 @@
    </g>
    <g data-source="box/grid[0]/col[1]/col[0]">
     <g data-source="box/grid[0]/col[1]/col[0]/image[0]">
-     <path d="M338 46L612 46C616.42 46 620 49.58 620 54L620 158C620 162.42 616.42 166 612 166L338 166C333.58 166 330 162.42 330 158L330 54C330 49.58 333.58 46 338 46Z" fill="#eceef1"/>
-     <path d="M468 97L482 97C483.11 97 484 97.9 484 99L484 113C484 114.11 483.11 115 482 115L468 115C466.9 115 466 114.11 466 113L466 99C466 97.9 466.9 97 468 97Z" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-     <path d="M474 103C474 104.11 473.11 105 472 105C470.9 105 470 104.11 470 103C470 101.9 470.9 101 472 101C473.11 101 474 101.9 474 103Z" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-     <path d="M484 109L480.91 105.91C480.13 105.13 478.87 105.13 478.09 105.91L469 115" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+     <g role="img" aria-label="Two blue bars">
+      <clipPath id="c76d7f427-3"><path d="M385 46L565 46L565 166L385 166Z"/></clipPath>
+      <g clip-path="url(#c76d7f427-3)">
+       <path d="M385 46L565 46L565 166L385 166Z" fill="#f4f6fb"/>
+       <path d="M413.5 97L458.5 97C460.99 97 463 99.01 463 101.5L463 146.5C463 148.99 460.99 151 458.5 151L413.5 151C411.01 151 409 148.99 409 146.5L409 101.5C409 99.01 411.01 97 413.5 97Z" fill="#4b80ae"/>
+       <path d="M491.5 67L536.5 67C538.99 67 541 69.01 541 71.5L541 146.5C541 148.99 538.99 151 536.5 151L491.5 151C489.01 151 487 148.99 487 146.5L487 71.5C487 69.01 489.01 67 491.5 67Z" fill="#4b80ae"/>
+      </g>
+     </g>
     </g>
    </g>
   </g>

@@ -47,7 +47,7 @@ func texts(_ items: [SceneItem]) -> [SceneText] {
         switch item {
         case .text(let text): [text]
         case .group(let children, _, _), .labeled(let children, _): texts(children)
-        case .path: []
+        case .path, .image: []
         }
     }
 }

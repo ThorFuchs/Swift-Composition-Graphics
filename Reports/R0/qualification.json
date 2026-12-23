@@ -1,0 +1,2276 @@
+{
+  "engineVersion": "composition-graphics-0.3.0-dev+assets.cd56094f5826ff9be89cc2f2c6be39e2084e542330ab2c3fdf72b8a0e87ac73b",
+  "originals": [
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "e804bf05bb01ab7cfdf4d4c40e50b97376686eab56593e3cf5e61e037db5b77d"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "0857d2831c9b4dabdb54bb9718d5d46dacb50d6d1cb4a4f4eabaa3ff4a6d8dba"
+        }
+      ],
+      "id": "composition.scalar-card.simple",
+      "request": "5e75ea6950828933f02eae76b61a661dcdf37a695de785c330679456575c98ad"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "ead4a6f00287f123dcd93bcd98c1ae81806998b7667990ec2134c3b2d87b012c"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "1ad8759976a0d7422b323021d54e76f9620b8d1ee8564ab8d4c6b206d1964871"
+        }
+      ],
+      "id": "composition.scalar-card.advanced",
+      "request": "5378890d9220292240985d67d5784b9805baa8fca8deb2c0639b9d3d04b30ddf"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "5.57",
+          "passes": true,
+          "pictures": [],
+          "svg": "32ac2c20168c8b4a36d73dc671666848d857713a6a192bcf9541b9f6806445a7"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "7.53",
+          "passes": true,
+          "pictures": [],
+          "svg": "9b6b034e543b59cbeeb97605cf168711a6eb3ae50f39d1628d9d3959879b8424"
+        }
+      ],
+      "id": "composition.scalar-card.showcase",
+      "request": "535668c48f7c36f31b366475ab4ea1ff235698eb858923e42e5191c63169732f"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "5.11",
+          "passes": true,
+          "pictures": [],
+          "svg": "dec9ae547f0d31c99b923695975f8bd5772975bcc4982e9badc57eb8e3296f05"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "5.57",
+          "passes": true,
+          "pictures": [],
+          "svg": "daee868d16fd4ede06d4a02383baf2ef7254bd567508e5567ade3b79e7df35e4"
+        }
+      ],
+      "id": "composition.delta-card.simple",
+      "request": "80cf2bf6dc237ae724f0ea1246788db9cb3e3181e400615b207ddf0483abca14"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": [],
+          "svg": "46372d24c312501cbf9fe683ba493d1b2511c449ba4ff63aee5706a4a4f91c14"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "5.25",
+          "passes": true,
+          "pictures": [],
+          "svg": "b13c89a72ab9d0cb9b5e947c60d020b30a94b5294e58919e60d12b3c0c29f258"
+        }
+      ],
+      "id": "composition.delta-card.advanced",
+      "request": "1c4c43093619020f6812f91d027993209da0b77f8a0ece48a80be9e5ca1f50b6"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 6,
+          "findings": [],
+          "lowestTextContrast": "4.75",
+          "passes": true,
+          "pictures": [],
+          "svg": "7e83b0c65f7f4127b6d80a30b4da4bd46b1a053221eb9dd6304b9fda568f162f"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 6,
+          "findings": [],
+          "lowestTextContrast": "4.93",
+          "passes": true,
+          "pictures": [],
+          "svg": "1706d7981f499b9cd616eb3ab7aeb5bd9ef4eb9d0662303d189827e0034d2e79"
+        }
+      ],
+      "id": "composition.delta-card.showcase",
+      "request": "59d69afd2c3e9e7c869a1c446a24c8f722ece52d0563e68d8d9baa8753e973ea"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "e62d8a739c3960eda4275dd680ee545887c18e6a75055e2cc2f136e2dca71688"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "384cf14a0aae49ad1b893f080b15fca35d396f7643e7900a22ccd5e23f605c8f"
+        }
+      ],
+      "id": "composition.progress-card.simple",
+      "request": "9d1d52aa6663277caf0580c03ad30ca97a599510b47b8a711dd57cd21e2007d2"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "59bbb5ba5f19d6d75ff374524e53b992528401e25e9cb22676d3d6c8cffa69c7"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "220072f7095711e8082668d3ac0bec27b6d768797322f6615979808fb4e1120b"
+        }
+      ],
+      "id": "composition.progress-card.advanced",
+      "request": "0bade18346572e531ff51a4cea4aaf0446abac89ca714590a8f81b5c24de861a"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "5.57",
+          "passes": true,
+          "pictures": [],
+          "svg": "492e66d432ef53b2c22a1411ece7b0ffdf7ee249bcfb9474c047288010a314e7"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "7.53",
+          "passes": true,
+          "pictures": [],
+          "svg": "54c7074c496b31fabbf02057830065f11faee042936cb9ff719a7ca044da7b39"
+        }
+      ],
+      "id": "composition.progress-card.showcase",
+      "request": "5a8828c6b293076bb9ef0928b2aec76bf0a8ede8aa26292890ad132b0869a6e1"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "036a1f7ef66895b45eea31b73e6c3f0b5c969993cd2fd01d1c3ba4b49162955b"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "8f80442fbcf2c44b6df91f2e946f64a5ea17a49c7da43ebfaf8be3f8d1053a6c"
+        }
+      ],
+      "id": "composition.range-card.simple",
+      "request": "20ac8c2b02cce4f8d760c980eb5d2949cd10e282108a21e0be2d25fd715d9c85"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "5.63",
+          "passes": true,
+          "pictures": [],
+          "svg": "a02a99743d22c3aad7238724caa44c5c4a1c577141c67d4044574a2d2a09a482"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "7.16",
+          "passes": true,
+          "pictures": [],
+          "svg": "7242e58a61f153da4656d9bdae5501768c2983d623a6720347f0c5147f9b5b74"
+        }
+      ],
+      "id": "composition.range-card.advanced",
+      "request": "004ecd411096e4a08e3cee5af2cb1bb235d44ccae6c8801af0973e5fc8e07afe"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "5.57",
+          "passes": true,
+          "pictures": [],
+          "svg": "86c4603c82839803e8bb04c31d9d68fdd422d6dc579247679abb9548e254e2ef"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "7.53",
+          "passes": true,
+          "pictures": [],
+          "svg": "ffbf3776e410e86c624f6ccf39422ed6bcd0038fbd201b374f0675181b4a24cc"
+        }
+      ],
+      "id": "composition.range-card.showcase",
+      "request": "e35d25c96e08d53529d0d208818878657808209fdf13794d813d3bf199dec148"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "a0c6844bb25868b283296a7f8ee62bce555865b2df45c45771e4cf08be677006"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "f6df9bf536410dffda17eff39525c18a9c336f0b9e989976dba8b97891192e3a"
+        }
+      ],
+      "id": "composition.trend-card.simple",
+      "request": "bc5899ed3e569e4c55f1764e637b6896ec52ba3f05b1008a22ec4c222b187f43"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "4.96",
+          "passes": true,
+          "pictures": [],
+          "svg": "80d5e5e9291fb38fb32fc1beaf4861f9ba563b32448075318c38b5b8b2aecb57"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "5.52",
+          "passes": true,
+          "pictures": [],
+          "svg": "6c1409c281cb281858f219fa1d700031be62e55b1a59523924d77ad4ec71ac34"
+        }
+      ],
+      "id": "composition.trend-card.advanced",
+      "request": "30f5dbd8642df4343ce13f42b684abbf5843bfb335ebfb97af6d3028a9898247"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "5.57",
+          "passes": true,
+          "pictures": [],
+          "svg": "a40c6174a4b584a29030ecf71e67023c42e2bc18c0666878eb62efa882ce8f5b"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "7.53",
+          "passes": true,
+          "pictures": [],
+          "svg": "79e70a8ff406c5946b50af10d66282a242c929e4dbb36107b0e9e56e56fe4848"
+        }
+      ],
+      "id": "composition.trend-card.showcase",
+      "request": "228932ac221805e54ab1c49790d2e1d915da8bfdd78835602bd77e81da92b853"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "bebad86dbcf90083d5d0098f11704c5b6b7d6a61a52693528fb7d7a0f0c6aa3c"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "7e1971b65aaad9476444fe94aa278764735f4c675a58f023d1a94911eef37fb6"
+        }
+      ],
+      "id": "composition.comparison-card.simple",
+      "request": "700792c3ef9e687909d426bdb70d45fc23764912ea37b1e37556f5f313e36691"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "3bbdd63999a9f0e9535f35f2dfd7a6e18f0fad9c4c0f283b5c6b6910b903e9f9"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "061b4fe530b8abbb6b78ae423ede9d8153085ee8e10aa6e847581e99c64ccf2b"
+        }
+      ],
+      "id": "composition.comparison-card.advanced",
+      "request": "40b8c6b6669212255843b77fd9a74758226c2d7d8a4b5d335e53fc6751afd2d9"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 6,
+          "findings": [],
+          "lowestTextContrast": "5.57",
+          "passes": true,
+          "pictures": [],
+          "svg": "afdf45efedb5d244d14103ea19b9116c26fd42d69a1c9db0bb7a830b4c003a7c"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 6,
+          "findings": [],
+          "lowestTextContrast": "7.53",
+          "passes": true,
+          "pictures": [],
+          "svg": "98d73dfc17d47451dad6f52ad8fe387cc64334ce54a6256dcbf34a0b805d93de"
+        }
+      ],
+      "id": "composition.comparison-card.showcase",
+      "request": "fddfc6258a09cbb273cb8809887f9a9ca34ae7f4aab2a18fbf827692b904d3d3"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "93653df2d102cbf098f8cd8b2aa6d9429e63567a06e9d0cb2bb137e12879a08a"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "a13af69c7684caa89a68d6fb42e2d9d7d5b055bd513248aa900a94d701855312"
+        }
+      ],
+      "id": "composition.key-value-card.simple",
+      "request": "57ec452e4ca418ec1a057fdf60d7ed96f3cae3149749fc6c3183a0d6718c72b1"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "176183e4f96abe1a5f6209fe444e5783506026b2aa84190309b97da857998c1f"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "3d6b9bdfff2e3abdb6913937f043373fa4ad5426df7bfa64fd92aced1ccb2161"
+        }
+      ],
+      "id": "composition.key-value-card.advanced",
+      "request": "a94ac001d18d26d2a06c3900b0cd9e8b44283b4e08c3f4ce45ca98e23dc2926e"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "4.59",
+          "passes": true,
+          "pictures": [],
+          "svg": "35ada4ed193e5a852e857d592284b92d201cb835d0d18eb713f557ae4e635e31"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "4.90",
+          "passes": true,
+          "pictures": [],
+          "svg": "40c30da20f7a41404b89f0fb9a2f5d88fad2b4632b27598722f851e23ad0630f"
+        }
+      ],
+      "id": "composition.key-value-card.showcase",
+      "request": "47046dab260d0f655ab6765d90ed54e1e1e1f0286f190530c928556e0660b872"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "98bab6fe72fa9bf1a4af10dd897a0a1e75b9c5a650cbb15f82f6e9e6f7508fe0"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "628ed9010f1eb033a976d01f5f097bd64c3d99af6311bb2533bb229b290b371a"
+        }
+      ],
+      "id": "composition.fact-sheet.simple",
+      "request": "008b0b2b3b4f8f080e77dd746130662430d42f00167a6d02117af15b4ff5072b"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 8,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "c6f10fc1b436b0432cbb45b7192c51ca576173d0fcaa17b891e296e5d4919357"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 8,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "96f1c94f45146e33305530f509671679f8d767c53310ffab26037462ef69bd84"
+        }
+      ],
+      "id": "composition.fact-sheet.advanced",
+      "request": "ba25c0445bb3726b7bb3f24587495b91a03928fae231b5e6da7fdef6b7510776"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "4.59",
+          "passes": true,
+          "pictures": [],
+          "svg": "c568f9201f01a09ed8c5e7ec480ae88de70720b385e10d7dc10081488a0e6598"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "4.90",
+          "passes": true,
+          "pictures": [],
+          "svg": "a3a2c06fa5773b71686b513945f5f61d5600c2c73bcf46ceb882c40f1f1a3085"
+        }
+      ],
+      "id": "composition.fact-sheet.showcase",
+      "request": "bd03c82faf5cd04b76bc9c53d2b5fdbb8130e215a07431e4be69c9f4e3de98bf"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": [],
+          "svg": "4ab323ebee3b3062a43450164b47e8338eb5d607ec309903678686874e34196e"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "5.25",
+          "passes": true,
+          "pictures": [],
+          "svg": "1bfcf6a2ddf9f64bb80800ca37736b3d779acc494d53969b5a544331f51c00e2"
+        }
+      ],
+      "id": "composition.status-card.simple",
+      "request": "80f419394294a0b1ddbaeb56b56afc22677902e1111af9bcb8cae0212acd2a8d"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "cac24e61946e2ce2f816ac0b54bd0d8b5f9fef7708569c1a77b404bdd2e2a0c3"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "0de4acde944e93fad13187baa7b531a003d6e9139e4fcc00643a6292ec491d0e"
+        }
+      ],
+      "id": "composition.status-card.advanced",
+      "request": "5b60c6f393b2a167fe89176a5be478f385ac69ac9799118df2859a896b3391f7"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "5.57",
+          "passes": true,
+          "pictures": [],
+          "svg": "01309b65df9f64212df53d8755482b4ed548b0273bae14bff7315084c9107fdd"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "7.53",
+          "passes": true,
+          "pictures": [],
+          "svg": "d0d8ea505f375d45bed387490a98d5bbd97e652fc09a4d0192962e2ce169fec8"
+        }
+      ],
+      "id": "composition.status-card.showcase",
+      "request": "cea5ae40b689f59c9c1d5ba89d28badf32e10ef8d425e8a15250eaca413a80df"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "16.50",
+          "passes": true,
+          "pictures": [],
+          "svg": "4497e9c5a35f946e4193bd92a519db9210fb0d879968831b4a6284a97b42df3a"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "14.54",
+          "passes": true,
+          "pictures": [],
+          "svg": "1029471d69a4528e8dbcff255f4671f5ea3c95da4dc7083e7231b6ec47b41a81"
+        }
+      ],
+      "id": "composition.checklist-card.simple",
+      "request": "75234923a51158722da790ede919c4d8e27dab3897e6390f30c5ac29be6dde3d"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "5.63",
+          "passes": true,
+          "pictures": [],
+          "svg": "ad86ddbc3afb00fea6b5974e70ac915235693a8b7c84a88dd138b8694292665e"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "7.16",
+          "passes": true,
+          "pictures": [],
+          "svg": "417979a0a296bbceafc5bf304a36f52fe19ad0779bb99f9662261fc661758709"
+        }
+      ],
+      "id": "composition.checklist-card.advanced",
+      "request": "35126dbe2ba09a0b06009ffdb991ef3e87cc069a53af20b580d641d9c399529d"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "4.59",
+          "passes": true,
+          "pictures": [],
+          "svg": "d29b98f3f2482b31be4f12c6070bc22dc2f65952bf3f16f2591e76487f30a2aa"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "4.90",
+          "passes": true,
+          "pictures": [],
+          "svg": "504504c62ba4b153d591fc527003d70c83c9f79d0cd3fa19c0d978b63d7fa375"
+        }
+      ],
+      "id": "composition.checklist-card.showcase",
+      "request": "7249358b5ffc1ffe8508a2cdcfc6cc37e22bfb718a375bbfa880129359a90eee"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "16.50",
+          "passes": true,
+          "pictures": [],
+          "svg": "dc3ef19aa4b8df514e2191adc01dd4bd2f51c136e82e94b6aa821ce1184e89cf"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "14.54",
+          "passes": true,
+          "pictures": [],
+          "svg": "212be182c8a8a6b5db08630f6f7345decbfd643126d03c138e7c07034b323144"
+        }
+      ],
+      "id": "composition.quotation-card.simple",
+      "request": "1b2b5d514eec99f8a5b399e772b211cee324673ab1361201e114f9cbf9b2c9ed"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "55f268e6f571daa6775199c6e4e1d7c75e84d937499695685d188d55e0cebeea"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "8408748bd9d67d591bcb68871b49e53e6d770d1f7f4fd005fbae72f1c2601ff1"
+        }
+      ],
+      "id": "composition.quotation-card.advanced",
+      "request": "54ba9f50a218913d1d2e20196d836042aea8b27130d240d34ada35043f843154"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "5.57",
+          "passes": true,
+          "pictures": [],
+          "svg": "29a1742d9f96b4ab016a72f5cfb68f811caaf7342157d664c772adf1ed49fac8"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "7.53",
+          "passes": true,
+          "pictures": [],
+          "svg": "95651be2d3186eb606e98689968f7dbec0b755fdfa1894b65755485ee8a92604"
+        }
+      ],
+      "id": "composition.quotation-card.showcase",
+      "request": "32d6fafeaa9b1c4584c3dff90f4f9005be6475881bcdfe8e6d1bb0a7a72bffd7"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "16.50",
+          "passes": true,
+          "pictures": [],
+          "svg": "f4dc9fc5be1fa027cc950a51a3de2f108bbad0ab048ede5eca254c4098b680d7"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "14.54",
+          "passes": true,
+          "pictures": [],
+          "svg": "424a061da38cc90d6288de87acb756e3f76dffae370486525254758dbe3af80c"
+        }
+      ],
+      "id": "composition.definition-card.simple",
+      "request": "b0f29fb83efe9bb9332bb368d21450536a24100c5439abb185fac62091abc2b6"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "006bad3189c16f788e4713b57f061fe9f7ad14ea61b0372984c83a1d6e6bdd82"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "2a000259b6771f8e638815d97752935bc5fb48b309ea88b9ed5f87e6a367b22c"
+        }
+      ],
+      "id": "composition.definition-card.advanced",
+      "request": "cb35d87c5590b493bce0e81e4782d300b30aad6d6a12353f0362c4871c5ca4ec"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "15.26",
+          "passes": true,
+          "pictures": [],
+          "svg": "b1897630e45763251ad7ce3e5ddd2056b50d9eb1667b2c3a5527a1d120363c39"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "12.93",
+          "passes": true,
+          "pictures": [],
+          "svg": "279c23f5ff5b97b4e42999929ab4950f18ae8392e741b991796ad94ae20343e5"
+        }
+      ],
+      "id": "composition.definition-card.showcase",
+      "request": "09b17ca87e96d250a66d04c3523ba286909ce5186101f17cf42894386e6ae2a5"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "4.64",
+          "passes": true,
+          "pictures": [],
+          "svg": "bb099dcfda5e3165459f8af2c44d49c1b58c760be5e51eb85eb11413799c8dcc"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "5.06",
+          "passes": true,
+          "pictures": [],
+          "svg": "ca7c2aa435225048b2406ace800431634f59a0e39c6e8b5f61aea7ef427cfbec"
+        }
+      ],
+      "id": "composition.callout-card.simple",
+      "request": "a1f45cab1e06060c1fb756e1ea7d659380f1095de23a95028e0c56d506c53c60"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "16.50",
+          "passes": true,
+          "pictures": [],
+          "svg": "39f21d1af8ea96b5e0969b5cd13dcdd317b906a3d1b09f057f73488ac89ba37b"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "14.54",
+          "passes": true,
+          "pictures": [],
+          "svg": "b9f051e480ccaec53a849fabe6237d1394fbbea3b35c2acefa94f3f2af46baa6"
+        }
+      ],
+      "id": "composition.callout-card.advanced",
+      "request": "a9091ab4855ef8edc750c17f304f7f8daa8e41ce93d7e3a0115150c1e8eebcfb"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "4.81",
+          "passes": true,
+          "pictures": [],
+          "svg": "dbbb247f2124d15411845ccb16d270db80e2f70bec678933bee1c60792b6ab47"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "4.78",
+          "passes": true,
+          "pictures": [],
+          "svg": "2b26718b11918f1aef3ab5418b3288d308c90307b24d08bcff1b425cedbf5755"
+        }
+      ],
+      "id": "composition.callout-card.showcase",
+      "request": "a8cd4653f29f98121915636caf56c7bb1993ad2ae19bcdb6221ff479e1bb55a1"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "21.00",
+          "passes": true,
+          "pictures": ["sample-image"],
+          "svg": "fd46f78a369edc1cfb41650f605a0d2f1f0643e896f5d08de294580848b48225"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "21.00",
+          "passes": true,
+          "pictures": ["sample-image"],
+          "svg": "636e95f5669ab90f114a1afdcbbe416d50054425d581e0d805ce7068d7415c41"
+        }
+      ],
+      "id": "composition.figure-card.simple",
+      "request": "7ac3f2d23020248efae63945e576b7f1c5e67de0fc3c345eda72224f5d85d31d"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "4d720196f4c28c07fce73cf60b4379f3c7ddd4ef29ac27c98be3945c92e5cea2"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "c5e3dbfa86239043e097f6c7840b1fabd028c0b06e7f929050c453c18ebd6784"
+        }
+      ],
+      "id": "composition.figure-card.advanced",
+      "request": "817786f4f534bd2a85369b32c5b0e40ded03199c90057f8ea772732101ee4ec8"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "5.57",
+          "passes": true,
+          "pictures": ["sample-image"],
+          "svg": "f69fffd31895db6af5ffba89278c3fb953cc96bf6e0a93e5c3fb8c94ccd24445"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "7.53",
+          "passes": true,
+          "pictures": ["sample-image"],
+          "svg": "bce4dc9b29b084c28ae496811566ea32f7d309fd124861f7c330d6daea4db9a0"
+        }
+      ],
+      "id": "composition.figure-card.showcase",
+      "request": "525144fed3d5c552ac6a682442a162db02e26b28fb0d848d0ffd575d2d98bd60"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "faa920ce90329ea3a6df66c58d4b914254a3509705e978d8146780f2d174a29c"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "f94449f385e8e334bbbd5983acea73711206dae4b09aa7fea80f1c21213972df"
+        }
+      ],
+      "id": "composition.metric-strip.simple",
+      "request": "f3dfcda5aeb751a4c27d0d352489527fd03c598558e20240982c03d3d37cf36b"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 8,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "9f557d3c2023013387c2b1ac693209e5a3d9b3dd8779873df37c6038b1ca1a09"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 8,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "9fd9927bf8768e88fcc035e36cb05ab8675cf22096de9334cf4d760aa89c9fa1"
+        }
+      ],
+      "id": "composition.metric-strip.advanced",
+      "request": "645913d270f8444040323ddb99e63c56882447532e705ee77677e464f0063eb1"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 12,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "d806585011ef41bd2dbf2b1a26db3011e9ed22a5f68d80502747fa89971542cb"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 12,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "64ebd6a5ce00a166a1b3215e6475cb37d792dccc823148e4c218a1bded8ecbfd"
+        }
+      ],
+      "id": "composition.metric-strip.showcase",
+      "request": "412bdf7fab618f5fef6e4c13f3773b62413f5fdb31eb0b73c318bbdbbbd57bd3"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "1e108e4aab5770fc91d6a3b3dd48d85c32a4042697c08f9029c8b5d356cc5f01"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "4b5219d80f3269bcbf5febd613049745aef1b7979e20b5faf9ce5e68bd987590"
+        }
+      ],
+      "id": "composition.metric-grid.simple",
+      "request": "9a58241bd7d44eb74f398fe6116376c8cca825df2bcd44d1d877114691020463"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 8,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "83dad8ba576e87dfaef049a9306e5c2e6cef76186b12b3bd9aba46ce1addf04a"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 8,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "369c573c3aaf39c91c4afaf254841dc9c208378bfb096bdbc0c8eaa002e07733"
+        }
+      ],
+      "id": "composition.metric-grid.advanced",
+      "request": "e3625347e91c8fa6ee60948c24ed77cbfa27f4e609c88a8b33e72fd8b3294b41"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 12,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "6310d7b6321da493367897d4d3da5742ee2ced44dd1de1dc66d7bb12a51a8f5e"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 12,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "71f1fc3515ac63c2edf75e7cc3ac6d539f254f3b132843a5ad5180556657756b"
+        }
+      ],
+      "id": "composition.metric-grid.showcase",
+      "request": "662817489231d5e8744033e1186dc86fe3a796b1308e38f47d6cc038be15e907"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": [],
+          "svg": "45d6f4d9813c8f8733d372d6ca0cc63135e7b1675d450668b37f55e3d48d1a14"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "5.25",
+          "passes": true,
+          "pictures": [],
+          "svg": "698c4cdd8e5ccd98ad878c94b1493ff865e608ec6e0007659e236da5629b6f24"
+        }
+      ],
+      "id": "composition.card-collection.simple",
+      "request": "7b47b32be85a3f8c5cb7815cab0b12a8cec58b600b49c3d2622c9304bf6785f5"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 6,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": [],
+          "svg": "c04ce942ee4cc45ae18116ea51f39c996665033a2da5515f97a5dcbccb33cf2b"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 6,
+          "findings": [],
+          "lowestTextContrast": "5.25",
+          "passes": true,
+          "pictures": [],
+          "svg": "5db75664324e33be0a34658cb07c6c901dc34e105aeeb4cb7f512d981e27cf39"
+        }
+      ],
+      "id": "composition.card-collection.advanced",
+      "request": "204a63838a345ff9104f308ada4f0aaaa272f2629233534ead49cb358c2220dc"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "ef0ce2d116b04634897d1785387af57d57f6d3a66a464d20403386af8a0b7ebb"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "dd46e764deb85f47a6dc48d3bb5525c17bcf8125c49e0fd281fb064554916228"
+        }
+      ],
+      "id": "composition.card-collection.showcase",
+      "request": "41f6ac1975d4f1c9bb473440b0ac736a5e2698c5cb8974933f2206b6614f70db"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 6,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "351855136fcb26ba8f8d7417fa43a4f5462ef913fb04eb0175a9d1ed3c37bdce"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 6,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "89382c988fdc8a8e898d774642b795630b3fa0a3065382fd935064d824a98f5e"
+        }
+      ],
+      "id": "composition.side-by-side.simple",
+      "request": "56d5080a5983f2ecdab506dacea00c29c9604be0658a47c718280ea33f924deb"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": ["sample-graphic", "sample-graphic"],
+          "svg": "357d7cfa278a2b3c92bdecade4b5daf56f4078098713f534ec5ef43f85fb3a10"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": ["sample-graphic", "sample-graphic"],
+          "svg": "becdce86e5829cfac0a0505fe24d750073032c48502905f3ba3ce1fd5d2239e7"
+        }
+      ],
+      "id": "composition.side-by-side.advanced",
+      "request": "1048ecdae9c28fa304d5c10c491555782375e0bae2e3569954165e4eb59b6964"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 6,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": [],
+          "svg": "3f830ea59a81608896aefc52a437e7512f8d23fd0ffeb22d660241f8d3092d90"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 6,
+          "findings": [],
+          "lowestTextContrast": "5.25",
+          "passes": true,
+          "pictures": [],
+          "svg": "7c59b1913e60f99c6df52168c4394686ab22255a77c85ce6d7463e412368f2d2"
+        }
+      ],
+      "id": "composition.side-by-side.showcase",
+      "request": "07be26d5cc23499389b4bf77c07e62955a83dceba7227dc53f73dbf411a7c776"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "624cb5fbd3a53eb21f0397de41e3da12d0352b9fd1316fe1b51a7309c2232699"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "10b8cfb690b156d3f0b0fcb64929de4c3d04ada99155b06ab8f1443c0d020cab"
+        }
+      ],
+      "id": "composition.before-after.simple",
+      "request": "b8c70697afdecc8628fa08bacd344e530303ce6b69b7d8d5094bb2c8efd651b0"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 5,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": ["sample-graphic", "sample-graphic"],
+          "svg": "2190fa13b2be73dffab573c8bfcf6cfad67096bc6263682acad1a5b33ef0df8b"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 5,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": ["sample-graphic", "sample-graphic"],
+          "svg": "7dda0ff4ae2ab7947126c4eb4f13ea9b8939cb9773cb54f0123c5ff05ec6aa15"
+        }
+      ],
+      "id": "composition.before-after.advanced",
+      "request": "89445e49786476b1fdc072e3a1620e4dc6d4d04509285740ce4436b85fe01a39"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": [],
+          "svg": "97851f16a98881a0c39343f3d1943935fd9aefb05ac58aa34ceb919f28004361"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "5.14",
+          "passes": true,
+          "pictures": [],
+          "svg": "e962cfd5754c839c053b31c144cd1bacd838b6f2959485f6bd7c226ab51badf4"
+        }
+      ],
+      "id": "composition.before-after.showcase",
+      "request": "1b316389d7c6b5c2dbc08d943f32ebe4aa1c846230996946b8d94464e30bd4b5"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "5.63",
+          "passes": true,
+          "pictures": [],
+          "svg": "15e60e4365ea9c0556e9e4a585568b74bc000a5fde1ec3d96a9cf07f8c0fea10"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "7.16",
+          "passes": true,
+          "pictures": [],
+          "svg": "d18f4277ad5cce6c59a4de56db871bd0c0c4752f40f8d9661dca57f536146a9f"
+        }
+      ],
+      "id": "composition.scorecard.simple",
+      "request": "d4ff742384ca8afe805f260c3516dc5fd6c62c38b2aa0dea0d673894118a3b63"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "5.40",
+          "passes": true,
+          "pictures": [],
+          "svg": "e36ea01952514c1635c83c762b47276edee0a437489e68b976502b0771ec0c33"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "7.69",
+          "passes": true,
+          "pictures": [],
+          "svg": "0d49f07d9070489251e2555b9b39e0b789e34ca78b68a7856f554b84138142b6"
+        }
+      ],
+      "id": "composition.scorecard.advanced",
+      "request": "c1c32c8b5bc2aaa8b288a7426383f87ecfaab60f8f9664cc090d9d32292280f3"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "5.57",
+          "passes": true,
+          "pictures": [],
+          "svg": "5b3a962d5a0bfd75567c63e8f1401237af204572d8d3b2ef1f03e4ebb10238ed"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "7.53",
+          "passes": true,
+          "pictures": [],
+          "svg": "f2c2c1df4b57c8ae072a15e1c3b043df576c7747c326f5ab3fce34427e6ed5b1"
+        }
+      ],
+      "id": "composition.scorecard.showcase",
+      "request": "9d45327446139c9ebaaa40e7009e21dade71de8274d3936ab13aa1aeda47cea8"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "aa94e1339359ed4198629348db59b2f203ad2e2150b0bb5fcbadf29f5415b4bd"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "49d6d90fa24f73e59dcf47ed95dd77f80345e02ffe3ac6693215d6853a2821b0"
+        }
+      ],
+      "id": "composition.fact-board.simple",
+      "request": "8b4ddc7df3756a4a252d99bd651a0de041d5ac36a46056a0d9e311138c4a32ad"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 9,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "e727e52d21971df32a581341ae5a39f98352c519b50bd90612ee926be05506ed"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 9,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "083f8003a7d78142ecc7bce8d33174383dc82f0325ebbc2d5ca32b917dd4e695"
+        }
+      ],
+      "id": "composition.fact-board.advanced",
+      "request": "f83db42cfca93e752a5793db8cbd12226f682f6dbfa0e9334ca61a505051d1c6"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "4387ffcfcf9711ee898e96e0e35332f9c9a5f63b95d80cc46ca2d4f3965b43a3"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "4.90",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "11cfeca2e4fffd95ee22b2619dcafa2e5bf4685b04ead15dad3b73975c13efd5"
+        }
+      ],
+      "id": "composition.fact-board.showcase",
+      "request": "af463b875e0c9b4bbc87c13c871bc4a78d963f683d1f0dff4a2136d39af18365"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 5,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "9b980a1e74e26aaa631c59565a7e158acad9912198930c7397c256b6acd7db8b"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 5,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "849e776f60db62a759dba93ce0b429bf2ab6c6858b629e917251d3b6fececeef"
+        }
+      ],
+      "id": "composition.executive-summary.simple",
+      "request": "35b82c0224b065650f8fa54cbdfdf27bafbfea5468129fcdcb1c321b76e195fb"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 11,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "a3e775a6d788478e3e5373150709cb0931a696261a46e2307a87d0cbfb19fe06"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 11,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "c05dca7f6bbe9be162b089b060b0a6135ae150a0cf2260b6de8e3c789d19f2db"
+        }
+      ],
+      "id": "composition.executive-summary.advanced",
+      "request": "f74e1ce769f9e729cb197bc88d2f10721d1f9c5f3d74a835ff4641c18566ec1e"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 11,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "19c68fbc3ab053a2460c0e6172415ae1dd6bf208140b23150df838b6bc5752b8"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 11,
+          "findings": [],
+          "lowestTextContrast": "5.25",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "5991edb34e9eb778116142c5b3a3e00e623dc320e4e410750d5d23fe37b41d8e"
+        }
+      ],
+      "id": "composition.executive-summary.showcase",
+      "request": "5321e68d4c46d392438bf50dfcc97830e8e77b89e4d12975f15873c4ae5219be"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "17964108d697b1300b14b560c3ce660bef4e8bf5386947313586c4dc5d5381b7"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 3,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "fb0ea164ac0d8e1ec70f580d891a67fbfb767c3db5e0814009053e527d87ad7e"
+        }
+      ],
+      "id": "composition.profile-sheet.simple",
+      "request": "f88c58c1dbc62e87040ac67db60b59042371cf13c9b69191b307df61f7ec7226"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": ["sample-image"],
+          "svg": "49d6aeaf50e1cb0eccb6c74f92f64be26e5f3bd97433ccbd8ba85dc5dc5b6764"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": ["sample-image"],
+          "svg": "d268115518dcdc21f7675753697cb276547d508df2544b1eb846306315573983"
+        }
+      ],
+      "id": "composition.profile-sheet.advanced",
+      "request": "9c08c390d836e2d9c9543f7d38b3cb3badf14af339d47205d2a3357c43077277"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 10,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": [],
+          "svg": "226c0215df15f19708f6e34685acdaa4da981665f46cf2e38e97b4e924d7d0de"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 10,
+          "findings": [],
+          "lowestTextContrast": "5.25",
+          "passes": true,
+          "pictures": [],
+          "svg": "d380193f3ba30ed8e23e0944236cc49fe71e62011ea56d42d00f5263e132f88b"
+        }
+      ],
+      "id": "composition.profile-sheet.showcase",
+      "request": "6775047ec11a38121d759130b5d349a941dfcae3b7dad5c6d2f6277baa502b90"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "16.50",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "24274e6d448892ac9c3b4a732d0a60b9331ea2beeae28c10c6bd99530357a833"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "14.54",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "c75a1bb0b5de854dff24569b867b8b4feb6f2675a101ca88638a5bb5f2451c89"
+        }
+      ],
+      "id": "composition.explanatory-figure.simple",
+      "request": "501d2c05fbc79dd9b4e7718c5a370d6230f22d3a901f23be7ffd3b5f746cb47a"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "47b16d09e8e81f3d5224343214dc1772275347b278a397d4f963a750c0b9734e"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "5.25",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "b0907e76dc234df969af45ac2473a8277bb14dd6ad97549653f79b5fd5d8045e"
+        }
+      ],
+      "id": "composition.explanatory-figure.advanced",
+      "request": "ed920b1e461ce27d80a0a4e7392da836531e02b73c3e14f5ffea2d29ec2b403d"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 6,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "bb8d437c33f4b38c9648ff380027cf8b1d71bce9a60531ca18abed0447ca90d0"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 6,
+          "findings": [],
+          "lowestTextContrast": "5.25",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "469332caca0cdd00867948b1f5caad1e1c8c49caceaf3131f2aa01af77b58084"
+        }
+      ],
+      "id": "composition.explanatory-figure.showcase",
+      "request": "06654c46f895b9a95899b7790351a6385482b72666e96d9228401044585099f5"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "21.00",
+          "passes": true,
+          "pictures": ["sample-graphic", "sample-graphic"],
+          "svg": "7c8d70c21c47c642c2ec4226569c79a4e2301dee9ce073caddbc8a9edd20ae39"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "21.00",
+          "passes": true,
+          "pictures": ["sample-graphic", "sample-graphic"],
+          "svg": "973d9212dea9512c7fc8ba1cc7ce54daa0881d25591d4cf8b4bdd53b1c35d8fc"
+        }
+      ],
+      "id": "composition.figure-grid.simple",
+      "request": "9208c4665b4a911f08f1817706f3b405e351a3bbf59c3cf0ecae4d7aca01f4f6"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": ["sample-graphic", "sample-graphic", "sample-graphic"],
+          "svg": "6623ebf8732a5c796a38efaa084a911490685a1a4c7871b6c0d6af5588d63874"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": ["sample-graphic", "sample-graphic", "sample-graphic"],
+          "svg": "eb66061265c41422bd453a5a42ad92a9817f0cfa202ad2751b8f4174117d6583"
+        }
+      ],
+      "id": "composition.figure-grid.advanced",
+      "request": "6537cac07270dac139e23f9d6983117f8f601eefda3a173421939ea3400bacb3"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 5,
+          "findings": [],
+          "lowestTextContrast": "15.26",
+          "passes": true,
+          "pictures": ["sample-graphic", "sample-graphic", "sample-graphic", "sample-graphic"],
+          "svg": "2a2172c0d27b34dad9555c3120008ce18e02d38a44d7351a085053097e31c5ca"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 5,
+          "findings": [],
+          "lowestTextContrast": "12.93",
+          "passes": true,
+          "pictures": ["sample-graphic", "sample-graphic", "sample-graphic", "sample-graphic"],
+          "svg": "6dad19065d823afa5d29bfd52255091a26403ba51946bc1a1c70628703a5d3a3"
+        }
+      ],
+      "id": "composition.figure-grid.showcase",
+      "request": "dfc3584b2225eab7a53e3f828c58b8a0007ee29e79e0918dfb2acc9dae80a6a7"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "23670457b825f53d81466fc2ba5713ac85d67498b8ce2d5b7aaa9ebf7be8f48e"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 2,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "d0609b516d1d0a60ea2c5b1fbad816fef35f7289f992a857dd517cd56dadefa0"
+        }
+      ],
+      "id": "composition.small-multiples.simple",
+      "request": "172f32818c0be5106cbead4eeca7f9ad948283f5a515353185a892821f27f4f7"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "f58f1480d0d2ed31684c576c2e9810179c028dd800f3725675abe60fdb324db7"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "4d8f11adb619724344bca3e651e5d3e238ac57d3fc8f5508b2847e195f1a02f2"
+        }
+      ],
+      "id": "composition.small-multiples.advanced",
+      "request": "9e456faa365ff40911c29b80c1084effeb359204d8624980bb3cd7e42eeee75c"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 5,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": [],
+          "svg": "c2d2f6543acbfcebfea72132b52089a15264eba79f0fc4b68fc0f2ac2197904f"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 5,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": [],
+          "svg": "2ec8266c9a4886d75e12659fc938aca518839cc9a86d288b16d6bb8e96d71895"
+        }
+      ],
+      "id": "composition.small-multiples.showcase",
+      "request": "330ae2120979248110ea0224858ce5edd9aad5b56451149c1688d453d199778b"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": [],
+          "svg": "b35fcdbd2ada567cb31eb5e2ddeaef387c4bce38e8b5f732d36065a31bc9b071"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "5.25",
+          "passes": true,
+          "pictures": [],
+          "svg": "a2ccc09b637c91a8336f315098d3fea97ed1d665fba4a406747922015f7af30a"
+        }
+      ],
+      "id": "composition.multi-panel-figure.simple",
+      "request": "071113d9fa87aac98ea061ca555ebce830ac2286d5470315957be738f89052e5"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "8c2ce27bb01126b38662deebcc98a8e43bd8fa73d4cdcee1fff2bcdf82b44ab6"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 7,
+          "findings": [],
+          "lowestTextContrast": "5.25",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "603a3ed7c8ba87ade47f6c0edbd3de6cada515c55fee3e797c7b9ab22691355f"
+        }
+      ],
+      "id": "composition.multi-panel-figure.advanced",
+      "request": "6b77bfd1322b002a8e048a7ff56e65e3adc16801d24ef10a1fbddce4837a636f"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 8,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "a58d6eccc13d001e8a5518e918f3742ad8a773f519bbeff0f656862feac256f9"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 8,
+          "findings": [],
+          "lowestTextContrast": "5.25",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "dc717071b603373b3384f1e7e311db23cebac330e7b4fec953637537288da30c"
+        }
+      ],
+      "id": "composition.multi-panel-figure.showcase",
+      "request": "279feaf66c74643b57cdc6e8b93e19f341d6f8d9250e1fb38bb84495ebab3921"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 6,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": [],
+          "svg": "ff223c4b5c94fcc9c6d13fefa472f0390de65b0eb374bdc02d9643bc6457d4c6"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 6,
+          "findings": [],
+          "lowestTextContrast": "5.25",
+          "passes": true,
+          "pictures": [],
+          "svg": "f01ffb98ecf2d0254e6ac8d7108008b0c3c6e57bf4c2eff2cb21d6b986632e05"
+        }
+      ],
+      "id": "composition.dashboard-board.simple",
+      "request": "e4261b67574da95252fd6bd0464bf3d77e34a431521059d6117705a26171d328"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 8,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "5bea5829cfcead79b3726cd4aa2a9745e11bc0fb6f257e7ef4e17908a8ad20fb"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 8,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": ["sample-graphic"],
+          "svg": "cd6a7eb51c16a2d5d52ed0e26b1cfcca56982e819ab6c4f06af14b1e5fd5b5f6"
+        }
+      ],
+      "id": "composition.dashboard-board.advanced",
+      "request": "c78e2b73a28cddceee78871a616016174013c935ec81e430f28689fc8b9d94e2"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 13,
+          "findings": [],
+          "lowestTextContrast": "4.58",
+          "passes": true,
+          "pictures": [],
+          "svg": "6da408caabef61b7361d372032e426969d9d3efbfc835911dd2cf0851746a648"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 13,
+          "findings": [],
+          "lowestTextContrast": "5.25",
+          "passes": true,
+          "pictures": [],
+          "svg": "a3f673b7086b0d4b63ea4122b059e394d92d02772daddcf6ca4106fd9d1cbf85"
+        }
+      ],
+      "id": "composition.dashboard-board.showcase",
+      "request": "0d1a8b7883fe9b5aa7cb68a9a45aee44817c86dd0a5adcc6fc86efe5b5ded51d"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "16.50",
+          "passes": true,
+          "pictures": [],
+          "svg": "78f57a057ddf3ff3be120a58bb88bc0d12f57482a62b77dc03258eb1045840b1"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "14.54",
+          "passes": true,
+          "pictures": [],
+          "svg": "facf599e6af556f32bd3571ddccb0b02a8548c2cb5e34d3126732d05c80769d0"
+        }
+      ],
+      "id": "composition.freeform.simple",
+      "request": "620abaeb3a4784deca598a89a3d126bb13b9d9a4f959fbf9874c483a94bec89a"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "16.50",
+          "passes": true,
+          "pictures": [],
+          "svg": "82a2783a0f758498de665c181fd4756a5a293c3b36fd533cd92c8c210e323ccb"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 1,
+          "findings": [],
+          "lowestTextContrast": "14.54",
+          "passes": true,
+          "pictures": [],
+          "svg": "5d7b9e1a7b162ba86989f803c63d54c4ab5a8e0c8764048101b4b775520b8e57"
+        }
+      ],
+      "id": "composition.freeform.advanced",
+      "request": "f3bd53450be98262770e1cacaabef5ae8933df18f8831382b2679d8a6ae12d44"
+    },
+    {
+      "drawings": [
+        {
+          "absent": [],
+          "appearance": "light",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "6.02",
+          "passes": true,
+          "pictures": ["sample-graphic", "sample-image"],
+          "svg": "8b1f0f76d3165d824b878acfad41bb1a0afee1f40f020aac43f917283ce1fc82"
+        },
+        {
+          "absent": [],
+          "appearance": "dark",
+          "authored": 4,
+          "findings": [],
+          "lowestTextContrast": "8.47",
+          "passes": true,
+          "pictures": ["sample-graphic", "sample-image"],
+          "svg": "0add67df89d60503a1a3216d9579c81cc45b73ce6a071dd4bcc65eb089c861a7"
+        }
+      ],
+      "id": "composition.freeform.showcase",
+      "request": "83adacfe53ebe936aa5a0f63d1f80036214a026b4a6178adbd083a844f54c116"
+    }
+  ],
+  "schemaVersion": 1,
+  "summary": {
+    "authored": 378,
+    "distinctRequests": 87,
+    "drawings": 174,
+    "originals": 87,
+    "passing": 174,
+    "pictures": 29
+  }
+}

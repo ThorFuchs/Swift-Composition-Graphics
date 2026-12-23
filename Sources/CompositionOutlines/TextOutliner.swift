@@ -34,7 +34,7 @@ public struct TextOutliner: TextOutlining {
         func visit(_ items: [SceneItem]) {
             for item in items {
                 switch item {
-                case .path: break
+                case .path, .image: break
                 case .text(let text):
                     let face = UIFontMetrics.face(text.font)
                     found.formUnion(text.text.unicodeScalars.filter { !face.covers($0) && $0.value >= 0x20 })
@@ -69,7 +69,7 @@ public struct TextOutliner: TextOutlining {
         var out: [SceneItem] = []
         for item in items {
             switch item {
-            case .path: out.append(item)
+            case .path, .image: out.append(item)
             case .text(let text): out += outlined(text, &glyphs)
             case .group(let children, let clip, let source): out.append(.group(self.items(children, &glyphs), clip: clip, source: source))
             case .labeled(let children, let label): out.append(.labeled(self.items(children, &glyphs), label: label))

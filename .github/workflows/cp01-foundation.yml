@@ -64,6 +64,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: swift --version
       - run: swift test --jobs 2
+      - name: Drawings of the 87 originals, light and dark, SVG and PDF
+        run: |
+          render="$(swift build --show-bin-path)/composition-render"
+          "$render" --specimens Examples/Catalog/R0/specimens.json qualification/light
+          "$render" --dark --specimens Examples/Catalog/R0/specimens.json qualification/dark
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qualification-apple
+          path: qualification
       - name: DocC, including CompositionPDF
         run: Tools/check_docs.sh
       - name: iOS Simulator build

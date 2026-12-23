@@ -80,6 +80,7 @@ symbol has a documentation comment. The reference for the language the engine re
 - [Widget reference](Sources/CompositionLayout/Documentation.docc/WidgetReference.md): every tag, its attributes and the diagnostics.
 - [Styling and units](Sources/CompositionLayout/Documentation.docc/StylingAndUnits.md): spacing, sizes, flex layout, borders, colors and themes.
 - [Charts and tables](Sources/CompositionLayout/Documentation.docc/ChartsAndTables.md): both chart spellings, series, axes, stacking and table layout.
+- [Local pictures](Sources/CompositionLayout/Documentation.docc/LocalPictures.md) and [overlays and shapes](Sources/CompositionLayout/Documentation.docc/OverlaysAndShapes.md): images and graphics the app hands over, exact positions, lines, polygons and paths.
 - [The request format](Sources/CompositionCore/Documentation.docc/RequestFormat.md) and the [profile catalogue](Sources/CompositionCore/Documentation.docc/ProfileCatalog.md) (generated) for R0 profile requests.
 - [Swift-Diagrams adapter](Sources/CompositionDiagrams/Documentation.docc/CompositionDiagrams.md): the `widget` and `composition` languages.
 - [Theme tokens](Sources/CompositionTokens/Documentation.docc/CompositionTokens.md) and [profile templates](Sources/CompositionTemplates/Documentation.docc/CompositionTemplates.md).
@@ -101,6 +102,8 @@ the documentation, open the archives it writes to `$TMPDIR/composition-docs/arch
 - [R0 specimen declarations](Examples/Catalog/R0/specimens.json) — 87 original synthetic Simple, Advanced and Showcase examples covering all profiles; two tiny caller-bound asset fixtures.
 - [Complete tier sets](Examples/Catalog/R0/tier-sets.json) — Simple, Advanced and Showcase without assets for 20 profiles; [variants](Examples/Catalog/R0/variants.json) stand in for the asset-bearing Advanced requests of side-by-side and before-after.
 - [What each example draws](Examples/Catalog/R0/README.md) — [measured inventory](Examples/Catalog/R0/readiness.json) per example and appearance, and the requests that need no asset as [separate files](Examples/Catalog/R0/standalone). `Tools/update_examples.sh` writes both.
+- [Qualification of the 87 originals](Reports/R0/Qualification.md) — what is proved for SVG and PDF, how, and the limits.
+- [Integration proposal](Design/Gallery-Integration.md) for Swift-Diagram-Engine and its gallery.
 - [Local qualification receipt](Reports/R0/validation.json) — schema and bounded reference semantics only.
 
 ### Reproduce the design checks

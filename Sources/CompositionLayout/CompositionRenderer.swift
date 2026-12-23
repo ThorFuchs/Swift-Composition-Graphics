@@ -27,6 +27,8 @@ public struct CompositionRenderer: Sendable {
     public var width: Double
     /// Whether the scene starts with the theme's surface color instead of a transparent background.
     public var drawsBackground: Bool
+    /// The pictures that `<Image src="asset:ID">` may name. Any other image is drawn as a frame.
+    public var assets = LocalAssets()
 
     /// A renderer with the built-in light theme, Source Sans 3 metrics and 480 points of width by default.
     public init(theme: WidgetTheme = .light, measurer: any TextMeasurer = UIFontMetrics(), width: Double = 480, drawsBackground: Bool = false) {
@@ -43,9 +45,9 @@ public struct CompositionRenderer: Sendable {
 
     /// Lays out a parsed element, such as one from `MarkupParser` or a template.
     public func layout(_ element: MarkupElement) -> RenderedWidget {
-        var builder = WidgetBuilder()
+        var builder = WidgetBuilder(assets: assets)
         let widget = builder.build(element, path: element.canonicalName)
-        let engine = LayoutEngine(theme: theme, measurer: measurer)
+        let engine = LayoutEngine(theme: theme, measurer: measurer, assets: assets)
         let natural = engine.measure(widget, width)
         let style = engine.style(widget)
         let sceneWidth = style.width != nil || style.maxWidth != nil || engine.isRigid(widget) ? natural.width : max(natural.width, width)

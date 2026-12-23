@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="256" viewBox="0 0 640 256">
 <rect width="640" height="256" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 240C640 248.84 632.84 256 624 256L16 256C7.16 256 0 248.84 0 240L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="ce6f13bd7-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 240C640 248.84 632.84 256 624 256L16 256C7.16 256 0 248.84 0 240L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#ce6f13bd7-1)">
+<clipPath id="cea1f984a-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 240C640 248.84 632.84 256 624 256L16 256C7.16 256 0 248.84 0 240L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cea1f984a-1)">
  <g data-source="box/col[0]">
   <g data-source="box/col[0]/col[0]">
    <g data-source="box/col[0]/col[0]/title[0]">
@@ -40,10 +40,14 @@
   <g data-source="box/col[0]/grid[0]">
    <g data-source="box/col[0]/grid[0]/col[0]">
     <g data-source="box/col[0]/grid[0]/col[0]/image[0]">
-     <path d="M28 116L306 116C310.42 116 314 119.58 314 124L314 228C314 232.42 310.42 236 306 236L28 236C23.58 236 20 232.42 20 228L20 124C20 119.58 23.58 116 28 116Z" fill="#eceef1"/>
-     <path d="M160 167L174 167C175.11 167 176 167.9 176 169L176 183C176 184.11 175.11 185 174 185L160 185C158.9 185 158 184.11 158 183L158 169C158 167.9 158.9 167 160 167Z" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-     <path d="M166 173C166 174.11 165.11 175 164 175C162.9 175 162 174.11 162 173C162 171.9 162.9 171 164 171C165.11 171 166 171.9 166 173Z" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-     <path d="M176 179L172.91 175.91C172.13 175.13 170.87 175.13 170.09 175.91L161 185" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+     <g role="img" aria-label="Two blue bars">
+      <clipPath id="cea1f984a-2"><path d="M77 116L257 116L257 236L77 236Z"/></clipPath>
+      <g clip-path="url(#cea1f984a-2)">
+       <path d="M77 116L257 116L257 236L77 236Z" fill="#f4f6fb"/>
+       <path d="M105.5 167L150.5 167C152.99 167 155 169.01 155 171.5L155 216.5C155 218.99 152.99 221 150.5 221L105.5 221C103.01 221 101 218.99 101 216.5L101 171.5C101 169.01 103.01 167 105.5 167Z" fill="#4b80ae"/>
+       <path d="M183.5 137L228.5 137C230.99 137 233 139.01 233 141.5L233 216.5C233 218.99 230.99 221 228.5 221L183.5 221C181.01 221 179 218.99 179 216.5L179 141.5C179 139.01 181.01 137 183.5 137Z" fill="#4b80ae"/>
+      </g>
+     </g>
     </g>
    </g>
   </g>

@@ -33,7 +33,7 @@
       "profile": "composition.dashboard-board"
     },
     {
-      "missing": ["advanced", "showcase"],
+      "missing": ["showcase"],
       "profile": "composition.freeform"
     }
   ],

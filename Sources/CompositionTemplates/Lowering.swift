@@ -311,7 +311,7 @@ extension Context {
         if let s = input.string("subtitle") { names.append(caption(s)) }
         var header: Node = col(names, gap: 0.5)
         if let portrait = input["portrait"] {
-            let image = asset(portrait, height: 72, width: .points(72))
+            let image = asset(portrait, height: 72, width: .points(72), fit: "cover")
             header = p.string("portraitPosition") == "above" ? col([image, header], gap: 2) : row([image, header], gap: 3)
         }
         var children = [header, panel(keyValue(input["identity"] ?? .null, p))]
@@ -367,33 +367,46 @@ extension Context {
     mutating func freeform(_ node: JSONValue, _ p: JSONValue) throws -> Node {
         func gap(_ n: JSONValue) -> Attr { .points(n.double("gap") ?? 12) }
         func alignment(_ n: JSONValue) -> Attr { n.string("align") == "center" ? "center" : n.string("align") == "trailing" ? "end" : "start" }
+        func extent(_ key: String) -> Attr { Attr.number(node.double(key) ?? 0) }
+        func pair(_ point: JSONValue?) -> String { Attr.number(point?.double("x") ?? 0) + "," + Attr.number(point?.double("y") ?? 0) }
+        func shape(_ kind: String, _ attributes: [String: Attr]) -> Node { Node("Shape", attributes.merging(["kind": .text(kind)]) { $1 }) }
+        let children = node.items("children")
         switch node.string("kind") {
-        case "row"?: return Node("Row", ["gap": gap(node), "align": "start"], try node.items("children").map { try freeform($0, p) })
-        case "column"?: return Node("Col", ["gap": gap(node), "align": alignment(node)], try node.items("children").map { try freeform($0, p) })
-        case "grid"?: return Node("Grid", ["gap": gap(node), "columns": .number(node.double("columns") ?? 2)], try node.items("children").map { try freeform($0, p) })
+        case "row"?: return Node("Row", ["gap": gap(node), "align": "start", "justify": alignment(node)], try children.map { try freeform($0, p) })
+        case "column"?: return Node("Col", ["gap": gap(node), "align": alignment(node)], try children.map { try freeform($0, p) })
+        case "grid"?: return Node("Grid", ["gap": gap(node), "columns": .number(node.double("columns") ?? 2)], try children.map { try freeform($0, p) })
         case "overlay"?:
-            note(.overlayAsColumn, "freeform overlays are drawn as a column: positions are not drawn yet")
-            return Node("Col", ["gap": .points(4), "width": .points(node.double("width") ?? 0)], try node.items("children").map { try freeform($0["node"] ?? .null, p) })
+            var attributes = ["width": extent("width"), "height": extent("height")]
+            if p.string("overflow") == "clip" { attributes["clip"] = true }
+            return Node("Overlay", attributes, try children.map { child in
+                Node("OverlayItem", ["x": .number(child.double("x") ?? 0), "y": .number(child.double("y") ?? 0)], [try freeform(child["node"] ?? .null, p)])
+            })
         case "text"?:
             let heading = node.string("role") == "heading"
             return Node(heading ? "Title" : "Text", ["value": .text(node.string("value") ?? ""), "size": "sm", "textAlign": alignment(node)])
-        case "divider"?: return Node("Divider")
+        case "divider"?:
+            // Drawn in the middle of its thickness, so that a one-point line stays sharp.
+            let length: String = Attr.number(node.double("length") ?? 0), vertical = node.string("orientation") == "vertical"
+            return shape("line", ["points": .text(vertical ? "0.5,0 0.5,\(length)" : "0,0.5 \(length),0.5"), "strokeWidth": 1, "color": "strong"])
         case "spacer"?: return Node("Spacer", ["minSize": .points(node.double("size") ?? 0), "flex": 0])
-        case "rectangle"?, "ellipse"?:
-            let round = node.string("kind") == "ellipse"
-            return Node("Box", ["width": .points(node.double("width") ?? 0), "height": .points(node.double("height") ?? 0),
-                                "radius": round ? "full" : .number(node.double("cornerRadius") ?? 0),
-                                "border": .literal(.object([("size", .number(1)), ("color", .string("strong"))]))])
+        case "rectangle"?: return shape("rectangle", ["width": extent("width"), "height": extent("height"), "cornerRadius": extent("cornerRadius")])
+        case "ellipse"?: return shape("ellipse", ["width": extent("width"), "height": extent("height")])
+        case "line"?: return shape("line", ["points": .text(pair(node["from"]) + " " + pair(node["to"]))])
+        case "polygon"?, "polyline"?: return shape(node.string("kind")!, ["points": .text(node.items("points").map(pair).joined(separator: " "))])
+        case "path"?:
+            let commands = node.items("commands").map { c -> String in
+                let points = [c["control"], c["control1"], c["control2"], c["to"]].compactMap { $0 }
+                return ([c.string("op") ?? ""] + points.map(pair)).joined(separator: " ")
+            }
+            return shape("path", ["d": .text(commands.joined(separator: " "))])
         case "image"?, "graphic"?:
-            return asset(node["asset"] ?? .null, height: node.double("height") ?? 120, width: .points(node.double("width") ?? 120))
+            return asset(node["asset"] ?? .null, height: node.double("height") ?? 120, width: .points(node.double("width") ?? 120), fit: node.string("fit") ?? "contain")
         case "component"?:
             var content = try instance(wire: node["request"] ?? .null)
             content.attributes["width"] = Attr.points(node.double("width") ?? 240).value
+            content.attributes["height"] = Attr.points(node.double("height") ?? 120).value
             return content
-        default:
-            note(.shapePlaceholder, "freeform \(node.string("kind") ?? "node") shapes are drawn as placeholders")
-            return Node("Box", ["width": .points(48), "height": .points(32), "radius": "sm",
-                                "border": .literal(.object([("size", .number(1)), ("color", .string("subtle")), ("style", .string("dashed"))]))])
+        default: throw CompositionError(.registry, "unknownFreeformNode")
         }
     }
 }

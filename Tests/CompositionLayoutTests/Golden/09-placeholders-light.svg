@@ -10,10 +10,12 @@
  </g>
  <g data-source="box/row[0]">
   <g data-source="box/row[0]/image[0]">
-   <path d="M20 108L68 108C72.42 108 76 111.58 76 116L76 164C76 168.42 72.42 172 68 172L20 172C15.58 172 12 168.42 12 164L12 116C12 111.58 15.58 108 20 108Z" fill="#eceef1"/>
-   <path d="M37 131L51 131C52.11 131 53 131.9 53 133L53 147C53 148.1 52.11 149 51 149L37 149C35.9 149 35 148.1 35 147L35 133C35 131.9 35.9 131 37 131Z" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M43 137C43 138.1 42.11 139 41 139C39.89 139 39 138.1 39 137C39 135.9 39.89 135 41 135C42.11 135 43 135.9 43 137Z" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M53 143L49.91 139.91C49.13 139.13 47.87 139.13 47.09 139.91L38 149" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <g role="img" aria-label="Product photo">
+    <path d="M20 108L68 108C72.42 108 76 111.58 76 116L76 164C76 168.42 72.42 172 68 172L20 172C15.58 172 12 168.42 12 164L12 116C12 111.58 15.58 108 20 108Z" fill="#eceef1"/>
+    <path d="M37 131L51 131C52.11 131 53 131.9 53 133L53 147C53 148.1 52.11 149 51 149L37 149C35.9 149 35 148.1 35 147L35 133C35 131.9 35.9 131 37 131Z" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43 137C43 138.1 42.11 139 41 139C39.89 139 39 138.1 39 137C39 135.9 39.89 135 41 135C42.11 135 43 135.9 43 137Z" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M53 143L49.91 139.91C49.13 139.13 47.87 139.13 47.09 139.91L38 149" fill="none" stroke="#6b707b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
   </g>
   <g data-source="box/row[0]/col[0]">
    <g data-source="box/row[0]/col[0]/text[0]">

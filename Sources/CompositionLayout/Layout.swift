@@ -9,6 +9,9 @@ import CompositionMarkup
 final class LayoutEngine {
     let theme: WidgetTheme
     let measurer: any TextMeasurer
+    let assets: LocalAssets
+    /// Items drawn for graphics so far; see `drawAsset`.
+    var graphicItems = 0
     var diagnostics: [Diagnostic] = []
     private var styles: [String: BoxStyle] = [:]
     private var measured: [MeasureKey: Size] = [:]
@@ -16,9 +19,10 @@ final class LayoutEngine {
 
     struct MeasureKey: Hashable { let path: String; let width: Double? }
 
-    init(theme: WidgetTheme, measurer: any TextMeasurer) {
+    init(theme: WidgetTheme, measurer: any TextMeasurer, assets: LocalAssets = LocalAssets()) {
         self.theme = theme
         self.measurer = measurer
+        self.assets = assets
     }
 
     // MARK: Style
@@ -44,6 +48,9 @@ final class LayoutEngine {
             }
         case "listview":
             if w["gap"] == nil { s.gap = 4 }
+        case "image":
+            // One given side sets the other by the picture's proportions.
+            if s.aspectRatio == nil, (s.width == nil) != (s.height == nil), let natural = assets.size(w) { s.aspectRatio = natural.width / natural.height }
         default: break
         }
         if case .stack(.horizontal) = w.kind, s.align == nil { s.align = .center }
@@ -83,7 +90,7 @@ final class LayoutEngine {
     /// Leaves that keep their size whatever the available width (they overflow instead of shrinking).
     func isRigid(_ w: Widget) -> Bool {
         switch w.kind {
-        case .icon, .badge, .button, .checkbox, .radio: true
+        case .icon, .badge, .button, .checkbox, .radio, .shape, .overlay: true
         case .segmented: !w.isTrue("block")
         default: false
         }
@@ -175,7 +182,15 @@ final class LayoutEngine {
         case .spacer:
             let minSize = Dimension(w["minSize"])?.resolve(nil) ?? 0
             return w.parentAxis == .vertical ? Size(width: 0, height: minSize) : Size(width: minSize, height: 0)
+        case .overlay:
+            return .zero
+        case .shape:
+            return ShapeSpec(w)?.box.size ?? .zero
         case .image:
+            if let natural = assets.size(w) {
+                let width = s.width != nil ? available ?? natural.width : min(available ?? natural.width, natural.width)
+                return Size(width: width, height: width * natural.height / natural.width)
+            }
             return Size(width: min(available ?? 64, 64), height: 64)
         case .button:
             let m = buttonMetrics(w)

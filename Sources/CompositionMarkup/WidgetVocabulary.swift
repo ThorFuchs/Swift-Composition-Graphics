@@ -25,6 +25,7 @@ public enum WidgetVocabulary {
         case "listviewitem": return "list-item"
         case "segmentedcontrol": return "segmented-control"
         case "asyncimage", "img": return "image"
+        case "overlayitem": return "overlay-item"
         default: return lower
         }
     }

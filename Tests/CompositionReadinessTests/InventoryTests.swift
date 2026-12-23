@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import CompositionCore
+import CompositionLayout
 @testable import CompositionReadiness
 import CompositionTemplates
 import Foundation
@@ -10,7 +11,8 @@ import Testing
     static let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     static let cataloguePath = "Examples/Catalog/R0/specimens.json"
     static func data(_ path: String) throws -> Data { try Data(contentsOf: root.appendingPathComponent(path)) }
-    static let shared = Result { try SpecimenInventory(catalogue: data(cataloguePath)) }
+    static func assets() throws -> LocalAssets { try LocalAssets(catalogue: data(cataloguePath), folder: root.appendingPathComponent("Examples/Catalog/R0")) }
+    static let shared = Result { try SpecimenInventory(catalogue: data(cataloguePath), assets: assets()) }
 
     static func catalogue(_ change: (inout [JSONValue]) -> Void) throws -> Data {
         var object = try #require(CompositionJSON.decode(data(cataloguePath)).object)
@@ -57,20 +59,20 @@ import Testing
     }
 
     @Test func orderHasNoEffectAndAbsentTiersAreListed() throws {
-        let reversed = try SpecimenInventory(catalogue: Self.catalogue { $0.reverse() })
+        let reversed = try SpecimenInventory(catalogue: Self.catalogue { $0.reverse() }, assets: Self.assets())
         #expect(reversed.entries.map(\.id) == (try Self.shared.get()).entries.map(\.id))
-        let shorter = try SpecimenInventory(catalogue: Self.catalogue { $0.remove(at: 1) })
+        let shorter = try SpecimenInventory(catalogue: Self.catalogue { $0.remove(at: 1) }, assets: Self.assets())
         #expect(shorter.entries.count == 86)
         #expect(shorter.missing == ["composition.scalar-card.advanced"])
     }
 
     @Test func repeatedAndUnknownSpecimensAreRejected() throws {
-        #expect(throws: CompositionError.self) { try SpecimenInventory(catalogue: Self.catalogue { $0.append($0[0]) }) }
+        #expect(throws: CompositionError.self) { try SpecimenInventory(catalogue: Self.catalogue { $0.append($0[0]) }, assets: Self.assets()) }
         #expect(throws: CompositionError.self) {
-            try SpecimenInventory(catalogue: Self.catalogue { $0[0] = Self.replacing($0[0], "id", .string("composition.no-such-card.simple")) })
+            try SpecimenInventory(catalogue: Self.catalogue { $0[0] = Self.replacing($0[0], "id", .string("composition.no-such-card.simple")) }, assets: Self.assets())
         }
         #expect(throws: CompositionError.self) {
-            try SpecimenInventory(catalogue: Self.catalogue { $0[0] = Self.replacing($0[0], "tier", .string("expert")) })
+            try SpecimenInventory(catalogue: Self.catalogue { $0[0] = Self.replacing($0[0], "tier", .string("expert")) }, assets: Self.assets())
         }
     }
 
@@ -79,7 +81,7 @@ import Testing
         let wire = try CompositionJSON.decode(Data(source.utf8))
         #expect(try CompositionRequest(wire: wire).assetReferences.isEmpty)
         #expect(try AssetBindings(declaredIn: wire).kind(for: "sample-image") == nil)
-        let changed = try SpecimenInventory(catalogue: Self.catalogue { $0[0] = Self.replacing($0[0], "request", wire) })
+        let changed = try SpecimenInventory(catalogue: Self.catalogue { $0[0] = Self.replacing($0[0], "request", wire) }, assets: Self.assets())
         #expect(changed.entries[0].isStandalone)
     }
 

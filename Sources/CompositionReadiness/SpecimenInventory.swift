@@ -43,9 +43,9 @@ public struct SpecimenInventory: Sendable {
         public let pointer: String
         public let request: CompositionRequest
         public let assets: [AssetBinding]
-        /// Drawn with the assets bound as the catalogue declares them.
+        /// Drawn with the files the catalogue names as its assets.
         public let results: [Result]
-        /// Drawn by an engine with default options, which binds no assets.
+        /// Drawn by an engine with default options, which has no assets.
         public let unconfigured: Result
 
         /// Whether the request alone, without any asset, gives a complete drawing.
@@ -62,8 +62,8 @@ public struct SpecimenInventory: Sendable {
 
     static func shortName(_ profile: ProfileID) -> String { String(profile.rawValue.dropFirst("composition.".count)) }
 
-    /// Draws every specimen of catalogue JSON. Throws for unknown, repeated or mislabeled specimens.
-    public init(catalogue data: Data) throws {
+    /// Draws every specimen of catalogue JSON with `assets`. Throws for unknown, repeated or mislabeled specimens.
+    public init(catalogue data: Data, assets: LocalAssets) throws {
         let registry = try ProfileRegistry.bundled()
         let catalogue = try SpecimenCatalog(json: data, registry: registry)
         var byID: [String: (index: Int, specimen: SpecimenCatalog.Specimen)] = [:]
@@ -75,12 +75,14 @@ public struct SpecimenInventory: Sendable {
                 throw CompositionError(.registry, "duplicateSpecimen", pointer: "/specimens/\(index)/id")
             }
         }
+        var options = CompositionDiagramOptions(bindings: catalogue.bindings)
+        options.assets = assets
         var entries: [Entry] = [], missing: [String] = []
         for profile in registry.profiles.map(\.id) {
             for tier in Self.tiers {
                 let id = profile.rawValue + "." + tier
                 guard let (index, specimen) = byID[id] else { missing.append(id); continue }
-                entries.append(try Self.measure(specimen, index: index, options: CompositionDiagramOptions(bindings: catalogue.bindings)))
+                entries.append(try Self.measure(specimen, index: index, options: options))
             }
         }
         self.entries = entries
@@ -122,7 +124,7 @@ public struct SpecimenInventory: Sendable {
     }
 
     static func holdsPlaceholder(_ widget: Widget) -> Bool {
-        widget.kind == .image || widget.kind == .placeholder || widget.children.contains(where: holdsPlaceholder)
+        widget.kind == .placeholder || widget.children.contains(where: holdsPlaceholder)
     }
 
     /// How many specimens have each outcome in every drawing (the worst one counts).

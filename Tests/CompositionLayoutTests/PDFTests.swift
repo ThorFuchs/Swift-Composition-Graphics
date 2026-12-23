@@ -33,6 +33,57 @@ import Testing
         }
     }
 
+    /// The color of a PDF page at a point of the scene, as 8-bit red, green and blue.
+    static func colors(_ pdf: Data, size: Size, at points: [Point]) throws -> [[Int]] {
+        let page = try #require(CGPDFDocument(CGDataProvider(data: pdf as CFData)!)?.page(at: 1))
+        let width = Int(size.width.rounded(.up)), height = Int(size.height.rounded(.up))
+        let context = try #require(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                                             space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        context.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
+        context.fill(CGRect(x: 0, y: 0, width: width, height: height))
+        context.drawPDFPage(page)
+        let bytes = try #require(context.data).assumingMemoryBound(to: UInt8.self)
+        return points.map { p in (0..<3).map { Int(bytes[Int(p.y) * width * 4 + Int(p.x) * 4 + $0]) } }
+    }
+
+    /// The alternative texts in the document's structure tree.
+    static func alternativeTexts(_ pdf: Data) throws -> [String] {
+        let document = try #require(CGPDFDocument(CGDataProvider(data: pdf as CFData)!))
+        var root: CGPDFDictionaryRef?, found: [String] = []
+        guard let catalog = document.catalog, CGPDFDictionaryGetDictionary(catalog, "StructTreeRoot", &root), let root else { return [] }
+        func visit(_ element: CGPDFDictionaryRef, depth: Int) {
+            guard depth < 20 else { return }
+            var text: CGPDFStringRef?, child: CGPDFDictionaryRef?, children: CGPDFArrayRef?
+            if CGPDFDictionaryGetString(element, "Alt", &text), let text, let string = CGPDFStringCopyTextString(text) { found.append(string as String) }
+            if CGPDFDictionaryGetDictionary(element, "K", &child), let child { visit(child, depth: depth + 1) }
+            if CGPDFDictionaryGetArray(element, "K", &children), let children {
+                for index in 0..<CGPDFArrayGetCount(children) {
+                    var next: CGPDFDictionaryRef?
+                    if CGPDFArrayGetDictionary(children, index, &next), let next { visit(next, depth: depth + 1) }
+                }
+            }
+        }
+        visit(root, depth: 0)
+        return found
+    }
+
+    /// Images and graphics are upright, in their place and in their colors, and carry their alternative text.
+    @Test func drawsLocalPictures() throws {
+        // Two rows of pixels, red above blue.
+        var assets = LocalAssets()
+        try assets.addImage("rows", png: AssetTests.png(raw: [0, 255, 0, 0, 255, 0, 0, 0, 0, 0, 255, 0, 0, 255]))
+        try assets.addGraphic("bars", svg: ##"<svg viewBox="0 0 20 20"><rect width="20" height="10" fill="#00ff00"/><rect y="10" width="20" height="10" fill="#000000"/></svg>"##)
+        let result = try AssetTests.draw(#"<Row gap="0px"><Image src="asset:rows" width="80px" height="80px" alt="Red above blue"/><Image src="asset:bars" width="80px" height="80px"/></Row>"#, assets, width: 160)
+        let pdf = try PDFWriter().pdf(result.scene)
+        let alternatives = try Self.alternativeTexts(pdf)
+        #expect(alternatives == ["Red above blue"])
+        let colors = try Self.colors(pdf, size: result.scene.size, at: [Point(x: 40, y: 8), Point(x: 40, y: 72), Point(x: 120, y: 20), Point(x: 120, y: 60)])
+        for (color, expected) in zip(colors, [[255, 0, 0], [0, 0, 255], [0, 255, 0], [0, 0, 0]]) {
+            let difference = zip(color, expected).map { abs($0 - $1) }.max() ?? 255
+            #expect(difference <= 24, "\(color) instead of \(expected)")
+        }
+    }
+
     static let uiFonts: [FontSpec] = [
         FontSpec(size: 16), FontSpec(size: 14, weight: .medium), FontSpec(size: 14, weight: .semibold),
         FontSpec(size: 14, weight: .bold), FontSpec(size: 15, italic: true), FontSpec(size: 15, weight: .semibold, italic: true),

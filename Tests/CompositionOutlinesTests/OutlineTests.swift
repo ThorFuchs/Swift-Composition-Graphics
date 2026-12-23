@@ -18,7 +18,7 @@ import Testing
     func runs(_ items: [SceneItem]) -> [(label: String, box: (minX: Double, maxX: Double, minY: Double, maxY: Double))] {
         items.flatMap { item -> [(label: String, box: (minX: Double, maxX: Double, minY: Double, maxY: Double))] in
             switch item {
-            case .path, .text: return []
+            case .path, .text, .image: return []
             case .group(let children, _, _): return runs(children)
             case .labeled(let children, let label):
                 var points: [Point] = []
@@ -40,7 +40,7 @@ import Testing
     func texts(_ items: [SceneItem]) -> [SceneText] {
         items.flatMap { item -> [SceneText] in
             switch item {
-            case .path: []
+            case .path, .image: []
             case .text(let text): [text]
             case .group(let children, _, _), .labeled(let children, _): texts(children)
             }

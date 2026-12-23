@@ -8,8 +8,8 @@ import Foundation
 ///
 /// Templates only arrange what the request states. They compute nothing the profile does not
 /// name (a delta, a difference, a fraction, a summary count), never infer a scale across panels,
-/// and leave assets as framed placeholders with their alternative text, since images are never
-/// fetched.
+/// and name assets by ID. An asset without artwork stays a placeholder frame, since images are
+/// never fetched.
 public struct ProfileTemplates: Sendable {
     /// The registry whose schema defaults fill omitted parameters.
     public let registry: ProfileRegistry
@@ -38,17 +38,19 @@ public struct ProfileTemplates: Sendable {
     public enum Limitation: String, Sendable, CaseIterable {
         /// An asset is drawn as a placeholder frame.
         case assetPlaceholder
-        /// A freeform overlay is drawn as a column, without its positions.
-        case overlayAsColumn
-        /// A freeform vector shape is drawn as a placeholder frame.
-        case shapePlaceholder
         /// Slots nest deeper than the template draws; the rest is left out.
         case nestingLimit
     }
 
     /// Lowers a whole request, with its frame and style, to one widget tree.
     public func lower(_ request: CompositionRequest) throws -> Result {
-        var context = Context(templates: self, frame: request.frame)
+        try lower(request, artwork: AssetBindings())
+    }
+
+    /// Lowers a request when the renderer has artwork for the assets in `artwork`; any other asset
+    /// is a placeholder frame and noted as ``Limitation/assetPlaceholder``.
+    public func lower(_ request: CompositionRequest, artwork: AssetBindings) throws -> Result {
+        var context = Context(templates: self, frame: request.frame, artwork: artwork)
         let body = try context.instance(request.instance, nested: false)
         let padding = request.frame.padding?.doubleValue ?? 0
         var attributes: [String: Attr] = ["padding": .points(padding), "gap": .points(12)]
@@ -69,8 +71,13 @@ public struct ProfileTemplates: Sendable {
 
     /// Decodes request JSON with the strict codec of `CompositionCore` and lowers it.
     public func lower(json data: Data, bindings: AssetBindings) throws -> Result {
+        try lower(json: data, bindings: bindings, artwork: AssetBindings())
+    }
+
+    /// Decodes request JSON and lowers it with artwork for the assets in `artwork`.
+    public func lower(json data: Data, bindings: AssetBindings, artwork: AssetBindings) throws -> Result {
         let validated = try CompositionCodec(registry: registry, bindings: bindings).decode(data)
-        return try lower(validated.request)
+        return try lower(validated.request, artwork: artwork)
     }
 }
 
@@ -78,6 +85,7 @@ public struct ProfileTemplates: Sendable {
 struct Context {
     let templates: ProfileTemplates
     let frame: CompositionFrame
+    var artwork: AssetBindings
     var notes: [(kind: ProfileTemplates.Limitation, text: String)] = []
     var depth = 0
 
@@ -134,11 +142,18 @@ struct Context {
         Node("Grid", ["columns": .number(Double(max(1, min(12, columns)))), "gap": .points(gap)], children)
     }
 
-    /// A placeholder frame for an asset; its alternative text is its caption.
-    mutating func asset(_ a: JSONValue, height: Double = 120, width: Attr = "100%") -> Node {
-        note(.assetPlaceholder, "assets are drawn as placeholder frames; images are never fetched")
-        return col([Node("Image", ["src": .text("asset:" + (a.string("assetID") ?? "")), "alt": .text(a.string("alt") ?? ""),
-                                   "width": width, "height": .number(height), "radius": "md"])], gap: 1)
+    /// An asset with its alternative text: whole inside its frame unless `fit` is `cover`.
+    mutating func asset(_ a: JSONValue, height: Double = 120, width: Attr = "100%", fit: String = "contain") -> Node {
+        let id = a.string("assetID") ?? "", kind = a.string("kind") ?? ""
+        var attributes: [String: Attr] = ["src": .text("asset:" + id), "kind": .text(kind), "alt": .text(a.string("alt") ?? ""),
+                                          "width": width, "height": .number(height)]
+        if artwork.kind(for: id)?.rawValue != kind {
+            note(.assetPlaceholder, "assets without artwork are drawn as placeholder frames; images are never fetched")
+            attributes["radius"] = "md"
+        } else if fit == "cover" {
+            attributes["fit"] = "cover"
+        }
+        return col([Node("Image", attributes)], gap: 1)
     }
 
     mutating func slot(_ slot: JSONValue) throws -> Node {

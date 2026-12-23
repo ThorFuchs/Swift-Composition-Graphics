@@ -1224,16 +1224,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -1260,16 +1260,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -1296,16 +1296,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -1642,16 +1642,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -1740,16 +1740,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -1931,16 +1931,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -1967,16 +1967,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -2034,16 +2034,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -2070,16 +2070,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -2137,16 +2137,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -2204,16 +2204,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -2240,16 +2240,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -2276,16 +2276,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -2312,16 +2312,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -2348,16 +2348,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -2384,16 +2384,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -2544,16 +2544,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -2580,16 +2580,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -2647,16 +2647,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -2740,26 +2740,26 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["template.overlayAsColumn"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "approximated",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["template.overlayAsColumn"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "approximated",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
-      "standalone": null,
+      "standalone": "Examples/Catalog/R0/standalone/freeform/advanced.composition.json",
       "tier": "advanced",
       "unconfigured": {
         "appearance": "light",
-        "diagnostics": ["template.overlayAsColumn"],
+        "diagnostics": [],
         "intended": [],
-        "outcome": "approximated",
+        "outcome": "rendered",
         "target": "svg"
       }
     },
@@ -2780,16 +2780,16 @@
       "results": [
         {
           "appearance": "light",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder", "template.overlayAsColumn", "template.shapePlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         },
         {
           "appearance": "dark",
-          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder", "template.overlayAsColumn", "template.shapePlaceholder"],
+          "diagnostics": [],
           "intended": [],
-          "outcome": "placeholder",
+          "outcome": "rendered",
           "target": "svg"
         }
       ],
@@ -2808,13 +2808,13 @@
   "schemaVersion": 1,
   "summary": {
     "outcomes": {
-      "approximated": 1,
-      "placeholder": 20,
+      "approximated": 0,
+      "placeholder": 0,
       "rejected": 0,
-      "rendered": 66
+      "rendered": 87
     },
     "profiles": 29,
     "specimens": 87,
-    "standalone": 66
+    "standalone": 67
   }
 }
