@@ -3,6 +3,8 @@
 //
 //   composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--pdf OUT.pdf] [--diagnostics] FILE|-
 //
+// --outlines draws the text of an SVG as paths, for viewers without the fonts (also with --specimens).
+//
 // --corpus PATH… lays out every widget in Markdown, text and JSON files and prints counts only.
 // --request treats FILE as an R0 composition request and draws it through its profile's template;
 //   --markup prints the widget markup the template writes instead of drawing it.
@@ -15,6 +17,7 @@
 import CompositionCore
 import CompositionLayout
 import CompositionMarkup
+import CompositionOutlines
 import CompositionPDF
 import CompositionReadiness
 import CompositionSVG
@@ -42,6 +45,7 @@ var specimensPath: String?
 var galleryPath: String?
 var inventoryPath: String?
 var standalonePath: String?
+var outlines = false
 var input: String?
 while !arguments.isEmpty {
     let argument = arguments.removeFirst()
@@ -49,6 +53,7 @@ while !arguments.isEmpty {
     case "--width": width = Double(arguments.isEmpty ? "" : arguments.removeFirst()) ?? width
     case "--dark": appearance = .dark
     case "--background": background = true
+    case "--outlines": outlines = true
     case "--pdf": pdfPath = arguments.isEmpty ? nil : arguments.removeFirst()
     case "--diagnostics": showDiagnostics = true
     case "--export-tokens":
@@ -65,6 +70,13 @@ while !arguments.isEmpty {
     case "--tokens": tokensPath = arguments.isEmpty ? nil : arguments.removeFirst()
     default: input = argument; inputs.append(argument)
     }
+}
+/// The scene as SVG, with outlines when asked for.
+@MainActor func svgText(_ scene: Scene) -> String {
+    #if canImport(Typography)
+    if outlines { return SVGWriter().svg(TextOutliner().outlined(scene)) }
+    #endif
+    return SVGWriter().svg(scene)
 }
 if corpus {
     var report = CorpusReport()
@@ -100,7 +112,7 @@ if let specimensPath, let galleryPath {
         for specimen in catalogue.specimens {
             let lowered = try templates.lower(specimen.request)
             let result = CompositionRenderer(theme: .standard(appearance), width: lowered.width, drawsBackground: true).layout(lowered.element)
-            let svg = SVGWriter().svg(result.scene)
+            let svg = svgText(result.scene)
             try svg.write(to: folder.appendingPathComponent(specimen.id + ".svg"), atomically: true, encoding: .utf8)
             try (lowered.markup + "\n").write(to: folder.appendingPathComponent(specimen.id + ".widget"), atomically: true, encoding: .utf8)
             html += "<figure style=\"display:inline-block;vertical-align:top;margin:8px\"><figcaption>\(specimen.id)</figcaption><img src=\"\(specimen.id).svg\"></figure>\n"
@@ -114,7 +126,7 @@ if let specimensPath, let galleryPath {
     }
 }
 guard let input else {
-    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--pdf OUT] [--diagnostics] [--request [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR\n       composition-render --inventory CATALOG.json [--standalone DIR]\n".utf8))
+    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--outlines] [--pdf OUT] [--diagnostics] [--request [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR\n       composition-render --inventory CATALOG.json [--standalone DIR]\n".utf8))
     exit(2)
 }
 let source: String
@@ -151,7 +163,7 @@ do {
         exit(1)
         #endif
     } else {
-        print(SVGWriter().svg(result.scene), terminator: "")
+        print(svgText(result.scene), terminator: "")
     }
 } catch {
     FileHandle.standardError.write(Data("\(error)\n".utf8))

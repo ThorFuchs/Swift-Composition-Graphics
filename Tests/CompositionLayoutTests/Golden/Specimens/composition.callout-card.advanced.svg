@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="88" viewBox="0 0 640 88">
 <rect width="640" height="88" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 72C640 80.84 632.84 88 624 88L16 88C7.16 88 0 80.84 0 72L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="c6e365221-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 72C640 80.84 632.84 88 624 88L16 88C7.16 88 0 80.84 0 72L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#c6e365221-1)">
+<clipPath id="cc394ce14-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 72C640 80.84 632.84 88 624 88L16 88C7.16 88 0 80.84 0 72L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cc394ce14-1)">
  <g data-source="box/row[0]">
   <path d="M22 20L22 20C23.1 20 24 20.9 24 22L24 66C24 67.1 23.1 68 22 68L22 68C20.9 68 20 67.1 20 66L20 22C20 20.9 20.9 20 22 20Z" fill="#18794e"/>
   <g data-source="box/row[0]/col[0]">
    <g data-source="box/row[0]/col[0]/text[0]">
-    <text x="36" y="37.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">Tip</text>
+    <text x="36" y="37.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="21.95" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Tip</text>
    </g>
    <g data-source="box/row[0]/col[0]/text[1]">
-    <text x="36" y="62.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Keep labels concise.</text>
+    <text x="36" y="62.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="117.87" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Keep labels concise.</text>
    </g>
   </g>
  </g>

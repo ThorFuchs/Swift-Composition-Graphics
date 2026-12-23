@@ -3,16 +3,16 @@
 <g data-source="box">
  <g data-source="box/segmented-control[0]">
   <path d="M24 16L178.43 16C182.85 16 186.43 19.58 186.43 24L186.43 40C186.43 44.42 182.85 48 178.43 48L24 48C19.58 48 16 44.42 16 40L16 24C16 19.58 19.58 16 24 16Z" fill="#eceef1"/>
-  <text x="30.17" y="36.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="500" fill="#5e636e" xml:space="preserve">Day</text>
+  <text x="30.17" y="36.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="500" fill="#5e636e" textLength="22.55" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Day</text>
   <path d="M70.9 18L115.61 18C118.92 18 121.61 20.69 121.61 24L121.61 40C121.61 43.31 118.92 46 115.61 46L70.9 46C67.59 46 64.9 43.31 64.9 40L64.9 24C64.9 20.69 67.59 18 70.9 18Z" fill="#ffffff" stroke="#e9ebee" stroke-width="0.5"/>
-  <text x="76.9" y="36.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" xml:space="preserve">Week</text>
-  <text x="133.87" y="36.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="500" fill="#5e636e" xml:space="preserve">Month</text>
+  <text x="76.9" y="36.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="32.7" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Week</text>
+  <text x="133.87" y="36.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="500" fill="#5e636e" textLength="38.3" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Month</text>
  </g>
  <g data-source="box/segmented-control[1]">
   <path d="M24 64L456 64C460.42 64 464 67.58 464 72L464 84C464 88.42 460.42 92 456 92L24 92C19.58 92 16 88.42 16 84L16 72C16 67.58 19.58 64 24 64Z" fill="#eceef1"/>
-  <text x="115.71" y="82.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" xml:space="preserve">List</text>
+  <text x="115.71" y="82.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" textLength="19.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">List</text>
   <path d="M239.22 66L456 66C459.31 66 462 68.69 462 72L462 84C462 87.31 459.31 90 456 90L239.22 90C235.91 90 233.22 87.31 233.22 84L233.22 72C233.22 68.69 235.91 66 239.22 66Z" fill="#ffffff" stroke="#e9ebee" stroke-width="0.5"/>
-  <text x="330.72" y="82.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="600" fill="#1d1f23" xml:space="preserve">Board</text>
+  <text x="330.72" y="82.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="600" fill="#1d1f23" textLength="33.79" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Board</text>
  </g>
  <g data-source="box/radio-group[0]">
   <g data-source="box/radio-group[0]/radio[0]">
@@ -21,7 +21,7 @@
     <path d="M24 117L24 117C25.66 117 27 118.34 27 120L27 120C27 121.66 25.66 123 24 123L24 123C22.34 123 21 121.66 21 120L21 120C21 118.34 22.34 117 24 117Z" fill="#ffffff"/>
    </g>
    <g data-source="box/radio-group[0]/radio[0]/#text[0]">
-    <text x="40" y="125.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Standard shipping</text>
+    <text x="40" y="125.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="123.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Standard shipping</text>
    </g>
   </g>
   <g data-source="box/radio-group[0]/radio[1]">
@@ -29,7 +29,7 @@
     <path d="M187.2 112.5L187.2 112.5C191.34 112.5 194.7 115.86 194.7 120L194.7 120C194.7 124.14 191.34 127.5 187.2 127.5L187.2 127.5C183.06 127.5 179.7 124.14 179.7 120L179.7 120C179.7 115.86 183.06 112.5 187.2 112.5Z" fill="none" stroke="#b4b9c2" stroke-width="1"/>
    </g>
    <g data-source="box/radio-group[0]/radio[1]/#text[0]">
-    <text x="203.2" y="125.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Express</text>
+    <text x="203.2" y="125.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="51.34" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Express</text>
    </g>
   </g>
   <g data-source="box/radio-group[0]/radio[2]">
@@ -37,7 +37,7 @@
     <path d="M278.54 112.5L278.54 112.5C282.69 112.5 286.04 115.86 286.04 120L286.04 120C286.04 124.14 282.69 127.5 278.54 127.5L278.54 127.5C274.4 127.5 271.04 124.14 271.04 120L271.04 120C271.04 115.86 274.4 112.5 278.54 112.5Z" fill="none" stroke="#b4b9c2" stroke-width="1"/>
    </g>
    <g data-source="box/radio-group[0]/radio[2]/#text[0]">
-    <text x="294.54" y="125.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Pick up</text>
+    <text x="294.54" y="125.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="48.99" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Pick up</text>
    </g>
   </g>
  </g>
@@ -49,10 +49,10 @@
    </g>
    <g data-source="box/radio-group[1]/radio[0]/#label">
     <g data-source="box/radio-group[1]/radio[0]/text[0]">
-     <text x="40" y="165.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="500" fill="#1d1f23" xml:space="preserve">Keep the draft</text>
+     <text x="40" y="165.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="500" fill="#1d1f23" textLength="96.54" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Keep the draft</text>
     </g>
     <g data-source="box/radio-group[1]/radio[0]/caption[0]">
-     <text x="140.54" y="164.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">until Friday</text>
+     <text x="140.54" y="164.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="61.66" lengthAdjust="spacingAndGlyphs" xml:space="preserve">until Friday</text>
     </g>
    </g>
   </g>
@@ -61,7 +61,7 @@
     <path d="M24 184.5L24 184.5C28.14 184.5 31.5 187.86 31.5 192L31.5 192C31.5 196.14 28.14 199.5 24 199.5L24 199.5C19.86 199.5 16.5 196.14 16.5 192L16.5 192C16.5 187.86 19.86 184.5 24 184.5Z" fill="none" stroke="#b4b9c2" stroke-width="1"/>
    </g>
    <g data-source="box/radio-group[1]/radio[1]/text[0]">
-    <text x="40" y="197.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Discard it</text>
+    <text x="40" y="197.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="62.82" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Discard it</text>
    </g>
   </g>
  </g>

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="226" viewBox="0 0 640 226">
 <rect width="640" height="226" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 210C640 218.84 632.84 226 624 226L16 226C7.16 226 0 218.84 0 210L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="cc0df3e46-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 210C640 218.84 632.84 226 624 226L16 226C7.16 226 0 218.84 0 210L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#cc0df3e46-1)">
+<clipPath id="c25ddff9e-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 210C640 218.84 632.84 226 624 226L16 226C7.16 226 0 218.84 0 210L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c25ddff9e-1)">
  <g data-source="box/col[0]">
   <g data-source="box/col[0]/caption[0]">
-   <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Illustrative chart</text>
+   <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="89.19" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Illustrative chart</text>
   </g>
   <g data-source="box/col[0]/col[0]">
    <g data-source="box/col[0]/col[0]/image[0]">

@@ -115,6 +115,11 @@ public struct SceneText: Hashable, Sendable {
     public var color: RGBA
     /// The advance width the layout measured.
     public var width: Double
+
+    /// A run of `text` from the baseline `origin`.
+    public init(text: String, origin: Point, font: FontSpec, color: RGBA, width: Double) {
+        self.text = text; self.origin = origin; self.font = font; self.color = color; self.width = width
+    }
 }
 
 /// One drawing operation. Items draw in order; later items draw on top.
@@ -125,6 +130,8 @@ public indirect enum SceneItem: Hashable, Sendable {
     case text(SceneText)
     /// Items clipped to a rounded rectangle, tagged with the source path of the widget that made them.
     case group([SceneItem], clip: ScenePath?, source: String?)
+    /// Items that stand for one picture or text, with the words a screen reader says for them.
+    case labeled([SceneItem], label: String)
 }
 
 /// A laid-out widget: a size in points and drawing operations from the top-left corner.

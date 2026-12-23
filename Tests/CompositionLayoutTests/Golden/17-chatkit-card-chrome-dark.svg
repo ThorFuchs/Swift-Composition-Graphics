@@ -9,17 +9,17 @@
    <path d="M1.75 8.25L12.25 8.25" fill="none" stroke="#a7abb3" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-source="card/#status/text">
-   <text x="20" y="14.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="500" fill="#a7abb3" xml:space="preserve">Calendar updated</text>
+   <text x="20" y="14.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="500" fill="#a7abb3" textLength="106.65" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Calendar updated</text>
   </g>
  </g>
  <path d="M16 28L344 28C352.84 28 360 35.16 360 44L360 169C360 177.84 352.84 185 344 185L16 185C7.16 185 0 177.84 0 169L0 44C0 35.16 7.16 28 16 28Z" fill="#232428"/>
- <clipPath id="ccfe1fa4b-1"><path d="M16 28L344 28C352.84 28 360 35.16 360 44L360 169C360 177.84 352.84 185 344 185L16 185C7.16 185 0 177.84 0 169L0 44C0 35.16 7.16 28 16 28Z"/></clipPath>
- <g data-source="card" clip-path="url(#ccfe1fa4b-1)">
+ <clipPath id="c187004d7-1"><path d="M16 28L344 28C352.84 28 360 35.16 360 44L360 169C360 177.84 352.84 185 344 185L16 185C7.16 185 0 177.84 0 169L0 44C0 35.16 7.16 28 16 28Z"/></clipPath>
+ <g data-source="card" clip-path="url(#c187004d7-1)">
   <g data-source="card/title[0]">
-   <text x="16" y="60.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#ecedef" xml:space="preserve">Room 4.12</text>
+   <text x="16" y="60.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#ecedef" textLength="72.75" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Room 4.12</text>
   </g>
   <g data-source="card/caption[0]">
-   <text x="16" y="87.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#a7abb3" xml:space="preserve">Thursday, 14:00 to 15:30</text>
+   <text x="16" y="87.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#a7abb3" textLength="131.55" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Thursday, 14:00 to 15:30</text>
   </g>
   <g data-source="card/divider[0]">
    <path d="M0 100L360 100L360 101L0 101Z" fill="#2e3036"/>
@@ -32,17 +32,17 @@
     <path d="M24.67 115.67C24.67 117.14 23.47 118.33 22 118.33C20.53 118.33 19.33 117.14 19.33 115.67C19.33 114.19 20.53 113 22 113C23.47 113 24.67 114.19 24.67 115.67Z" fill="none" stroke="#a7abb3" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
    </g>
    <g data-source="card/row[0]/text[0]">
-    <text x="40" y="123.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#ecedef" xml:space="preserve">Projector, whiteboard, 8 seats</text>
+    <text x="40" y="123.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#ecedef" textLength="174.94" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Projector, whiteboard, 8 seats</text>
    </g>
   </g>
   <g data-source="card/#actions">
    <g data-source="card/#cancel">
     <path d="M183.03 137L227.77 137C236.6 137 243.77 144.16 243.77 153L243.77 153C243.77 161.84 236.6 169 227.77 169L183.03 169C174.19 169 167.03 161.84 167.03 153L167.03 153C167.03 144.16 174.19 137 183.03 137Z" fill="none" stroke="#ecedef" stroke-opacity="0.55" stroke-width="1"/>
-    <text x="180.03" y="157.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#ecedef" xml:space="preserve">Not now</text>
+    <text x="180.03" y="157.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#ecedef" textLength="50.74" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Not now</text>
    </g>
    <g data-source="card/#confirm">
     <path d="M267.77 137L328 137C336.84 137 344 144.16 344 153L344 153C344 161.84 336.84 169 328 169L267.77 169C258.93 169 251.77 161.84 251.77 153L251.77 153C251.77 144.16 258.93 137 267.77 137Z" fill="#ecedef"/>
-    <text x="264.77" y="157.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#16181b" xml:space="preserve">Book room</text>
+    <text x="264.77" y="157.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#16181b" textLength="66.23" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Book room</text>
    </g>
   </g>
  </g>

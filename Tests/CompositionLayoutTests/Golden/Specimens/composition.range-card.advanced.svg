@@ -1,34 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="206" viewBox="0 0 640 206">
 <rect width="640" height="206" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 190C640 198.84 632.84 206 624 206L16 206C7.16 206 0 198.84 0 190L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="c40927694-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 190C640 198.84 632.84 206 624 206L16 206C7.16 206 0 198.84 0 190L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#c40927694-1)">
+<clipPath id="cd9a12503-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 190C640 198.84 632.84 206 624 206L16 206C7.16 206 0 198.84 0 190L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cd9a12503-1)">
  <g data-source="box/col[0]">
   <g data-source="box/col[0]/caption[0]">
-   <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Temperature</text>
+   <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="71.34" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Temperature</text>
   </g>
   <g data-source="box/col[0]/row[0]">
    <g data-source="box/col[0]/row[0]/row[0]">
     <path d="M24 46L24 46C26.21 46 28 47.79 28 50L28 182C28 184.21 26.21 186 24 186L24 186C21.79 186 20 184.21 20 182L20 50C20 47.79 21.79 46 24 46Z" fill="#eceef1"/>
-    <clipPath id="c40927694-2"><path d="M24 46L24 46C26.21 46 28 47.79 28 50L28 182C28 184.21 26.21 186 24 186L24 186C21.79 186 20 184.21 20 182L20 50C20 47.79 21.79 46 24 46Z"/></clipPath>
-    <g data-source="box/col[0]/row[0]/row[0]/col[0]" clip-path="url(#c40927694-2)">
+    <clipPath id="cd9a12503-2"><path d="M24 46L24 46C26.21 46 28 47.79 28 50L28 182C28 184.21 26.21 186 24 186L24 186C21.79 186 20 184.21 20 182L20 50C20 47.79 21.79 46 24 46Z"/></clipPath>
+    <g data-source="box/col[0]/row[0]/row[0]/col[0]" clip-path="url(#cd9a12503-2)">
      <path d="M20 102L28 102L28 151L20 151Z" fill="#1f63d6"/>
     </g>
     <path d="M34 46L34 46C35.1 46 36 46.9 36 48L36 184C36 185.1 35.1 186 34 186L34 186C32.9 186 32 185.1 32 184L32 48C32 46.9 32.9 46 34 46Z" fill="#eceef1"/>
-    <clipPath id="c40927694-3"><path d="M34 46L34 46C35.1 46 36 46.9 36 48L36 184C36 185.1 35.1 186 34 186L34 186C32.9 186 32 185.1 32 184L32 48C32 46.9 32.9 46 34 46Z"/></clipPath>
-    <g data-source="box/col[0]/row[0]/row[0]/col[1]" clip-path="url(#c40927694-3)">
+    <clipPath id="cd9a12503-3"><path d="M34 46L34 46C35.1 46 36 46.9 36 48L36 184C36 185.1 35.1 186 34 186L34 186C32.9 186 32 185.1 32 184L32 48C32 46.9 32.9 46 34 46Z"/></clipPath>
+    <g data-source="box/col[0]/row[0]/row[0]/col[1]" clip-path="url(#cd9a12503-3)">
      <path d="M32 121.9L36 121.9L36 123.9L32 123.9Z" fill="#cb2e2e"/>
     </g>
    </g>
    <g data-source="box/col[0]/row[0]/col[0]">
     <g data-source="box/col[0]/row[0]/col[0]/text[0]">
-     <text x="48" y="135.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">−10 – 4 °C</text>
+     <text x="48" y="135.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="64.9" lengthAdjust="spacingAndGlyphs" xml:space="preserve">−10 – 4 °C</text>
     </g>
     <g data-source="box/col[0]/row[0]/col[0]/caption[0]">
-     <text x="48" y="159.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#cb2e2e" xml:space="preserve">Reference −2 °C</text>
+     <text x="48" y="159.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#cb2e2e" textLength="84.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Reference −2 °C</text>
     </g>
     <g data-source="box/col[0]/row[0]/col[0]/caption[1]">
-     <text x="48" y="181.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Domain −20 – 20 °C</text>
+     <text x="48" y="181.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="103.35" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Domain −20 – 20 °C</text>
     </g>
    </g>
   </g>

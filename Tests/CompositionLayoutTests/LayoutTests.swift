@@ -12,7 +12,7 @@ import Testing
         items.flatMap { item -> [SceneText] in
             switch item {
             case .text(let t): [t]
-            case .group(let children, _, _): texts(children)
+            case .group(let children, _, _), .labeled(let children, _): texts(children)
             case .path: []
             }
         }

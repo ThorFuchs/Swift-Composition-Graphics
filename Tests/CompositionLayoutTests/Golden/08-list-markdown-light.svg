@@ -1,56 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="184" viewBox="0 0 480 184">
 <rect width="480" height="184" fill="#ffffff"/>
 <path d="M12 0L468 0C474.63 0 480 5.37 480 12L480 172C480 178.63 474.63 184 468 184L12 184C5.37 184 0 178.63 0 172L0 12C0 5.37 5.37 0 12 0Z" fill="#f5f6f8"/>
-<clipPath id="c99a02655-1"><path d="M12 0L468 0C474.63 0 480 5.37 480 12L480 172C480 178.63 474.63 184 468 184L12 184C5.37 184 0 178.63 0 172L0 12C0 5.37 5.37 0 12 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#c99a02655-1)">
+<clipPath id="c04f0afd8-1"><path d="M12 0L468 0C474.63 0 480 5.37 480 12L480 172C480 178.63 474.63 184 468 184L12 184C5.37 184 0 178.63 0 172L0 12C0 5.37 5.37 0 12 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c04f0afd8-1)">
  <g data-source="box/text[0]">
-  <text x="12" y="29.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">What changed</text>
+  <text x="12" y="29.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="97.95" lengthAdjust="spacingAndGlyphs" xml:space="preserve">What changed</text>
  </g>
  <g data-source="box/list[0]">
   <g data-source="box/list[0]/list-item[0]">
    <g data-source="box/list[0]/list-item[0]/#marker">
-    <text x="12" y="61.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">•</text>
+    <text x="12" y="61.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="4.86" lengthAdjust="spacingAndGlyphs" xml:space="preserve">•</text>
    </g>
    <g data-source="box/list[0]/list-item[0]">
     <g data-source="box/list[0]/list-item[0]/text[0]">
-     <text x="24.86" y="58.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Parser keeps the </text>
-     <text x="124.52" y="58.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="700" fill="#1d1f23" xml:space="preserve">exact source</text>
-     <text x="202.33" y="58.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve"> of every widget</text>
+     <text x="24.86" y="58.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="99.65" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Parser keeps the </text>
+     <text x="124.52" y="58.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="700" fill="#1d1f23" textLength="77.81" lengthAdjust="spacingAndGlyphs" xml:space="preserve">exact source</text>
+     <text x="202.33" y="58.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="91.91" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> of every widget</text>
     </g>
    </g>
   </g>
   <g data-source="box/list[0]/list-item[1]">
    <g data-source="box/list[0]/list-item[1]/#marker">
-    <text x="12" y="89.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">•</text>
+    <text x="12" y="89.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="4.86" lengthAdjust="spacingAndGlyphs" xml:space="preserve">•</text>
    </g>
    <g data-source="box/list[0]/list-item[1]">
     <g data-source="box/list[0]/list-item[1]/text[0]">
-     <text x="24.86" y="86.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Layout follows a </text>
-     <text x="122.99" y="86.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-style="italic" fill="#1d1f23" xml:space="preserve">deterministic</text>
-     <text x="198.02" y="86.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve"> flexbox subset</text>
+     <text x="24.86" y="86.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="98.13" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Layout follows a </text>
+     <text x="122.99" y="86.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-style="italic" fill="#1d1f23" textLength="75.03" lengthAdjust="spacingAndGlyphs" xml:space="preserve">deterministic</text>
+     <text x="198.02" y="86.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="86.79" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> flexbox subset</text>
     </g>
    </g>
   </g>
   <g data-source="box/list[0]/list-item[2]">
    <g data-source="box/list[0]/list-item[2]/#marker">
-    <text x="12" y="117.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">•</text>
+    <text x="12" y="117.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="4.86" lengthAdjust="spacingAndGlyphs" xml:space="preserve">•</text>
    </g>
    <g data-source="box/list[0]/list-item[2]">
     <g data-source="box/list[0]/list-item[2]/text[0]">
-     <text x="24.86" y="114.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Links like </text>
-     <text x="82.05" y="114.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1f63d6" xml:space="preserve">the reference</text>
+     <text x="24.86" y="114.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="57.19" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Links like </text>
+     <text x="82.05" y="114.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1f63d6" textLength="77.71" lengthAdjust="spacingAndGlyphs" xml:space="preserve">the reference</text>
      <path d="M82.05 116.4L159.76 116.4" fill="none" stroke="#1f63d6" stroke-opacity="0.5" stroke-width="0.88"/>
-     <text x="159.77" y="114.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve"> are drawn, never followed</text>
+     <text x="159.77" y="114.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="155.08" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> are drawn, never followed</text>
     </g>
    </g>
   </g>
  </g>
  <g data-source="box/text[1]">
-  <text x="12" y="146.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" xml:space="preserve">• Plain Markdown bullets work too</text>
-  <text x="12" y="166.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" xml:space="preserve">• </text>
-  <text x="19.06" y="166.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" xml:space="preserve">Old behaviour</text>
+  <text x="12" y="146.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="199.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">• Plain Markdown bullets work too</text>
+  <text x="12" y="166.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="7.06" lengthAdjust="spacingAndGlyphs" xml:space="preserve">• </text>
+  <text x="19.06" y="166.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="82.84" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Old behaviour</text>
   <path d="M19.06 162.52L101.9 162.52" fill="none" stroke="#5e636e" stroke-width="0.88"/>
-  <text x="101.89" y="166.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" xml:space="preserve"> is gone</text>
+  <text x="101.89" y="166.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="44.16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> is gone</text>
  </g>
 </g>
 </svg>

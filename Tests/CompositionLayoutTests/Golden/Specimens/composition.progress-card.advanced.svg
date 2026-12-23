@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="180" viewBox="0 0 640 180">
 <rect width="640" height="180" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 164C640 172.84 632.84 180 624 180L16 180C7.16 180 0 172.84 0 164L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="c4bc35146-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 164C640 172.84 632.84 180 624 180L16 180C7.16 180 0 172.84 0 164L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#c4bc35146-1)">
+<clipPath id="c2ba99d8a-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 164C640 172.84 632.84 180 624 180L16 180C7.16 180 0 172.84 0 164L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c2ba99d8a-1)">
  <g data-source="box/row[0]">
   <path d="M24 20L24 20C26.21 20 28 21.79 28 24L28 156C28 158.21 26.21 160 24 160L24 160C21.79 160 20 158.21 20 156L20 24C20 21.79 21.79 20 24 20Z" fill="#eceef1"/>
-  <clipPath id="c4bc35146-2"><path d="M24 20L24 20C26.21 20 28 21.79 28 24L28 156C28 158.21 26.21 160 24 160L24 160C21.79 160 20 158.21 20 156L20 24C20 21.79 21.79 20 24 20Z"/></clipPath>
-  <g data-source="box/row[0]/col[0]" clip-path="url(#c4bc35146-2)">
+  <clipPath id="c2ba99d8a-2"><path d="M24 20L24 20C26.21 20 28 21.79 28 24L28 156C28 158.21 26.21 160 24 160L24 160C21.79 160 20 158.21 20 156L20 24C20 21.79 21.79 20 24 20Z"/></clipPath>
+  <g data-source="box/row[0]/col[0]" clip-path="url(#c2ba99d8a-2)">
    <path d="M20 125L28 125L28 160L20 160Z" fill="#1f63d6"/>
   </g>
   <g data-source="box/row[0]/col[1]">
    <g data-source="box/row[0]/col[1]/caption[0]">
-    <text x="40" y="127.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">Temperature range</text>
+    <text x="40" y="127.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="105.12" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Temperature range</text>
    </g>
    <g data-source="box/row[0]/col[1]/text[0]">
-    <text x="40" y="153.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">−5 °C</text>
+    <text x="40" y="153.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="34.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">−5 °C</text>
    </g>
   </g>
  </g>

@@ -4,21 +4,21 @@
  <g data-source="basic/col[0]">
   <g data-source="basic/col[0]/chart[0]">
    <path d="M18.93 118L480 118" fill="none" stroke="#dadde2" stroke-width="1"/>
-   <text x="5.47" y="122" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">0</text>
+   <text x="5.47" y="122" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="5.47" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
    <path d="M18.93 95.6L480 95.6" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="0" y="99.6" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">10</text>
+   <text x="0" y="99.6" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="10.93" lengthAdjust="spacingAndGlyphs" xml:space="preserve">10</text>
    <path d="M18.93 73.2L480 73.2" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="0" y="77.2" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">20</text>
+   <text x="0" y="77.2" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="10.93" lengthAdjust="spacingAndGlyphs" xml:space="preserve">20</text>
    <path d="M18.93 50.8L480 50.8" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="0" y="54.8" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">30</text>
+   <text x="0" y="54.8" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="10.93" lengthAdjust="spacingAndGlyphs" xml:space="preserve">30</text>
    <path d="M18.93 28.4L480 28.4" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="0" y="32.4" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">40</text>
+   <text x="0" y="32.4" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="10.93" lengthAdjust="spacingAndGlyphs" xml:space="preserve">40</text>
    <path d="M18.93 6L480 6" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="0" y="10" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">50</text>
-   <text x="70.18" y="134" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Q1</text>
-   <text x="185.45" y="134" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Q2</text>
-   <text x="300.71" y="134" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Q3</text>
-   <text x="415.98" y="134" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Q4</text>
+   <text x="0" y="10" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="10.93" lengthAdjust="spacingAndGlyphs" xml:space="preserve">50</text>
+   <text x="70.18" y="134" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="12.77" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Q1</text>
+   <text x="185.45" y="134" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="12.77" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Q2</text>
+   <text x="300.71" y="134" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="12.77" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Q3</text>
+   <text x="415.98" y="134" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="12.77" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Q4</text>
    <path d="M76.57 109.04L191.83 104.56L307.1 106.8L422.37 97.84L422.37 118L307.1 118L191.83 118L76.57 118Z" fill="#2f6feb" fill-opacity="0.25"/>
    <path d="M76.57 109.04L191.83 104.56L307.1 106.8L422.37 97.84" fill="none" stroke="#2f6feb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
    <path d="M76.57 91.12L191.83 79.92L307.1 70.96L422.37 55.28L422.37 97.84L307.1 106.8L191.83 104.56L76.57 109.04Z" fill="#8250df" fill-opacity="0.25"/>
@@ -26,25 +26,25 @@
    <path d="M76.57 64.24L191.83 39.6L307.1 37.36L422.37 6L422.37 55.28L307.1 70.96L191.83 79.92L76.57 91.12Z" fill="#e8730c" fill-opacity="0.25"/>
    <path d="M76.57 64.24L191.83 39.6L307.1 37.36L422.37 6" fill="none" stroke="#e8730c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
    <path d="M4 152L4 152C6.21 152 8 153.79 8 156L8 156C8 158.21 6.21 160 4 160L4 160C1.79 160 0 158.21 0 156L0 156C0 153.79 1.79 152 4 152Z" fill="#2f6feb"/>
-   <text x="14" y="160.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Store</text>
+   <text x="14" y="160.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" textLength="27.08" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Store</text>
    <path d="M61.08 152L61.08 152C63.29 152 65.08 153.79 65.08 156L65.08 156C65.08 158.21 63.29 160 61.08 160L61.08 160C58.87 160 57.08 158.21 57.08 156L57.08 156C57.08 153.79 58.87 152 61.08 152Z" fill="#8250df"/>
-   <text x="71.08" y="160.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">App</text>
+   <text x="71.08" y="160.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" textLength="19.85" lengthAdjust="spacingAndGlyphs" xml:space="preserve">App</text>
    <path d="M110.93 152L110.93 152C113.14 152 114.93 153.79 114.93 156L114.93 156C114.93 158.21 113.14 160 110.93 160L110.93 160C108.72 160 106.93 158.21 106.93 156L106.93 156C106.93 153.79 108.72 152 110.93 152Z" fill="#e8730c"/>
-   <text x="120.93" y="160.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Web</text>
+   <text x="120.93" y="160.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" textLength="22.02" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Web</text>
   </g>
   <g data-source="basic/col[0]/chart[1]">
    <path d="M18.93 294L480 294" fill="none" stroke="#dadde2" stroke-width="1"/>
-   <text x="5.47" y="298" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">0</text>
+   <text x="5.47" y="298" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="5.47" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
    <path d="M18.93 272.4L480 272.4" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="5.47" y="276.4" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">2</text>
+   <text x="5.47" y="276.4" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="5.47" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2</text>
    <path d="M18.93 250.8L480 250.8" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="5.47" y="254.8" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">4</text>
+   <text x="5.47" y="254.8" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="5.47" lengthAdjust="spacingAndGlyphs" xml:space="preserve">4</text>
    <path d="M18.93 229.2L480 229.2" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="5.47" y="233.2" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">6</text>
+   <text x="5.47" y="233.2" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="5.47" lengthAdjust="spacingAndGlyphs" xml:space="preserve">6</text>
    <path d="M18.93 207.6L480 207.6" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="5.47" y="211.6" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">8</text>
+   <text x="5.47" y="211.6" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="5.47" lengthAdjust="spacingAndGlyphs" xml:space="preserve">8</text>
    <path d="M18.93 186L480 186" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="0" y="190" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">10</text>
+   <text x="0" y="190" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="10.93" lengthAdjust="spacingAndGlyphs" xml:space="preserve">10</text>
    <path d="M65.04 261.6L111.15 261.6L111.15 218.4L203.36 218.4L203.36 250.8L295.58 250.8L295.58 196.8L387.79 196.8L387.79 229.2L433.89 229.2" fill="none" stroke="#1f9d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
    <path d="M65.04 258.6L65.04 258.6C66.7 258.6 68.04 259.94 68.04 261.6L68.04 261.6C68.04 263.26 66.7 264.6 65.04 264.6L65.04 264.6C63.38 264.6 62.04 263.26 62.04 261.6L62.04 261.6C62.04 259.94 63.38 258.6 65.04 258.6Z" fill="#1f9d55"/>
    <path d="M157.25 215.4L157.25 215.4C158.91 215.4 160.25 216.74 160.25 218.4L160.25 218.4C160.25 220.06 158.91 221.4 157.25 221.4L157.25 221.4C155.59 221.4 154.25 220.06 154.25 218.4L154.25 218.4C154.25 216.74 155.59 215.4 157.25 215.4Z" fill="#1f9d55"/>
@@ -64,28 +64,28 @@
    <path d="M341.68 237L341.68 237C343.34 237 344.68 238.34 344.68 240L344.68 240C344.68 241.66 343.34 243 341.68 243L341.68 243C340.02 243 338.68 241.66 338.68 240L338.68 240C338.68 238.34 340.02 237 341.68 237Z" fill="#d93636"/>
    <path d="M433.89 269.4L433.89 269.4C435.55 269.4 436.89 270.74 436.89 272.4L436.89 272.4C436.89 274.06 435.55 275.4 433.89 275.4L433.89 275.4C432.23 275.4 430.89 274.06 430.89 272.4L430.89 272.4C430.89 270.74 432.23 269.4 433.89 269.4Z" fill="#d93636"/>
    <path d="M4 312L4 312C6.21 312 8 313.79 8 316L8 316C8 318.21 6.21 320 4 320L4 320C1.79 320 0 318.21 0 316L0 316C0 313.79 1.79 312 4 312Z" fill="#1f9d55"/>
-   <text x="14" y="320.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Step</text>
+   <text x="14" y="320.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" textLength="23.08" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Step</text>
    <path d="M57.08 312L57.08 312C59.29 312 61.08 313.79 61.08 316L61.08 316C61.08 318.21 59.29 320 57.08 320L57.08 320C54.87 320 53.08 318.21 53.08 316L53.08 316C53.08 313.79 54.87 312 57.08 312Z" fill="#8250df"/>
-   <text x="67.08" y="320.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Natural</text>
+   <text x="67.08" y="320.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" textLength="37.67" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Natural</text>
    <path d="M124.74 312L124.74 312C126.95 312 128.74 313.79 128.74 316L128.74 316C128.74 318.21 126.95 320 124.74 320L124.74 320C122.53 320 120.74 318.21 120.74 316L120.74 316C120.74 313.79 122.53 312 124.74 312Z" fill="#d93636"/>
-   <text x="134.74" y="320.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Basis</text>
+   <text x="134.74" y="320.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" textLength="26.11" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Basis</text>
   </g>
   <g data-source="basic/col[0]/chart[2]">
    <path d="M18.93 438L480 438" fill="none" stroke="#dadde2" stroke-width="1"/>
-   <text x="5.47" y="442" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">0</text>
+   <text x="5.47" y="442" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="5.47" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
    <path d="M18.93 419.6L480 419.6" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="0" y="423.6" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">10</text>
+   <text x="0" y="423.6" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="10.93" lengthAdjust="spacingAndGlyphs" xml:space="preserve">10</text>
    <path d="M18.93 401.2L480 401.2" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="0" y="405.2" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">20</text>
+   <text x="0" y="405.2" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="10.93" lengthAdjust="spacingAndGlyphs" xml:space="preserve">20</text>
    <path d="M18.93 382.8L480 382.8" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="0" y="386.8" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">30</text>
+   <text x="0" y="386.8" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="10.93" lengthAdjust="spacingAndGlyphs" xml:space="preserve">30</text>
    <path d="M18.93 364.4L480 364.4" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="0" y="368.4" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">40</text>
+   <text x="0" y="368.4" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="10.93" lengthAdjust="spacingAndGlyphs" xml:space="preserve">40</text>
    <path d="M18.93 346L480 346" fill="none" stroke="#e9ebee" stroke-width="1"/>
-   <text x="0" y="350" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">50</text>
-   <text x="87.36" y="454" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Jan</text>
-   <text x="240.98" y="454" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Feb</text>
-   <text x="394.48" y="454" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" xml:space="preserve">Mar</text>
+   <text x="0" y="350" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="10.93" lengthAdjust="spacingAndGlyphs" xml:space="preserve">50</text>
+   <text x="87.36" y="454" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="16.84" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Jan</text>
+   <text x="240.98" y="454" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="16.97" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Feb</text>
+   <text x="394.48" y="454" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="11" fill="#8b909a" textLength="17.36" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Mar</text>
    <path d="M61.36 438L61.36 368.4C61.36 366.19 63.15 364.4 65.36 364.4L91.78 364.4C93.99 364.4 95.78 366.19 95.78 368.4L95.78 438Z" fill="#2f6feb"/>
    <path d="M103.78 438L103.78 383.12C103.78 380.91 105.57 379.12 107.78 379.12L134.2 379.12C136.41 379.12 138.2 380.91 138.2 383.12L138.2 438Z" fill="#e8730c"/>
    <path d="M215.04 438L215.04 359.2C215.04 356.99 216.83 355.2 219.04 355.2L245.46 355.2C247.67 355.2 249.46 356.99 249.46 359.2L249.46 438Z" fill="#2f6feb"/>
@@ -93,9 +93,9 @@
    <path d="M368.73 438L368.73 350C368.73 347.79 370.52 346 372.73 346L399.15 346C401.36 346 403.15 347.79 403.15 350L403.15 438Z" fill="#2f6feb"/>
    <path d="M411.16 438L411.16 366.56C411.16 364.35 412.95 362.56 415.16 362.56L441.58 362.56C443.79 362.56 445.58 364.35 445.58 366.56L445.58 438Z" fill="#e8730c"/>
    <path d="M2 472L6 472C7.1 472 8 472.9 8 474L8 478C8 479.1 7.1 480 6 480L2 480C0.9 480 0 479.1 0 478L0 474C0 472.9 0.9 472 2 472Z" fill="#2f6feb"/>
-   <text x="14" y="480.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Plan</text>
+   <text x="14" y="480.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" textLength="22.46" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Plan</text>
    <path d="M54.46 472L58.46 472C59.57 472 60.46 472.9 60.46 474L60.46 478C60.46 479.1 59.57 480 58.46 480L54.46 480C53.36 480 52.46 479.1 52.46 478L52.46 474C52.46 472.9 53.36 472 54.46 472Z" fill="#e8730c"/>
-   <text x="66.46" y="480.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" xml:space="preserve">Done</text>
+   <text x="66.46" y="480.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#5e636e" textLength="26.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Done</text>
   </g>
  </g>
 </g>

@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="219" viewBox="0 0 480 219">
 <rect width="480" height="219" fill="#ffffff"/>
 <path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 203C480 211.84 472.84 219 464 219L16 219C7.16 219 0 211.84 0 203L0 16C0 7.16 7.16 0 16 0Z" fill="#f5f6f8"/>
-<clipPath id="c46b7177c-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 203C480 211.84 472.84 219 464 219L16 219C7.16 219 0 211.84 0 203L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#c46b7177c-1)">
+<clipPath id="ca80ce750-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 203C480 211.84 472.84 219 464 219L16 219C7.16 219 0 211.84 0 203L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#ca80ce750-1)">
  <g data-source="box/title[0]">
-  <text x="16" y="32.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">Plan comparison</text>
+  <text x="16" y="32.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="115.81" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Plan comparison</text>
  </g>
  <g data-source="box/table[0]">
   <g data-source="box/table[0]/table-row[0]/table-cell[0]">
    <g data-source="box/table[0]/table-row[0]/table-cell[0]/text[0]">
-    <text x="16" y="67.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#5e636e" xml:space="preserve">Plan</text>
+    <text x="16" y="67.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#5e636e" textLength="30.86" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Plan</text>
    </g>
   </g>
   <g data-source="box/table[0]/table-row[0]/table-cell[1]">
    <g data-source="box/table[0]/table-row[0]/table-cell[1]/text[0]">
-    <text x="236.67" y="67.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#5e636e" xml:space="preserve">Seats</text>
+    <text x="236.67" y="67.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#5e636e" textLength="37.76" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Seats</text>
    </g>
   </g>
   <g data-source="box/table[0]/table-row[0]/table-cell[2]">
    <g data-source="box/table[0]/table-row[0]/table-cell[2]/text[0]">
-    <text x="429.02" y="67.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#5e636e" xml:space="preserve">Price</text>
+    <text x="429.02" y="67.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#5e636e" textLength="34.98" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Price</text>
    </g>
   </g>
   <path d="M16 80L464 80L464 81L16 81Z" fill="#dadde2"/>
@@ -30,18 +30,18 @@
      <path d="M26.67 95.67C26.67 97.14 25.47 98.33 24 98.33C22.53 98.33 21.33 97.14 21.33 95.67C21.33 94.19 22.53 93 24 93C25.47 93 26.67 94.19 26.67 95.67Z" fill="none" stroke="#5e636e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-source="box/table[0]/table-row[1]/table-cell[0]/row[0]/text[0]">
-     <text x="40" y="104.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Solo</text>
+     <text x="40" y="104.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="29.97" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Solo</text>
     </g>
    </g>
   </g>
   <g data-source="box/table[0]/table-row[1]/table-cell[1]">
    <g data-source="box/table[0]/table-row[1]/table-cell[1]/text[0]">
-    <text x="251.58" y="104.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">1</text>
+    <text x="251.58" y="104.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="7.95" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1</text>
    </g>
   </g>
   <g data-source="box/table[0]/table-row[1]/table-cell[2]">
    <g data-source="box/table[0]/table-row[1]/table-cell[2]/text[0]">
-    <text x="448.1" y="104.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">€9</text>
+    <text x="448.1" y="104.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="15.9" lengthAdjust="spacingAndGlyphs" xml:space="preserve">€9</text>
    </g>
   </g>
   <path d="M16 117L464 117L464 118L16 118Z" fill="#e9ebee"/>
@@ -54,18 +54,18 @@
      <path d="M24.67 132.67C24.67 134.14 23.47 135.33 22 135.33C20.53 135.33 19.33 134.14 19.33 132.67C19.33 131.19 20.53 130 22 130C23.47 130 24.67 131.19 24.67 132.67Z" fill="none" stroke="#5e636e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-source="box/table[0]/table-row[2]/table-cell[0]/row[0]/text[0]">
-     <text x="40" y="141.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Team</text>
+     <text x="40" y="141.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="37.84" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Team</text>
     </g>
    </g>
   </g>
   <g data-source="box/table[0]/table-row[2]/table-cell[1]">
    <g data-source="box/table[0]/table-row[2]/table-cell[1]/text[0]">
-    <text x="247.6" y="141.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">10</text>
+    <text x="247.6" y="141.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="15.9" lengthAdjust="spacingAndGlyphs" xml:space="preserve">10</text>
    </g>
   </g>
   <g data-source="box/table[0]/table-row[2]/table-cell[2]">
    <g data-source="box/table[0]/table-row[2]/table-cell[2]/text[0]">
-    <text x="440.14" y="141.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">€79</text>
+    <text x="440.14" y="141.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="23.86" lengthAdjust="spacingAndGlyphs" xml:space="preserve">€79</text>
    </g>
   </g>
   <path d="M16 154L464 154L464 155L16 155Z" fill="#e9ebee"/>
@@ -79,22 +79,22 @@
      <path d="M20 188L20 177.33C20 176.6 20.6 176 21.33 176L26.67 176C27.4 176 28 176.6 28 177.33L28 188" fill="none" stroke="#5e636e" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-source="box/table[0]/table-row[3]/table-cell[0]/row[0]/text[0]">
-     <text x="40" y="187.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">Company</text>
+     <text x="40" y="187.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="64.24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Company</text>
     </g>
    </g>
   </g>
   <g data-source="box/table[0]/table-row[3]/table-cell[1]">
    <g data-source="box/table[0]/table-row[3]/table-cell[1]/text[0]">
-    <text x="223.1" y="187.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">unlimited</text>
+    <text x="223.1" y="187.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="64.9" lengthAdjust="spacingAndGlyphs" xml:space="preserve">unlimited</text>
    </g>
   </g>
   <g data-source="box/table[0]/table-row[3]/table-cell[2]">
    <g data-source="box/table[0]/table-row[3]/table-cell[2]/col[0]">
     <g data-source="box/table[0]/table-row[3]/table-cell[2]/col[0]/text[0]">
-     <text x="392.26" y="178.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" xml:space="preserve">on request</text>
+     <text x="392.26" y="178.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#1d1f23" textLength="71.74" lengthAdjust="spacingAndGlyphs" xml:space="preserve">on request</text>
     </g>
     <g data-source="box/table[0]/table-row[3]/table-cell[2]/col[0]/caption[0]">
-     <text x="397.75" y="198.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" xml:space="preserve">billed yearly</text>
+     <text x="397.75" y="198.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="66.25" lengthAdjust="spacingAndGlyphs" xml:space="preserve">billed yearly</text>
     </g>
    </g>
   </g>

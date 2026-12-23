@@ -1,36 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" viewBox="0 0 640 120">
 <rect width="640" height="120" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 104C640 112.84 632.84 120 624 120L16 120C7.16 120 0 112.84 0 104L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="cfe0c1bc4-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 104C640 112.84 632.84 120 624 120L16 120C7.16 120 0 112.84 0 104L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#cfe0c1bc4-1)">
+<clipPath id="c9121d0a0-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 104C640 112.84 632.84 120 624 120L16 120C7.16 120 0 112.84 0 104L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c9121d0a0-1)">
  <g data-source="box/col[0]">
   <g data-source="box/col[0]/title[0]">
-   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" xml:space="preserve">Product</text>
+   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="55.15" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Product</text>
   </g>
   <g data-source="box/col[0]/grid[0]">
    <g data-source="box/col[0]/grid[0]/col[0]">
     <g data-source="box/col[0]/grid[0]/col[0]/label[0]">
-     <text x="20" y="67.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" xml:space="preserve">Dimensions</text>
+     <text x="20" y="67.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" textLength="64.57" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Dimensions</text>
     </g>
     <g data-source="box/col[0]/grid[0]/col[0]/row[0]">
      <g data-source="box/col[0]/grid[0]/col[0]/row[0]/text[0]">
-      <text x="20" y="94.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" xml:space="preserve">Width</text>
+      <text x="20" y="94.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="34.57" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Width</text>
      </g>
      <g data-source="box/col[0]/grid[0]/col[0]/row[0]/text[1]">
-      <text x="277.29" y="94.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">12 cm</text>
+      <text x="277.29" y="94.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="34.71" lengthAdjust="spacingAndGlyphs" xml:space="preserve">12 cm</text>
      </g>
     </g>
    </g>
    <g data-source="box/col[0]/grid[0]/col[1]">
     <g data-source="box/col[0]/grid[0]/col[1]/label[0]">
-     <text x="328" y="67.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" xml:space="preserve">Materials</text>
+     <text x="328" y="67.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" font-weight="500" fill="#5e636e" textLength="50.82" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Materials</text>
     </g>
     <g data-source="box/col[0]/grid[0]/col[1]/row[0]">
      <g data-source="box/col[0]/grid[0]/col[1]/row[0]/text[0]">
-      <text x="328" y="94.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" xml:space="preserve">Finish</text>
+      <text x="328" y="94.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="34.94" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Finish</text>
      </g>
      <g data-source="box/col[0]/grid[0]/col[1]/row[0]/text[1]">
-      <text x="586.36" y="94.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" xml:space="preserve">Matte</text>
+      <text x="586.36" y="94.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="33.64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Matte</text>
      </g>
     </g>
    </g>
