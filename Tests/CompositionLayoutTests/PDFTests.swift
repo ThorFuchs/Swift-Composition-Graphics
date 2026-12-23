@@ -56,7 +56,8 @@ import Testing
         let pdf = try PDFWriter().pdf(result.scene)
         let colors = try Self.colors(pdf, size: result.scene.size, at: [Point(x: 40, y: 8), Point(x: 40, y: 72), Point(x: 120, y: 20), Point(x: 120, y: 60)])
         for (color, expected) in zip(colors, [[255, 0, 0], [0, 0, 255], [0, 255, 0], [0, 0, 0]]) {
-            #expect(zip(color, expected).allSatisfy { abs($0 - $1) <= 24 }, "\(color) instead of \(expected)")
+            let difference = zip(color, expected).map { abs($0 - $1) }.max() ?? 255
+            #expect(difference <= 24, "\(color) instead of \(expected)")
         }
     }
 

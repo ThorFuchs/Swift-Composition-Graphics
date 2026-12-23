@@ -102,10 +102,13 @@ import PDFKit
 
             let text = Qualification.plain(page.string ?? "")
             for run in SceneAudit(scene, page: .white).texts { #expect(text.contains(Qualification.plain(run.text)), "\(entry.id): \(run.text)") }
-            let fonts = Self.fonts(try #require(page.pageRef))
-            #expect(!fonts.isEmpty && fonts.allSatisfy { $0.contains("SourceSans3") || $0.contains("CascadiaMono") }, "\(entry.id): \(fonts)")
+            let reference = try #require(page.pageRef)
+            let fonts = Self.fonts(reference)
+            let foreign = fonts.filter { !$0.contains("SourceSans3") && !$0.contains("CascadiaMono") }
+            #expect(!fonts.isEmpty && foreign.isEmpty, "\(entry.id): \(fonts)")
             // Both sample pictures are drawn in this blue, and nothing else in the catalogue is.
-            #expect((try Self.pixels(try #require(page.pageRef), of: [0x4B, 0x80, 0xAE]) > 200) == !entry.assets.isEmpty, "\(entry.id): the picture")
+            let blue = try Self.pixels(reference, of: [0x4B, 0x80, 0xAE])
+            #expect((blue > 200) == !entry.assets.isEmpty, "\(entry.id): \(blue) pixels of the pictures")
         }
     }
 

@@ -90,7 +90,7 @@ public struct PDFWriter: Sendable {
                 context.restoreGState()
             case .labeled(let children, let label):
                 // A tagged figure, so that a reader can say its alternative text.
-                let properties = [kCGPDFTagPropertyAlternativeText: label] as CFDictionary
+                let properties = [CGPDFTagProperty.alternativeText.rawValue: label] as CFDictionary
                 CGPDFContextBeginTag(context, .figure, properties)
                 draw(children, in: context)
                 CGPDFContextEndTag(context)
