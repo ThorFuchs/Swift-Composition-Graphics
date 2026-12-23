@@ -1,5 +1,14 @@
 // swift-tools-version: 6.4
 import PackageDescription
+
+// Swift-Typography, which the trait FontResolution adds, does not compile for WebAssembly. There the
+// token bridge uses the portable `DesignTokensCore`, everywhere else the `DesignTokens` module.
+let designTokens: [Target.Dependency] = [
+    .product(name: "DesignTokens", package: "Swift-Styles",
+             condition: .when(platforms: [.macOS, .iOS, .visionOS, .tvOS, .watchOS, .macCatalyst, .linux, .windows, .android])),
+    .product(name: "DesignTokensCore", package: "Swift-Styles", condition: .when(platforms: [.wasi])),
+]
+
 let package = Package(
     name: "Swift-Composition-Graphics",
     platforms: [.macOS(.v15), .iOS(.v18)],
@@ -16,9 +25,13 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-DesignTokens.git", from: "0.2.1"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.2.0"),
+        // The `DesignTokens` module. Its `Theme`, `TokenValue` and `resolve(context:)` exist only with
+        // the trait FontResolution, so every package that uses them has to request it itself.
+        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", .upToNextMinor(from: "0.1.0"),
+                 traits: ["FontResolution"]),
+        // Swift-Styles 0.1.x needs Swift-Color 0.2 and, through Swift-Typography, Swift-Fonts 0.3.
+        .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", .upToNextMinor(from: "0.3.1")),
     ],
     targets: [
         .target(
@@ -34,9 +47,8 @@ let package = Package(
         ]),
         .target(name: "CompositionTokens", dependencies: [
             "CompositionLayout",
-            .product(name: "DesignTokens", package: "Swift-DesignTokens"),
             .product(name: "ColorKit", package: "Swift-Color"),
-        ]),
+        ] + designTokens),
         .target(name: "CompositionTemplates", dependencies: ["CompositionCore", "CompositionMarkup"]),
         .target(name: "CompositionDiagrams", dependencies: [
             "CompositionCore", "CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTemplates",
@@ -44,12 +56,12 @@ let package = Package(
         ]),
         .executableTarget(name: "CompositionRenderTool", dependencies: [
             "CompositionTemplates", "CompositionCore", "CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens",
-            .product(name: "DesignTokens", package: "Swift-DesignTokens"),
-        ]),
+        ] + designTokens),
         .testTarget(name: "CompositionCoreTests", dependencies: ["CompositionCore"], resources: [.copy("Fixtures")]),
         .testTarget(
             name: "CompositionLayoutTests",
-            dependencies: ["CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens", "CompositionTemplates", "CompositionCore", "CompositionDiagrams"],
+            dependencies: ["CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens", "CompositionTemplates", "CompositionCore", "CompositionDiagrams",
+                           .product(name: "DesignTokens", package: "Swift-Styles"), .product(name: "ColorKit", package: "Swift-Color")],
             resources: [.copy("Widgets"), .copy("Golden")]
         ),
     ]

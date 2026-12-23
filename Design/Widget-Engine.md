@@ -35,7 +35,7 @@ widget markup ──► CompositionMarkup ──► CompositionLayout ───�
   the layout measured, kerning and ligatures off so advances match: by default the Swift-Fonts
   files themselves (embedded in the PDF), or Helvetica and Courier with `PDFWriter(faces: .standard)`.
 - **CompositionTokens**: the widget theme as W3C design tokens (DTCG 2025.10), read with
-  Swift-DesignTokens' resolver. Paths `widget.text.*`, `widget.status.*`, `widget.surface.*`,
+  Swift-Styles' resolver. Paths `widget.text.*`, `widget.status.*`, `widget.surface.*`,
   `widget.border.*`, `widget.chart.*`, `widget.hue.*` and `widget.font.{sans,mono}`; an
   `appearance` modifier with contexts `light` and `dark` selects the appearance; absent paths keep
   the built-in values. `Themes/widget.resolver.json` is the built-in theme in this form and

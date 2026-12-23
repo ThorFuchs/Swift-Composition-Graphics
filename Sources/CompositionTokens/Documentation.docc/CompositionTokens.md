@@ -5,7 +5,7 @@ Read the widget theme from W3C design tokens, and write the built-in theme as to
 ## Overview
 
 A `WidgetTheme` decides every color and font family the widgets use. This module reads one from a
-DTCG 2025.10 resolver document with Swift-DesignTokens, so a design system can restyle widgets
+DTCG 2025.10 resolver document with Swift-Styles, so a design system can restyle widgets
 without changing their markup.
 
 ```swift

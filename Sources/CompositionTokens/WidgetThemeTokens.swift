@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 import ColorKit
 import CompositionLayout
-import DesignTokens
 import Foundation
+#if os(WASI)
+import DesignTokensCore
+#else
+import DesignTokens
+#endif
 
-/// The widget theme as W3C design tokens (DTCG 2025.10), read with Swift-DesignTokens' resolver.
+/// The widget theme as W3C design tokens (DTCG 2025.10), read with Swift-Styles' resolver.
 ///
 /// Token paths, all `color` tokens unless noted:
 /// - `widget.text.{prose,secondary,tertiary}`
@@ -33,8 +37,17 @@ public enum WidgetThemeTokens {
         ("widget.border.default", \.border), ("widget.border.subtle", \.borderSubtle), ("widget.border.strong", \.borderStrong),
     ] }
 
-    /// The theme from resolved tokens; paths that are absent keep `base`'s values.
+    #if !os(WASI)
+    /// The theme from resolved tokens; paths that are absent keep the built-in values.
     public static func theme(from tokens: DesignTokens.Theme, appearance: Appearance) -> WidgetTheme {
+        // Only `.font` has no portable value, and no widget path reads one.
+        theme(portable: PortableTheme(name: tokens.name, values: tokens.values.compactMapValues(\.portable)), appearance: appearance)
+    }
+    #endif
+
+    /// The one reading of the widget paths. Not public: an overload of `theme(from:)` would make
+    /// `theme(from: .init(name:values:))` ambiguous for existing callers.
+    static func theme(portable tokens: PortableTheme, appearance: Appearance) -> WidgetTheme {
         var theme = WidgetTheme.standard(appearance)
         func color(_ path: String) -> RGBA? {
             tokens.color(TokenPath(path)).map { RGBA(red: $0.red, green: $0.green, blue: $0.blue, alpha: $0.alpha) }
@@ -54,7 +67,7 @@ public enum WidgetThemeTokens {
     public static func theme(resolver: DTCGResolver, appearance: Appearance, context: [String: String] = [:]) throws -> WidgetTheme {
         var context = context
         if resolver.modifiers[appearanceModifier] != nil { context[appearanceModifier] = appearance.rawValue }
-        return theme(from: try resolver.resolve(context: context), appearance: appearance)
+        return theme(portable: try resolver.resolvePortable(context: context), appearance: appearance)
     }
 
     /// The engine's built-in light and dark themes as a resolver document, so that a designer

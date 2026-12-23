@@ -17,8 +17,12 @@ import CompositionPDF
 import CompositionSVG
 import CompositionTemplates
 import CompositionTokens
-import DesignTokens
 import Foundation
+#if os(WASI)
+import DesignTokensCore
+#else
+import DesignTokens
+#endif
 
 var arguments = Array(CommandLine.arguments.dropFirst())
 var width = 480.0
