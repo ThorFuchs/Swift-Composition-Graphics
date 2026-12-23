@@ -1,0 +1,2820 @@
+{
+  "catalogue": "Examples/Catalog/R0/specimens.json",
+  "engineVersion": "composition-graphics-0.2.0",
+  "examples": [
+    {
+      "assets": [],
+      "id": "composition.scalar-card.simple",
+      "profile": "composition.scalar-card",
+      "request": "/specimens/0/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/scalar-card/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.scalar-card.advanced",
+      "profile": "composition.scalar-card",
+      "request": "/specimens/1/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/scalar-card/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.scalar-card.showcase",
+      "profile": "composition.scalar-card",
+      "request": "/specimens/2/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/scalar-card/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.delta-card.simple",
+      "profile": "composition.delta-card",
+      "request": "/specimens/3/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/delta-card/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.delta-card.advanced",
+      "profile": "composition.delta-card",
+      "request": "/specimens/4/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/delta-card/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.delta-card.showcase",
+      "profile": "composition.delta-card",
+      "request": "/specimens/5/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/delta-card/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.progress-card.simple",
+      "profile": "composition.progress-card",
+      "request": "/specimens/6/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/progress-card/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.progress-card.advanced",
+      "profile": "composition.progress-card",
+      "request": "/specimens/7/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/progress-card/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.progress-card.showcase",
+      "profile": "composition.progress-card",
+      "request": "/specimens/8/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/progress-card/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.range-card.simple",
+      "profile": "composition.range-card",
+      "request": "/specimens/9/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/range-card/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.range-card.advanced",
+      "profile": "composition.range-card",
+      "request": "/specimens/10/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/range-card/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.range-card.showcase",
+      "profile": "composition.range-card",
+      "request": "/specimens/11/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/range-card/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.trend-card.simple",
+      "profile": "composition.trend-card",
+      "request": "/specimens/12/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/trend-card/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.trend-card.advanced",
+      "profile": "composition.trend-card",
+      "request": "/specimens/13/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/trend-card/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.trend-card.showcase",
+      "profile": "composition.trend-card",
+      "request": "/specimens/14/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/trend-card/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.comparison-card.simple",
+      "profile": "composition.comparison-card",
+      "request": "/specimens/15/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/comparison-card/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.comparison-card.advanced",
+      "profile": "composition.comparison-card",
+      "request": "/specimens/16/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/comparison-card/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.comparison-card.showcase",
+      "profile": "composition.comparison-card",
+      "request": "/specimens/17/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/comparison-card/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.key-value-card.simple",
+      "profile": "composition.key-value-card",
+      "request": "/specimens/18/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/key-value-card/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.key-value-card.advanced",
+      "profile": "composition.key-value-card",
+      "request": "/specimens/19/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/key-value-card/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.key-value-card.showcase",
+      "profile": "composition.key-value-card",
+      "request": "/specimens/20/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/key-value-card/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.fact-sheet.simple",
+      "profile": "composition.fact-sheet",
+      "request": "/specimens/21/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/fact-sheet/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.fact-sheet.advanced",
+      "profile": "composition.fact-sheet",
+      "request": "/specimens/22/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/fact-sheet/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.fact-sheet.showcase",
+      "profile": "composition.fact-sheet",
+      "request": "/specimens/23/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/fact-sheet/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.status-card.simple",
+      "profile": "composition.status-card",
+      "request": "/specimens/24/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/status-card/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.status-card.advanced",
+      "profile": "composition.status-card",
+      "request": "/specimens/25/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/status-card/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.status-card.showcase",
+      "profile": "composition.status-card",
+      "request": "/specimens/26/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/status-card/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.checklist-card.simple",
+      "profile": "composition.checklist-card",
+      "request": "/specimens/27/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/checklist-card/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.checklist-card.advanced",
+      "profile": "composition.checklist-card",
+      "request": "/specimens/28/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/checklist-card/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.checklist-card.showcase",
+      "profile": "composition.checklist-card",
+      "request": "/specimens/29/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/checklist-card/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.quotation-card.simple",
+      "profile": "composition.quotation-card",
+      "request": "/specimens/30/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/quotation-card/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.quotation-card.advanced",
+      "profile": "composition.quotation-card",
+      "request": "/specimens/31/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/quotation-card/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.quotation-card.showcase",
+      "profile": "composition.quotation-card",
+      "request": "/specimens/32/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/quotation-card/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.definition-card.simple",
+      "profile": "composition.definition-card",
+      "request": "/specimens/33/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/definition-card/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.definition-card.advanced",
+      "profile": "composition.definition-card",
+      "request": "/specimens/34/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/definition-card/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.definition-card.showcase",
+      "profile": "composition.definition-card",
+      "request": "/specimens/35/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/definition-card/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.callout-card.simple",
+      "profile": "composition.callout-card",
+      "request": "/specimens/36/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/callout-card/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.callout-card.advanced",
+      "profile": "composition.callout-card",
+      "request": "/specimens/37/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/callout-card/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.callout-card.showcase",
+      "profile": "composition.callout-card",
+      "request": "/specimens/38/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/callout-card/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-image",
+          "kind": "image"
+        }
+      ],
+      "id": "composition.figure-card.simple",
+      "profile": "composition.figure-card",
+      "request": "/specimens/39/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.figure-card.advanced",
+      "profile": "composition.figure-card",
+      "request": "/specimens/40/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-image",
+          "kind": "image"
+        }
+      ],
+      "id": "composition.figure-card.showcase",
+      "profile": "composition.figure-card",
+      "request": "/specimens/41/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.metric-strip.simple",
+      "profile": "composition.metric-strip",
+      "request": "/specimens/42/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/metric-strip/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.metric-strip.advanced",
+      "profile": "composition.metric-strip",
+      "request": "/specimens/43/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/metric-strip/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.metric-strip.showcase",
+      "profile": "composition.metric-strip",
+      "request": "/specimens/44/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/metric-strip/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.metric-grid.simple",
+      "profile": "composition.metric-grid",
+      "request": "/specimens/45/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/metric-grid/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.metric-grid.advanced",
+      "profile": "composition.metric-grid",
+      "request": "/specimens/46/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/metric-grid/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.metric-grid.showcase",
+      "profile": "composition.metric-grid",
+      "request": "/specimens/47/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/metric-grid/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.card-collection.simple",
+      "profile": "composition.card-collection",
+      "request": "/specimens/48/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/card-collection/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.card-collection.advanced",
+      "profile": "composition.card-collection",
+      "request": "/specimens/49/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/card-collection/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.card-collection.showcase",
+      "profile": "composition.card-collection",
+      "request": "/specimens/50/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/card-collection/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.side-by-side.simple",
+      "profile": "composition.side-by-side",
+      "request": "/specimens/51/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/side-by-side/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.side-by-side.advanced",
+      "profile": "composition.side-by-side",
+      "request": "/specimens/52/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.side-by-side.showcase",
+      "profile": "composition.side-by-side",
+      "request": "/specimens/53/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/side-by-side/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.before-after.simple",
+      "profile": "composition.before-after",
+      "request": "/specimens/54/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/before-after/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.before-after.advanced",
+      "profile": "composition.before-after",
+      "request": "/specimens/55/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.before-after.showcase",
+      "profile": "composition.before-after",
+      "request": "/specimens/56/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/before-after/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.scorecard.simple",
+      "profile": "composition.scorecard",
+      "request": "/specimens/57/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/scorecard/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.scorecard.advanced",
+      "profile": "composition.scorecard",
+      "request": "/specimens/58/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/scorecard/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.scorecard.showcase",
+      "profile": "composition.scorecard",
+      "request": "/specimens/59/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/scorecard/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.fact-board.simple",
+      "profile": "composition.fact-board",
+      "request": "/specimens/60/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/fact-board/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.fact-board.advanced",
+      "profile": "composition.fact-board",
+      "request": "/specimens/61/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.fact-board.showcase",
+      "profile": "composition.fact-board",
+      "request": "/specimens/62/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.executive-summary.simple",
+      "profile": "composition.executive-summary",
+      "request": "/specimens/63/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/executive-summary/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.executive-summary.advanced",
+      "profile": "composition.executive-summary",
+      "request": "/specimens/64/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.executive-summary.showcase",
+      "profile": "composition.executive-summary",
+      "request": "/specimens/65/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.profile-sheet.simple",
+      "profile": "composition.profile-sheet",
+      "request": "/specimens/66/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/profile-sheet/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-image",
+          "kind": "image"
+        }
+      ],
+      "id": "composition.profile-sheet.advanced",
+      "profile": "composition.profile-sheet",
+      "request": "/specimens/67/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.profile-sheet.showcase",
+      "profile": "composition.profile-sheet",
+      "request": "/specimens/68/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/profile-sheet/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.explanatory-figure.simple",
+      "profile": "composition.explanatory-figure",
+      "request": "/specimens/69/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.explanatory-figure.advanced",
+      "profile": "composition.explanatory-figure",
+      "request": "/specimens/70/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.explanatory-figure.showcase",
+      "profile": "composition.explanatory-figure",
+      "request": "/specimens/71/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.figure-grid.simple",
+      "profile": "composition.figure-grid",
+      "request": "/specimens/72/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.figure-grid.advanced",
+      "profile": "composition.figure-grid",
+      "request": "/specimens/73/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.figure-grid.showcase",
+      "profile": "composition.figure-grid",
+      "request": "/specimens/74/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.small-multiples.simple",
+      "profile": "composition.small-multiples",
+      "request": "/specimens/75/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/small-multiples/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.small-multiples.advanced",
+      "profile": "composition.small-multiples",
+      "request": "/specimens/76/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/small-multiples/advanced.composition.json",
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.small-multiples.showcase",
+      "profile": "composition.small-multiples",
+      "request": "/specimens/77/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/small-multiples/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.multi-panel-figure.simple",
+      "profile": "composition.multi-panel-figure",
+      "request": "/specimens/78/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/multi-panel-figure/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.multi-panel-figure.advanced",
+      "profile": "composition.multi-panel-figure",
+      "request": "/specimens/79/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.multi-panel-figure.showcase",
+      "profile": "composition.multi-panel-figure",
+      "request": "/specimens/80/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.dashboard-board.simple",
+      "profile": "composition.dashboard-board",
+      "request": "/specimens/81/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/dashboard-board/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        }
+      ],
+      "id": "composition.dashboard-board.advanced",
+      "profile": "composition.dashboard-board",
+      "request": "/specimens/82/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.dashboard-board.showcase",
+      "profile": "composition.dashboard-board",
+      "request": "/specimens/83/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/dashboard-board/showcase.composition.json",
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.freeform.simple",
+      "profile": "composition.freeform",
+      "request": "/specimens/84/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": [],
+          "intended": [],
+          "outcome": "rendered",
+          "target": "svg"
+        }
+      ],
+      "standalone": "Examples/Catalog/R0/standalone/freeform/simple.composition.json",
+      "tier": "simple",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": [],
+        "intended": [],
+        "outcome": "rendered",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [],
+      "id": "composition.freeform.advanced",
+      "profile": "composition.freeform",
+      "request": "/specimens/85/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["template.overlayAsColumn"],
+          "intended": [],
+          "outcome": "approximated",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["template.overlayAsColumn"],
+          "intended": [],
+          "outcome": "approximated",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "advanced",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["template.overlayAsColumn"],
+        "intended": [],
+        "outcome": "approximated",
+        "target": "svg"
+      }
+    },
+    {
+      "assets": [
+        {
+          "assetID": "sample-graphic",
+          "kind": "graphic"
+        },
+        {
+          "assetID": "sample-image",
+          "kind": "image"
+        }
+      ],
+      "id": "composition.freeform.showcase",
+      "profile": "composition.freeform",
+      "request": "/specimens/86/request",
+      "results": [
+        {
+          "appearance": "light",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder", "template.overlayAsColumn", "template.shapePlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        },
+        {
+          "appearance": "dark",
+          "diagnostics": ["imageNotLoaded", "template.assetPlaceholder", "template.overlayAsColumn", "template.shapePlaceholder"],
+          "intended": [],
+          "outcome": "placeholder",
+          "target": "svg"
+        }
+      ],
+      "standalone": null,
+      "tier": "showcase",
+      "unconfigured": {
+        "appearance": "light",
+        "diagnostics": ["semantic asset.missing"],
+        "intended": [],
+        "outcome": "rejected",
+        "target": "svg"
+      }
+    }
+  ],
+  "missing": [],
+  "schemaVersion": 1,
+  "summary": {
+    "outcomes": {
+      "approximated": 1,
+      "placeholder": 20,
+      "rejected": 0,
+      "rendered": 66
+    },
+    "profiles": 29,
+    "specimens": 87,
+    "standalone": 66
+  }
+}

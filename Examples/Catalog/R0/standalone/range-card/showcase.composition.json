@@ -1,0 +1,24 @@
+{
+  "frame": {
+    "height": 600,
+    "padding": 24,
+    "unit": "pt",
+    "width": 840
+  },
+  "input": {
+    "domainMax": 1,
+    "domainMin": 0,
+    "lower": 0.5,
+    "reference": 0.5,
+    "title": "Exact point",
+    "upper": 0.5
+  },
+  "parameters": {
+    "showReference": false
+  },
+  "profile": "composition.range-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "filled"
+  }
+}

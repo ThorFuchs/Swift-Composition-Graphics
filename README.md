@@ -64,6 +64,7 @@ the documentation, open the archives it writes to `$TMPDIR/composition-docs/arch
 - [R0 profile catalogue](Catalogue/R0/README.md) · [machine-readable catalogue](Catalogue/R0/profiles.json) — 11 semantic families, 29 profiles: 14 components, 14 composites, one freeform.
 - [R0 schema registry](Schemas/R0/README.md) — 29 independent input contracts and 29 independent parameter contracts, a shared request discriminator, common types and 16 freeform node kinds.
 - [R0 specimen declarations](Examples/Catalog/R0/specimens.json) — 87 original synthetic Simple, Advanced and Showcase examples covering all profiles; two tiny caller-bound asset fixtures.
+- [What each example draws](Examples/Catalog/R0/README.md) — [measured inventory](Examples/Catalog/R0/readiness.json) per example and appearance, and the requests that need no asset as [separate files](Examples/Catalog/R0/standalone). `Tools/update_examples.sh` writes both.
 - [Local qualification receipt](Reports/R0/validation.json) — schema and bounded reference semantics only.
 
 ### Reproduce the design checks

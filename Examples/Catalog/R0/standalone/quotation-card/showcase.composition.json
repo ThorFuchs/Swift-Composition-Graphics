@@ -1,0 +1,21 @@
+{
+  "frame": {
+    "height": 600,
+    "padding": 24,
+    "unit": "pt",
+    "width": 840
+  },
+  "input": {
+    "attribution": "Project notes",
+    "quote": "Keep the source and the interpretation separate.",
+    "source": "Illustrative example"
+  },
+  "parameters": {
+    "showSource": false
+  },
+  "profile": "composition.quotation-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "filled"
+  }
+}

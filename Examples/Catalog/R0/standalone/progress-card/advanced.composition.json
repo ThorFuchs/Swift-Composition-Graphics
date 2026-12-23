@@ -1,0 +1,24 @@
+{
+  "frame": {
+    "height": 440,
+    "padding": 20,
+    "unit": "pt",
+    "width": 640
+  },
+  "input": {
+    "maximum": 10,
+    "minimum": -10,
+    "title": "Temperature range",
+    "unit": "°C",
+    "value": -5
+  },
+  "parameters": {
+    "orientation": "vertical",
+    "showFraction": false
+  },
+  "profile": "composition.progress-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "outlined"
+  }
+}

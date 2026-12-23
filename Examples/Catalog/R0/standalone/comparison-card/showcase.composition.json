@@ -1,0 +1,28 @@
+{
+  "frame": {
+    "height": 600,
+    "padding": 24,
+    "unit": "pt",
+    "width": 840
+  },
+  "input": {
+    "left": {
+      "title": "Before",
+      "unit": "ms",
+      "value": 5
+    },
+    "right": {
+      "title": "After",
+      "unit": "ms",
+      "value": 3
+    }
+  },
+  "parameters": {
+    "showDifference": true
+  },
+  "profile": "composition.comparison-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "filled"
+  }
+}

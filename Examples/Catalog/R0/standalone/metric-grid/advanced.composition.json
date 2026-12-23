@@ -1,0 +1,36 @@
+{
+  "frame": {
+    "height": 440,
+    "padding": 20,
+    "unit": "pt",
+    "width": 640
+  },
+  "input": {
+    "metrics": [
+      {
+        "title": "Users",
+        "value": 1280
+      },
+      {
+        "title": "Teams",
+        "value": 42
+      },
+      {
+        "title": "Projects",
+        "value": 18
+      },
+      {
+        "title": "Regions",
+        "value": 6
+      }
+    ]
+  },
+  "parameters": {
+    "columns": 2
+  },
+  "profile": "composition.metric-grid",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "outlined"
+  }
+}

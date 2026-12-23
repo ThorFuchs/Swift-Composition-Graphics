@@ -1,0 +1,37 @@
+{
+  "frame": {
+    "height": 600,
+    "padding": 24,
+    "unit": "pt",
+    "width": 840
+  },
+  "input": {
+    "fields": [
+      {
+        "key": "a",
+        "label": "Zero",
+        "value": 0
+      },
+      {
+        "key": "b",
+        "label": "Unknown",
+        "value": null
+      },
+      {
+        "key": "c",
+        "label": "Latency",
+        "unit": "ms",
+        "value": 12
+      }
+    ],
+    "title": "Missingness"
+  },
+  "parameters": {
+    "nullLabel": "Not supplied"
+  },
+  "profile": "composition.key-value-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "filled"
+  }
+}

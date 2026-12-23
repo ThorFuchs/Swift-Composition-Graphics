@@ -1,0 +1,24 @@
+{
+  "frame": {
+    "height": 200,
+    "padding": 12,
+    "unit": "pt",
+    "width": 320
+  },
+  "input": {
+    "items": [
+      {
+        "id": "a",
+        "label": "Ready",
+        "state": "complete"
+      }
+    ],
+    "title": "Setup"
+  },
+  "parameters": {},
+  "profile": "composition.checklist-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "plain"
+  }
+}

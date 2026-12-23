@@ -1,0 +1,54 @@
+{
+  "frame": {
+    "height": 200,
+    "padding": 12,
+    "unit": "pt",
+    "width": 320
+  },
+  "input": {
+    "sections": [
+      {
+        "heading": "Metrics",
+        "id": "s1",
+        "slots": [
+          {
+            "content": {
+              "kind": "component",
+              "request": {
+                "input": {
+                  "title": "Users",
+                  "value": 1280
+                },
+                "parameters": {},
+                "profile": "composition.scalar-card"
+              }
+            },
+            "id": "a"
+          },
+          {
+            "content": {
+              "kind": "component",
+              "request": {
+                "input": {
+                  "status": "success",
+                  "statusLabel": "Qualified",
+                  "title": "Release"
+                },
+                "parameters": {},
+                "profile": "composition.status-card"
+              }
+            },
+            "id": "b"
+          }
+        ]
+      }
+    ],
+    "title": "Overview"
+  },
+  "parameters": {},
+  "profile": "composition.dashboard-board",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "plain"
+  }
+}

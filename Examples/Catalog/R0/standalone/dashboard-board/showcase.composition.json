@@ -1,0 +1,80 @@
+{
+  "frame": {
+    "height": 600,
+    "padding": 24,
+    "unit": "pt",
+    "width": 840
+  },
+  "input": {
+    "sections": [
+      {
+        "heading": "Nested",
+        "id": "s1",
+        "slots": [
+          {
+            "content": {
+              "kind": "component",
+              "request": {
+                "input": {
+                  "metrics": [
+                    {
+                      "title": "Users",
+                      "value": 1280
+                    },
+                    {
+                      "title": "Teams",
+                      "value": 42
+                    },
+                    {
+                      "title": "Projects",
+                      "value": 18
+                    },
+                    {
+                      "title": "Regions",
+                      "value": 6
+                    }
+                  ]
+                },
+                "parameters": {
+                  "columns": 2
+                },
+                "profile": "composition.metric-grid"
+              }
+            },
+            "id": "a"
+          }
+        ]
+      },
+      {
+        "heading": "Status",
+        "id": "s2",
+        "slots": [
+          {
+            "content": {
+              "kind": "component",
+              "request": {
+                "input": {
+                  "status": "success",
+                  "statusLabel": "Qualified",
+                  "title": "Release"
+                },
+                "parameters": {},
+                "profile": "composition.status-card"
+              }
+            },
+            "id": "a"
+          }
+        ]
+      }
+    ],
+    "title": "Board"
+  },
+  "parameters": {
+    "sectionGap": 32
+  },
+  "profile": "composition.dashboard-board",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "filled"
+  }
+}

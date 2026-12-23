@@ -1,0 +1,27 @@
+{
+  "frame": {
+    "height": 440,
+    "padding": 20,
+    "unit": "pt",
+    "width": 640
+  },
+  "input": {
+    "left": {
+      "title": "A",
+      "value": 0.4
+    },
+    "right": {
+      "title": "B",
+      "value": 0.6
+    }
+  },
+  "parameters": {
+    "numberFormat": "percent",
+    "orientation": "vertical"
+  },
+  "profile": "composition.comparison-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "outlined"
+  }
+}

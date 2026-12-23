@@ -1,0 +1,23 @@
+{
+  "frame": {
+    "height": 600,
+    "padding": 24,
+    "unit": "pt",
+    "width": 840
+  },
+  "input": {
+    "detail": "Source not supplied",
+    "status": "unavailable",
+    "statusLabel": "Unavailable",
+    "title": "Data"
+  },
+  "parameters": {
+    "indicator": "text",
+    "showDetail": false
+  },
+  "profile": "composition.status-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "filled"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "frame": {
+    "height": 200,
+    "padding": 12,
+    "unit": "pt",
+    "width": 320
+  },
+  "input": {
+    "identity": {
+      "fields": [
+        {
+          "key": "region",
+          "label": "Region",
+          "value": "EMEA"
+        }
+      ]
+    },
+    "name": "Project A"
+  },
+  "parameters": {},
+  "profile": "composition.profile-sheet",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "plain"
+  }
+}

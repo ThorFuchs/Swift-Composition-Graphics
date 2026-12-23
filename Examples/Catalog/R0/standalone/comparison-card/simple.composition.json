@@ -1,0 +1,24 @@
+{
+  "frame": {
+    "height": 200,
+    "padding": 12,
+    "unit": "pt",
+    "width": 320
+  },
+  "input": {
+    "left": {
+      "title": "Actual",
+      "value": 84
+    },
+    "right": {
+      "title": "Target",
+      "value": 90
+    }
+  },
+  "parameters": {},
+  "profile": "composition.comparison-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "plain"
+  }
+}

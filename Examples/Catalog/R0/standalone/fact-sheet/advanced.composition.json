@@ -1,0 +1,44 @@
+{
+  "frame": {
+    "height": 440,
+    "padding": 20,
+    "unit": "pt",
+    "width": 640
+  },
+  "input": {
+    "groups": [
+      {
+        "fields": [
+          {
+            "key": "width",
+            "label": "Width",
+            "unit": "cm",
+            "value": 12
+          }
+        ],
+        "heading": "Dimensions",
+        "id": "a"
+      },
+      {
+        "fields": [
+          {
+            "key": "finish",
+            "label": "Finish",
+            "value": "Matte"
+          }
+        ],
+        "heading": "Materials",
+        "id": "b"
+      }
+    ],
+    "title": "Product"
+  },
+  "parameters": {
+    "columns": 2
+  },
+  "profile": "composition.fact-sheet",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "outlined"
+  }
+}

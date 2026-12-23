@@ -1,0 +1,26 @@
+{
+  "frame": {
+    "height": 200,
+    "padding": 12,
+    "unit": "pt",
+    "width": 320
+  },
+  "input": {
+    "scores": [
+      {
+        "actual": 98,
+        "direction": "higher",
+        "id": "a",
+        "target": 100,
+        "title": "Tests"
+      }
+    ],
+    "title": "Delivery"
+  },
+  "parameters": {},
+  "profile": "composition.scorecard",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "plain"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "frame": {
+    "height": 600,
+    "padding": 24,
+    "unit": "pt",
+    "width": 840
+  },
+  "input": {
+    "groups": [
+      {
+        "fields": [
+          {
+            "key": "a",
+            "label": "Known",
+            "value": true
+          },
+          {
+            "key": "b",
+            "label": "Missing",
+            "value": null
+          }
+        ],
+        "heading": "Facts",
+        "id": "facts"
+      }
+    ],
+    "title": "Profile"
+  },
+  "parameters": {
+    "showGroupHeadings": false
+  },
+  "profile": "composition.fact-sheet",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "filled"
+  }
+}

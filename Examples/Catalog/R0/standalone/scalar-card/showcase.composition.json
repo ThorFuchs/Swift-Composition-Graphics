@@ -1,0 +1,21 @@
+{
+  "frame": {
+    "height": 600,
+    "padding": 24,
+    "unit": "pt",
+    "width": 840
+  },
+  "input": {
+    "title": "Retention",
+    "value": 0.96
+  },
+  "parameters": {
+    "alignment": "center",
+    "numberFormat": "percent"
+  },
+  "profile": "composition.scalar-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "filled"
+  }
+}

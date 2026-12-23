@@ -1,0 +1,74 @@
+{
+  "frame": {
+    "height": 440,
+    "padding": 20,
+    "unit": "pt",
+    "width": 640
+  },
+  "input": {
+    "domain": {
+      "maximum": 20,
+      "minimum": 0
+    },
+    "panelProfile": "composition.trend-card",
+    "panels": [
+      {
+        "data": {
+          "observations": [
+            {
+              "label": "Jan",
+              "value": 2
+            },
+            {
+              "label": "Feb",
+              "value": 4
+            }
+          ],
+          "title": "a"
+        },
+        "id": "a"
+      },
+      {
+        "data": {
+          "observations": [
+            {
+              "label": "Jan",
+              "value": 4
+            },
+            {
+              "label": "Feb",
+              "value": 6
+            }
+          ],
+          "title": "b"
+        },
+        "id": "b"
+      },
+      {
+        "data": {
+          "observations": [
+            {
+              "label": "Jan",
+              "value": 6
+            },
+            {
+              "label": "Feb",
+              "value": 8
+            }
+          ],
+          "title": "c"
+        },
+        "id": "c"
+      }
+    ],
+    "title": "Regions"
+  },
+  "parameters": {
+    "columns": 3
+  },
+  "profile": "composition.small-multiples",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "outlined"
+  }
+}

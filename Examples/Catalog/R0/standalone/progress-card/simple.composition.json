@@ -1,0 +1,20 @@
+{
+  "frame": {
+    "height": 200,
+    "padding": 12,
+    "unit": "pt",
+    "width": 320
+  },
+  "input": {
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Tasks",
+    "value": 7
+  },
+  "parameters": {},
+  "profile": "composition.progress-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "plain"
+  }
+}

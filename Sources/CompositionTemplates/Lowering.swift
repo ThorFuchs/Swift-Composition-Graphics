@@ -374,7 +374,7 @@ extension Context {
         case "column"?: return Node("Col", ["gap": gap(node), "align": alignment(node)], try node.items("children").map { try freeform($0, p) })
         case "grid"?: return Node("Grid", ["gap": gap(node), "columns": .number(node.double("columns") ?? 2)], try node.items("children").map { try freeform($0, p) })
         case "overlay"?:
-            note("freeform overlays are drawn as a column: positions are not drawn yet")
+            note(.overlayAsColumn, "freeform overlays are drawn as a column: positions are not drawn yet")
             return Node("Col", ["gap": .points(4), "width": .points(node.double("width") ?? 0)], try node.items("children").map { try freeform($0["node"] ?? .null, p) })
         case "text"?:
             let heading = node.string("role") == "heading"
@@ -393,7 +393,7 @@ extension Context {
             content.attributes["width"] = Attr.points(node.double("width") ?? 240).value
             return content
         default:
-            note("freeform \(node.string("kind") ?? "node") shapes are drawn as placeholders")
+            note(.shapePlaceholder, "freeform \(node.string("kind") ?? "node") shapes are drawn as placeholders")
             return Node("Box", ["width": .points(48), "height": .points(32), "radius": "sm",
                                 "border": .literal(.object([("size", .number(1)), ("color", .string("subtle")), ("style", .string("dashed"))]))])
         }

@@ -1,0 +1,29 @@
+{
+  "frame": {
+    "height": 600,
+    "padding": 24,
+    "unit": "pt",
+    "width": 840
+  },
+  "input": {
+    "baseline": {
+      "title": "Prior",
+      "unit": "°C",
+      "value": -5
+    },
+    "current": {
+      "title": "Temperature",
+      "unit": "°C",
+      "value": -2
+    }
+  },
+  "parameters": {
+    "deltaMode": "absolute",
+    "desirability": "neutral"
+  },
+  "profile": "composition.delta-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "filled"
+  }
+}

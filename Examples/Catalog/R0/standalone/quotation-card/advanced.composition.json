@@ -1,0 +1,20 @@
+{
+  "frame": {
+    "height": 440,
+    "padding": 20,
+    "unit": "pt",
+    "width": 640
+  },
+  "input": {
+    "attribution": "Design team",
+    "quote": "Make the state visible."
+  },
+  "parameters": {
+    "alignment": "center"
+  },
+  "profile": "composition.quotation-card",
+  "schemaVersion": 1,
+  "style": {
+    "variant": "outlined"
+  }
+}
