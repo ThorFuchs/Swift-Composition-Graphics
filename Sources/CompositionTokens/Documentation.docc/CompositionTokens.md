@@ -34,9 +34,21 @@ The resolver's `appearance` modifier, with contexts `light` and `dark`, picks th
 ``WidgetThemeTokens/theme(resolver:appearance:context:)`` sets it for you. Any path the document
 leaves out keeps the built-in value.
 
-`widget.font.*` is carried on the theme only. Layout and output use the faces whose metrics the
-engine has (Source Sans 3 and Cascadia Mono, or Helvetica and Courier), because text widths must
-match the faces that are drawn.
+Text widths must match the faces that are drawn, so `widget.font.sans` takes effect for the families
+whose metrics the engine has: `Source Sans 3` and `Inter`. Any other name is drawn in Source Sans 3.
+Code is always Cascadia Mono. An app that uses Inter links the product `FontPackSans` of Swift-Fonts
+(about 18 MB).
+
+### The rounded theme
+
+``WidgetThemeTokens/rounded(_:)`` is a second built-in look, light and dark, read from the diagram
+profile `diagram-rounded-v1` of Swift-Styles: rounded bars with small gaps and a light gradient,
+Apple's system colors, and Inter. The built-in themes stay the default and draw as before.
+
+```swift
+let options = CompositionDiagramOptions(lightTheme: try WidgetThemeTokens.rounded(.light),
+                                        darkTheme: try WidgetThemeTokens.rounded(.dark))
+```
 
 ### Starting from the built-in theme
 

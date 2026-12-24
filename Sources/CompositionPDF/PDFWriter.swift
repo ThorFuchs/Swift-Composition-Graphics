@@ -15,7 +15,8 @@ import Fonts
 public struct PDFWriter: Sendable {
     /// Which faces the PDF draws; use the faces the layout measured.
     public enum Faces: Sendable {
-        /// Source Sans 3 and Cascadia Mono from Swift-Fonts, embedded (`UIFontMetrics`).
+        /// Source Sans 3 and Cascadia Mono from Swift-Fonts, embedded (`UIFontMetrics`). A scene that was
+        /// measured in Inter is drawn in Inter, which the app links as `FontPackSans` of Swift-Fonts.
         case ui
         /// Helvetica and Courier (`StandardFontMetrics`).
         case standard
@@ -31,10 +32,16 @@ public struct PDFWriter: Sendable {
     public enum Failure: Error {
         /// CoreGraphics did not create a PDF context.
         case context
+        /// The scene was measured in this family, and the app does not link its font pack.
+        case missingFont(String)
     }
+
+    /// The family of proportional text that ``ctFont(_:)`` returns. Drawing a scene uses the family of the scene.
+    public var family = UIFontMetrics.Family.sourceSans3
 
     /// The scene as one PDF page of the scene's size, in points.
     public func pdf(_ scene: Scene) throws -> Data {
+        if faces == .ui, scene.sansFamily == .inter, Self.interDescriptors.isEmpty { throw Failure.missingFont(scene.sansFamily.rawValue) }
         let data = NSMutableData()
         var box = CGRect(x: 0, y: 0, width: scene.size.width, height: scene.size.height)
         guard let consumer = CGDataConsumer(data: data as CFMutableData),
@@ -55,7 +62,9 @@ public struct PDFWriter: Sendable {
             context.setFillColor(cgColor(background))
             context.fill(CGRect(x: 0, y: 0, width: scene.size.width, height: scene.size.height))
         }
-        draw(scene.items, in: context)
+        var writer = self
+        writer.family = scene.sansFamily
+        writer.draw(scene.items, in: context)
         context.restoreGState()
     }
 
@@ -78,6 +87,16 @@ public struct PDFWriter: Sendable {
                     context.setLineDash(phase: 0, lengths: stroke.dash.map { CGFloat($0) })
                     context.strokePath()
                 }
+            case .shaded(let path, let top, let bottom):
+                let range = path.verticalRange
+                guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+                      let gradient = CGGradient(colorsSpace: space, colors: [cgColor(top), cgColor(bottom)] as CFArray, locations: [0, 1]) else { continue }
+                context.saveGState()
+                context.addPath(cgPath(path))
+                context.clip()
+                context.drawLinearGradient(gradient, start: CGPoint(x: 0, y: range.lowerBound), end: CGPoint(x: 0, y: range.upperBound),
+                                           options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+                context.restoreGState()
             case .text(let text):
                 drawText(text, in: context)
             case .image(let image, let rect):
@@ -125,12 +144,18 @@ public struct PDFWriter: Sendable {
         context.restoreGState()
     }
 
-    /// The CoreText font that draws `font`.
+    /// The CoreText font that draws `font`, in ``family`` for proportional text.
     public func ctFont(_ font: FontSpec) -> CTFont {
         switch faces {
         case .standard:
             return CTFontCreateWithName(Self.postScriptName(font) as CFString, font.size, nil)
         case .ui:
+            if family == .inter, font.family == .sans, let descriptor = Self.interDescriptors[font.italic] {
+                // Both axes are set, so that CoreText does not choose an optical size the layout did not measure.
+                let axes = [0x7767_6874: font.weight.interWeight(italic: font.italic), 0x6F70_737A: 14] as [Int: Int]
+                let instance = CTFontDescriptorCreateCopyWithAttributes(descriptor, [kCTFontVariationAttribute: axes] as CFDictionary)
+                return CTFontCreateWithFontDescriptor(instance, font.size, nil)
+            }
             let name = UIFontMetrics.face(font).postScriptName
             if let descriptor = Self.bundledDescriptors[name] {
                 return CTFontCreateWithFontDescriptor(descriptor, font.size, nil)
@@ -152,6 +177,18 @@ public struct PDFWriter: Sendable {
                     if let name = CTFontDescriptorCopyAttribute(descriptor, kCTFontNameAttribute) as? String { out[name] = descriptor }
                 }
             }
+        }
+        return out
+    }()
+
+    /// Inter upright and italic, by whether they are italic; empty when the app does not link the Sans pack.
+    nonisolated(unsafe) static let interDescriptors: [Bool: CTFontDescriptor] = {
+        guard let catalog = try? FontCatalog.bundled(), case .runtime(let family, _) = catalog.lookup(.familyID(FontFamilyID("inter"))) else { return [:] }
+        var out: [Bool: CTFontDescriptor] = [:]
+        for (italic, id) in [(false, "inter/regular"), (true, "inter/italic")] {
+            guard let face = family.face(FontFaceID(id)), let data = try? catalog.verify(face),
+                  let descriptor = CTFontManagerCreateFontDescriptorFromData(data as CFData) else { return [:] }
+            out[italic] = descriptor
         }
         return out
     }()
@@ -185,5 +222,10 @@ public struct PDFWriter: Sendable {
     func cgColor(_ c: RGBA) -> CGColor {
         CGColor(srgbRed: c.red, green: c.green, blue: c.blue, alpha: c.alpha)
     }
+}
+
+extension FontWeight {
+    /// The weight of the face `UIFontMetrics` measures: medium italic uses the regular italic.
+    func interWeight(italic: Bool) -> Int { italic && self == .medium ? 400 : rawValue }
 }
 #endif

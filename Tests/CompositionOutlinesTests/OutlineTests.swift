@@ -3,6 +3,7 @@ import CompositionDiagrams
 import CompositionLayout
 import CompositionOutlines
 import CompositionSVG
+import CompositionTokens
 import DiagramKit
 import Foundation
 import Testing
@@ -18,7 +19,7 @@ import Testing
     func runs(_ items: [SceneItem]) -> [(label: String, box: (minX: Double, maxX: Double, minY: Double, maxY: Double))] {
         items.flatMap { item -> [(label: String, box: (minX: Double, maxX: Double, minY: Double, maxY: Double))] in
             switch item {
-            case .path, .text, .image: return []
+            case .path, .shaded, .text, .image: return []
             case .group(let children, _, _): return runs(children)
             case .labeled(let children, let label):
                 var points: [Point] = []
@@ -40,7 +41,7 @@ import Testing
     func texts(_ items: [SceneItem]) -> [SceneText] {
         items.flatMap { item -> [SceneText] in
             switch item {
-            case .path, .image: []
+            case .path, .shaded, .image: []
             case .text(let text): [text]
             case .group(let children, _, _), .labeled(let children, _): texts(children)
             }
@@ -65,6 +66,27 @@ import Testing
             #expect(run.box.minX >= text.origin.x - slack && run.box.maxX <= text.origin.x + text.width + slack, "\(text.text)")
             #expect(run.box.maxY <= text.origin.y + 0.4 * text.font.size && run.box.minY >= text.origin.y - 1.2 * text.font.size)
         }
+    }
+
+    /// The rounded theme is outlined in Inter: every run, in every weight, within the width its metrics gave.
+    @Test(arguments: Appearance.allCases) func theRoundedThemeIsOutlinedInInter(_ appearance: Appearance) throws {
+        let widget = try String(contentsOf: Self.cases.appendingPathComponent("mixed.widget"), encoding: .utf8)
+        let source = try CompositionRenderer(theme: WidgetThemeTokens.rounded(appearance), width: 480).layout(markup: widget).scene
+        #expect(source.sansFamily == .inter)
+        let outlined = TextOutliner().outlined(source)
+        #expect(!SVGWriter().svg(outlined).contains("<text"))
+        let before = texts(source.items).filter { !$0.text.allSatisfy(\.isWhitespace) }, after = runs(outlined.items)
+        #expect(before.map(\.text) == after.map(\.label))
+        for (text, run) in zip(before, after) {
+            let slack = 0.12 * text.font.size
+            #expect(run.box.minX >= text.origin.x - slack && run.box.maxX <= text.origin.x + text.width + slack, "\(text.text)")
+        }
+        let shapes = [FontWeight.regular, .medium, .semibold, .bold].map { weight -> SceneItem in
+            var scene = Scene(size: Size(width: 100, height: 20), items: [.text(SceneText(text: "Hamburg", origin: Point(x: 0, y: 15), font: FontSpec(size: 16, weight: weight), color: .black, width: 60))])
+            scene.sansFamily = .inter
+            return TextOutliner().outlined(scene).items[0]
+        }
+        #expect(Set(shapes).count == 4, "each weight has its own outlines")
     }
 
     @Test func weightsSlopesAndFamiliesHaveTheirOwnOutlines() throws {

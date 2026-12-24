@@ -3,6 +3,7 @@ import CompositionCore
 import CompositionDiagrams
 import CompositionLayout
 @testable import CompositionReadiness
+import CompositionTokens
 import DiagramKit
 import Foundation
 import Testing
@@ -30,6 +31,18 @@ import PDFKit
                 #expect(drawing.passes && drawing.authored > 0, "\(entry.id) \(drawing.appearance): \(drawing.diagnostics)")
             }
             #expect(Set(entry.drawings.map(\.digest)).count == 2, "\(entry.id): light and dark are the same")
+        }
+    }
+
+    /// The rounded theme has other widths and colors; everything still has to be there, fit and be readable.
+    @Test func everyOriginalIsCompleteAndReadableInTheRoundedTheme() throws {
+        let options = CompositionDiagramOptions(lightTheme: try WidgetThemeTokens.rounded(.light), darkTheme: try WidgetThemeTokens.rounded(.dark))
+        let rounded = try Qualification(InventoryTests.shared.get(), assets: InventoryTests.assets(), options: options)
+        #expect(rounded.entries.count == 87)
+        for entry in rounded.entries {
+            for drawing in entry.drawings {
+                #expect(drawing.passes, "\(entry.id) \(drawing.appearance): \(drawing.absent) \(drawing.findings) \(drawing.diagnostics)")
+            }
         }
     }
 

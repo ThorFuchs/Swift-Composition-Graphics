@@ -22,7 +22,11 @@ public struct SVGWriter: Sendable {
     /// edge or a clip. With the measured faces it changes nothing visible. On by default.
     public var fitsText = true
 
-    /// A writer with the given font stacks.
+    static let sourceSans = "'Source Sans 3', 'Source Sans Pro', sans-serif"
+    static let inter = "Inter, sans-serif"
+
+    /// A writer with the given font stacks. The default one of `sansFamily` becomes Inter's for a scene
+    /// that was measured in Inter.
     public init(sansFamily: String = "'Source Sans 3', 'Source Sans Pro', sans-serif", monoFamily: String = "'Cascadia Mono', 'Cascadia Code', monospace") {
         self.sansFamily = sansFamily
         self.monoFamily = monoFamily
@@ -58,6 +62,8 @@ public struct SVGWriter: Sendable {
     func document(_ scene: Scene, idPrefix: String) -> String {
         var out = ""
         var state = State()
+        // The stack the caller chose wins; the default one follows the family of the scene.
+        state.sansFamily = scene.sansFamily == .inter && sansFamily == Self.sourceSans ? Self.inter : sansFamily
         let w = number(scene.size.width), h = number(scene.size.height)
         out += "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\(w)\" height=\"\(h)\" viewBox=\"0 0 \(w) \(h)\">\n"
         if let background = scene.background {
@@ -69,7 +75,7 @@ public struct SVGWriter: Sendable {
     }
 
     /// The ids given out so far.
-    struct State { var clips = 0; var images: [SceneImage: String] = [:] }
+    struct State { var clips = 0; var gradients = 0; var sansFamily = ""; var images: [SceneImage: String] = [:] }
 
     func write(_ items: [SceneItem], into out: inout String, indent: String, prefix: String, state: inout State) {
         for item in items {
@@ -79,9 +85,16 @@ public struct SVGWriter: Sendable {
                 out += fill.map { paint("fill", $0) } ?? " fill=\"none\""
                 if let stroke { out += strokeAttributes(stroke) }
                 out += "/>\n"
+            case .shaded(let path, let top, let bottom):
+                // In points of the drawing, because a flat path has no box to measure the gradient in.
+                state.gradients += 1
+                let id = "\(prefix)g\(state.gradients)", range = path.verticalRange
+                out += indent + "<linearGradient id=\"\(id)\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"\(number(range.lowerBound))\" x2=\"0\" y2=\"\(number(range.upperBound))\">"
+                out += "<stop offset=\"0\"\(paint("stop", top))/><stop offset=\"1\"\(paint("stop", bottom))/></linearGradient>\n"
+                out += indent + "<path d=\"\(data(path))\" fill=\"url(#\(id))\"/>\n"
             case .text(let text):
                 out += indent + "<text x=\"\(number(text.origin.x))\" y=\"\(number(text.origin.y))\""
-                out += " font-family=\"\(escape(text.font.family == .mono ? monoFamily : sansFamily))\""
+                out += " font-family=\"\(escape(text.font.family == .mono ? monoFamily : state.sansFamily))\""
                 out += " font-size=\"\(number(text.font.size))\""
                 if text.font.family == .sans, text.font.weight != .regular { out += " font-weight=\"\(text.font.weight.rawValue)\"" }
                 if text.font.italic { out += " font-style=\"italic\"" }
@@ -130,7 +143,7 @@ public struct SVGWriter: Sendable {
     }
 
     func paint(_ attribute: String, _ c: RGBA) -> String {
-        var out = " \(attribute)=\"\(c.hex)\""
+        var out = " \(attribute == "stop" ? "stop-color" : attribute)=\"\(c.hex)\""
         if c.alpha < 1 { out += " \(attribute)-opacity=\"\(number(c.alpha))\"" }
         return out
     }

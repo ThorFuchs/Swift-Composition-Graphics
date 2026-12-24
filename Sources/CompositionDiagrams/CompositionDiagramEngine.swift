@@ -269,6 +269,8 @@ public final class CompositionDiagramEngine: DiagramEngine {
             let pdf: Data
             do {
                 pdf = try PDFWriter().pdf(drawing.scene)
+            } catch PDFWriter.Failure.missingFont(let family) {
+                throw DiagramError.engine("the theme draws with \(family); link the product FontPackSans of Swift-Fonts")
             } catch {
                 throw DiagramError.engine("drawing the PDF: \(error)")
             }

@@ -252,9 +252,19 @@ extension LayoutEngine {
     }
 
     func seriesColor(_ spec: ChartSpec, _ index: Int) -> RGBA {
-        let names = ["blue", "purple", "orange", "green", "red", "yellow", "pink"]
+        let names = WidgetTheme.chartNames
         if let name = spec.series[index].color?.string, let i = names.firstIndex(of: name) { return theme.chart[i] }
-        return theme.color(spec.series[index].color) ?? theme.chart[index % theme.chart.count]
+        if let color = theme.color(spec.series[index].color) { return color }
+        let order = theme.seriesOrder.compactMap { names.firstIndex(of: $0) }.filter(theme.chart.indices.contains)
+        return order.isEmpty ? theme.chart[index % theme.chart.count] : theme.chart[order[index % order.count]]
+    }
+
+    /// `path` in the color of a series, with the theme's gradient.
+    func mark(_ path: ScenePath, color: RGBA, opacity: Double = 1) -> SceneItem {
+        guard theme.markGradient > 0 else { return .path(path, fill: opacity < 1 ? color.opacity(opacity) : color, stroke: nil) }
+        // A see-through area gets lighter on its paper by fading, a bar by moving towards white.
+        guard opacity == 1 else { return .shaded(path, top: color.opacity(opacity), bottom: color.opacity(opacity * theme.markGradient)) }
+        return .shaded(path, top: color.mixed(with: .white, theme.markGradient), bottom: color)
     }
 
     func plot(_ spec: ChartSpec, _ w: Widget, in rect: Rect) -> [SceneItem] {
@@ -339,9 +349,19 @@ extension LayoutEngine {
                     let y0 = yPos(clampedBase), y1 = yPos(clampedTop)
                     let top = min(y0, y1), height = abs(y0 - y1)
                     guard height > 0 else { continue }
-                    let bar = Rect(x: x.rounded(toPlaces: 2), y: top, width: barWidth.rounded(toPlaces: 2), height: height)
-                    let radius = s.stack == nil ? min(4, barWidth / 2, height) : 0
-                    items.append(.path(.roundedBar(bar, radius: radius, up: v >= 0), fill: seriesColor(spec, si), stroke: nil))
+                    var bar = Rect(x: x.rounded(toPlaces: 2), y: top, width: barWidth.rounded(toPlaces: 2), height: height)
+                    let shape: ScenePath
+                    if theme.markGap > 0 {
+                        // The gap comes off the end near the axis, so the far end stays on its value.
+                        if base != 0, height > theme.markGap + 1 {
+                            bar.height = (height - theme.markGap).rounded(toPlaces: 2)
+                            if v < 0 { bar.y = (top + theme.markGap).rounded(toPlaces: 2) }
+                        }
+                        shape = .roundedRect(bar, radius: min(theme.markRadius, bar.width / 4, bar.height / 2))
+                    } else {
+                        shape = .roundedBar(bar, radius: s.stack == nil ? min(theme.markRadius, barWidth / 2, height) : 0, up: v >= 0)
+                    }
+                    items.append(mark(shape, color: seriesColor(spec, si)))
                 }
             }
         }
@@ -373,7 +393,7 @@ extension LayoutEngine {
                         fill.commands += [.line(Point(x: last.x, y: base)), .line(Point(x: first.x, y: base))]
                     }
                     fill.commands.append(.close)
-                    items.append(.path(fill, fill: color.opacity(0.25), stroke: nil))
+                    items.append(mark(fill, color: color, opacity: 0.25))
                 }
                 if points.count > 1 {
                     items.append(.path(curve, fill: nil, stroke: Stroke(color: color, width: 2, cap: .round, roundJoin: true)))
