@@ -64,3 +64,7 @@ read by `Tools/build_ui_metrics.py` from Source Sans 3 (Adobe, release 3.052R) a
 (Microsoft, release v2407.24), both under the SIL Open Font License 1.1. The font files themselves,
 with their licence texts, are vendored in [Swift-Fonts](https://github.com/ThorFuchs/Swift-Fonts)
 0.2.0, which the PDF writer uses on Apple platforms.
+
+`Sources/CompositionLayout/GeneratedInterFontMetrics.swift` holds the same numbers of Inter (The Inter
+Project Authors, SIL Open Font License 1.1), read from the variable fonts in the Sans pack of Swift-Fonts.
+No font files are included.

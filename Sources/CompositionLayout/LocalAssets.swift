@@ -169,7 +169,7 @@ extension SceneItem {
     static func count(_ items: [SceneItem]) -> Int {
         items.reduce(0) { sum, item in
             switch item {
-            case .path, .text, .image: sum + 1
+            case .path, .shaded, .text, .image: sum + 1
             case .group(let children, _, _), .labeled(let children, _): sum + 1 + count(children)
             }
         }
@@ -183,6 +183,8 @@ extension SceneItem {
             stroke?.width *= scale
             if let dash = stroke?.dash { stroke?.dash = dash.map { $0 * scale } }
             return .path(path.transformed(scale: scale, offset: offset), fill: fill, stroke: stroke)
+        case .shaded(let path, let top, let bottom):
+            return .shaded(path.transformed(scale: scale, offset: offset), top: top, bottom: bottom)
         case .text(var text):
             text.origin = Point(x: text.origin.x * scale + offset.x, y: text.origin.y * scale + offset.y)
             text.font.size *= scale

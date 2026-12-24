@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // composition-render: draws one widget file as SVG (or PDF on Apple platforms).
 //
-//   composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--pdf OUT.pdf] [--diagnostics] FILE|-
+//   composition-render [--width N] [--dark] [--rounded] [--tokens RESOLVER.json] [--background] [--pdf OUT.pdf] [--diagnostics] FILE|-
 //
+// --rounded uses the rounded theme of Swift-Styles instead of the built-in one. Its font is Inter.
 // --outlines draws the text of an SVG as paths, for viewers without the fonts (also with --specimens).
 //
 // --corpus PATH… lays out every widget in Markdown, text and JSON files and prints counts only.
@@ -36,6 +37,7 @@ import DesignTokens
 var arguments = Array(CommandLine.arguments.dropFirst())
 var width = 480.0
 var appearance = Appearance.light
+var rounded = false
 var background = false
 var pdfPath: String?
 var tokensPath: String?
@@ -59,6 +61,7 @@ while !arguments.isEmpty {
     switch argument {
     case "--width": width = Double(arguments.isEmpty ? "" : arguments.removeFirst()) ?? width
     case "--dark": appearance = .dark
+    case "--rounded": rounded = true
     case "--background": background = true
     case "--asset": if !arguments.isEmpty { assetFiles.append(arguments.removeFirst()) }
     case "--outlines": outlines = true
@@ -82,6 +85,8 @@ while !arguments.isEmpty {
     default: input = argument; inputs.append(argument)
     }
 }
+/// The built-in theme, or the rounded one when asked for.
+@MainActor func baseTheme() throws -> WidgetTheme { rounded ? try WidgetThemeTokens.rounded(appearance) : .standard(appearance) }
 /// The scene as SVG, with outlines when asked for.
 @MainActor func svgText(_ scene: Scene) -> String {
     #if canImport(Typography)
@@ -152,7 +157,7 @@ if let specimensPath, let galleryPath {
         var html = "<!DOCTYPE html><meta charset=\"utf-8\"><title>Composition specimens</title><body style=\"font:13px sans-serif;background:#eee\">\n"
         for specimen in catalogue.specimens {
             let lowered = try templates.lower(specimen.request, artwork: catalogue.bindings)
-            var renderer = CompositionRenderer(theme: .standard(appearance), width: lowered.width, drawsBackground: true)
+            var renderer = CompositionRenderer(theme: try baseTheme(), width: lowered.width, drawsBackground: true)
             renderer.assets = assets
             let result = renderer.layout(lowered.element)
             let svg = svgText(result.scene)
@@ -172,7 +177,7 @@ if let specimensPath, let galleryPath {
     }
 }
 guard let input else {
-    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--tokens RESOLVER.json] [--background] [--outlines] [--pdf OUT] [--diagnostics] [--asset ID=FILE]... [--request [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR\n       composition-render --inventory CATALOG.json [--standalone DIR] [--tier-sets OUT.json] [--qualification OUT.json]\n       composition-render --answers CATALOG.json [--outlines] OUTDIR\n".utf8))
+    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--rounded] [--tokens RESOLVER.json] [--background] [--outlines] [--pdf OUT] [--diagnostics] [--asset ID=FILE]... [--request [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR\n       composition-render --inventory CATALOG.json [--standalone DIR] [--tier-sets OUT.json] [--qualification OUT.json]\n       composition-render --answers CATALOG.json [--outlines] OUTDIR\n".utf8))
     exit(2)
 }
 let source: String
@@ -182,7 +187,7 @@ if input == "-" {
     source = (try? String(contentsOfFile: input, encoding: .utf8)) ?? ""
 }
 do {
-    var theme = WidgetTheme.standard(appearance)
+    var theme = try baseTheme()
     if let tokensPath {
         let resolver = try DTCGResolver(data: Data(contentsOf: URL(fileURLWithPath: tokensPath)))
         theme = try WidgetThemeTokens.theme(resolver: resolver, appearance: appearance)

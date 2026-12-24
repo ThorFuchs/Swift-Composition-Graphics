@@ -39,6 +39,18 @@ public struct ScenePath: Hashable, Sendable {
         self.commands = commands
     }
 
+    /// The smallest and largest y of the end points: the height a gradient spans. Marks have no
+    /// curve that leaves it.
+    package var verticalRange: ClosedRange<Double> {
+        let ys = commands.compactMap { command -> Double? in
+            switch command {
+            case .move(let p), .line(let p), .curve(_, _, let p): p.y
+            case .close: nil
+            }
+        }
+        return (ys.min() ?? 0)...(ys.max() ?? 0)
+    }
+
     /// The path scaled by `scale` and moved by `offset`.
     public func transformed(scale: Double, offset: Point) -> ScenePath {
         func t(_ p: Point) -> Point { Point(x: p.x * scale + offset.x, y: p.y * scale + offset.y) }
@@ -126,6 +138,8 @@ public struct SceneText: Hashable, Sendable {
 public indirect enum SceneItem: Hashable, Sendable {
     /// A path filled, stroked or both; a nil paint is not drawn.
     case path(ScenePath, fill: RGBA?, stroke: Stroke?)
+    /// A path filled with a vertical gradient over its own height, from its top edge to its bottom edge.
+    case shaded(ScenePath, top: RGBA, bottom: RGBA)
     /// A run of text in one font and color.
     case text(SceneText)
     /// A picture that fills a rectangle.
@@ -144,6 +158,8 @@ public struct Scene: Hashable, Sendable {
     public var background: RGBA?
     /// The drawing operations, back to front.
     public var items: [SceneItem]
+    /// The family that proportional text was measured in, and that writers draw it in.
+    public var sansFamily = UIFontMetrics.Family.sourceSans3
 
     /// A scene of `size` with `items`.
     public init(size: Size, background: RGBA? = nil, items: [SceneItem]) {

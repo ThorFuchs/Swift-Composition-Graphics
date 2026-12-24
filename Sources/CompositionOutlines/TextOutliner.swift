@@ -15,7 +15,8 @@ import Typography
 ///
 /// Glyphs stand where the layout measured them, without kerning or ligatures, exactly like the
 /// PDF. Each run keeps its words as an `aria-label`, but its text can no longer be selected.
-/// Characters the faces do not have, such as emoji or Chinese, stay text.
+/// Characters the faces do not have, such as emoji or Chinese, stay text. So does a scene in Inter
+/// when the app does not link the Sans pack of Swift-Fonts.
 public struct TextOutliner: TextOutlining {
     /// An outliner for the bundled faces.
     public init() {}
@@ -24,7 +25,7 @@ public struct TextOutliner: TextOutlining {
     public func outlined(_ scene: Scene) -> Scene {
         var glyphs: [GlyphKey: [GlyphPathElement]?] = [:]
         var scene = scene
-        scene.items = items(scene.items, &glyphs)
+        scene.items = items(scene.items, scene.sansFamily, &glyphs)
         return scene
     }
 
@@ -34,9 +35,9 @@ public struct TextOutliner: TextOutlining {
         func visit(_ items: [SceneItem]) {
             for item in items {
                 switch item {
-                case .path, .image: break
+                case .path, .shaded, .image: break
                 case .text(let text):
-                    let face = UIFontMetrics.face(text.font)
+                    let face = UIFontMetrics.face(text.font, of: scene.sansFamily)
                     found.formUnion(text.text.unicodeScalars.filter { !face.covers($0) && $0.value >= 0x20 })
                 case .group(let children, _, _), .labeled(let children, _): visit(children)
                 }
@@ -60,28 +61,38 @@ public struct TextOutliner: TextOutlining {
         if let request = try? FaceRequest(.familyID("cascadia-mono"), size: 12), let face = try? resolver.outlineFace(request) {
             out[face.face.postScriptName] = face
         }
+        // Inter's weights are instances of one file, so they go by the names of the metrics. Without the
+        // Sans pack there are none, and the text stays text.
+        for weight in [FontWeight.regular, .medium, .semibold, .bold] {
+            for italic in [false, true] {
+                guard let request = try? FaceRequest(.familyID("inter"), weight: italic && weight == .medium ? 400 : weight.rawValue, slope: italic ? .italic : .upright, size: 12),
+                      let face = try? resolver.outlineFace(request) else { continue }
+                let name = UIFontMetrics.face(FontSpec(size: 12, weight: weight, italic: italic), of: .inter).postScriptName
+                if out[name] == nil { out[name] = face }
+            }
+        }
         return out
     }()
 
     struct GlyphKey: Hashable { let face: String; let scalar: Unicode.Scalar }
 
-    func items(_ items: [SceneItem], _ glyphs: inout [GlyphKey: [GlyphPathElement]?]) -> [SceneItem] {
+    func items(_ items: [SceneItem], _ family: UIFontMetrics.Family, _ glyphs: inout [GlyphKey: [GlyphPathElement]?]) -> [SceneItem] {
         var out: [SceneItem] = []
         for item in items {
             switch item {
-            case .path, .image: out.append(item)
-            case .text(let text): out += outlined(text, &glyphs)
-            case .group(let children, let clip, let source): out.append(.group(self.items(children, &glyphs), clip: clip, source: source))
-            case .labeled(let children, let label): out.append(.labeled(self.items(children, &glyphs), label: label))
+            case .path, .shaded, .image: out.append(item)
+            case .text(let text): out += outlined(text, family, &glyphs)
+            case .group(let children, let clip, let source): out.append(.group(self.items(children, family, &glyphs), clip: clip, source: source))
+            case .labeled(let children, let label): out.append(.labeled(self.items(children, family, &glyphs), label: label))
             }
         }
         return out
     }
 
     /// One run: a path of its covered glyphs, and text for each stretch the face does not cover.
-    func outlined(_ text: SceneText, _ glyphs: inout [GlyphKey: [GlyphPathElement]?]) -> [SceneItem] {
-        let metrics = UIFontMetrics()
-        let name = UIFontMetrics.face(text.font).postScriptName
+    func outlined(_ text: SceneText, _ family: UIFontMetrics.Family, _ glyphs: inout [GlyphKey: [GlyphPathElement]?]) -> [SceneItem] {
+        let metrics = UIFontMetrics(family: family)
+        let name = UIFontMetrics.face(text.font, of: family).postScriptName
         guard let face = Self.faces[name] else { return [.text(text)] }
         let scale = text.font.size / Double(face.metrics.unitsPerEm)
         var commands: [ScenePath.Command] = []

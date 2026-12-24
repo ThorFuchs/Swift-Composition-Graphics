@@ -16,7 +16,7 @@ import Testing
             switch item {
             case .path(let path, let fill, let stroke): [(path, fill, stroke)]
             case .group(let children, _, _), .labeled(let children, _): paths(children)
-            case .text, .image: []
+            case .shaded, .text, .image: []
             }
         }
     }

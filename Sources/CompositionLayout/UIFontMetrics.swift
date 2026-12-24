@@ -4,9 +4,27 @@
 /// (Regular, It, Medium, Semibold, SemiboldIt, Bold, BoldIt) and Cascadia Mono Regular, without
 /// kerning. The tables come from the font files (`Tools/build_ui_metrics.py`), so layout is the
 /// same on every platform and matches the PDF writer, which draws those files.
+///
+/// Proportional text can also be Inter, the font of the rounded theme. Its files are in the Sans
+/// pack of Swift-Fonts (`FontPackSans`), which an app links itself; the metrics need no files.
 public struct UIFontMetrics: TextMeasurer {
-    /// The metrics of the bundled faces.
+    /// The families of proportional text that have metrics. The raw value is the family name.
+    public enum Family: String, Hashable, Sendable, CaseIterable {
+        /// Source Sans 3, always bundled.
+        case sourceSans3 = "Source Sans 3"
+        /// Inter, from the Sans pack of Swift-Fonts.
+        case inter = "Inter"
+    }
+
+    /// The family of proportional text. Nil leaves it to the theme: a ``CompositionRenderer`` uses the
+    /// family its `WidgetTheme/fontFamily` names, and Source Sans 3 for a name without metrics.
+    public var family: Family?
+
+    /// The metrics of the family the theme names; on their own, those of Source Sans 3.
     public init() {}
+
+    /// The metrics of `family`, whatever the theme names.
+    public init(family: Family) { self.family = family }
 
     /// One face: its PostScript name, vertical metrics and advance widths in font units.
     public struct Face: Sendable {
@@ -41,7 +59,23 @@ public struct UIFontMetrics: TextMeasurer {
         public func covers(_ scalar: Unicode.Scalar) -> Bool { widths[scalar.value] != nil }
     }
 
-    /// The face that draws `font`. Medium italic uses the regular italic; Cascadia Mono has one face.
+    /// The face of `family` that draws `font`; see ``face(_:)``.
+    public static func face(_ font: FontSpec, of family: Family) -> Face {
+        guard family == .inter, font.family == .sans else { return face(font) }
+        switch (font.weight, font.italic) {
+        case (.regular, false): return interRegularFace
+        case (.medium, false): return interMediumFace
+        case (.semibold, false): return interSemiboldFace
+        case (.bold, false): return interBoldFace
+        case (.regular, true), (.medium, true): return interItalicFace
+        case (.semibold, true): return interSemiboldItalicFace
+        case (.bold, true): return interBoldItalicFace
+        }
+    }
+
+    private func face(_ font: FontSpec) -> Face { Self.face(font, of: family ?? .sourceSans3) }
+
+    /// The Source Sans 3 or Cascadia Mono face that draws `font`. Medium italic uses the regular italic; Cascadia Mono has one face.
     public static func face(_ font: FontSpec) -> Face {
         if font.family == .mono { return monoFace }
         switch (font.weight, font.italic) {
@@ -57,7 +91,7 @@ public struct UIFontMetrics: TextMeasurer {
 
     /// The advance width of `text`, in points, without kerning or ligatures.
     public func width(of text: String, font: FontSpec) -> Double {
-        let face = Self.face(font)
+        let face = face(font)
         var units = 0.0
         for scalar in text.unicodeScalars {
             if let w = face.widths[scalar.value] { units += Double(w); continue }
@@ -68,13 +102,13 @@ public struct UIFontMetrics: TextMeasurer {
 
     /// The face's ascender at the font's size.
     public func ascent(_ font: FontSpec) -> Double {
-        let face = Self.face(font)
+        let face = face(font)
         return face.ascent / face.unitsPerEm * font.size
     }
 
     /// The face's descender at the font's size.
     public func descent(_ font: FontSpec) -> Double {
-        let face = Self.face(font)
+        let face = face(font)
         return face.descent / face.unitsPerEm * font.size
     }
 

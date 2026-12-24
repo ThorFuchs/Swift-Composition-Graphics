@@ -43,9 +43,9 @@ public struct Qualification: Sendable {
     public let engineVersion: String
     public let entries: [Entry]
 
-    /// Draws every original of `inventory` with `assets`, in light and dark.
-    public init(_ inventory: SpecimenInventory, assets: LocalAssets) throws {
-        var options = CompositionDiagramOptions()
+    /// Draws every original of `inventory` with `assets`, in light and dark, in the themes of `options`.
+    public init(_ inventory: SpecimenInventory, assets: LocalAssets, options: CompositionDiagramOptions = CompositionDiagramOptions()) throws {
+        var options = options
         options.assets = assets
         engineVersion = options.engineVersion
         entries = try inventory.entries.map { entry in
@@ -61,7 +61,7 @@ public struct Qualification: Sendable {
     static func draw(_ data: Data, _ request: CompositionRequest, _ appearance: Appearance, _ options: CompositionDiagramOptions) throws -> Drawing {
         let drawing = try CompositionDiagramEngine.drawing(for: DiagramRequest(language: .composition, source: String(decoding: data, as: UTF8.self),
                                                                               appearance: appearance == .dark ? .dark : .light), options: options)
-        let audit = SceneAudit(drawing.scene, page: WidgetTheme.standard(appearance).surface)
+        let audit = SceneAudit(drawing.scene, page: options.theme(for: appearance == .dark ? .dark : .light).surface)
         let authored = Self.authored(in: request.wireValue)
         let drawn = Self.plain((audit.texts.map(\.text) + Self.labels(drawing.scene.items)).joined(separator: " "))
         return Drawing(appearance: appearance, digest: digest(Data(drawing.svg.utf8)), size: drawing.scene.size, authored: authored.count,
@@ -77,7 +77,7 @@ public struct Qualification: Sendable {
             switch item {
             case .labeled(let children, let label): [label] + labels(children)
             case .group(let children, _, _): labels(children)
-            case .path, .text, .image: []
+            case .path, .shaded, .text, .image: []
             }
         }
     }
@@ -128,7 +128,7 @@ public struct Qualification: Sendable {
                 switch item {
                 case .path(let path, nil, .some): path.commands.contains(.close) ? [] : [path.commands.count]
                 case .labeled(let children, _), .group(let children, _, _): lines(children)
-                case .path, .text, .image: []
+                case .path, .shaded, .text, .image: []
                 }
             }
         }

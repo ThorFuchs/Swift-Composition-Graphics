@@ -21,7 +21,8 @@ public struct RenderedWidget: Hashable, Sendable {
 public struct CompositionRenderer: Sendable {
     /// Colors, type and size scales.
     public var theme: WidgetTheme
-    /// Text widths and vertical metrics; use the faces the writer draws.
+    /// Text widths and vertical metrics; use the faces the writer draws. `UIFontMetrics()` follows
+    /// the family that ``theme`` names.
     public var measurer: any TextMeasurer
     /// The width available to the widget, in points.
     public var width: Double
@@ -30,7 +31,7 @@ public struct CompositionRenderer: Sendable {
     /// The pictures that `<Image src="asset:ID">` may name. Any other image is drawn as a frame.
     public var assets = LocalAssets()
 
-    /// A renderer with the built-in light theme, Source Sans 3 metrics and 480 points of width by default.
+    /// A renderer with the built-in light theme, the metrics of the theme's family and 480 points of width by default.
     public init(theme: WidgetTheme = .light, measurer: any TextMeasurer = UIFontMetrics(), width: Double = 480, drawsBackground: Bool = false) {
         self.theme = theme
         self.measurer = measurer
@@ -47,6 +48,11 @@ public struct CompositionRenderer: Sendable {
     public func layout(_ element: MarkupElement) -> RenderedWidget {
         var builder = WidgetBuilder(assets: assets)
         let widget = builder.build(element, path: element.canonicalName)
+        var measurer = measurer, family = UIFontMetrics.Family.sourceSans3
+        if let metrics = measurer as? UIFontMetrics {
+            family = metrics.family ?? UIFontMetrics.Family(rawValue: theme.fontFamily) ?? .sourceSans3
+            measurer = UIFontMetrics(family: family)
+        }
         let engine = LayoutEngine(theme: theme, measurer: measurer, assets: assets)
         let natural = engine.measure(widget, width)
         let style = engine.style(widget)
@@ -54,7 +60,8 @@ public struct CompositionRenderer: Sendable {
         let height = engine.measure(widget, sceneWidth).height
         let size = Size(width: sceneWidth.rounded(.up), height: height.rounded(.up))
         let items = engine.place(widget, in: Rect(x: 0, y: 0, width: sceneWidth, height: height))
-        let scene = Scene(size: size, background: drawsBackground ? theme.surface : nil, items: items)
+        var scene = Scene(size: size, background: drawsBackground ? theme.surface : nil, items: items)
+        scene.sansFamily = family
         return RenderedWidget(scene: scene, diagnostics: builder.diagnostics + engine.diagnostics, widget: widget)
     }
 }

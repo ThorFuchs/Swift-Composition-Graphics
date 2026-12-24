@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+An app that switches over `SceneItem` or `PDFWriter.Failure` has to handle their new cases. Drawings in the
+built-in themes are the same as in 0.4.0, byte for byte.
+
+### Added
+
+- `WidgetThemeTokens.rounded(_:)`: a second look for widgets, light and dark, from the diagram profile
+  `diagram-rounded-v1` of Swift-Styles. Bars have round corners, small gaps in stacks and a light gradient;
+  colors are Apple's system colors, the font is Inter. All 87 R0 examples are complete and readable in it.
+  An app links `FontPackSans` of Swift-Fonts for the font (about 18 MB); without it a PDF fails with a
+  message that names the pack. `composition-render --rounded` draws it.
+- `WidgetTheme.markRadius`, `markGap`, `markGradient` and `seriesOrder` for the bars and areas of charts.
+- Metrics of Inter in `UIFontMetrics`, and `SceneItem.shaded` for vertical gradients in SVG and PDF.
+
+### Changed
+
+- A theme whose `fontFamily` is `Inter` is now measured and drawn in Inter. The name had no effect before.
+- Needs Swift-Styles 0.2.1 or later.
+
 ## 0.4.0 - 2026-12-24
 
 SVG output differs from 0.3.0 for tables with `rowSpan` and for headings with `colSpan` in more than one

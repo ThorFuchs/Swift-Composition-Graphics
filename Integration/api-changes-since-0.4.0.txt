@@ -1,0 +1,2 @@
+API breakage: enumelement SceneItem.shaded has been added as a new enum case
+API breakage: enumelement PDFWriter.Failure.missingFont has been added as a new enum case

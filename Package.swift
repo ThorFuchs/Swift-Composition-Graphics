@@ -33,9 +33,9 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.2"),
         // The `DesignTokens` module. Its `Theme`, `TokenValue` and `resolve(context:)` exist only with
         // the trait FontResolution, so every package that uses them has to request it itself.
-        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", from: "0.1.0",
+        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", from: "0.2.1",
                  traits: ["FontResolution"]),
-        // Swift-Styles 0.1 needs Swift-Color 0.2 and, through Swift-Typography, Swift-Fonts 0.3.
+        // 0.2.1 is the first with the rounded diagram profile. Swift-Styles needs Swift-Color 0.2 and, through Swift-Typography, Swift-Fonts 0.3.
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
         // Glyph outlines for CompositionOutlines; already in the graph through Swift-Styles, same range.
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.1"),
@@ -73,17 +73,20 @@ let package = Package(
             "CompositionTemplates", "CompositionCore", "CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens", "CompositionOutlines",
         ] + designTokens),
         .testTarget(name: "CompositionCoreTests", dependencies: ["CompositionCore"], resources: [.copy("Fixtures")]),
-        .testTarget(name: "CompositionReadinessTests", dependencies: ["CompositionReadiness", "CompositionCore", "CompositionTemplates", "CompositionLayout", "CompositionMarkup", "CompositionDiagrams", "CompositionPDF",
+        .testTarget(name: "CompositionReadinessTests", dependencies: ["CompositionReadiness", "CompositionTokens", "CompositionCore", "CompositionTemplates", "CompositionLayout", "CompositionMarkup", "CompositionDiagrams", "CompositionPDF",
                                                                          .product(name: "DiagramKit", package: "Swift-DiagramKit")]),
         .testTarget(
             name: "CompositionLayoutTests",
             dependencies: ["CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens", "CompositionTemplates", "CompositionCore", "CompositionDiagrams",
-                           .product(name: "DesignTokens", package: "Swift-Styles"), .product(name: "ColorKit", package: "Swift-Color")],
+                           .product(name: "DesignTokens", package: "Swift-Styles"), .product(name: "ColorKit", package: "Swift-Color"),
+                           // Inter, for the rounded theme.
+                           .product(name: "FontPackSans", package: "Swift-Fonts")],
             resources: [.copy("Widgets"), .copy("Golden")]
         ),
         .testTarget(name: "CompositionOutlinesTests", dependencies: [
-            "CompositionOutlines", "CompositionLayout", "CompositionSVG", "CompositionDiagrams",
+            "CompositionOutlines", "CompositionLayout", "CompositionSVG", "CompositionDiagrams", "CompositionTokens",
             .product(name: "DiagramKit", package: "Swift-DiagramKit"),
+            .product(name: "FontPackSans", package: "Swift-Fonts"),
         ]),
     ]
 )

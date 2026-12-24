@@ -16,7 +16,7 @@ public enum Appearance: String, Hashable, Sendable, CaseIterable {
 public struct WidgetTheme: Hashable, Sendable {
     /// Light or dark.
     public var appearance: Appearance
-    /// The family name of proportional text.
+    /// The family name of proportional text: a name of `UIFontMetrics.Family`. Any other name is drawn in Source Sans 3.
     public var fontFamily: String = "Source Sans 3"
     /// The family name of code.
     public var monoFamily: String = "Cascadia Mono"
@@ -62,6 +62,17 @@ public struct WidgetTheme: Hashable, Sendable {
     public var hues: [String: RGBA]
     /// Series colors, in the order of ChatKit's chart color names.
     public var chart: [RGBA]
+
+    /// The names of the ``chart`` colors that series without a color of their own get, in order.
+    public var seriesOrder = WidgetTheme.chartNames
+
+    /// The largest corner radius of bars, in points.
+    public var markRadius = 4.0
+    /// The gap between the pieces of a stacked bar, in points. With a gap every piece has four round
+    /// corners, and a bar on the axis too; with 0 only the free end of an unstacked bar is round.
+    public var markGap = 0.0
+    /// How far the upper end of bars and areas moves towards white, from 0 (flat) to 1.
+    public var markGradient = 0.0
 
     /// The built-in light theme.
     public static let light = WidgetTheme(

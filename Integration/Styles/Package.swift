@@ -10,7 +10,7 @@ let package = Package(
     platforms: [.macOS(.v15), .iOS(.v18)],
     dependencies: [
         .package(name: "Swift-Composition-Graphics", path: "../.."),
-        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", exact: "0.1.0", traits: ["FontResolution"]),
+        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", exact: "0.2.1", traits: ["FontResolution"]),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", exact: "0.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", exact: "0.3.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", exact: "0.3.1"),
@@ -48,6 +48,7 @@ let package = Package(
             .product(name: "DesignTokens", package: "Swift-Styles"),
             .product(name: "ColorKit", package: "Swift-Color"),
             .product(name: "DiagramKit", package: "Swift-DiagramKit"),
+            .product(name: "FontPackSans", package: "Swift-Fonts"),
         ], resources: [.copy("Widgets"), .copy("Golden")]),
     ],
     swiftLanguageModes: [.v6]
