@@ -151,9 +151,12 @@ public struct PDFWriter: Sendable {
             return CTFontCreateWithName(Self.postScriptName(font) as CFString, font.size, nil)
         case .ui:
             if family == .inter, font.family == .sans, let descriptor = Self.interDescriptors[font.italic] {
-                // Both axes are set, so that CoreText does not choose an optical size the layout did not measure.
+                // CoreText must not choose an optical size the layout did not measure. Setting the axis is not
+                // enough: at the regular weight both axes are at their default, and CoreText drops those.
                 let axes = [0x7767_6874: font.weight.interWeight(italic: font.italic), 0x6F70_737A: 14] as [Int: Int]
-                let instance = CTFontDescriptorCreateCopyWithAttributes(descriptor, [kCTFontVariationAttribute: axes] as CFDictionary)
+                let instance = CTFontDescriptorCreateCopyWithAttributes(descriptor, [
+                    kCTFontVariationAttribute: axes as CFDictionary, kCTFontOpticalSizeAttribute: "none" as CFString,
+                ] as [CFString: Any] as CFDictionary)
                 return CTFontCreateWithFontDescriptor(instance, font.size, nil)
             }
             let name = UIFontMetrics.face(font).postScriptName
