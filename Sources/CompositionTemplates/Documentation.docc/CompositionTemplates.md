@@ -33,6 +33,9 @@ rounded) or `filled` (secondary surface, rounded). The frame's `padding` is kept
 Numbers are written by ``NumberText``, which implements R0's `numberFormat` values without the
 platform's locale data, so the same request gives the same text everywhere.
 
+A document with a `table` in place of a `profile` is a ``DataTable``: typed columns, nested headings
+for rows and columns, and an error for every value that does not fit its column. See <doc:DataTables>.
+
 ``SpecimenCatalog`` reads the 87 synthetic specimens in `Examples/Catalog/R0/specimens.json` and
 admits each request; `composition-render --specimens` renders them all.
 
@@ -41,6 +44,10 @@ admits each request; `composition-render --specimens` renders them all.
 ### Lowering
 - ``ProfileTemplates``
 - ``NumberText``
+
+### Tables
+- <doc:DataTables>
+- ``DataTable``
 
 ### Examples
 - ``SpecimenCatalog``

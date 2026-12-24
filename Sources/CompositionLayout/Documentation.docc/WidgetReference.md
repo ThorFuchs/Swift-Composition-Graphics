@@ -116,7 +116,7 @@ it concerns, such as `card/row[0]/badge[2]`.
 | Code | Severity | Meaning |
 | --- | --- | --- |
 | `unknownTag` | warning | A tag outside the vocabulary; drawn as a vertical box of its children. |
-| `notYetSupported` | warning or info | A known tag or prop that is not drawn yet; a placeholder or an approximation stands in. Table `rowSpan` and `colSize` are noted this way. |
+| `notYetSupported` | warning or info | A known tag or prop that is not drawn yet; a placeholder or an approximation stands in. Table `colSize` is noted this way. |
 | `expressionNotEvaluated` | info | An attribute or child holds template code; the default is used. |
 | `unknownIcon` | info | An icon name outside the catalogue. |
 | `imageNotLoaded` | info | An image without a local asset, or a favicon; a frame stands in. |

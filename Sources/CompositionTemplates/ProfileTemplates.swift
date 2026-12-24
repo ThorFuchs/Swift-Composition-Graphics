@@ -69,13 +69,15 @@ public struct ProfileTemplates: Sendable {
         return Result(element: root.element, markup: root.markup, width: request.frame.width.doubleValue ?? 480, notes: context.notes.map(\.text), limitations: context.notes.map(\.kind))
     }
 
-    /// Decodes request JSON with the strict codec of `CompositionCore` and lowers it.
+    /// Decodes request JSON with the strict codec of `CompositionCore` and lowers it. A document with a
+    /// `table` in place of a `profile` is a ``DataTable``.
     public func lower(json data: Data, bindings: AssetBindings) throws -> Result {
         try lower(json: data, bindings: bindings, artwork: AssetBindings())
     }
 
     /// Decodes request JSON and lowers it with artwork for the assets in `artwork`.
     public func lower(json data: Data, bindings: AssetBindings, artwork: AssetBindings) throws -> Result {
+        if let (table, frame) = try Self.table(CompositionJSON.decode(data)) { return lower(table, frame: frame) }
         let validated = try CompositionCodec(registry: registry, bindings: bindings).decode(data)
         return try lower(validated.request, artwork: artwork)
     }

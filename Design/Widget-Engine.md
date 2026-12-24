@@ -80,7 +80,7 @@ The language and every tag and attribute are documented in the DocC catalogues:
 | Archived controls | `button`, `checkbox`, `select`, `input`, `textarea`, `date-picker`, `radio-group` (from `options` or `<radio>` children) and `segmented-control` in their saved state |
 | Placeholders | inline `svg`, `Entity` |
 
-Not drawn yet, with a diagnostic: table `rowSpan` and `colSize`, flush images, per-subtree
+Not drawn yet, with a diagnostic: table `colSize`, flush images, per-subtree
 `theme`. The reference for ChatKit's props is the SDK source: `chatkit/widgets.py` in
 openai/chatkit-python and `packages/chatkit/types/widgets.d.ts` in openai/chatkit-js.
 

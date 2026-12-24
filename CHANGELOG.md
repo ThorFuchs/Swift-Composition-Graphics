@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+SVG output differs from 0.3.0 for tables with `rowSpan` and for headings with `colSpan` in more than one
+header row. The next release has to change `CompositionDiagramEngine.engineVersion`.
+
+### Added
+
+- `DataTable`: a document of the `composition` language with a `table` in place of a `profile`. Columns
+  have a type (text, number, integer, percent, currency, date, time, boolean), rows and columns have nested
+  headings, and a value that does not fit its column is an error with its JSON pointer.
+  Two documents in `Examples/Tables`.
+- `rowSpan` on table cells. Rules leave out the columns of a cell that goes on below them.
+
 ## 0.3.0 - 2026-12-23
 
 An app that switches over `SceneItem` or `Widget.Kind` has to handle their new cases, and SVG output
