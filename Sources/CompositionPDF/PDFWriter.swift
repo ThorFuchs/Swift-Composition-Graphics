@@ -29,7 +29,7 @@ public struct PDFWriter: Sendable {
     public init(faces: Faces = .ui) { self.faces = faces }
 
     /// Why no PDF could be written.
-    public enum Failure: Error {
+    public enum Failure: Error, Hashable {
         /// CoreGraphics did not create a PDF context.
         case context
         /// The scene was measured in this family, and the app does not link its font pack.
@@ -151,9 +151,12 @@ public struct PDFWriter: Sendable {
             return CTFontCreateWithName(Self.postScriptName(font) as CFString, font.size, nil)
         case .ui:
             if family == .inter, font.family == .sans, let descriptor = Self.interDescriptors[font.italic] {
-                // Both axes are set, so that CoreText does not choose an optical size the layout did not measure.
+                // CoreText ignores axes that are all at their default, as in Regular, and then chooses an optical size by
+                // the size of the text. The layout measured 14, so the optical size is fixed as well.
                 let axes = [0x7767_6874: font.weight.interWeight(italic: font.italic), 0x6F70_737A: 14] as [Int: Int]
-                let instance = CTFontDescriptorCreateCopyWithAttributes(descriptor, [kCTFontVariationAttribute: axes] as CFDictionary)
+                let instance = CTFontDescriptorCreateCopyWithAttributes(descriptor, [
+                    kCTFontVariationAttribute: axes as NSDictionary, kCTFontOpticalSizeAttribute: 14 as NSNumber,
+                ] as CFDictionary)
                 return CTFontCreateWithFontDescriptor(instance, font.size, nil)
             }
             let name = UIFontMetrics.face(font).postScriptName
