@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 - 2026-12-25
 
 An app that switches over `SceneItem` or `PDFWriter.Failure` has to handle their new cases. Drawings in the
 built-in themes are the same as in 0.4.0, byte for byte.
