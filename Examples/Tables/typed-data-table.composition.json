@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "table": {
+    "title": "Ferry crossings",
+    "columns": [
+      { "key": "route", "label": "Route", "index": true },
+      { "key": "day", "label": "Day", "type": "date" },
+      { "key": "departs", "label": "Departs", "type": "time" },
+      { "key": "length", "label": "Distance", "type": "number", "decimals": 1, "unit": "km" },
+      { "key": "seats", "label": "Seats", "type": "integer" },
+      { "key": "booked", "label": "Booked", "type": "percent" },
+      { "key": "fare", "label": "Fare", "type": "currency", "currency": "EUR" },
+      { "key": "bikes", "label": "Bikes", "type": "boolean" }
+    ],
+    "rows": [
+      { "route": "Harbour to island", "day": "2026-12-28", "departs": "08:15", "length": 12.4, "seats": 180, "booked": 0.72, "fare": 14.5, "bikes": true },
+      { "route": "Island to lighthouse", "day": "2026-12-28", "departs": "09:40", "length": 3, "seats": 60, "booked": 1, "fare": 6, "bikes": false },
+      { "route": "Harbour to mainland", "day": "2026-12-29", "departs": "17:05", "length": 41.75, "seats": 1240, "booked": 0.385, "fare": 32.9, "bikes": true },
+      { "route": "Night crossing", "day": "2026-12-31", "departs": "23:30", "length": 41.75, "seats": 1240, "booked": null, "fare": 58, "bikes": true }
+    ],
+    "note": "A dash stands for a missing value. The figures are invented."
+  },
+  "frame": { "width": 760, "height": 280, "unit": "pt", "padding": 20 }
+}

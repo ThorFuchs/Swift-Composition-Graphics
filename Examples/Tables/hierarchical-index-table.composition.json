@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "table": {
+    "title": "Besuche nach Region und Haus",
+    "locale": "de-DE",
+    "columns": [
+      { "key": "region", "label": "Region", "index": true },
+      { "key": "house", "label": "Haus", "index": true },
+      { "key": "h1", "label": "1. Halbjahr", "group": ["2025"], "type": "integer" },
+      { "key": "h2", "label": "2. Halbjahr", "group": ["2025"], "type": "integer" },
+      { "key": "h3", "label": "1. Halbjahr", "group": ["2026"], "type": "integer" },
+      { "key": "h4", "label": "2. Halbjahr", "group": ["2026"], "type": "integer" },
+      { "key": "share", "label": "Anteil", "type": "percent", "decimals": 1 }
+    ],
+    "rows": [
+      { "region": "Nord", "house": "Hafenmuseum", "h1": 18240, "h2": 21310, "h3": 19480, "h4": 22950, "share": 0.312 },
+      { "region": "Nord", "house": "Kunsthalle", "h1": 9120, "h2": 8770, "h3": 9640, "h4": 10280, "share": 0.144 },
+      { "region": "Nord", "house": "Sternwarte", "h1": 2410, "h2": 3180, "h3": null, "h4": 2890, "share": 0.032 },
+      { "region": "Süd", "house": "Burgmuseum", "h1": 25600, "h2": 19400, "h3": 27150, "h4": 20880, "share": 0.354 },
+      { "region": "Süd", "house": "Naturkundehaus", "h1": 10350, "h2": 11020, "h3": 9980, "h4": 11640, "share": 0.158 }
+    ],
+    "note": "Ein Strich steht für einen fehlenden Wert. Die Zahlen sind erfunden."
+  },
+  "frame": { "width": 760, "height": 360, "unit": "pt", "padding": 20 }
+}

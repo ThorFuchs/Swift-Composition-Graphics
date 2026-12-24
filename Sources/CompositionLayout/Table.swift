@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 extension LayoutEngine {
-    struct TableCellPlacement { var widget: Widget; var column: Int; var span: Int }
+    struct TableCellPlacement { var widget: Widget; var column: Int; var span: Int; var rows = 1 }
     struct TableLayout {
         var columns: [Double]
         var gap: Double
@@ -17,15 +17,22 @@ extension LayoutEngine {
     static let tableColumnGap = 12.0
     static let tableRowSpacing = 12.0
 
+    /// The cells of every row in the first columns that no cell above still covers.
     func tableCells(_ w: Widget) -> [[TableCellPlacement]] {
-        w.children.map { row in
+        /// For each column the first row that is free again.
+        var free: [Int] = []
+        return w.children.enumerated().map { index, row in
             var column = 0
             return row.children.map { cell in
                 let span = max(1, min(24, Int(cell["colSpan"]?.number ?? 1)))
-                if (cell["rowSpan"]?.number ?? 1) > 1 { note(.notYetSupported, "rowSpan is not drawn yet; the cell takes one row", cell) }
+                // As in HTML, a cell ends with the table's last row at the latest.
+                let rows = max(1, min(w.children.count - index, Int(min(1000, cell["rowSpan"]?.number ?? 1))))
                 if cell["colSize"] != nil { note(.notYetSupported, "colSize is not drawn yet; the column takes its natural width", cell) }
+                while (column..<column + span).contains(where: { $0 < free.count && free[$0] > index }) { column += 1 }
+                while free.count < column + span { free.append(0) }
+                for c in column..<column + span { free[c] = index + rows }
                 defer { column += span }
-                return TableCellPlacement(widget: cell, column: column, span: span)
+                return TableCellPlacement(widget: cell, column: column, span: span, rows: rows)
             }
         }
     }
@@ -40,7 +47,7 @@ extension LayoutEngine {
     /// Natural and minimum width of each column.
     func tableColumns(_ w: Widget, _ cells: [[TableCellPlacement]]) -> (natural: [Double], minimum: [Double]) {
         let gap = tableGap(w)
-        let count = cells.map { $0.last.map { $0.column + $0.span } ?? 0 }.max() ?? 0
+        let count = cells.joined().map { $0.column + $0.span }.max() ?? 0
         var natural = [Double](repeating: 0, count: count)
         var minimum = [Double](repeating: 0, count: count)
         for row in cells {
@@ -91,8 +98,17 @@ extension LayoutEngine {
         }
         var rows: [(cells: [TableCellPlacement], height: Double, header: Bool)] = []
         for (row, placements) in zip(w.children, cells) {
-            let height = placements.map { measure($0.widget, spanWidth(widths, $0, gap)).height }.max() ?? 0
+            let height = placements.filter { $0.rows == 1 }.map { measure($0.widget, spanWidth(widths, $0, gap)).height }.max() ?? 0
             rows.append((placements, height, row.isTrue("header")))
+        }
+        // Cells over several rows make those rows higher evenly where they need more room.
+        for (index, placements) in cells.enumerated() {
+            for cell in placements where cell.rows > 1 {
+                let range = index..<(index + cell.rows)
+                let need = measure(cell.widget, spanWidth(widths, cell, gap)).height - range.map { rows[$0].height }.reduce(0, +)
+                    - Double(cell.rows - 1) * (rowSpacing + 1)
+                if need > 0 { for r in range { rows[r].height += need / Double(cell.rows) } }
+            }
         }
         return TableLayout(columns: widths, gap: gap, rows: rows, rowSpacing: rowSpacing)
     }
@@ -113,19 +129,25 @@ extension LayoutEngine {
         var items: [SceneItem] = []
         var y = rect.y
         let offsets = layout.columns.indices.map { i in layout.columns[..<i].reduce(0, +) + layout.gap * Double(i) }
+        /// For each column the first row whose upper rule is drawn again.
+        var covered = [Int](repeating: 0, count: layout.columns.count)
         for (index, row) in layout.rows.enumerated() {
             if index > 0 {
                 y += layout.rowSpacing / 2
                 let color = layout.rows[index - 1].header && !row.header ? theme.border : theme.borderSubtle
-                items.append(.path(.roundedRect(Rect(x: rect.x, y: y, width: rect.width, height: 1), radius: 0), fill: color, stroke: nil))
+                for rule in tableRules(layout, offsets, index, covered.map { $0 > index }, rect) {
+                    items.append(.path(.roundedRect(Rect(x: rule.lowerBound, y: y, width: rule.upperBound - rule.lowerBound, height: 1), radius: 0), fill: color, stroke: nil))
+                }
                 y += 1 + layout.rowSpacing / 2
             }
             for cell in row.cells {
                 let width = spanWidth(layout.columns, cell, layout.gap)
                 let height = measure(cell.widget, width).height
+                let room = (index..<index + cell.rows).map { layout.rows[$0].height }.reduce(0, +) + Double(cell.rows - 1) * (layout.rowSpacing + 1)
+                for c in cell.column..<min(covered.count, cell.column + cell.span) { covered[c] = index + cell.rows }
                 let dy: Double = switch cell.widget.string("vAlign") ?? w.children[index].string("vAlign") {
-                case "center", "middle": (row.height - height) / 2
-                case "end", "bottom": row.height - height
+                case "center", "middle": (room - height) / 2
+                case "end", "bottom": room - height
                 default: 0
                 }
                 let x = rect.x + (cell.column < offsets.count ? offsets[cell.column] : 0)
@@ -134,5 +156,24 @@ extension LayoutEngine {
             y += row.height
         }
         return items
+    }
+
+    /// The pieces of the rule above row `index`. It leaves out the columns of cells that go on below
+    /// it, and between two header rows it parts where a heading over several columns begins or ends.
+    func tableRules(_ layout: TableLayout, _ offsets: [Double], _ index: Int, _ covered: [Bool], _ rect: Rect) -> [Range<Double>] {
+        var parts: Set<Int> = []
+        if layout.rows[index].header, layout.rows[index - 1].header {
+            for cell in layout.rows[index - 1].cells where cell.span > 1 { parts.formUnion([cell.column, cell.column + cell.span]) }
+        }
+        var rules: [Range<Double>] = []
+        var column = 0
+        while column < covered.count {
+            guard !covered[column] else { column += 1; continue }
+            let first = column
+            repeat { column += 1 } while column < covered.count && !covered[column] && !parts.contains(column)
+            let end = column == covered.count ? rect.width : offsets[column - 1] + layout.columns[column - 1]
+            if end > offsets[first] { rules.append((rect.x + offsets[first])..<(rect.x + end)) }
+        }
+        return rules.isEmpty && !covered.contains(true) ? [rect.x..<(rect.x + rect.width)] : rules
     }
 }
