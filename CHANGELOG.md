@@ -2,8 +2,15 @@
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-24
+
 SVG output differs from 0.3.0 for tables with `rowSpan` and for headings with `colSpan` in more than one
-header row. The next release has to change `CompositionDiagramEngine.engineVersion`.
+header row, so `CompositionDiagramEngine.engineVersion` changes.
+
+### Changed
+
+- Platform packages are accepted up to their next major version. An app can use Swift-Styles 0.2 with this
+  package.
 
 ### Added
 
