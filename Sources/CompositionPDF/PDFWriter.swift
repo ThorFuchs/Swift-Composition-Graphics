@@ -29,7 +29,7 @@ public struct PDFWriter: Sendable {
     public init(faces: Faces = .ui) { self.faces = faces }
 
     /// Why no PDF could be written.
-    public enum Failure: Error {
+    public enum Failure: Error, Hashable {
         /// CoreGraphics did not create a PDF context.
         case context
         /// The scene was measured in this family, and the app does not link its font pack.
