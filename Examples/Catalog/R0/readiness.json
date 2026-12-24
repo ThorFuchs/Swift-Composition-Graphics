@@ -1,6 +1,6 @@
 {
   "catalogue": "Examples/Catalog/R0/specimens.json",
-  "engineVersion": "composition-graphics-0.3.0",
+  "engineVersion": "composition-graphics-0.4.0",
   "examples": [
     {
       "assets": [],
