@@ -6,7 +6,7 @@ extension Context {
     /// One profile's template: `input` and the effective `p`arameters to a widget tree.
     mutating func lower(_ profile: ProfileID, _ input: JSONValue, _ p: JSONValue) throws -> Node {
         switch profile {
-        case .scalarCard: return scalar(input, p)
+        case .scalarCard: return templates.finish == .refined && depth == 1 ? largeScalar(input, p) : scalar(input, p)
         case .deltaCard: return delta(input, p)
         case .progressCard: return progress(input, p)
         case .rangeCard: return range(input, p)
@@ -70,6 +70,25 @@ extension Context {
         let value = Node("Title", ["value": .text(scalarText(s, p)), "size": "lg"])
         let below = p.string("titlePosition") == "below"
         return col(below ? [value, label] : [label, value], gap: 1, ["align": align(p)])
+    }
+
+    /// The number is the message: as large as fits, never broken. A long unit goes under it.
+    func largeScalar(_ s: JSONValue, _ p: JSONValue) -> Node {
+        let format = format(p), unit = s.string("unit") ?? ""
+        let attached = unit.isEmpty || unit == "%"
+        let number = numbers(p).format(s.double("value") ?? 0, format, unit: attached ? unit : nil, currency: s.string("currency"))
+        let room = (frame.width.doubleValue ?? 480) - 2 * (frame.padding?.doubleValue ?? 0)
+        // Semibold digits of the rounded font are at most 0.66 of the size wide, separators and signs less.
+        func width(_ text: String, _ digit: Double, _ size: Double) -> Double {
+            text.reduce(0) { $0 + ($1.isNumber ? digit : ",.\u{00A0} ".contains($1) ? 0.3 : digit + 0.04) } * size
+        }
+        let sizes: [(name: String, points: Double)] = [("4xl", 40), ("3xl", 36), ("2xl", 32), ("xl", 28), ("lg", 24), ("md", 20), ("sm", 16)]
+        let size = sizes.first { width(number, 0.66, $0.points) <= room } ?? sizes[sizes.count - 1]
+        let beside = attached || width(number, 0.66, size.points) + 6 + width(unit, 0.6, 16) <= room
+        let value = title(number, size: size.name), quiet = text(unit, ["color": "secondary"])
+        let whole = attached ? value : beside ? row([value, quiet], gap: 1.5, ["align": "baseline"]) : col([value, quiet], gap: 0, ["align": align(p)])
+        let label = caption(s.string("title") ?? "", ["size": "md"])
+        return col(p.string("titlePosition") == "below" ? [whole, label] : [label, whole], gap: 1, ["align": align(p)])
     }
 
     func delta(_ input: JSONValue, _ p: JSONValue) -> Node {

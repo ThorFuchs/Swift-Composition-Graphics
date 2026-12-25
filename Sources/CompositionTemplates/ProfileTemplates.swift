@@ -14,11 +14,20 @@ public struct ProfileTemplates: Sendable {
     /// The registry whose schema defaults fill omitted parameters.
     public let registry: ProfileRegistry
 
+    /// How far a card goes beyond the plain arrangement.
+    public enum Finish: String, Sendable, CaseIterable {
+        /// Number and unit in one line and one size.
+        case plain
+        /// A card about one number shows it as large as its width allows, with the unit beside it in the quiet colour.
+        case refined
+    }
+    public var finish: Finish
+
     /// Templates over `registry`.
-    public init(registry: ProfileRegistry) { self.registry = registry }
+    public init(registry: ProfileRegistry, finish: Finish = .plain) { (self.registry, self.finish) = (registry, finish) }
 
     /// Templates over the bundled R0 registry.
-    public static func bundled() throws -> Self { Self(registry: try ProfileRegistry.bundled()) }
+    public static func bundled(finish: Finish = .plain) throws -> Self { Self(registry: try ProfileRegistry.bundled(), finish: finish) }
 
     /// A lowered request: the widget tree and what the template could not show as asked.
     public struct Result: Sendable {
