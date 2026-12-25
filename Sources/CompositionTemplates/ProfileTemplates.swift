@@ -21,6 +21,7 @@ public struct ProfileTemplates: Sendable {
         /// A card about one number shows it as large as its width allows, with the unit beside it in the quiet colour.
         case refined
     }
+    /// The look of the profiles made by this registry.
     public var finish: Finish
 
     /// Templates over `registry`.
