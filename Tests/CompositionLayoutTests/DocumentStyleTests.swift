@@ -35,8 +35,10 @@ import Testing
     /// The palette can be that of the theme, which then keeps its own list of colors.
     @Test(arguments: [false, true]) func seriesTakeTheFillsOfTheirColors(_ rounded: Bool) throws {
         let options = rounded ? CompositionDiagramOptions(lightTheme: try WidgetThemeTokens.rounded(.light)) : .init()
+        let theme = options.lightTheme
+        let ordered = theme.seriesOrder.prefix(2).compactMap { WidgetThemeTokens.chartNames.firstIndex(of: $0) }.map { theme.chart[$0] }
         func hex(_ color: RGBA) -> DiagramColor? { DiagramColor(hex: String(color.hex.prefix(7))) }
-        var style = rounded ? DiagramStyle(palette: options.lightTheme.orderedSeriesColors.prefix(2).compactMap(hex)) : Self.light
+        var style = rounded ? DiagramStyle(palette: ordered.compactMap(hex)) : Self.light
         style.fills = [.pattern(DiagramPattern("dots.fine")), .gradient(DiagramGradient(angle: 90, colors: style.palette))]
         let drawn = try svg(RoundedThemeTests.stacked, style, options: options)
         #expect(drawn.contains("<pattern ") && drawn.contains("<linearGradient "))
