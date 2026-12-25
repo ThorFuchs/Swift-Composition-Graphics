@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 - 2026-12-25
+
+Existing drawings are the same as in 0.5.0, byte for byte.
 
 ### Added
 
