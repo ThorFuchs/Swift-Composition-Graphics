@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+Drawings of requests without a style are the same as in 0.6.0, byte for byte.
+
+### Added
+
+- `DiagramRequest.style` changes the widgets, tables and charts of both languages: background, ink, line color,
+  accent, palette, and the font when it is Source Sans 3 or Inter. Surfaces, borders and quiet texts are mixed
+  from these colors; words stay at 4.5 to 1 or more. A color that the markup names keeps its meaning.
+- `WidgetTheme.styled(surface:prose:border:accent:series:fontFamily:)` does the same for a renderer of your own,
+  `WidgetTheme.seriesColors` sets the colors of series, and `WidgetTheme.readable(_:)` moves a word's color
+  towards the text color until it can be read.
+
 ## 0.6.0 - 2026-12-25
 
 Existing drawings are the same as in 0.5.0, byte for byte.

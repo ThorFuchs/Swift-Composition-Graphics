@@ -255,6 +255,7 @@ extension LayoutEngine {
         let names = WidgetTheme.chartNames
         if let name = spec.series[index].color?.string, let i = names.firstIndex(of: name) { return theme.chart[i] }
         if let color = theme.color(spec.series[index].color) { return color }
+        if !theme.seriesColors.isEmpty { return theme.seriesColors[index % theme.seriesColors.count] }
         let order = theme.seriesOrder.compactMap { names.firstIndex(of: $0) }.filter(theme.chart.indices.contains)
         return order.isEmpty ? theme.chart[index % theme.chart.count] : theme.chart[order[index % order.count]]
     }

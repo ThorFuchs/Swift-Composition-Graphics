@@ -65,6 +65,9 @@ public struct WidgetTheme: Hashable, Sendable {
 
     /// The names of the ``chart`` colors that series without a color of their own get, in order.
     public var seriesOrder = WidgetTheme.chartNames
+    /// The colors of series without a color of their own, in place of ``seriesOrder``. Empty keeps that order.
+    /// A series that names a color of ``chart`` gets that one.
+    public var seriesColors: [RGBA] = []
 
     /// The largest corner radius of bars, in points.
     public var markRadius = 4.0
