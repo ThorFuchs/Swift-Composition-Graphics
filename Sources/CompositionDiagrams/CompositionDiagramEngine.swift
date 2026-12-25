@@ -111,11 +111,16 @@ public struct CompositionDrawing: Sendable {
 ///
 /// Everything is drawn natively, off the main actor: no WebKit, JavaScript or network. Both
 /// appearances are drawn with the theme of ``CompositionDiagramOptions``.
+///
+/// `DiagramRequest/style` changes that theme: its background, ink, line color, accent and palette, and
+/// the font when it is Source Sans 3 or Inter, the two whose metrics the layout has. A color that the
+/// markup names, such as `success` or `blue-500`, keeps its meaning. The text size stays with the
+/// widget's own scale.
 @MainActor
 public final class CompositionDiagramEngine: DiagramEngine {
     /// The version of the engine's output. It changes whenever the artwork for an equal request
     /// can change, so it belongs in every persistent cache key.
-    public nonisolated static let engineVersion = "composition-graphics-0.6.0"
+    public nonisolated static let engineVersion = "composition-graphics-0.7.0"
     /// The package that provides the engine.
     public nonisolated static let packageName = "Swift-Composition-Graphics"
 
@@ -210,7 +215,7 @@ public final class CompositionDiagramEngine: DiagramEngine {
         if let prefix = request.idPrefix, !SVGWriter.isValidIDPrefix(prefix) {
             throw .invalidOptions("idPrefix must be 1 to 64 ASCII letters, digits, - or _, starting with a letter")
         }
-        let theme = options.theme(for: request.appearance)
+        let theme = try styledTheme(for: request, options: options)
         let rendered: RenderedWidget
         var notes: [String] = []
         var limitations: [ProfileTemplates.Limitation] = []
@@ -284,6 +289,25 @@ public final class CompositionDiagramEngine: DiagramEngine {
         } catch {
             return .failure(error)
         }
+    }
+
+    /// The theme of `options` in the document style of the request.
+    nonisolated static func styledTheme(for request: DiagramRequest, options: CompositionDiagramOptions) throws(DiagramError) -> WidgetTheme {
+        let theme = options.theme(for: request.appearance)
+        guard let style = request.style, !style.isEmpty else { return theme }
+        do { try style.validate() } catch let error as DiagramError { throw error } catch { throw .invalidOptions("\(error)") }
+        func color(_ value: DiagramColor?) -> RGBA? {
+            value.map { RGBA(red: Double($0.red) / 255, green: Double($0.green) / 255, blue: Double($0.blue) / 255, alpha: Double($0.alpha) / 255) }
+        }
+        let accent = color(style.accent) ?? color(style.palette.first)
+        var styled = theme.styled(surface: color(style.background), prose: color(style.ink), border: color(style.lineColor),
+                                  accent: accent, series: style.palette.compactMap(color), fontFamily: style.fontFamily)
+        // A composition document names no colors. The blue of its charts and bars is the template's word for the accent.
+        if request.language == .composition, let accent {
+            styled.chart[0] = accent
+            styled.hues["blue"] = accent
+        }
+        return styled
     }
 
     // MARK: Diagnostics
