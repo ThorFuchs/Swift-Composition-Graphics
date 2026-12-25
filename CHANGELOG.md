@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `ProfileTemplates(finish: .refined)`: on a card about one number, the number is as large as the card allows
+  and never wraps, with a smaller, grey unit beside it. `.plain` stays the default and draws as before.
+
 ## 0.6.0 - 2026-12-25
 
 Existing drawings are the same as in 0.5.0, byte for byte.
