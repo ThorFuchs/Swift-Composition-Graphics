@@ -165,7 +165,7 @@ public struct DataTable: Sendable, Equatable {
         if let key = object.keys.sorted().first(where: { !keys.contains($0) }) { throw CompositionError(.schema, "unknownField", pointer: at + "/" + escape(key)) }
         return object
     }
-    private static func array(_ object: [String: JSONValue], _ key: String, _ at: String) throws -> [JSONValue] {
+    static func array(_ object: [String: JSONValue], _ key: String, _ at: String) throws -> [JSONValue] {
         guard let value = object[key] else { throw CompositionError(.schema, "required", pointer: at + "/" + key) }
         guard let array = value.array else { throw CompositionError(.schema, "type.array", pointer: at + "/" + key) }
         return array
@@ -176,8 +176,13 @@ public struct DataTable: Sendable, Equatable {
         guard text.contains(where: { !$0.isWhitespace }) else { throw CompositionError(.schema, "string.empty", pointer: at) }
         return text
     }
-    private static func optionalText(_ value: JSONValue?, _ at: String) throws -> String? {
+    static func optionalText(_ value: JSONValue?, _ at: String) throws -> String? {
         if let value { try text(value, at) } else { nil }
+    }
+
+    /// A word of the template in the language of the document: English unless it is German or French.
+    static func word(_ language: String, _ english: String, de: String, fr: String) -> String {
+        switch language { case "de": de; case "fr": fr; default: english }
     }
 
     // MARK: Lowering
@@ -312,12 +317,12 @@ extension ProfileTemplates {
         return Result(element: root.element, markup: root.markup, width: frame.width.doubleValue ?? 480, notes: [], limitations: [])
     }
 
-    /// The table of a document with a `table` in place of a `profile`; nil for an R0 request.
-    static func table(_ document: JSONValue) throws -> (table: DataTable, frame: CompositionFrame)? {
-        guard let object = document.object, object["table"] != nil, object["profile"] == nil else { return nil }
-        let document = try DataTable.object(document, ["schemaVersion", "table", "frame"], "")
+    /// The object `key` of a document that has it in place of a `profile`, and the frame; nil for any other document.
+    static func block(_ key: String, of document: JSONValue) throws -> (block: JSONValue, frame: CompositionFrame)? {
+        guard let object = document.object, object[key] != nil, object["profile"] == nil else { return nil }
+        let document = try DataTable.object(document, ["schemaVersion", key, "frame"], "")
         guard document["schemaVersion"]?.number?.intValue == 1 else { throw CompositionError(.schema, "schemaVersion", pointer: "/schemaVersion") }
-        guard let frame = document["frame"], let table = document["table"] else { throw CompositionError(.schema, "required", pointer: "/frame") }
+        guard let frame = document["frame"], let block = document[key] else { throw CompositionError(.schema, "required", pointer: "/frame") }
         let surface: CompositionFrame
         do { surface = try CompositionFrame(wire: frame) } catch let error as CompositionError {
             throw CompositionError(error.stage, error.code, pointer: "/frame" + error.pointer)
@@ -328,6 +333,6 @@ extension ProfileTemplates {
         if let padding = surface.padding?.doubleValue, let width = surface.width.doubleValue {
             guard padding >= 0, 2 * padding < width else { throw CompositionError(.schema, "number.range", pointer: "/frame/padding") }
         }
-        return (try DataTable(wire: table), surface)
+        return (block, surface)
     }
 }

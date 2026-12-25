@@ -28,6 +28,9 @@ automatically, use Mermaid or Graphviz.
 | `widget` | JSX-like markup, one widget | Layouts of your own: rows, grids, cards, arrows, charts, tables |
 | `composition` | A JSON request | 29 checked profiles, such as `comparison-card`, `before-after` or `executive-summary` |
 | `composition` | A JSON table | [Typed values](Sources/CompositionTemplates/Documentation.docc/DataTables.md) with nested row and column headings |
+| `composition` | A JSON board | [Kanban](Sources/CompositionTemplates/Documentation.docc/KanbanBoards.md): cards in one column for each state |
+| `composition` | A JSON chart | [Gantt](Sources/CompositionTemplates/Documentation.docc/GanttCharts.md): tasks as bars from their first to their last day |
+| `composition` | A JSON journey | [User journey](Sources/CompositionTemplates/Documentation.docc/UserJourneys.md): how good each step felt |
 
 ## Widget markup
 

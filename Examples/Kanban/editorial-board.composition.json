@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "kanban": {
+    "title": "Podcast editorial board",
+    "columns": ["Ideas", "Research", "Recording", "Published"],
+    "cards": [
+      { "column": "Ideas", "card": "Night trains" },
+      { "column": "Ideas", "card": "Urban beekeeping", "priority": "low" },
+      { "column": "Ideas", "card": "The last lighthouse keepers of the North Sea", "ticket": "POD-11" },
+      { "column": "Recording", "card": "Ferry captains", "assignee": "Mia", "ticket": "POD-6", "priority": "high" },
+      { "column": "Recording", "card": "Repair cafés", "assignee": "Jonas", "ticket": "POD-8", "priority": "veryHigh" },
+      { "column": "Published", "card": "Street musicians", "assignee": "Mia", "ticket": "POD-2" }
+    ]
+  },
+  "frame": { "width": 680, "height": 320, "unit": "pt", "padding": 16 }
+}

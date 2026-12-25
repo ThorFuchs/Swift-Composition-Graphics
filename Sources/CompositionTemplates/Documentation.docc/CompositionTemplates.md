@@ -35,6 +35,9 @@ platform's locale data, so the same request gives the same text everywhere.
 
 A document with a `table` in place of a `profile` is a ``DataTable``: typed columns, nested headings
 for rows and columns, and an error for every value that does not fit its column. See <doc:DataTables>.
+One with a `kanban` is a ``KanbanBoard``: cards in one column for each state. See <doc:KanbanBoards>.
+One with a `gantt` is a ``GanttChart``: the tasks of a plan over its days. See <doc:GanttCharts>.
+One with a `journey` is a ``UserJourney``: how good each step of something felt. See <doc:UserJourneys>.
 
 ``SpecimenCatalog`` reads the 87 synthetic specimens in `Examples/Catalog/R0/specimens.json` and
 admits each request; `composition-render --specimens` renders them all.
@@ -48,6 +51,14 @@ admits each request; `composition-render --specimens` renders them all.
 ### Tables
 - <doc:DataTables>
 - ``DataTable``
+
+### Boards
+- <doc:KanbanBoards>
+- ``KanbanBoard``
+- <doc:GanttCharts>
+- ``GanttChart``
+- <doc:UserJourneys>
+- ``UserJourney``
 
 ### Examples
 - ``SpecimenCatalog``

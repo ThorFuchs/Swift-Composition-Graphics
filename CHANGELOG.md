@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `KanbanBoard`: a document of the `composition` language with a `kanban` in place of a `profile`. Cards stand
+  in one column for each state, with an optional person, ticket and priority. One document in `Examples/Kanban`.
+- `GanttChart`: a document with a `gantt`. Tasks are bars from their first to their last day, milestones are
+  diamonds. Sections, the state of a task and critical tasks are marked. One document in `Examples/Gantt`.
+- `UserJourney`: a document with a `journey`. Every step has a face at the height of its score, below its phase.
+  Steps that do not fit beside each other continue in a further band. One document in `Examples/Journey`.
+
 ## 0.5.0 - 2026-12-25
 
 An app that switches over `SceneItem` or `PDFWriter.Failure` has to handle their new cases. Drawings in the
