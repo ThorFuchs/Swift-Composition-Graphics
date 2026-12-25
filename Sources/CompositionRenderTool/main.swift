@@ -9,7 +9,7 @@
 // --corpus PATH… lays out every widget in Markdown, text and JSON files and prints counts only.
 // --asset ID=FILE hands over a PNG image or a static SVG graphic; repeat it for more.
 // --request treats FILE as an R0 composition request and draws it through its profile's template;
-//   --refined draws a card about one number with the refined finish;
+//   --refined draws it in the refined finish (also with --specimens);
 //   --markup prints the widget markup the template writes instead of drawing it.
 // --specimens CATALOG.json OUTDIR draws every specimen of the catalogue into OUTDIR (SVG, on
 //   Apple platforms also PDF, widget markup and an index.html gallery).
@@ -151,7 +151,7 @@ if let answersPath, let output = inputs.first {
 }
 if let specimensPath, let galleryPath {
     do {
-        let templates = try ProfileTemplates.bundled()
+        let templates = try ProfileTemplates.bundled(finish: finish)
         let source = URL(fileURLWithPath: specimensPath), data = try Data(contentsOf: source)
         let catalogue = try SpecimenCatalog(json: data, registry: templates.registry)
         let assets = try LocalAssets(catalogue: data, folder: source.deletingLastPathComponent())

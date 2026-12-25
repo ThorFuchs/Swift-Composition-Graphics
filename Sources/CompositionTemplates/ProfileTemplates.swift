@@ -18,7 +18,8 @@ public struct ProfileTemplates: Sendable {
     public enum Finish: String, Sendable, CaseIterable {
         /// Number and unit in one line and one size.
         case plain
-        /// A card about one number shows it as large as its width allows, with the unit beside it in the quiet colour.
+        /// Numbers as large as their card allows with a quiet unit, soft areas without borders around the parts of a
+        /// composite, hairlines between rows, sparklines without a grid, and pictures in their own proportions.
         case refined
     }
     /// The look of the profiles made by this registry.
@@ -60,9 +61,10 @@ public struct ProfileTemplates: Sendable {
     /// Lowers a request when the renderer has artwork for the assets in `artwork`; any other asset
     /// is a placeholder frame and noted as ``Limitation/assetPlaceholder``.
     public func lower(_ request: CompositionRequest, artwork: AssetBindings) throws -> Result {
-        var context = Context(templates: self, frame: request.frame, artwork: artwork)
-        let body = try context.instance(request.instance, nested: false)
         let padding = request.frame.padding?.doubleValue ?? 0
+        var context = Context(templates: self, frame: request.frame, artwork: artwork, room: (request.frame.width.doubleValue ?? 480) - 2 * padding,
+                              onFill: request.instance.style?.variant?.rawValue == "filled")
+        let body = try context.instance(request.instance, nested: false)
         var attributes: [String: Attr] = ["padding": .points(padding), "gap": .points(12)]
         switch request.instance.style?.variant?.rawValue {
         case "outlined"?:
@@ -103,6 +105,10 @@ struct Context {
     let templates: ProfileTemplates
     let frame: CompositionFrame
     var artwork: AssetBindings
+    /// The width that the part being lowered has, in points. Only the refined finish keeps it up to date.
+    var room: Double
+    /// Whether the card itself is filled, so that parts on it are lighter than the card.
+    var onFill = false
     var notes: [(kind: ProfileTemplates.Limitation, text: String)] = []
     var depth = 0
 
@@ -116,8 +122,12 @@ struct Context {
         defer { depth -= 1 }
         let parameters = try templates.registry.effectiveParameters(CompositionRequest(instance: instance, frame: frame))
         let input = instance.declaration.inputWire
-        let node = try lower(instance.profile, input, parameters)
-        return nested && instance.profile.isComponent ? panel(node) : node
+        let refined = templates.finish == .refined, framed = nested && instance.profile.isComponent
+        let outer = room
+        if refined, framed { room -= 2 * Self.panelPadding }
+        defer { room = outer }
+        let node = try refined ? refinedLower(instance.profile, input, parameters) ?? lower(instance.profile, input, parameters) : lower(instance.profile, input, parameters)
+        return framed ? refined ? softPanel(node) : panel(node) : node
     }
 
     mutating func instance(wire: JSONValue) throws -> Node {
@@ -177,7 +187,7 @@ struct Context {
         let content = slot["content"]
         switch content?.string("kind") {
         case "component"?: return try instance(wire: content?["request"] ?? .null)
-        default: return asset(content?["asset"] ?? .null)
+        default: return templates.finish == .refined ? pictureInPanel(content?["asset"] ?? .null) : asset(content?["asset"] ?? .null)
         }
     }
 

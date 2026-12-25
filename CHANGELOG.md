@@ -15,8 +15,14 @@ without a style are the same as in 0.6.0, byte for byte.
   towards the text color until it can be read.
 - `WidgetTheme.seriesFills` gives the bars and areas of a chart series, and their legend, a gradient or a pattern
   (`SceneFill`, `SceneTile`), as vectors in SVG and PDF. `DiagramRequest.style` does not set fills yet.
-- `ProfileTemplates(finish: .refined)`: on a card about one number, the number is as large as the card allows
-  and never wraps, with a smaller, grey unit beside it. `.plain` stays the default and draws as before.
+- `ProfileTemplates(finish: .refined)`: a quieter look for all profiles. The number of a card is as large as the
+  card allows and never wraps, with a smaller, grey unit beside it. Parts are soft areas without a border, long
+  names wrap instead of being cut off, and helper words follow the locale (English, German, French, Spanish,
+  Italian, Dutch, Portuguese). `.plain` stays the default and draws as before.
+- `Chart` takes `sparkline`: only the line from edge to edge, a dot on the last value and the names of both ends.
+- `accent-soft` is a background and fill: the first series color, see-through. A background also takes one color
+  for light and one for dark, such as `{"light": "surface", "dark": "surface-tertiary"}`.
+- `composition-render --refined` also works with `--specimens`.
 
 ## 0.6.0 - 2026-12-25
 
