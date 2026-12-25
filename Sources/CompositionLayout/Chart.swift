@@ -264,8 +264,19 @@ extension LayoutEngine {
         return order.isEmpty ? theme.chart[index % theme.chart.count] : theme.chart[order[index % order.count]]
     }
 
-    /// `path` in the color of a series, with the theme's gradient.
-    func mark(_ path: ScenePath, color: RGBA, opacity: Double = 1) -> SceneItem {
+    /// The gradient or pattern of a series, if its color has one.
+    func seriesFill(_ spec: ChartSpec, _ index: Int) -> SceneFill? {
+        guard !theme.seriesFills.isEmpty else { return nil }
+        let color = seriesColor(spec, index)
+        guard let place = theme.seriesColors.firstIndex(of: color), place < theme.seriesFills.count,
+              let fill = theme.seriesFills[place], fill.isDrawable else { return nil }
+        return fill
+    }
+
+    /// `path` in the color of a series, with its own fill or the theme's gradient.
+    func mark(_ path: ScenePath, color: RGBA, fill: SceneFill? = nil, opacity: Double = 1) -> SceneItem {
+        // A see-through pattern would be too weak to tell apart at the opacity of a plain area.
+        if let fill { return .filled(path, opacity < 1 ? fill.opacity(0.5) : fill) }
         guard theme.markGradient > 0 else { return .path(path, fill: opacity < 1 ? color.opacity(opacity) : color, stroke: nil) }
         // A see-through area gets lighter on its paper by fading, a bar by moving towards white.
         guard opacity == 1 else { return .shaded(path, top: color.opacity(opacity), bottom: color.opacity(opacity * theme.markGradient)) }
@@ -366,7 +377,7 @@ extension LayoutEngine {
                     } else {
                         shape = .roundedBar(bar, radius: s.stack == nil ? min(theme.markRadius, barWidth / 2, height) : 0, up: v >= 0)
                     }
-                    items.append(mark(shape, color: seriesColor(spec, si)))
+                    items.append(mark(shape, color: seriesColor(spec, si), fill: seriesFill(spec, si)))
                 }
             }
         }
@@ -398,7 +409,7 @@ extension LayoutEngine {
                         fill.commands += [.line(Point(x: last.x, y: base)), .line(Point(x: first.x, y: base))]
                     }
                     fill.commands.append(.close)
-                    items.append(mark(fill, color: color, opacity: 0.25))
+                    items.append(mark(fill, color: color, fill: seriesFill(spec, si), opacity: 0.25))
                 }
                 if points.count > 1 {
                     items.append(.path(curve, fill: nil, stroke: Stroke(color: color, width: 2, cap: .round, roundJoin: true)))
@@ -423,7 +434,9 @@ extension LayoutEngine {
                 y += lineHeight + 4
             }
             let swatch = Rect(x: x, y: y + (lineHeight - 8) / 2, width: 8, height: 8)
-            items.append(.path(.roundedRect(swatch, radius: s.kind == .bar ? 2 : 4), fill: seriesColor(spec, i), stroke: nil))
+            let dot = ScenePath.roundedRect(swatch, radius: s.kind == .bar ? 2 : 4)
+            items.append(s.kind == .line ? .path(dot, fill: seriesColor(spec, i), stroke: nil)
+                : seriesFill(spec, i).map { .filled(dot, $0) } ?? .path(dot, fill: seriesColor(spec, i), stroke: nil))
             items += label([InlineRun(s.label)], font: ChartMetrics.smallFont, color: theme.secondary,
                            in: Rect(x: x + 14, y: y, width: textWidth, height: lineHeight))
             x += itemWidth + 16

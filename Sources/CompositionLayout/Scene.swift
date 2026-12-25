@@ -51,6 +51,18 @@ public struct ScenePath: Hashable, Sendable {
         return (ys.min() ?? 0)...(ys.max() ?? 0)
     }
 
+    /// The box around the end points.
+    package var endPointBox: Rect {
+        let xs = commands.compactMap { command -> Double? in
+            switch command {
+            case .move(let p), .line(let p), .curve(_, _, let p): p.x
+            case .close: nil
+            }
+        }
+        let left = xs.min() ?? 0, range = verticalRange
+        return Rect(x: left, y: range.lowerBound, width: (xs.max() ?? 0) - left, height: range.upperBound - range.lowerBound)
+    }
+
     /// The path scaled by `scale` and moved by `offset`.
     public func transformed(scale: Double, offset: Point) -> ScenePath {
         func t(_ p: Point) -> Point { Point(x: p.x * scale + offset.x, y: p.y * scale + offset.y) }
@@ -140,6 +152,8 @@ public indirect enum SceneItem: Hashable, Sendable {
     case path(ScenePath, fill: RGBA?, stroke: Stroke?)
     /// A path filled with a vertical gradient over its own height, from its top edge to its bottom edge.
     case shaded(ScenePath, top: RGBA, bottom: RGBA)
+    /// A path filled with a gradient or a pattern.
+    case filled(ScenePath, SceneFill)
     /// A run of text in one font and color.
     case text(SceneText)
     /// A picture that fills a rectangle.

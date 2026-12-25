@@ -68,6 +68,10 @@ public struct WidgetTheme: Hashable, Sendable {
     /// The colors of series without a color of their own, in place of ``seriesOrder``. Empty keeps that order.
     /// A series that names a color of ``chart`` gets that one.
     public var seriesColors: [RGBA] = []
+    /// A gradient or pattern for the color of ``seriesColors`` at the same place, or nil. Bars, areas and their
+    /// legend have it in place of the color; lines and dots stay plain, and so do series that name a color of
+    /// their own.
+    public var seriesFills: [SceneFill?] = []
 
     /// The largest corner radius of bars, in points.
     public var markRadius = 4.0
