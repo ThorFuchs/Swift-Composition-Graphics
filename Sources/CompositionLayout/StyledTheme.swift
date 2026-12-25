@@ -49,13 +49,17 @@ extension WidgetTheme {
             theme.borderStrong = paper.mixed(with: ink, 0.35)
         }
 
-        let names = theme.seriesOrder.compactMap { WidgetTheme.chartNames.firstIndex(of: $0) }.filter(chart.indices.contains)
-        let current = seriesColors.isEmpty ? names.map { chart[$0] } : seriesColors
+        let current = seriesColors.isEmpty ? orderedSeriesColors : seriesColors
         // A theme and its document style often share their first colors. Then the theme keeps its own.
         let own = !series.isEmpty && Array(current.prefix(series.count)) == series
         if !series.isEmpty, !own { theme.seriesColors = series }
         if let accent, accent != current.first { theme.info = theme.readable(accent) }
         return theme
+    }
+
+    /// The colors of ``chart`` in ``seriesOrder``.
+    package var orderedSeriesColors: [RGBA] {
+        seriesOrder.compactMap { WidgetTheme.chartNames.firstIndex(of: $0) }.filter(chart.indices.contains).map { chart[$0] }
     }
 
     /// `color` moved towards the text color until it reaches 4.5 to 1 on every surface, also on the soft fill

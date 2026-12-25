@@ -14,7 +14,8 @@ without a style are the same as in 0.6.0, byte for byte.
   `WidgetTheme.seriesColors` sets the colors of series, and `WidgetTheme.readable(_:)` moves a word's color
   towards the text color until it can be read.
 - `WidgetTheme.seriesFills` gives the bars and areas of a chart series, and their legend, a gradient or a pattern
-  (`SceneFill`, `SceneTile`), as vectors in SVG and PDF. `DiagramRequest.style` does not set fills yet.
+  (`SceneFill`, `SceneTile`), as vectors in SVG and PDF. `DiagramRequest.style` sets them: a series takes the fill at the place of its
+  palette color.
 - `ProfileTemplates(finish: .refined)`: a quieter look for all profiles. The number of a card is as large as the
   card allows and never wraps, with a smaller, grey unit beside it. Parts are soft areas without a border, long
   names wrap instead of being cut off, and helper words follow the locale (English, German, French, Spanish,

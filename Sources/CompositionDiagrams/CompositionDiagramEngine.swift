@@ -307,6 +307,12 @@ public final class CompositionDiagramEngine: DiagramEngine {
             styled.chart[0] = accent
             styled.hues["blue"] = accent
         }
+        let fills = fills(of: style, page: styled.surface)
+        if fills.contains(where: { $0 != nil }) {
+            // A theme that shares the palette keeps its own colors, but only colors in this list can have a fill.
+            if styled.seriesColors.isEmpty { styled.seriesColors = styled.orderedSeriesColors }
+            styled.seriesFills = fills
+        }
         return styled
     }
 

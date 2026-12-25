@@ -11,7 +11,7 @@ let package = Package(
     dependencies: [
         .package(name: "Swift-Composition-Graphics", path: "../.."),
         // Already in the graph through CompositionDiagrams (same range); named for DiagramRequest.
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.2")),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.5")),
     ],
     targets: [
         .testTarget(name: "ConsumerTests", dependencies: [

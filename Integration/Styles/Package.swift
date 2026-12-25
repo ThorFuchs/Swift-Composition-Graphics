@@ -11,10 +11,10 @@ let package = Package(
     dependencies: [
         .package(name: "Swift-Composition-Graphics", path: "../.."),
         .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", exact: "0.2.1", traits: ["FontResolution"]),
-        .package(url: "https://github.com/ThorFuchs/Swift-Color.git", exact: "0.2.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Color.git", exact: "0.2.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", exact: "0.3.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", exact: "0.3.1"),
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.2")),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.5")),
         // Already in the graph through Swift-Typography (same range); declared only so the
         // tests can digest the face bytes the renderers load.
         .package(url: "https://github.com/apple/swift-crypto.git", "5.2.0"..<"6.0.0"),
