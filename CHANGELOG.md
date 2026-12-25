@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `KanbanBoard`: a document of the `composition` language with a `kanban` in place of a `profile`. Cards stand
+  in one column for each state, with an optional person, ticket and priority. One document in `Examples/Kanban`.
+
 ## 0.5.0 - 2026-12-25
 
 An app that switches over `SceneItem` or `PDFWriter.Failure` has to handle their new cases. Drawings in the

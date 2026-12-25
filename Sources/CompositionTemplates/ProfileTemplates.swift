@@ -70,14 +70,16 @@ public struct ProfileTemplates: Sendable {
     }
 
     /// Decodes request JSON with the strict codec of `CompositionCore` and lowers it. A document with a
-    /// `table` in place of a `profile` is a ``DataTable``.
+    /// `table` in place of a `profile` is a ``DataTable``, one with a `kanban` is a ``KanbanBoard``.
     public func lower(json data: Data, bindings: AssetBindings) throws -> Result {
         try lower(json: data, bindings: bindings, artwork: AssetBindings())
     }
 
     /// Decodes request JSON and lowers it with artwork for the assets in `artwork`.
     public func lower(json data: Data, bindings: AssetBindings, artwork: AssetBindings) throws -> Result {
-        if let (table, frame) = try Self.table(CompositionJSON.decode(data)) { return lower(table, frame: frame) }
+        let document = try CompositionJSON.decode(data)
+        if let (table, frame) = try Self.block("table", of: document) { return lower(try DataTable(wire: table), frame: frame) }
+        if let (board, frame) = try Self.block("kanban", of: document) { return lower(try KanbanBoard(wire: board), frame: frame) }
         let validated = try CompositionCodec(registry: registry, bindings: bindings).decode(data)
         return try lower(validated.request, artwork: artwork)
     }
