@@ -24,6 +24,10 @@ without a style are the same as in 0.6.0, byte for byte.
   for light and one for dark, such as `{"light": "surface", "dark": "surface-tertiary"}`.
 - `composition-render --refined` also works with `--specimens`.
 
+### Changed
+
+- Swift-Styles is accepted up to 2.0.0, so an app can move to Swift-Styles 1.0 with this package.
+
 ## 0.6.0 - 2026-12-25
 
 Existing drawings are the same as in 0.5.0, byte for byte.
