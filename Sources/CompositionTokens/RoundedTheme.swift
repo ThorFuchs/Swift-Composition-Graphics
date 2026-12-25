@@ -50,18 +50,9 @@ extension WidgetThemeTokens {
         theme.borderSubtle = paper.mixed(with: line, 0.6)
         theme.borderStrong = paper.mixed(with: ink, 0.35)
 
-        func readable(_ color: RGBA) -> RGBA {
-            let surfaces = [paper, theme.surfaceSecondary, theme.surfaceTertiary]
-            let softFill = appearance == .light ? 0.12 : 0.2
-            // Also on the soft fill of badges and callouts, which is a tint of the word's own color.
-            func fits(_ word: RGBA) -> Bool {
-                surfaces.allSatisfy { word.contrast(with: $0) >= 4.5 && word.contrast(with: $0.mixed(with: word, softFill)) >= 4.5 }
-            }
-            return stride(from: 0.0, through: 1, by: 0.05).lazy.map { color.mixed(with: ink, $0) }.first(where: fits) ?? ink
-        }
-        func word(_ hue: String) -> RGBA { readable(theme.hues[hue] ?? ink) }
-        theme.secondary = readable(ink.mixed(with: paper, 0.3))
-        theme.tertiary = readable(ink.mixed(with: paper, 0.5))
+        func word(_ hue: String) -> RGBA { theme.readable(theme.hues[hue] ?? ink) }
+        theme.secondary = theme.readable(ink.mixed(with: paper, 0.3))
+        theme.tertiary = theme.readable(ink.mixed(with: paper, 0.5))
         (theme.success, theme.warning, theme.danger) = (word("green"), word("orange"), word("red"))
         (theme.info, theme.discovery, theme.caution) = (word("blue"), word("purple"), word("yellow"))
 
