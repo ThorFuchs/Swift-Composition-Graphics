@@ -97,6 +97,12 @@ public struct PDFWriter: Sendable {
                 context.drawLinearGradient(gradient, start: CGPoint(x: 0, y: range.lowerBound), end: CGPoint(x: 0, y: range.upperBound),
                                            options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
                 context.restoreGState()
+            case .filled(let path, let fill):
+                context.saveGState()
+                context.addPath(cgPath(path))
+                context.clip()
+                draw(fill, over: path.endPointBox, in: context)
+                context.restoreGState()
             case .text(let text):
                 drawText(text, in: context)
             case .image(let image, let rect):
@@ -121,6 +127,38 @@ public struct PDFWriter: Sendable {
                 }
                 draw(children, in: context)
                 context.restoreGState()
+            }
+        }
+    }
+
+    /// Covers `box` with `fill`. The copies of a tile are drawn as paths and not as a pattern of CoreGraphics, which
+    /// would not follow the transform of the context.
+    func draw(_ fill: SceneFill, over box: Rect, in context: CGContext) {
+        switch fill {
+        case .gradient(let angle, let stops):
+            guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+                  let gradient = CGGradient(colorsSpace: space, colors: stops.map { cgColor($0.color) } as CFArray, locations: stops.map { CGFloat($0.offset) }) else { return }
+            let (a, b) = SceneFill.ends(angle: angle, in: box)
+            context.drawLinearGradient(gradient, start: CGPoint(x: a.x, y: a.y), end: CGPoint(x: b.x, y: b.y),
+                                       options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+        case .tile(let tile):
+            context.setFillColor(cgColor(tile.background))
+            context.fill(CGRect(x: box.x - 1, y: box.y - 1, width: box.width + 2, height: box.height + 2))
+            let columns = Int((box.x / tile.width).rounded(.down))...Int((box.maxX / tile.width).rounded(.down))
+            let rows = Int((box.y / tile.height).rounded(.down))...Int((box.maxY / tile.height).rounded(.down))
+            for shape in tile.shapes {
+                let path = cgPath(shape.path)
+                context.beginPath()
+                for row in rows {
+                    for column in columns {
+                        let origin = CGAffineTransform(translationX: Double(column) * tile.width, y: Double(row) * tile.height)
+                        let copies = CGMutablePath()
+                        copies.addPath(path, transform: origin)
+                        context.addPath(copies)
+                    }
+                }
+                context.setFillColor(cgColor(shape.color))
+                context.fillPath(using: .evenOdd)
             }
         }
     }

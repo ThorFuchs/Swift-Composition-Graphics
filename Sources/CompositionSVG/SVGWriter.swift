@@ -75,7 +75,7 @@ public struct SVGWriter: Sendable {
     }
 
     /// The ids given out so far.
-    struct State { var clips = 0; var gradients = 0; var sansFamily = ""; var images: [SceneImage: String] = [:] }
+    struct State { var clips = 0; var gradients = 0; var tiles: [SceneTile: String] = [:]; var sansFamily = ""; var images: [SceneImage: String] = [:] }
 
     func write(_ items: [SceneItem], into out: inout String, indent: String, prefix: String, state: inout State) {
         for item in items {
@@ -91,6 +91,25 @@ public struct SVGWriter: Sendable {
                 let id = "\(prefix)g\(state.gradients)", range = path.verticalRange
                 out += indent + "<linearGradient id=\"\(id)\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"\(number(range.lowerBound))\" x2=\"0\" y2=\"\(number(range.upperBound))\">"
                 out += "<stop offset=\"0\"\(paint("stop", top))/><stop offset=\"1\"\(paint("stop", bottom))/></linearGradient>\n"
+                out += indent + "<path d=\"\(data(path))\" fill=\"url(#\(id))\"/>\n"
+            case .filled(let path, let fill):
+                let id: String
+                switch fill {
+                case .gradient(let angle, let stops):
+                    state.gradients += 1
+                    id = "\(prefix)g\(state.gradients)"
+                    let (a, b) = SceneFill.ends(angle: angle, in: path.endPointBox)
+                    out += indent + "<linearGradient id=\"\(id)\" gradientUnits=\"userSpaceOnUse\" x1=\"\(number(a.x))\" y1=\"\(number(a.y))\" x2=\"\(number(b.x))\" y2=\"\(number(b.y))\">"
+                    out += stops.map { "<stop offset=\"\(number($0.offset))\"\(paint("stop", $0.color))/>" }.joined() + "</linearGradient>\n"
+                case .tile(let tile):
+                    if let known = state.tiles[tile] { id = known } else {
+                        id = "\(prefix)t\(state.tiles.count + 1)"
+                        state.tiles[tile] = id
+                        let w = precise(tile.width), h = precise(tile.height)
+                        out += indent + "<pattern id=\"\(id)\" patternUnits=\"userSpaceOnUse\" width=\"\(w)\" height=\"\(h)\"><rect width=\"\(w)\" height=\"\(h)\"\(paint("fill", tile.background))/>"
+                        out += tile.shapes.map { "<path d=\"\(data($0.path))\" fill-rule=\"evenodd\"\(paint("fill", $0.color))/>" }.joined() + "</pattern>\n"
+                    }
+                }
                 out += indent + "<path d=\"\(data(path))\" fill=\"url(#\(id))\"/>\n"
             case .text(let text):
                 out += indent + "<text x=\"\(number(text.origin.x))\" y=\"\(number(text.origin.y))\""

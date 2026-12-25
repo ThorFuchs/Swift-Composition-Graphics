@@ -13,7 +13,7 @@ import Testing
             switch item {
             case .text(let t): [t]
             case .group(let children, _, _), .labeled(let children, _): texts(children)
-            case .path, .shaded, .image: []
+            case .path, .shaded, .filled, .image: []
             }
         }
     }

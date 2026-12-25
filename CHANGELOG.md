@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-Drawings of requests without a style are the same as in 0.6.0, byte for byte.
+An app that switches over `SceneItem` has to handle its new case `.filled`. Drawings of requests
+without a style are the same as in 0.6.0, byte for byte.
 
 ### Added
 
@@ -12,6 +13,8 @@ Drawings of requests without a style are the same as in 0.6.0, byte for byte.
 - `WidgetTheme.styled(surface:prose:border:accent:series:fontFamily:)` does the same for a renderer of your own,
   `WidgetTheme.seriesColors` sets the colors of series, and `WidgetTheme.readable(_:)` moves a word's color
   towards the text color until it can be read.
+- `WidgetTheme.seriesFills` gives the bars and areas of a chart series, and their legend, a gradient or a pattern
+  (`SceneFill`, `SceneTile`), as vectors in SVG and PDF. `DiagramRequest.style` does not set fills yet.
 - `ProfileTemplates(finish: .refined)`: on a card about one number, the number is as large as the card allows
   and never wraps, with a smaller, grey unit beside it. `.plain` stays the default and draws as before.
 
