@@ -1,0 +1,9 @@
+{ "schemaVersion": 1,
+  "journey": {
+    "title": "A visit to the library",
+    "steps": [
+      { "section": "Arrive", "step": "Find the entrance", "score": 2, "actors": ["Visitor"] },
+      { "section": "Arrive", "step": "Get a library card", "score": 4, "actors": ["Visitor", "Librarian"] },
+      { "section": "Borrow", "step": "Pick two novels", "score": 5, "actors": ["Visitor"] },
+      { "section": "Borrow", "step": "Check out", "score": 3, "actors": ["Visitor"] } ] },
+  "frame": { "width": 640, "height": 360, "unit": "pt", "padding": 16 } }

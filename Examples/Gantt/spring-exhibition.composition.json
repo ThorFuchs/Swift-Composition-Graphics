@@ -1,0 +1,12 @@
+{ "schemaVersion": 1,
+  "gantt": {
+    "title": "Spring exhibition",
+    "tasks": [
+      { "section": "Plan", "task": "Collect wishes", "start": "2027-03-01", "end": "2027-03-05", "state": "done" },
+      { "section": "Plan", "task": "Write the plan", "start": "2027-03-08", "end": "2027-03-10", "state": "done" },
+      { "section": "Plan", "task": "Plan approved", "start": "2027-03-11" },
+      { "section": "Build", "task": "Hall", "start": "2027-03-12", "end": "2027-03-24", "state": "active", "critical": true },
+      { "section": "Build", "task": "Texts", "start": "2027-03-15", "end": "2027-03-22", "state": "open" },
+      { "section": "Open", "task": "Trial day", "start": "2027-03-25", "end": "2027-03-26", "critical": true },
+      { "section": "Open", "task": "Opening", "start": "2027-03-27" } ] },
+  "frame": { "width": 720, "height": 360, "unit": "pt", "padding": 16 } }

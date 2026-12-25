@@ -180,6 +180,11 @@ public struct DataTable: Sendable, Equatable {
         if let value { try text(value, at) } else { nil }
     }
 
+    /// A word of the template in the language of the document: English unless it is German or French.
+    static func word(_ language: String, _ english: String, de: String, fr: String) -> String {
+        switch language { case "de": de; case "fr": fr; default: english }
+    }
+
     // MARK: Lowering
 
     var element: Node {
