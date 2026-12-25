@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 import CompositionLayout
-import CompositionReadiness
 import CompositionSVG
 import Foundation
 import Testing
