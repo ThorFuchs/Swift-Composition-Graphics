@@ -49,6 +49,7 @@ public struct SceneAudit: Sendable {
             case .text(let text): check(text, clip)
             case .image: break
             case .shaded(let path, _, let bottom): check(path, bottom, nil, clip)
+            case .filled(let path, let fill): check(path, fill.plain, nil, clip)
             case .path(let path, let fill, let stroke): check(path, fill, stroke, clip)
             }
         }

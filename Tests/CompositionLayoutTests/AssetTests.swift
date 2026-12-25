@@ -31,7 +31,7 @@ import Testing
             switch item {
             case .image(_, let rect): [rect]
             case .group(let children, _, _), .labeled(let children, _): images(children)
-            case .path, .shaded, .text: []
+            case .path, .shaded, .filled, .text: []
             }
         }
     }

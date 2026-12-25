@@ -77,7 +77,7 @@ public struct Qualification: Sendable {
             switch item {
             case .labeled(let children, let label): [label] + labels(children)
             case .group(let children, _, _): labels(children)
-            case .path, .shaded, .text, .image: []
+            case .path, .shaded, .filled, .text, .image: []
             }
         }
     }
@@ -128,7 +128,7 @@ public struct Qualification: Sendable {
                 switch item {
                 case .path(let path, nil, .some): path.commands.contains(.close) ? [] : [path.commands.count]
                 case .labeled(let children, _), .group(let children, _, _): lines(children)
-                case .path, .shaded, .text, .image: []
+                case .path, .shaded, .filled, .text, .image: []
                 }
             }
         }
