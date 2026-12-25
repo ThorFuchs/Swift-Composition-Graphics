@@ -9,6 +9,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  # A newer commit of a pull request replaces the older run. On main a running check finishes.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   linux:
     runs-on: ubuntu-latest
