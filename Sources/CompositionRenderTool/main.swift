@@ -9,6 +9,7 @@
 // --corpus PATH… lays out every widget in Markdown, text and JSON files and prints counts only.
 // --asset ID=FILE hands over a PNG image or a static SVG graphic; repeat it for more.
 // --request treats FILE as an R0 composition request and draws it through its profile's template;
+//   --refined draws a card about one number with the refined finish;
 //   --markup prints the widget markup the template writes instead of drawing it.
 // --specimens CATALOG.json OUTDIR draws every specimen of the catalogue into OUTDIR (SVG, on
 //   Apple platforms also PDF, widget markup and an index.html gallery).
@@ -45,6 +46,7 @@ var corpus = false
 var inputs: [String] = []
 var showDiagnostics = false
 var requestMode = false
+var finish = ProfileTemplates.Finish.plain
 var printMarkup = false
 var specimensPath: String?
 var galleryPath: String?
@@ -75,6 +77,7 @@ while !arguments.isEmpty {
         exit(0)
     case "--corpus": corpus = true
     case "--request": requestMode = true
+    case "--refined": finish = .refined
     case "--markup": printMarkup = true
     case "--specimens":
         specimensPath = arguments.isEmpty ? nil : arguments.removeFirst()
@@ -205,7 +208,7 @@ do {
     }
     let result: RenderedWidget
     if requestMode {
-        let templates = try ProfileTemplates.bundled()
+        let templates = try ProfileTemplates.bundled(finish: finish)
         let data = Data(source.utf8)
         let lowered = try templates.lower(json: data, bindings: try AssetBindings(declaredIn: CompositionJSON.decode(data)), artwork: assets.bindings)
         if printMarkup { print(lowered.markup); exit(0) }
