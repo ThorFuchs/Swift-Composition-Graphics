@@ -8,8 +8,15 @@ extension WidgetTheme {
     /// informational color: links, selections and progress. Status colors and named hues keep their meaning and
     /// move towards the text color until they can be read on the new surface.
     ///
-    /// - Parameter fontFamily: a name of `UIFontMetrics.Family`; the layout has no metrics for others, so
-    ///   the font of the theme stays.
+    /// - Parameters:
+    ///   - surface: The page and cards; the other surfaces are mixed from it.
+    ///   - prose: Body text; quiet texts are mixed from it.
+    ///   - border: Borders and grid lines.
+    ///   - accent: Links, selections and progress.
+    ///   - series: The colors of chart series that name none, in order.
+    ///   - fontFamily: A name of `UIFontMetrics.Family`; the layout has no metrics for others, so
+    ///     the font of the theme stays.
+    /// - Returns: The changed theme, or this one when nothing is new.
     public func styled(surface: RGBA? = nil, prose: RGBA? = nil, border: RGBA? = nil, accent: RGBA? = nil,
                        series: [RGBA] = [], fontFamily: String? = nil) -> WidgetTheme {
         var theme = self
@@ -53,6 +60,9 @@ extension WidgetTheme {
 
     /// `color` moved towards the text color until it reaches 4.5 to 1 on every surface, also on the soft fill
     /// that badges and callouts mix from the word's own color.
+    ///
+    /// - Parameter color: The color of a word.
+    /// - Returns: The first step that can be read, or the text color.
     public func readable(_ color: RGBA) -> RGBA {
         let surfaces = [surface, surfaceSecondary, surfaceTertiary]
         let softFill = appearance == .light ? 0.12 : 0.2
