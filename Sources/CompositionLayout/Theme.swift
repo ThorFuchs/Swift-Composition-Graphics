@@ -151,12 +151,15 @@ public struct WidgetTheme: Hashable, Sendable {
 
     /// A fill: a surface name or any ``color(_:)``.
     public func background(_ value: MarkupLiteral?) -> RGBA? {
+        if let value, value.isObject, let own = value[appearance == .light ? "light" : "dark"] { return background(own) }
         switch value?.string?.lowercased() {
         case "surface"?: return surface
         case "surface-secondary"?: return surfaceSecondary
         case "surface-tertiary"?: return surfaceTertiary
         case "surface-elevated"?: return surfaceElevated
         case "surface-elevated-secondary"?: return surfaceElevatedSecondary
+        // The first series color, see-through so that overlapping areas stay visible.
+        case "accent-soft"?: return (seriesColors.first ?? chart[0]).opacity(0.14)
         default: return color(value)
         }
     }

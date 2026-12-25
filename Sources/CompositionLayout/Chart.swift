@@ -45,6 +45,8 @@ struct ChartSpec: Hashable {
     var barGap: Dimension?
     var barCategoryGap: Dimension?
     var height = 220.0
+    /// `sparkline`: one line without axes, see `LayoutEngine.sparkline`.
+    var isSparkline = false
 
     init?(_ w: Widget) {
         let content = w["content"].flatMap { $0.isObject ? $0 : nil }
@@ -78,7 +80,8 @@ struct ChartSpec: Hashable {
         yMax = attr("yAxisMax")?.number ?? (domain?.count == 2 ? domain?[1].number : nil)
         showLegend = attr("showLegend")?.bool ?? (series.count > 1)
         showYAxis = attr("showYAxis")?.bool ?? (attr("yAxis")?.bool ?? true)
-        if let h = Dimension(attr("height"))?.resolve(nil) { height = max(80, min(h, 600)) }
+        isSparkline = attr("sparkline")?.bool ?? false
+        if let h = Dimension(attr("height"))?.resolve(nil) { height = max(isSparkline ? 32 : 80, min(h, 600)) }
         if let xAxis = attr("xAxis"), xAxis.isObject {
             showXAxis = !(xAxis["hide"]?.bool ?? false)
             if case .object(let members)? = xAxis["labels"] {
@@ -235,7 +238,8 @@ extension LayoutEngine {
         paragraph(spec.description, font: ChartMetrics.smallFont, lineHeight: 16, color: theme.secondary)
         if spec.title != nil || spec.description != nil { y += 8 }
 
-        items += plot(spec, w, in: Rect(x: origin.x, y: y, width: width, height: spec.height))
+        let area = Rect(x: origin.x, y: y, width: width, height: spec.height)
+        items += spec.isSparkline ? sparkline(spec, in: area) : plot(spec, w, in: area)
         y += spec.height
 
         if spec.showLegend {
