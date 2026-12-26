@@ -1,1 +1,3 @@
 API breakage: enumelement SceneItem.filled has been added as a new enum case
+API breakage: constructor ProfileTemplates.init(registry:) has been removed
+API breakage: func ProfileTemplates.bundled() has been renamed to func bundled(finish:)
