@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "table": {
+    "title": "Four ways to a new boathouse",
+    "columns": [
+      { "key": "way", "label": "Way", "index": true },
+      { "key": "cost", "label": "Low cost", "type": "integer", "display": "filledCircle" },
+      { "key": "speed", "label": "Speed", "type": "integer", "display": "filledCircle" },
+      { "key": "care", "label": "Little upkeep", "type": "integer", "display": "filledCircle" },
+      { "key": "price", "label": "Price", "type": "currency", "currency": "EUR" },
+      { "key": "done", "label": "Prepared", "type": "percent", "display": "filledCircleWithValue" }
+    ],
+    "rows": [
+      { "way": "Buy", "cost": 1, "speed": 4, "care": 3, "price": 480000, "done": 1 },
+      { "way": "Build", "cost": 3, "speed": 1, "care": 2, "price": 310000, "done": 0.25 },
+      { "way": "Rent", "cost": 4, "speed": 3, "care": 0, "price": 24000, "done": 0.97 },
+      { "way": "Share", "cost": 2, "speed": 2, "care": null, "price": 96000, "done": 0 }
+    ],
+    "note": "A full circle is best. A dash stands for a missing rating. The figures are invented."
+  },
+  "frame": { "width": 680, "height": 260, "unit": "pt", "padding": 20 }
+}

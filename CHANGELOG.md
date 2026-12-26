@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- A number, integer or percent column of a table takes `display`: `filledCircle` draws each value as a circle that
+  fills up in steps, `filledCircleWithValue` writes the number beside it. `maximum` sets the steps, four without it.
+
 ## 0.9.0 - 2026-12-26
 
 ### Added
