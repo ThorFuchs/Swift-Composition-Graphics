@@ -33,7 +33,8 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.2"),
         // The `DesignTokens` module. Its `Theme`, `TokenValue` and `resolve(context:)` exist only with
         // the trait FontResolution, so every package that uses them has to request it itself.
-        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", from: "0.2.1",
+        // The range includes Swift-Styles 1, so that its first stable release fits this package.
+        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", "0.2.1"..<"2.0.0",
                  traits: ["FontResolution"]),
         // 0.2.1 is the first with the rounded diagram profile. Swift-Styles needs Swift-Color 0.2 and, through Swift-Typography, Swift-Fonts 0.3.
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
