@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "argument": {
+    "message": "Three reasons to open the library on Sundays",
+    "units": [
+      { "id": "reasons", "group": "peers", "items": [
+        { "id": "families", "title": "Families", "text": "Children and parents are free at the same time" },
+        { "id": "quiet", "title": "Quiet", "text": "Students find a desk when the campus is closed" },
+        { "id": "city", "title": "City centre", "text": "Visitors stay longer and use the cafés nearby" }
+      ] }
+    ]
+  },
+  "frame": { "width": 640, "height": 240, "unit": "pt", "padding": 16 }
+}

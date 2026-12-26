@@ -43,6 +43,13 @@ public struct ProfileTemplates: Sendable {
         public let notes: [String]
         /// The kind of each note, in the same order.
         public let limitations: [Limitation]
+        /// The height that the drawing must not exceed, in points; nil where it follows from the content.
+        /// Only an ``ArgumentGraphic`` has one.
+        public var maximumHeight: Double? = nil
+        /// What to draw where this has no room, in the order of preference: smaller text, the author's short
+        /// wording, and rows in place of the arrangement. Templates cannot measure text, so whoever lays out the
+        /// element takes the first that fits. `CompositionRenderer.layout(_:)` of CompositionDiagrams does.
+        public internal(set) var alternatives: [Result] = []
     }
 
     /// Something a template could not show as the request asks.
@@ -51,6 +58,10 @@ public struct ProfileTemplates: Sendable {
         case assetPlaceholder
         /// Slots nest deeper than the template draws; the rest is left out.
         case nestingLimit
+        /// An ``ArgumentGraphic`` shows the author's short wording.
+        case shortWording
+        /// An ``ArgumentGraphic`` shows rows in place of the preferred arrangement.
+        case otherArrangement
     }
 
     /// Lowers a whole request, with its frame and style, to one widget tree.
@@ -83,7 +94,8 @@ public struct ProfileTemplates: Sendable {
 
     /// Decodes request JSON with the strict codec of `CompositionCore` and lowers it. A document with a
     /// `table` in place of a `profile` is a ``DataTable``, one with a `kanban` is a ``KanbanBoard``,
-    /// one with a `gantt` a ``GanttChart`` and one with a `journey` a ``UserJourney``.
+    /// one with a `gantt` a ``GanttChart``, one with a `journey` a ``UserJourney`` and one with an `argument`
+    /// an ``ArgumentGraphic``.
     public func lower(json data: Data, bindings: AssetBindings) throws -> Result {
         try lower(json: data, bindings: bindings, artwork: AssetBindings())
     }
@@ -95,6 +107,7 @@ public struct ProfileTemplates: Sendable {
         if let (board, frame) = try Self.block("kanban", of: document) { return lower(try KanbanBoard(wire: board), frame: frame) }
         if let (chart, frame) = try Self.block("gantt", of: document) { return lower(try GanttChart(wire: chart), frame: frame) }
         if let (journey, frame) = try Self.block("journey", of: document) { return lower(try UserJourney(wire: journey), frame: frame) }
+        if let (argument, frame) = try Self.block("argument", of: document) { return lower(try ArgumentGraphic(wire: argument), frame: frame) }
         let validated = try CompositionCodec(registry: registry, bindings: bindings).decode(data)
         return try lower(validated.request, artwork: artwork)
     }

@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+An app that switches over `ProfileTemplates.Limitation` has to handle its new cases `.shortWording` and
+`.otherArrangement`.
+
+### Added
+
+- `ArgumentGraphic`: a document of the `composition` language with an `argument` in place of a `profile`. It shows a
+  strategy house, points of equal rank as columns, a grid or rows, and steps as arrows, a staircase or a pyramid.
+  The document states the meaning, the arrangement is a preference. Three documents in `Examples/Argument`.
+- An argument graphic stays in its frame: its text gets smaller, then shows the author's short wording, then
+  stands in rows. If nothing fits, that is an error. No text is cut.
+- `CompositionRenderer.layout(_:maximumHeight:)` lays out an element only if it has room, and
+  `CompositionRenderer.layout(_:)` of `CompositionDiagrams` takes the first of a result's `alternatives` that does.
+
 ## 0.8.0 - 2026-12-26
 
 ### Changed

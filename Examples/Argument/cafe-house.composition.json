@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "argument": {
+    "title": "Winter plan",
+    "message": "Regular guests carry the café through the winter",
+    "units": [
+      { "id": "goal", "text": "Half of the guests come at least once a week" },
+      { "id": "pillars", "group": "peers", "items": [
+        { "id": "menu", "title": "Menu", "text": "A new soup every day, bread from the bakery next door", "short": "A new soup every day" },
+        { "id": "place", "title": "Place", "text": "Warm seats by the window and room for prams", "short": "Warm seats by the window" },
+        { "id": "people", "title": "People", "text": "The same faces behind the counter all week", "short": "The same faces all week" }
+      ] },
+      { "id": "base", "title": "Base", "text": "A lease until 2030" }
+    ],
+    "relations": [
+      { "kind": "supports", "from": "pillars", "to": "goal" },
+      { "kind": "enables", "from": "base", "to": "pillars" }
+    ],
+    "layout": { "prefer": "house" }
+  },
+  "frame": { "width": 640, "height": 360, "unit": "pt", "padding": 16 }
+}
