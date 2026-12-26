@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 - 2026-12-26
 
 An app that switches over `SceneItem` has to handle its new case `.filled`. Drawings of requests
 without a style are the same as in 0.6.0, byte for byte.
