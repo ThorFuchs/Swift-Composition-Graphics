@@ -1,0 +1,2 @@
+API breakage: enumelement ProfileTemplates.Limitation.shortWording has been added as a new enum case
+API breakage: enumelement ProfileTemplates.Limitation.otherArrangement has been added as a new enum case

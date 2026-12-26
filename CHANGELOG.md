@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 - 2026-12-26
 
 An app that switches over `ProfileTemplates.Limitation` has to handle its new cases `.shortWording` and
 `.otherArrangement`.
