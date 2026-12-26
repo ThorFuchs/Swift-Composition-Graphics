@@ -158,6 +158,8 @@ public indirect enum SceneItem: Hashable, Sendable {
     case text(SceneText)
     /// A picture that fills a rectangle.
     case image(SceneImage, in: Rect)
+    /// A drawing of another renderer that fills a rectangle.
+    case drawing(SceneDrawing, in: Rect)
     /// Items clipped to a rounded rectangle, tagged with the source path of the widget that made them.
     case group([SceneItem], clip: ScenePath?, source: String?)
     /// Items that stand for one picture or text, with the words a screen reader says for them.

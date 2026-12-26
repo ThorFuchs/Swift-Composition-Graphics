@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "figure": {
+    "message": "Loans follow the opening hours",
+    "items": [
+      {
+        "kind": "diagram",
+        "asset": "loans",
+        "alt": "Loans per day",
+        "title": "Loans per day"
+      },
+      {
+        "kind": "diagram",
+        "asset": "hours",
+        "alt": "Opening hours per day",
+        "title": "Opening hours per day"
+      },
+      {
+        "kind": "point",
+        "text": "The longest day has the most loans"
+      },
+      {
+        "kind": "point",
+        "text": "Wednesday stays behind although the library closes late"
+      }
+    ]
+  },
+  "frame": {
+    "width": 680,
+    "height": 360,
+    "unit": "pt",
+    "padding": 16
+  }
+}

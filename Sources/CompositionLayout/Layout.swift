@@ -52,6 +52,8 @@ final class LayoutEngine {
         case "listview":
             if w["gap"] == nil { s.gap = 4 }
         case "image":
+            // A drawing is made for its size: enlarged, its words would be larger than those around it.
+            if case .drawing(let drawing)? = assets.content(w), case .points(let wide)? = s.width, wide > drawing.size.width { s.width = .points(drawing.size.width) }
             // One given side sets the other by the picture's proportions.
             if s.aspectRatio == nil, (s.width == nil) != (s.height == nil), let natural = assets.size(w) { s.aspectRatio = natural.width / natural.height }
         default: break

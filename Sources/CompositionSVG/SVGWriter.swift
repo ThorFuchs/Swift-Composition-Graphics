@@ -9,8 +9,8 @@ public protocol TextOutlining: Sendable {
     func outlined(_ scene: Scene) -> Scene
 }
 
-/// Writes a scene as a static SVG document: paths, text, clip groups and embedded PNG images, with no
-/// scripts, links or external references. Output is deterministic: equal scenes give equal bytes.
+/// Writes a scene as a static SVG document: paths, text, clip groups, embedded PNG images and
+/// drawings of other renderers as images, with no scripts, links or external references. Output is deterministic: equal scenes give equal bytes.
 public struct SVGWriter: Sendable {
     /// CSS font stacks for the scene's font families: the faces the layout measured
     /// (`UIFontMetrics`). A viewer without them falls back, and its widths differ.
@@ -131,6 +131,14 @@ public struct SVGWriter: Sendable {
                 }
                 let sx = precise(rect.width / Double(image.pixelWidth)), sy = precise(rect.height / Double(image.pixelHeight))
                 out += indent + "<use href=\"#\(id)\" transform=\"matrix(\(sx) 0 0 \(sy) \(number(rect.x)) \(number(rect.y)))\"/>\n"
+            case .drawing(let drawing, let rect):
+                // An image of its own: its scripts don't run, nothing is loaded, and its IDs can't meet others.
+                guard let svg = drawing.svg else {
+                    if let image = drawing.image { write([.image(image, in: rect)], into: &out, indent: indent, prefix: prefix, state: &state) }
+                    continue
+                }
+                out += indent + "<image x=\"\(number(rect.x))\" y=\"\(number(rect.y))\" width=\"\(number(rect.width))\" height=\"\(number(rect.height))\""
+                out += " href=\"data:image/svg+xml;base64,\(Data(svg.utf8).base64EncodedString())\"/>\n"
             case .labeled(let children, let label):
                 guard !children.isEmpty else { continue }
                 out += indent + "<g role=\"img\" aria-label=\"\(escape(label))\">\n"

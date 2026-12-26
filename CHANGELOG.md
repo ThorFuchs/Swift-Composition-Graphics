@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+An app that switches over `OutlineGraphic.Form`, `ArgumentGraphic.Grouping`, `ArgumentGraphic.Arrangement` or `SceneItem`
+has to handle their new cases.
+
+### Added
+
+- Ten forms of an `outline`: `matrix` describes several things by the same aspects in words, `shifts` shows what
+  changes from before to after, and `roadmap` shows plans and events in lanes over rough periods. In a narrow frame
+  they stand below each other.
+- `portfolio` places things by two judgements and their size, `chain` links statements with words such as “therefore”,
+  `reasons` leads to one conclusion, `choices` marks what is chosen, `drivers` and `questions` are trees from left to
+  right, and `process` shows steps and what carries all of them. Each form has a document in `Examples/Outline`.
+- The points of `groups` can stand out and have numbers through all groups.
+- An `argument` can show a `ranking`, a large `figure` and a list of `points` for each statement, the `current` and the
+  `target` step, a `valley` of steps, and a house in `layers` without a roof. Five documents in `Examples/Argument`.
+- `MessageFigure`: a document with a `figure` in place of a `profile`. It shows a message with one to four diagrams of any
+  renderer, and beside or below them numbers, points and quotes. Two documents in `Examples/Figure`.
+- `LocalAssets.addDrawing(_:pdf:svg:png:size:)` takes a drawing of another renderer as it is, with its text. A PDF shows
+  its PDF page, and an SVG shows its SVG as an image of its own, in which nothing runs and nothing is loaded.
+
 ## 0.10.0 - 2026-12-26
 
 ### Added

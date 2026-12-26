@@ -68,6 +68,20 @@ import Testing
     }
 
     /// Images and graphics are upright, in their place and in their colors, and carry their alternative text.
+    /// The page of another renderer keeps its place, its size and which way is up.
+    @Test func drawsThePageOfAnotherDrawing() throws {
+        func half(_ y: Double, _ color: RGBA) -> SceneItem { .path(.roundedRect(Rect(x: 0, y: y, width: 40, height: 20), radius: 0), fill: color, stroke: nil) }
+        let red = RGBA(0xFF0000), blue = RGBA(0x0000FF)
+        let inner = try PDFWriter().pdf(Scene(size: Size(width: 40, height: 40), items: [half(0, red), half(20, blue)]))
+        var renderer = CompositionRenderer(width: 100)
+        try renderer.assets.addDrawing("inner", pdf: inner, svg: "<svg/>", size: Size(width: 40, height: 40))
+        let scene = try renderer.layout(markup: #"<Box padding={10}><Image src="asset:inner" alt="Two halves" width={80}/></Box>"#).scene
+        let pdf = try PDFWriter().pdf(scene)
+        #expect(try Self.alternativeTexts(pdf) == ["Two halves"])
+        let seen = try Self.colors(pdf, size: scene.size, at: [Point(x: 50, y: 25), Point(x: 50, y: 75), Point(x: 5, y: 50)])
+        #expect(seen[0][0] > 200 && seen[0][2] < 60 && seen[1][2] > 200 && seen[1][0] < 60 && seen[2] == [255, 255, 255], "\(seen)")
+    }
+
     @Test func drawsLocalPictures() throws {
         // Two rows of pixels, red above blue.
         var assets = LocalAssets()

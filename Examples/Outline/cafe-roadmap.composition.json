@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "First the room, then the menu",
+    "form": "roadmap",
+    "periods": [
+      "Spring",
+      "Summer",
+      "Autumn",
+      "Winter"
+    ],
+    "items": [
+      {
+        "group": "Room",
+        "title": "Rebuild the counter",
+        "start": "Spring",
+        "end": "Summer"
+      },
+      {
+        "group": "Room",
+        "title": "Cover the terrace",
+        "start": "Autumn",
+        "end": "Winter"
+      },
+      {
+        "group": "Menu",
+        "title": "Try lunch",
+        "text": "Two dishes a day",
+        "start": "Summer",
+        "end": "Autumn"
+      },
+      {
+        "group": "Menu",
+        "title": "Decide on lunch",
+        "start": "Autumn",
+        "milestone": true
+      },
+      {
+        "group": "Team",
+        "title": "Hire a cook",
+        "start": "Spring"
+      },
+      {
+        "group": "Team",
+        "title": "Train the team",
+        "start": "Summer",
+        "end": "Winter"
+      }
+    ]
+  },
+  "frame": {
+    "width": 680,
+    "height": 320,
+    "unit": "pt",
+    "padding": 16
+  }
+}

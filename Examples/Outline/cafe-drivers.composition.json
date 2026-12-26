@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Profit grows most with the number of guests",
+    "form": "drivers",
+    "items": [
+      { "title": "Profit", "value": "€60,000", "combine": "subtract" },
+      { "title": "Sales", "value": "€480,000", "parent": "Profit", "combine": "multiply" },
+      { "title": "Cost", "value": "€420,000", "parent": "Profit", "combine": "add" },
+      { "title": "Guests", "value": "60,000 a year", "parent": "Sales" },
+      { "title": "Per guest", "value": "€8", "parent": "Sales" },
+      { "title": "Fixed cost", "value": "€250,000", "parent": "Cost" },
+      { "title": "Goods", "value": "€170,000", "parent": "Cost" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

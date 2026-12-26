@@ -97,7 +97,7 @@ public struct ProfileTemplates: Sendable {
     /// Decodes request JSON with the strict codec of `CompositionCore` and lowers it. A document with a
     /// `table` in place of a `profile` is a ``DataTable``, one with a `kanban` is a ``KanbanBoard``,
     /// one with a `gantt` a ``GanttChart``, one with a `journey` a ``UserJourney``, one with an `argument`
-    /// an ``ArgumentGraphic`` and one with an `outline` an ``OutlineGraphic``.
+    /// an ``ArgumentGraphic``, one with an `outline` an ``OutlineGraphic`` and one with a `figure` a ``MessageFigure``.
     public func lower(json data: Data, bindings: AssetBindings) throws -> Result {
         try lower(json: data, bindings: bindings, artwork: AssetBindings())
     }
@@ -111,6 +111,7 @@ public struct ProfileTemplates: Sendable {
         if let (journey, frame) = try Self.block("journey", of: document) { return lower(try UserJourney(wire: journey), frame: frame) }
         if let (argument, frame) = try Self.block("argument", of: document) { return lower(try ArgumentGraphic(wire: argument), frame: frame) }
         if let (outline, frame) = try Self.block("outline", of: document) { return lower(try OutlineGraphic(wire: outline), frame: frame, artwork: artwork) }
+        if let (figure, frame) = try Self.block("figure", of: document) { return lower(try MessageFigure(wire: figure), frame: frame, artwork: artwork) }
         let validated = try CompositionCodec(registry: registry, bindings: bindings).decode(data)
         return try lower(validated.request, artwork: artwork)
     }

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "argument": {
+    "message": "The garden grows in three waves",
+    "units": [
+      {
+        "id": "waves",
+        "group": "steps",
+        "items": [
+          { "id": "spring", "title": "Prepare", "points": ["Build four beds", "Collect rain water"] },
+          { "id": "summer", "title": "Grow", "points": ["Plant with two classes", "Water in the holidays"] },
+          { "id": "autumn", "title": "Share", "points": ["Cook in the canteen", "Open to neighbours"] }
+        ]
+      }
+    ]
+  },
+  "frame": { "width": 680, "height": 300, "unit": "pt", "padding": 16 }
+}

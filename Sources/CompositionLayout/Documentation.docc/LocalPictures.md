@@ -25,6 +25,10 @@ has its natural size: a point per pixel, or the units of the graphic. With both,
 default) shows it whole and centered and `fit="cover"` fills the frame and cuts what is outside.
 `alt` becomes the accessible name in SVG and the alternative text of a tagged figure in PDF.
 
+A drawing of another renderer, such as a chart with its text, goes in with
+``LocalAssets/addDrawing(_:pdf:svg:png:size:)``. It is not converted: a PDF shows its PDF page, and an SVG shows its SVG
+as an image of its own, in which nothing runs and nothing is loaded. It counts as a `graphic`.
+
 An ID without an asset, or a `kind` (`image` or `graphic`) that does not match, leaves a neutral frame
 and the note `imageNotLoaded`. An address on the network or a `data:` URL is always such a frame.
 
@@ -53,3 +57,4 @@ CompositionDiagrams does that in its engine version.
 
 - ``LocalAssets``
 - ``SceneImage``
+- ``SceneDrawing``

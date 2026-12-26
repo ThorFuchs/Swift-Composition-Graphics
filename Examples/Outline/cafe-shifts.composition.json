@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Fewer surprises for the team",
+    "form": "shifts",
+    "items": [
+      {
+        "title": "Orders",
+        "before": "Everyone orders what is missing",
+        "after": "One person orders for all"
+      },
+      {
+        "title": "Shifts",
+        "before": "The plan comes on Friday",
+        "after": "The plan is ready four weeks ahead"
+      },
+      {
+        "title": "New ideas",
+        "before": "When there is time",
+        "after": "One trial every month"
+      }
+    ]
+  },
+  "frame": {
+    "width": 680,
+    "height": 300,
+    "unit": "pt",
+    "padding": 16
+  }
+}

@@ -60,6 +60,7 @@ extension LocalAssets {
         switch content(w) {
         case .image(let image)?: Size(width: Double(image.pixelWidth), height: Double(image.pixelHeight))
         case .graphic(let scene, _)?: scene.size
+        case .drawing(let drawing)?: drawing.size
         case nil: nil
         }
     }
@@ -88,6 +89,7 @@ extension LayoutEngine {
         var items: [SceneItem]
         switch content {
         case .image(let image): items = [.image(image, in: place)]
+        case .drawing(let drawing): items = [.drawing(drawing, in: place)]
         case .graphic(let scene, _):
             graphicItems += SceneItem.count(scene.items) + 1
             guard graphicItems <= Self.maximumGraphicItems else {

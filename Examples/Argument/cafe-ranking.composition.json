@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "argument": {
+    "message": "Lunch is the best next step",
+    "units": [
+      {
+        "id": "steps",
+        "group": "ranking",
+        "items": [
+          { "id": "lunch", "figure": "€90,000", "title": "Lunch menu", "text": "More sales a year from the same kitchen" },
+          { "id": "bread", "figure": "€35,000", "title": "Own bread", "text": "Less to buy, and guests take it home" },
+          { "id": "cards", "figure": "€8,000", "title": "Gift cards", "text": "Mostly in December" }
+        ]
+      }
+    ]
+  },
+  "frame": { "width": 680, "height": 300, "unit": "pt", "padding": 16 }
+}

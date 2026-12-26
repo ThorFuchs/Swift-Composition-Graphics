@@ -36,10 +36,14 @@ public struct ArgumentGraphic: Sendable, Equatable {
         public var short: String?
         /// The name of an icon beside the words.
         public var icon: String?
+        /// A number that stands large above the words, as it should be written.
+        public var figure: String?
+        /// What belongs to the statement, such as the initiatives of a pillar or the parts of a step.
+        public var points: [String]
 
         /// A statement with a title, a text or both.
-        public init(id: String, title: String? = nil, text: String? = nil, short: String? = nil, icon: String? = nil) {
-            self.id = id; self.title = title; self.text = text; self.short = short; self.icon = icon
+        public init(id: String, title: String? = nil, text: String? = nil, short: String? = nil, icon: String? = nil, figure: String? = nil, points: [String] = []) {
+            self.id = id; self.title = title; self.text = text; self.short = short; self.icon = icon; self.figure = figure; self.points = points
         }
     }
 
@@ -47,6 +51,8 @@ public struct ArgumentGraphic: Sendable, Equatable {
     public enum Grouping: String, Sendable, CaseIterable {
         /// Points of equal rank. Their order says nothing, and they all look alike.
         case peers
+        /// Points in the order of their importance, the most important first. They have numbers.
+        case ranking
         /// Points in an order, from the first to the last. That one causes the next is not said.
         case steps
     }
@@ -88,14 +94,18 @@ public struct ArgumentGraphic: Sendable, Equatable {
     public enum Arrangement: String, Sendable, CaseIterable {
         /// A goal as the roof, peers as pillars, and what carries them as the base.
         case house
-        /// Peers side by side.
+        /// The same as a house, but in layers without a roof.
+        case layers
+        /// Peers or a ranking side by side.
         case columns
-        /// Peers in two or three columns, row by row.
+        /// Peers or a ranking in two or three columns, row by row.
         case grid
         /// Steps as arrows from left to right.
         case phases
         /// Steps as a staircase that goes up to the right.
         case stairs
+        /// Steps that go down to the one where it turns, and up again.
+        case valley
         /// Steps as layers that become narrower towards the last.
         case pyramid
         /// Peers or steps below each other.
@@ -104,9 +114,10 @@ public struct ArgumentGraphic: Sendable, Equatable {
         /// The groups that the arrangement can show.
         public var groupings: [Grouping] {
             switch self {
-            case .house, .columns, .grid: [.peers]
-            case .phases, .stairs, .pyramid: [.steps]
-            case .rows: [.peers, .steps]
+            case .house, .layers: [.peers]
+            case .columns, .grid: [.peers, .ranking]
+            case .phases, .stairs, .valley, .pyramid: [.steps]
+            case .rows: [.peers, .ranking, .steps]
             }
         }
     }
@@ -121,6 +132,10 @@ public struct ArgumentGraphic: Sendable, Equatable {
     public let units: [Unit]
     /// What the units do for each other.
     public let relations: [Relation]
+    /// The ID of the step that is reached, and of the one that is aimed at.
+    public let current: String?, target: String?
+    /// The ID of the lowest step of a valley.
+    public let turn: String?
     /// The preferred arrangement: the one of the document, or columns, a grid or phases.
     public let arrangement: Arrangement
     /// The smallest and the preferred size of the points' text, in points.
@@ -128,6 +143,8 @@ public struct ArgumentGraphic: Sendable, Equatable {
 
     /// The most units of a graphic and points of its group.
     public static let maximumUnits = 6, maximumItems = 8
+    /// The most points below one statement.
+    public static let maximumPoints = 6
     /// The most pillars of a house.
     public static let maximumPillars = 6
     /// The sizes that text can have, in points.
@@ -165,6 +182,17 @@ public struct ArgumentGraphic: Sendable, Equatable {
             return relation
         }
 
+        let place = units.firstIndex { if case .group = $0 { true } else { false } } ?? 0, stated = parts[place].object ?? [:]
+        let steps = if case .group(_, .steps, let items) = units[place] { items.map(\.id) } else { [String]() }
+        func step(_ key: String) throws -> String? {
+            let at = at + "/units/\(place)/" + key
+            guard let id = try DataTable.optionalText(stated[key], at) else { return nil }
+            guard steps.contains(id) else { throw CompositionError(.semantic, "argument.step.unknown", pointer: at) }
+            return id
+        }
+        (current, target, turn) = (try step("current"), try step("target"), try step("turn"))
+        guard turn == nil || (turn != steps.first && turn != steps.last) else { throw CompositionError(.semantic, "argument.turn.end", pointer: at + "/units/\(place)/turn") }
+
         let layout = try argument["layout"].map { try DataTable.object($0, ["prefer", "fontSize"], at + "/layout") } ?? [:]
         if let value = layout["prefer"] {
             let pointer = at + "/layout/prefer"
@@ -172,17 +200,18 @@ public struct ArgumentGraphic: Sendable, Equatable {
             guard wanted.groupings.contains(group.grouping) else { throw CompositionError(.semantic, "argument.layout.group", pointer: pointer) }
             arrangement = wanted
         } else {
-            arrangement = switch group.grouping { case .peers: group.count <= 4 ? .columns : .grid; case .steps: .phases }
+            arrangement = switch group.grouping { case .peers, .ranking: group.count <= 4 ? .columns : .grid; case .steps: .phases }
         }
         fontSize = try Self.fontSize(layout["fontSize"], at + "/layout/fontSize")
-        guard arrangement != .house || (isHouse && group.count <= Self.maximumPillars) else {
+        guard arrangement != .valley || turn != nil else { throw CompositionError(.schema, "required", pointer: at + "/units/\(place)/turn") }
+        guard (arrangement != .house && arrangement != .layers) || (isHouse && group.count <= Self.maximumPillars) else {
             throw CompositionError(.semantic, "argument.layout.house", pointer: at + "/layout/prefer")
         }
     }
 
     private static func unit(_ wire: JSONValue, _ at: String, _ ids: inout Set<String>) throws -> Unit {
         guard wire.object?["group"] != nil else { return .point(try point(wire, at, &ids)) }
-        let o = try DataTable.object(wire, ["id", "group", "items"], at)
+        let o = try DataTable.object(wire, ["id", "group", "items", "current", "target", "turn"], at)
         guard let grouping = o["group"]?.string.flatMap(Grouping.init(rawValue:)) else { throw CompositionError(.schema, "argument.group", pointer: at + "/group") }
         let id = try identifier(o["id"], at, &ids), items = try DataTable.array(o, "items", at)
         guard (2...maximumItems).contains(items.count) else { throw CompositionError(.schema, "argument.items.count", pointer: at + "/items") }
@@ -190,9 +219,12 @@ public struct ArgumentGraphic: Sendable, Equatable {
     }
 
     private static func point(_ wire: JSONValue, _ at: String, _ ids: inout Set<String>) throws -> Point {
-        let o = try DataTable.object(wire, ["id", "title", "text", "short", "icon"], at)
+        let o = try DataTable.object(wire, ["id", "title", "text", "short", "icon", "figure", "points"], at)
+        let points = try o["points"] == nil ? [] : DataTable.array(o, "points", at).enumerated().map { try DataTable.text($1, at + "/points/\($0)") }
+        guard o["points"] == nil || (1...maximumPoints).contains(points.count) else { throw CompositionError(.schema, "argument.points.count", pointer: at + "/points") }
         let point = Point(id: try identifier(o["id"], at, &ids), title: try DataTable.optionalText(o["title"], at + "/title"),
-                          text: try DataTable.optionalText(o["text"], at + "/text"), short: try DataTable.optionalText(o["short"], at + "/short"), icon: try DataTable.optionalText(o["icon"], at + "/icon"))
+                          text: try DataTable.optionalText(o["text"], at + "/text"), short: try DataTable.optionalText(o["short"], at + "/short"), icon: try DataTable.optionalText(o["icon"], at + "/icon"),
+                          figure: try DataTable.optionalText(o["figure"], at + "/figure"), points: points)
         guard point.title != nil || point.text != nil else { throw CompositionError(.schema, "required", pointer: at + "/text") }
         guard point.short == nil || point.text != nil else { throw CompositionError(.semantic, "argument.short", pointer: at + "/short") }
         return point
@@ -267,24 +299,27 @@ public struct ArgumentGraphic: Sendable, Equatable {
         } else if let title {
             parts.append(Node("Title", ["value": .text(DataTable.literal(title)), "size": "sm"]))
         }
-        let body = attempt.arrangement == .house ? house(attempt, width) : stack(attempt, width)
+        let body = [.house, .layers].contains(attempt.arrangement) ? house(attempt, width) : stack(attempt, width)
         guard !parts.isEmpty else { return body }
         return Node("Col", ["gap": 3], [Node("Col", ["gap": 0.5], parts), body])
     }
 
     private func house(_ attempt: Attempt, _ width: Double) -> Node {
+        // Layers have no roof, so their parts look like the cards of the other arrangements.
+        let isHouse = attempt.arrangement == .house, radius: Attr = isHouse ? "none" : "lg"
         let layers = units.enumerated().map { index, unit in
             switch unit {
+            case .point(let point) where index == 0 && !isHouse: Self.box(point, attempt, background: "accent-30", radius: radius, centered: true)
             case .point(let point) where index == 0:
                 Node("Col", ["gap": 0], [
                     Self.drawing(width: width, height: Self.gable, "0,\(Self.gable) \(width / 2),0 \(width),\(Self.gable)"),
                     Node("Box", ["padding": .literal(.object([("x", .string("16px")), ("bottom", .string("12px")), ("top", .string("2px"))])), "background": "accent-soft"],
                          [Self.statement(point, attempt, centered: true)]),
                 ])
-            case .point(let point): Self.box(point, attempt, background: "accent-soft", radius: "none", centered: true)
+            case .point(let point): Self.box(point, attempt, background: "accent-soft", radius: radius, centered: true)
             case .group(_, _, let items):
                 Node("Grid", ["columns": .number(Double(items.count)), "gap": .points(Self.gap)],
-                     items.map { Self.box($0, attempt, background: "surface-secondary", radius: "none", centered: true) })
+                     items.map { Self.box($0, attempt, background: "surface-secondary", radius: radius, centered: true) })
             }
         }
         return Node("Col", ["gap": .points(6)], layers)
@@ -299,7 +334,7 @@ public struct ArgumentGraphic: Sendable, Equatable {
             }
             switch unit {
             case .point(let point): parts.append(Self.box(point, attempt, background: "accent-soft", radius: "lg", centered: false))
-            case .group(_, let grouping, let items): parts.append(Self.group(items, grouping, attempt, width))
+            case .group(_, let grouping, let items): parts.append(group(items, grouping, attempt, width))
             }
         }
         return parts.count == 1 ? parts[0] : Node("Col", ["gap": .points(8)], parts)
@@ -324,18 +359,29 @@ public struct ArgumentGraphic: Sendable, Equatable {
 
     static let gap = 10.0, gable = 30.0, chevron = 28.0, rise = 22.0
 
-    private static func group(_ items: [Point], _ grouping: Grouping, _ attempt: Attempt, _ width: Double) -> Node {
-        func card(_ point: Point) -> Node { box(point, attempt, background: "surface-secondary", radius: "lg", centered: false) }
-        let count = Double(items.count)
+    private func group(_ items: [Point], _ grouping: Grouping, _ attempt: Attempt, _ width: Double) -> Node {
+        let count = Double(items.count), gap = Self.gap, chevron = Self.chevron
+        func statement(_ point: Point, centered: Bool = false) -> Node { Self.statement(point, attempt, centered: centered) }
+        /// The number of a step, and whether it is reached or aimed at.
+        func number(_ index: Int, centered: Bool = false) -> Node {
+            let language = NumberText(locale: locale).language, id = items[index].id
+            let now = id == current ? [DataTable.word(language, "now", de: "jetzt", fr: "actuel")] : [], goal = id == target ? [DataTable.word(language, "goal", de: "Ziel", fr: "objectif")] : []
+            return Self.number((["\(index + 1)"] + now + goal).joined(separator: " · "), centered: centered, stands: !(now + goal).isEmpty)
+        }
+        func ground(_ index: Int, _ usual: Attr = "accent-soft") -> Attr { items[index].id == current ? "accent-40" : items[index].id == target ? "accent-26" : usual }
+        let cards = items.enumerated().map { index, point in
+            guard grouping == .ranking else { return Self.box(point, attempt, background: "surface-secondary", radius: "lg", centered: false) }
+            return Node("Box", ["padding": .points(10), "radius": "lg", "background": "surface-secondary"], [Node("Col", ["gap": 1], [number(index), statement(point)])])
+        }
         switch attempt.arrangement {
-        case .house, .columns:
-            return Node("Grid", ["columns": .number(count), "gap": .points(gap)], items.map(card))
+        case .house, .layers, .columns:
+            return Node("Grid", ["columns": .number(count), "gap": .points(gap)], cards)
         case .grid:
-            return Node("Grid", ["columns": .number(items.count == 4 || items.count == 2 ? 2 : 3), "gap": .points(gap)], items.map(card))
+            return Node("Grid", ["columns": .number(items.count == 4 || items.count == 2 ? 2 : 3), "gap": .points(gap)], cards)
         case .rows:
-            return Node("Col", ["gap": .points(6)], grouping == .peers ? items.map(card) : items.enumerated().map { index, point in
-                Node("Row", ["gap": 3, "align": "start", "padding": .points(10), "radius": "lg", "background": "surface-secondary"], [
-                    number(index, attempt), Node("Box", ["flex": 1], [statement(point, attempt, centered: false)]),
+            return Node("Col", ["gap": .points(6)], grouping == .peers ? cards : items.enumerated().map { index, point in
+                Node("Row", ["gap": 3, "align": "start", "padding": .points(10), "radius": "lg", "background": ground(index, "surface-secondary")], [
+                    number(index), Node("Box", ["flex": 1], [statement(point)]),
                 ])
             })
         case .phases:
@@ -344,24 +390,25 @@ public struct ArgumentGraphic: Sendable, Equatable {
                 let notch = index == 0 ? "" : " \(tip),\(chevron / 2)"
                 let arrow = "0,0 \(wide - tip),0 \(wide),\(chevron / 2) \(wide - tip),\(chevron) 0,\(chevron)" + notch
                 return Node("Col", ["gap": 2], [
-                    drawing(width: wide, height: chevron, arrow, label: number(index, attempt, centered: true)),
-                    Node("Box", ["padding": .literal(.object([("left", .string("4px")), ("right", .string("8px"))]))], [statement(point, attempt, centered: false)]),
+                    Self.drawing(width: wide, height: chevron, arrow, fill: ground(index), label: number(index, centered: true)),
+                    Node("Box", ["padding": .literal(.object([("left", .string("4px")), ("right", .string("8px"))]))], [statement(point)]),
                 ])
             })
-        case .stairs:
+        case .stairs, .valley:
+            let lowest = attempt.arrangement == .stairs ? 0 : items.firstIndex { $0.id == turn } ?? 0
             let gap = 4.0, wide = (width - (count - 1) * gap) / count
             return Node("Row", ["gap": .points(gap), "align": "end"], items.enumerated().map { index, point in
                 Node("Col", ["width": .points(wide), "gap": 0], [
-                    Node("Box", ["padding": .literal(.object([("x", .string("6px")), ("bottom", .string("6px"))]))], [statement(point, attempt, centered: false)]),
-                    Node("Box", ["height": .points(chevron + Double(index) * rise), "padding": .literal(.object([("x", .string("6px")), ("top", .string("2px"))])),
-                                 "background": "accent-soft"], [number(index, attempt)]),
+                    Node("Box", ["padding": .literal(.object([("x", .string("6px")), ("bottom", .string("6px"))]))], [statement(point)]),
+                    Node("Box", ["height": .points(chevron + Double(abs(index - lowest)) * Self.rise), "padding": .literal(.object([("x", .string("6px")), ("top", .string("2px"))])),
+                                 "background": ground(index)], [number(index)]),
                 ])
             })
         case .pyramid:
             // The first step carries the others, so it is the widest and stands at the bottom.
             return Node("Col", ["gap": .points(4), "align": "center"], items.enumerated().reversed().map { index, point in
-                Node("Box", ["width": .points(width * (1 - 0.6 * Double(index) / (count - 1))), "padding": .points(8), "background": "accent-soft"],
-                     [number(index, attempt, centered: true), statement(point, attempt, centered: true)])
+                Node("Box", ["width": .points(width * (1 - 0.6 * Double(index) / (count - 1))), "padding": .points(8), "background": ground(index)],
+                     [number(index, centered: true), statement(point, centered: true)])
             })
         }
     }
@@ -377,20 +424,32 @@ public struct ArgumentGraphic: Sendable, Equatable {
             Node("Text", ["value": .text(DataTable.literal(text)), "size": .text(attempt.size), "weight": weight, "textAlign": centered ? "center" : "start"])
         }
         let text = attempt.short ? point.short ?? point.text : point.text
-        let all = Node("Col", ["gap": 0.5], [point.title.map { words($0, "semibold") }, text.map { words($0, "regular") }].compactMap { $0 })
+        let figure = point.figure.map { Node("Title", ["value": .text(DataTable.literal($0)), "size": "lg", "textAlign": centered ? "center" : "start"]) }
+        let size = fontSizes[sizeNames.firstIndex(of: attempt.size) ?? 2], top = Int(((size * 1.42 - 5) / 2).rounded())
+        // A list reads from its dots, so it is not centered.
+        let list = point.points.isEmpty ? nil : Node("Col", ["gap": .points(4), "padding": .literal(.object([("top", .string("6px"))]))], point.points.map { text in
+            Node("Row", ["gap": .points(8), "align": "start"], [
+                Node("Box", ["padding": .literal(.object([("top", .string("\(top)px"))]))], [Node("Box", ["width": .points(5), "height": .points(5), "radius": "full", "background": "secondary"])]),
+                Node("Box", ["flex": 1], [Node("Text", ["value": .text(DataTable.literal(text)), "size": .text(attempt.size)])]),
+            ])
+        })
+        let all = Node("Col", ["gap": 0.5], [figure, point.title.map { words($0, "semibold") }, text.map { words($0, "regular") }, list].compactMap { $0 })
         guard let icon = point.icon.map(ProfileTemplates.iconMark) else { return all }
         // Rows have room beside the icon, narrow columns only below it.
         return attempt.arrangement == .rows ? Node("Row", ["gap": .points(10), "align": "start"], [icon, Node("Box", ["flex": 1], [all])])
             : Node("Col", ["gap": .points(6)], [Node("Row", ["justify": centered ? "center" : "start"], [icon]), all])
     }
 
-    private static func number(_ index: Int, _ attempt: Attempt, centered: Bool = false) -> Node {
-        Node("Text", ["value": .text("\(index + 1)"), "size": "sm", "weight": "semibold", "color": "secondary", "textAlign": centered ? "center" : "start"])
+    private static func number(_ text: String, centered: Bool, stands: Bool) -> Node {
+        var attributes: [String: Attr] = ["value": .text(text), "size": "sm", "weight": "semibold", "textAlign": centered ? "center" : "start"]
+        // Grey is only readable on a light ground.
+        if !stands { attributes["color"] = "secondary" }
+        return Node("Text", attributes)
     }
 
     /// A filled polygon that is as wide as its place, with an optional line of text in its middle.
-    private static func drawing(width: Double, height: Double, _ points: String, label: Node? = nil) -> Node {
-        var items = [Node("OverlayItem", ["x": 0, "y": 0], [Node("Shape", ["kind": "polygon", "points": .text(points), "fill": "accent-soft", "strokeWidth": 0])])]
+    private static func drawing(width: Double, height: Double, _ points: String, fill: Attr = "accent-soft", label: Node? = nil) -> Node {
+        var items = [Node("OverlayItem", ["x": 0, "y": 0], [Node("Shape", ["kind": "polygon", "points": .text(points), "fill": fill, "strokeWidth": 0])])]
         if let label { items.append(Node("OverlayItem", ["x": 0, "y": .number((height - 20) / 2)], [Node("Box", ["width": .points(width)], [label])])) }
         return Node("Overlay", ["width": .points(width), "height": .points(height)], items)
     }

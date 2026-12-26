@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Lunch is the next step",
+    "form": "portfolio",
+    "axes": {
+      "x": { "title": "Feasibility", "low": "hard", "high": "easy" },
+      "y": { "title": "Effect", "low": "small", "high": "large" }
+    },
+    "zones": [
+      "Prepare",
+      "Start now",
+      "Leave",
+      "On the side"
+    ],
+    "highlight": "Start now",
+    "size": "cost in the first year",
+    "items": [
+      { "title": "Own bakery", "x": 20, "y": 76, "size": 40 },
+      { "title": "Lunch menu", "x": 70, "y": 82, "size": 22 },
+      { "title": "Second café", "x": 34, "y": 26, "size": 60 },
+      { "title": "Shorter menu", "x": 64, "y": 30, "size": 3 }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}
