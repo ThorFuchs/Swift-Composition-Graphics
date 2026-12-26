@@ -178,6 +178,13 @@ import Testing
                 }
             }
         }
+        for form in ["hub", "cycle"] {
+            for width in [680, 300] {
+                let result = try drawing(document(form, full(5), #""center": "Middle", "headings": "bar""#, width: width)), at = places(result)
+                for index in 1...5 { #expect(try #require(at["Title\(index)"]).y < #require(at["Words\(index)"]).y, "\(form) \(width)") }
+                #expect(result.diagnostics.isEmpty && (width == 300) != result.limitations.isEmpty)
+            }
+        }
         #expect(message(document("groups", grouped("A", "B"), #""headings": "big""#)).contains("outline.headings at /outline/headings"))
     }
 

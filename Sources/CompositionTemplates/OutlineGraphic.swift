@@ -90,8 +90,8 @@ public struct OutlineGraphic: Sendable, Equatable {
         var options: Set<String> {
             switch self {
             case .pyramid, .blocks: ["direction"]
-            case .hub: ["center", "arrows"]
-            case .cycle: ["center"]
+            case .hub: ["center", "arrows", "headings"]
+            case .cycle: ["center", "headings"]
             case .sides: ["marks", "headings"]
             case .groups: ["headings"]
             case .people, .quotes: ["crop"]
@@ -168,7 +168,7 @@ public struct OutlineGraphic: Sendable, Equatable {
         /// A plus for the first side and a minus for the second.
         case plusMinus = "plus-minus"
     }
-    /// How the name of a group stands in its card.
+    /// How the name of a group, a point or a step stands in its card.
     public enum Headings: String, Sendable, CaseIterable {
         /// In bold above the points.
         case plain
@@ -201,7 +201,7 @@ public struct OutlineGraphic: Sendable, Equatable {
     public let arrows: Arrows
     /// The signs of two sides.
     public let marks: Marks
-    /// How the names of groups, fields and sides stand in their cards.
+    /// How the names of groups, fields, sides, points and steps stand in their cards.
     public let headings: Headings
     /// The shape of the pictures.
     public let crop: Crop

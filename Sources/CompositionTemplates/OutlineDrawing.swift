@@ -30,7 +30,7 @@ extension OutlineGraphic {
             return room >= 130 ? ladder(room, extra: 16, atMost: min(260, figure(width) * 2 / Double(items.count))) : nil
         case (.hub, _), (.cycle, _):
             let card = radialCard(width)
-            return card >= 116 ? ladder(card - 20, extra: hasIcons ? 26 + Measure.icon : 20, atMost: 200 + (hasIcons ? Measure.icon + 6 : 0)) : nil
+            return card >= 116 ? ladder(card - 20, extra: hasBars ? 36 : hasIcons ? 26 + Measure.icon : 20, atMost: 200 + (hasIcons ? Measure.icon + 6 : 0)) : nil
         case (.organization, .hanging):
             let tops = hangingColumns.count
             return columns(columnWidth(tops, width - levelRoom), atLeast: 104)
@@ -72,6 +72,8 @@ extension OutlineGraphic {
     var groupColumns: Int { let count = groups.count; return count <= 4 ? count : count <= 6 ? 3 : 4 }
     /// The distance of two events that stand by turns above and below the line. The last text ends at the right edge.
     func alternatingPitch(_ width: Double) -> Double { (width + Measure.gap) / Double(items.count + 1) }
+    /// Whether the cards around a middle have bars. Without a text below, a bar would be the whole card.
+    var hasBars: Bool { headings == .bar && items.contains { $0.title != nil && $0.text != nil } }
     var hasIcons: Bool { items.contains { $0.icon != nil } }
     /// The width of the names of the levels, with the gap behind them.
     var levelRoom: Double { levelNames.isEmpty ? 0 : Measure.level + Measure.gap }
@@ -142,8 +144,8 @@ extension OutlineGraphic {
             .text("accent-\(Int((40 - 28 * Double(level) / Double(max(1, count - 1))).rounded()))")
         }
 
-        private func number(_ index: Int) -> Node {
-            Node("Box", ["width": .points(24), "height": .points(24), "radius": "full", "background": "accent-22", "justify": "center", "align": "center"],
+        private func number(_ index: Int, background: Attr = "accent-22") -> Node {
+            Node("Box", ["width": .points(24), "height": .points(24), "radius": "full", "background": background, "justify": "center", "align": "center"],
                  [Node("Text", ["value": .text("\(index + 1)"), "size": "xs", "weight": "semibold", "textAlign": "center"])])
         }
 
@@ -300,6 +302,11 @@ extension OutlineGraphic {
                 }
             }
             for (index, item) in graphic.items.enumerated() {
+                if graphic.hasBars {
+                    let (x, y) = at(places[index].x - wide / 2, places[index].y - height / 2)
+                    canvas.add(cell(barred(item, index, centered: isHub), wide, height, background: "surface-secondary", top: true), x, y)
+                    continue
+                }
                 let content = isHub ? point(item, centered: true) : Node("Row", ["gap": .points(8), "align": "start"], [number(index), Node("Box", ["flex": 1, "padding": .literal(.object([("top", .string("2px"))]))], [statement(item)])])
                 let (x, y) = at(places[index].x - wide / 2, places[index].y - height / 2)
                 canvas.add(cell([content], wide, height, padding: .points(Measure.padding), background: "surface-secondary"), x, y)
@@ -312,11 +319,26 @@ extension OutlineGraphic {
             return canvas.node
         }
 
+        /// The title of a point or step in a tinted bar, with its icon or number, and its text below.
+        private func barred(_ item: Item, _ index: Int, centered: Bool) -> [Node] {
+            var parts: [Node] = []
+            // Icons stand at the start of the bar, and so do all words then.
+            let centered = centered && !graphic.hasIcons
+            if let title = item.title {
+                let sign: Node? = graphic.form == .cycle ? number(index, background: "surface") : item.icon.map { Node("Icon", ["name": .text(DataTable.literal($0)), "size": "md"]) }
+                let name = words(title, bold: true, centered: centered), content = sign.map { Node("Row", ["gap": .points(8), "align": "center"], [$0, Node("Box", ["flex": 1], [name])]) } ?? name
+                parts.append(Node("Box", ["padding": .literal(.object([("x", .string("10px")), ("y", .string(graphic.form == .cycle ? "6px" : "8px"))])), "background": "accent-22"], [content]))
+            }
+            if let text = item.text { parts.append(Node("Box", ["padding": .points(Measure.padding), "flex": 1, "justify": centered ? "center" : "start"], [words(text, centered: centered)])) }
+            return parts
+        }
+        private func barredCard(_ item: Item, _ index: Int) -> Node { Node("Col", ["gap": 0, "radius": "lg", "background": "surface-secondary"], barred(item, index, centered: false)) }
+
         private var hubRows: Node {
             let arrow: [Node] = graphic.arrows == .none ? [] : [Node("Box", ["padding": .literal(.object([("left", .string("3px"))]))], [
                 Node("Icon", ["name": graphic.arrows == .in ? "arrow-up" : "arrow-down", "size": "sm", "color": "secondary"]),
             ])]
-            return stacked([card([words(graphic.center ?? "", bold: true)], background: "accent-30")] + arrow + [guided(graphic.items.map { card([point($0, centered: false)]) })])
+            return stacked([card([words(graphic.center ?? "", bold: true)], background: "accent-30")] + arrow + [guided(graphic.items.enumerated().map { graphic.hasBars ? barredCard($1, $0) : card([point($1, centered: false)]) })])
         }
 
         /// The parts below something, behind a line that shows where they belong.
@@ -329,7 +351,8 @@ extension OutlineGraphic {
         private var cycleRows: Node {
             let language = NumberText(locale: graphic.locale).language
             let steps = graphic.items.enumerated().map { index, item in
-                card([Node("Row", ["gap": .points(10), "align": "start"], [number(index), Node("Box", ["flex": 1], [statement(item)])])])
+                graphic.hasBars ? barredCard(item, index)
+                    : card([Node("Row", ["gap": .points(10), "align": "start"], [number(index), Node("Box", ["flex": 1], [statement(item)])])])
             }
             let again = Node("Row", ["gap": 2, "align": "center", "padding": .literal(.object([("left", .string("14px"))]))], [
                 Node("Icon", ["name": "refresh-cw", "size": "sm", "color": "secondary"]), words(DataTable.word(language, "Then again from 1", de: "Dann wieder bei 1", fr: "Puis de nouveau à 1"), color: "secondary"),
