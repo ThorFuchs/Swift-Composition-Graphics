@@ -2,24 +2,10 @@
 
 ## Unreleased
 
-An app that switches over `OutlineGraphic.Form`, `ArgumentGraphic.Grouping`, `ArgumentGraphic.Arrangement`, `SceneItem` or
-`Diagnostic.Code` has to handle their new cases.
+An app that switches over `Diagnostic.Code` has to handle its new case `reduced`.
 
 ### Added
 
-- Ten forms of an `outline`: `matrix` describes several things by the same aspects in words, `shifts` shows what
-  changes from before to after, and `roadmap` shows plans and events in lanes over rough periods. In a narrow frame
-  they stand below each other.
-- `portfolio` places things by two judgements and their size, `chain` links statements with words such as “therefore”,
-  `reasons` leads to one conclusion, `choices` marks what is chosen, `drivers` and `questions` are trees from left to
-  right, and `process` shows steps and what carries all of them. Each form has a document in `Examples/Outline`.
-- The points of `groups` can stand out and have numbers through all groups.
-- An `argument` can show a `ranking`, a large `figure` and a list of `points` for each statement, the `current` and the
-  `target` step, a `valley` of steps, and a house in `layers` without a roof. Five documents in `Examples/Argument`.
-- `MessageFigure`: a document with a `figure` in place of a `profile`. It shows a message with one to four diagrams of any
-  renderer, and beside or below them numbers, points and quotes. Two documents in `Examples/Figure`.
-- `LocalAssets.addDrawing(_:pdf:svg:png:size:)` takes a drawing of another renderer as it is, with its text. A PDF shows
-  its PDF page, and an SVG shows its SVG as an image of its own, in which nothing runs and nothing is loaded.
 - `Diagnostic.Code.reduced` notes a drawing that is shown at less than 90 percent of its size.
 
 ### Changed
@@ -34,6 +20,31 @@ An app that switches over `OutlineGraphic.Form`, `ArgumentGraphic.Grouping`, `Ar
 - In the refined finish, a long name of a phase wraps in a user journey, where it was cut with “…”, and a long name of a
   critical task stays in its column in a Gantt chart.
 - `groups` and `milestones` put a long name above the points instead of refusing the document.
+- The PDF of a message figure shows the page of a drawing as a reader does: its visible part, turned as it says, and never
+  stretched. A damaged PDF was an empty place.
+
+## 0.11.0 - 2026-12-26
+
+An app that switches over `OutlineGraphic.Form`, `ArgumentGraphic.Grouping`, `ArgumentGraphic.Arrangement` or `SceneItem`
+has to handle their new cases.
+
+### Added
+
+- Ten forms of an `outline`: `matrix` describes several things by the same aspects in words, `shifts` shows what
+  changes from before to after, and `roadmap` shows plans and events in lanes over rough periods. In a narrow frame
+  they stand below each other.
+- `portfolio` places things by two judgements and their size, `chain` links statements with words such as “therefore”,
+  `reasons` leads to one conclusion, `choices` marks what is chosen, `drivers` and `questions` are trees from left to
+  right, and `process` shows steps and what carries all of them. Each form has a document in `Examples/Outline`.
+- The options `columns` and `rows` of a `matrix` name all its things and aspects in order, also where a pair is missing.
+- The points of `groups` can stand out and have numbers through all groups.
+- An `argument` can show a `ranking`, a large `figure` and a list of `points` for each statement, the `current` and the
+  `target` step, a `valley` of steps, and a house in `layers` without a roof. Five documents in `Examples/Argument`.
+- `MessageFigure`: a document with a `figure` in place of a `profile`. It shows a message with one to four diagrams of any
+  renderer, and beside or below them numbers, points and quotes. Two documents in `Examples/Figure`.
+- `LocalAssets.addDrawing(_:pdf:svg:png:size:)` takes a drawing of another renderer as it is, with its text. A PDF shows
+  its PDF page, and an SVG shows its SVG as an image of its own, in which nothing runs and nothing is loaded.
+  A message figure shows a drawing at most at its own size.
 
 ## 0.10.0 - 2026-12-26
 
