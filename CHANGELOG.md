@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+An app that switches over `OutlineGraphic.Form` has to handle its new cases `.matrix`, `.shifts` and `.roadmap`.
+
+### Added
+
+- Three forms of an `outline`: `matrix` describes several things by the same aspects in words, `shifts` shows what
+  changes from before to after, and `roadmap` shows plans and events in lanes over rough periods. In a narrow frame
+  they stand below each other. Three documents in `Examples/Outline`.
+
 ## 0.9.0 - 2026-12-26
 
 An app that switches over `ProfileTemplates.Limitation` has to handle its new cases `.shortWording` and

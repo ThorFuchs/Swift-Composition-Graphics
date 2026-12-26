@@ -199,6 +199,44 @@ import Testing
         #expect(message(document("rings", marked)).contains("unknownField at /outline/items/0/icon"))
     }
 
+    @Test func aMatrixKeepsItsPlacesAndGroupsByThingInRows() throws {
+        let items = [("A", "One", "a1"), ("B", "One", "b1"), ("B", "Two", "b2"), ("B", "Two", "b3")].map { #"{"column": "\#($0.0)", "row": "\#($0.1)", "text": "\#($0.2)"}"# }
+        let wide = places(try drawing(document("matrix", items, #""highlight": "B""#))), narrow = try drawing(document("matrix", items, width: 220))
+        let first = try #require(wide["a1"]), beside = try #require(wide["b1"]), below = try #require(wide["b2"]), again = try #require(wide["b3"])
+        #expect(first.y == beside.y && first.x < beside.x && beside.y < below.y && below.y < again.y && below.x == again.x)
+        // Below each other, a thing has only the aspects that something is said about.
+        #expect(narrow.limitations == [.otherArrangement] && runs(narrow).map(\.text).filter { $0 == "Two" }.count == 1)
+        #expect(message(document("matrix", items, #""highlight": "C""#)).contains("outline.highlight.unknown at /outline/highlight"))
+        #expect(message(document("matrix", [#"{"column": "A", "text": "a"}"#, #"{"column": "A", "row": "One", "text": "a"}"#])).contains("required at /outline/items/0/row"))
+        let many = (1...8).map { #"{"column": "C\#($0)", "row": "One", "text": "a"}"# }
+        #expect(message(document("matrix", many)).contains("outline.columns.count at /outline/items"))
+    }
+
+    @Test func shiftsReadFromBeforeToAfter() throws {
+        let items = [#"{"before": "Old", "after": "New"}"#]
+        let wide = places(try drawing(document("shifts", items, #""locale": "de""#))), narrow = places(try drawing(document("shifts", items, #""columns": ["Today", "Soon"]"#, width: 260)))
+        #expect(try #require(wide["Old"]).x < #require(wide["New"]).x && wide["Von"] != nil && wide["Zu"] != nil)
+        #expect(try #require(narrow["Old"]).y < #require(narrow["New"]).y && narrow["Today"] != nil && narrow["Soon"] != nil)
+        #expect(message(document("shifts", [#"{"title": "A", "before": "Old"}"#])).contains("required at /outline/items/0/after"))
+    }
+
+    @Test func plansStandInTheirPeriodsAndNeverOnEachOther() throws {
+        let periods = #""periods": ["Q1", "Q2", "Q3"]"#
+        func plan(_ title: String, _ lane: String, _ start: String, _ more: String = "") -> String { #"{"title": "\#(title)", "group": "\#(lane)", "start": "\#(start)"\#(more)}"# }
+        let items = [plan("Late", "Lane", "Q3"), plan("Long", "Lane", "Q1", #", "end": "Q2""#), plan("Event", "Lane", "Q2", #", "milestone": true"#), plan("Other", "Second", "Q2")]
+        let result = try drawing(document("roadmap", items, periods)), at = places(result)
+        let late = try #require(at["Late"]), long = try #require(at["Long"]), event = try #require(at["Event"]), other = try #require(at["Other"])
+        #expect(result.limitations.isEmpty && long.y == late.y && long.x < late.x && event.y > long.y && other.y > event.y)
+        #expect(other.x > long.x && other.x < late.x)
+        let rows = places(try drawing(document("roadmap", items, periods, width: 220)))
+        #expect(rows["Q1\u{A0}–\u{A0}Q2"] != nil || rows["Q1 – Q2"] != nil)
+        #expect(message(document("roadmap", items)).contains("required at /outline/periods"))
+        #expect(message(document("roadmap", [plan("A", "L", "Q4")], periods)).contains("outline.period.unknown at /outline/items/0/start"))
+        #expect(message(document("roadmap", [plan("A", "L", "Q2", #", "end": "Q1""#)], periods)).contains("outline.period.order at /outline/items/0/end"))
+        #expect(message(document("roadmap", [plan("A", "L", "Q1", #", "end": "Q2", "milestone": true"#)], periods)).contains("outline.milestone.end at /outline/items/0/end"))
+        #expect(message(document("roadmap", [plan("A", "L", "Q1")], #""periods": ["Q1", "Q1"]"#)).contains("outline.periods.duplicate at /outline/periods"))
+    }
+
     // MARK: Room
 
     @Test(arguments: OutlineGraphic.Form.allCases) func everyWordIsDrawnAtEveryWidth(_ form: OutlineGraphic.Form) throws {
@@ -209,10 +247,13 @@ import Testing
             if form.itemKeys.contains("role") { fields.append(#""role": "Qualitätssicherung""#) }
             if form.groupCounts != nil { fields.append(#""group": "Gruppe \#(form == .sides ? index % 2 : index)""#) }
             if form.itemKeys.contains("parent"), index > 1 { fields.append(#""parent": "Umweltverträglichkeit \#(index == 4 ? 2 : 1)""#) }
+            if form == .matrix { fields = [#""row": "Umweltverträglichkeit \#(index)""#, #""column": "Gruppe""#, #""text": "\#(long)""#] }
+            if form == .shifts { fields += [#""before": "\#(long)""#, #""after": "Freigabe""#] }
+            if form == .roadmap { fields += [#""start": "Q\#(index)""#] }
             if form == .milestones { fields.append(#""period": "Dezember 2026""#) }
             return "{" + fields.joined(separator: ", ") + "}"
         }
-        let extra = form == .hub ? #""center": "Genehmigung""# : ""
+        let extra = form == .hub ? #""center": "Genehmigung""# : form == .roadmap ? #""periods": ["Q1", "Q2", "Q3", "Q4"]"# : ""
         for width in [240, 340, 480, 680, 1200] {
             let result = try drawing(document(form.rawValue, items, extra, width: width)), words = runs(result)
             let text = words.map(\.text).joined(separator: " ").replacingOccurrences(of: "\u{A0}", with: " ")

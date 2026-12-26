@@ -2,7 +2,8 @@
 import CompositionCore
 import Foundation
 
-/// Points in words as a picture: levels, rings, groups, a hub, a cycle, people, quotes, a hierarchy or milestones.
+/// Points in words as a picture: levels, rings, groups, a hub, a cycle, people, quotes, a hierarchy, milestones,
+/// a table of statements, changes or a roadmap.
 ///
 /// Every form reads the same list of items, so a form can change without new data. The fields `group`, `parent` and
 /// `period` say how the items belong together, and each form takes only the fields that it shows.
@@ -48,6 +49,12 @@ public struct OutlineGraphic: Sendable, Equatable {
         case blocks
         /// Events in their order, with a time and a few words.
         case milestones
+        /// Several things described by the same aspects: a column for each thing, a row for each aspect.
+        case matrix
+        /// What changes, each with how it was and how it will be.
+        case shifts
+        /// Plans in lanes over rough periods.
+        case roadmap
 
         /// The arrangements that the form can have. The first is the preferred one, and rows always have room.
         public var arrangements: [Arrangement] {
@@ -57,7 +64,7 @@ public struct OutlineGraphic: Sendable, Equatable {
             case .hub, .cycle: [.radial, .rows]
             case .organization: [.columns, .hanging, .rows]
             case .milestones: [.columns, .alternating, .rows]
-            case .fields, .groups, .sides, .people, .quotes, .blocks: [.columns, .rows]
+            case .fields, .groups, .sides, .people, .quotes, .blocks, .matrix, .shifts, .roadmap: [.columns, .rows]
             }
         }
         /// How many items the form can show.
@@ -70,11 +77,13 @@ public struct OutlineGraphic: Sendable, Equatable {
             case .people: 1...24
             case .quotes: 2...12
             case .milestones: 2...16
-            case .fields, .groups, .sides, .organization, .blocks: 1...60
+            case .shifts: 1...10
+            case .matrix: 2...80
+            case .fields, .groups, .sides, .organization, .blocks, .roadmap: 1...60
             }
         }
         var groupCounts: ClosedRange<Int>? {
-            switch self { case .fields: 4...4; case .sides: 2...2; case .groups: 2...8; default: nil }
+            switch self { case .fields: 4...4; case .sides: 2...2; case .groups: 2...8; case .roadmap: 1...10; default: nil }
         }
         var itemKeys: Set<String> {
             switch self {
@@ -84,6 +93,9 @@ public struct OutlineGraphic: Sendable, Equatable {
             case .blocks: ["id", "title", "text", "parent"]
             case .milestones: ["id", "title", "text", "period"]
             case .hub: ["id", "title", "text", "icon"]
+            case .matrix: ["id", "text", "column", "row"]
+            case .shifts: ["id", "title", "before", "after"]
+            case .roadmap: ["id", "title", "text", "group", "start", "end", "milestone"]
             case .pyramid, .rings, .cycle: ["id", "title", "text"]
             }
         }
@@ -97,6 +109,9 @@ public struct OutlineGraphic: Sendable, Equatable {
             case .people, .quotes: ["crop"]
             case .organization: ["crop", "levels"]
             case .fields: ["columns", "rows", "center", "headings"]
+            case .matrix: ["highlight"]
+            case .shifts: ["columns"]
+            case .roadmap: ["periods"]
             case .rings, .milestones: []
             }
         }
@@ -143,6 +158,14 @@ public struct OutlineGraphic: Sendable, Equatable {
         /// Whether a position assists the one above it instead of leading a part of the organization. It stands beside
         /// the line, belongs to no level, and nobody reports to it.
         public var isAssistant = false
+        /// The thing that a statement of a matrix is about, and the aspect.
+        public var column: String?, row: String?
+        /// How it was, and how it will be.
+        public var before: String?, after: String?
+        /// The first and the last period of a plan, as places in ``OutlineGraphic/periods``.
+        public var span: ClosedRange<Int>?
+        /// Whether a plan is an event within its period instead of work that lasts.
+        public var isMilestone = false
     }
 
     /// Which way a pyramid points, and where the root of the blocks stands.
@@ -205,12 +228,18 @@ public struct OutlineGraphic: Sendable, Equatable {
     public let headings: Headings
     /// The shape of the pictures.
     public let crop: Crop
-    /// The names of the two columns and the two rows of four fields; empty without names.
+    /// The names of the two columns and the two rows of four fields, or of how it was and how it will be; empty without names.
     public let columnNames: [String], rowNames: [String]
     /// The names of an organization's levels from top to bottom; empty without names.
     public let levelNames: [String]
+    /// The periods of a roadmap from the first to the last.
+    public let periods: [String]
+    /// The column of a matrix that stands out.
+    public let highlight: String?
     /// The preferred arrangement.
     public let arrangement: Arrangement
+    /// The most things and aspects of a matrix.
+    public static let maximumColumns = 7, maximumRows = 16
     /// The smallest and the preferred size of the items' text, in points.
     public let fontSize: ClosedRange<Double>
 
@@ -244,12 +273,24 @@ public struct OutlineGraphic: Sendable, Equatable {
         rowNames = try pair("rows")
         levelNames = try o["levels"] == nil ? [] : DataTable.array(o, "levels", at).enumerated().map { try DataTable.text($1, at + "/levels/\($0)") }
 
+        let periods = try form != .roadmap ? [] : DataTable.array(o, "periods", at).enumerated().map { try DataTable.text($1, at + "/periods/\($0)") }
+        guard form != .roadmap || (2...12).contains(periods.count) else { throw CompositionError(.schema, "outline.periods.count", pointer: at + "/periods") }
+        guard Set(periods).count == periods.count else { throw CompositionError(.semantic, "outline.periods.duplicate", pointer: at + "/periods") }
+        self.periods = periods
+        highlight = try DataTable.optionalText(o["highlight"], at + "/highlight")
+
         let wires = try DataTable.array(o, "items", at)
         guard form.counts.contains(wires.count) else { throw CompositionError(.schema, "outline.items.count", pointer: at + "/items") }
-        let items = try wires.enumerated().map { try Self.item($1, form, at + "/items/\($0)") }
+        let items = try wires.enumerated().map { try Self.item($1, form, periods, at + "/items/\($0)") }
         self.items = items
         if let counts = form.groupCounts {
             guard counts.contains(Set(items.compactMap(\.group)).count) else { throw CompositionError(.semantic, "outline.groups.count", pointer: at + "/items") }
+        }
+        if form == .matrix {
+            let things = Set(items.compactMap(\.column))
+            guard (1...Self.maximumColumns).contains(things.count) else { throw CompositionError(.semantic, "outline.columns.count", pointer: at + "/items") }
+            guard Set(items.compactMap(\.row)).count <= Self.maximumRows else { throw CompositionError(.semantic, "outline.rows.count", pointer: at + "/items") }
+            guard highlight.map(things.contains) ?? true else { throw CompositionError(.semantic, "outline.highlight.unknown", pointer: at + "/highlight") }
         }
         try Self.checkParents(items, at + "/items")
 
@@ -274,7 +315,7 @@ public struct OutlineGraphic: Sendable, Equatable {
         return value
     }
 
-    private static func item(_ wire: JSONValue, _ form: Form, _ at: String) throws -> Item {
+    private static func item(_ wire: JSONValue, _ form: Form, _ periods: [String], _ at: String) throws -> Item {
         let o = try DataTable.object(wire, form.itemKeys, at)
         func text(_ key: String) throws -> String? { try DataTable.optionalText(o[key], at + "/" + key) }
         var item = Item(id: try text("id"), title: try text("title"), text: try text("text"), group: try text("group"), parent: try text("parent"),
@@ -284,9 +325,29 @@ public struct OutlineGraphic: Sendable, Equatable {
             guard !value || item.parent != nil else { throw CompositionError(.schema, "required", pointer: at + "/parent") }
             item.isAssistant = value
         }
+        (item.column, item.row, item.before, item.after) = (try text("column"), try text("row"), try text("before"), try text("after"))
+        for key in ["column", "row", "before", "after", "start"] where form.itemKeys.contains(key) {
+            guard o[key] != nil else { throw CompositionError(.schema, "required", pointer: at + "/" + key) }
+        }
+        if let milestone = o["milestone"] {
+            guard let value = milestone.bool else { throw CompositionError(.schema, "outline.milestone", pointer: at + "/milestone") }
+            item.isMilestone = value
+        }
+        if form == .roadmap {
+            func place(_ key: String) throws -> Int? {
+                guard let name = try text(key) else { return nil }
+                guard let place = periods.firstIndex(of: name) else { throw CompositionError(.semantic, "outline.period.unknown", pointer: at + "/" + key) }
+                return place
+            }
+            let start = try place("start") ?? 0, end = try place("end")
+            // An event stands in one period, so an end would say something that the drawing does not show.
+            guard end == nil || !item.isMilestone else { throw CompositionError(.semantic, "outline.milestone.end", pointer: at + "/end") }
+            guard (end ?? start) >= start else { throw CompositionError(.semantic, "outline.period.order", pointer: at + "/end") }
+            item.span = start...(end ?? start)
+        }
         item.id = item.id ?? item.title
-        let named = form == .people || form == .quotes || form == .organization
-        guard item.title != nil || (!named && item.text != nil) else { throw CompositionError(.schema, "required", pointer: at + "/title") }
+        let named = form == .people || form == .quotes || form == .organization || form == .roadmap
+        guard item.title != nil || (!named && item.text != nil) || form == .shifts else { throw CompositionError(.schema, "required", pointer: at + "/title") }
         guard item.group != nil || form.groupCounts == nil else { throw CompositionError(.schema, "required", pointer: at + "/group") }
         guard item.text != nil || form != .quotes else { throw CompositionError(.schema, "required", pointer: at + "/text") }
         guard item.period != nil || form != .milestones else { throw CompositionError(.schema, "required", pointer: at + "/period") }

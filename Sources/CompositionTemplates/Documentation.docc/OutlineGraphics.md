@@ -1,6 +1,7 @@
 # Outline graphics
 
-Show points in words as levels, rings, groups, a hub, a cycle, people, quotes, a hierarchy or milestones.
+Show points in words as levels, rings, groups, a hub, a cycle, people, quotes, a hierarchy, milestones, a table of
+statements, changes or a roadmap.
 
 ## Overview
 
@@ -50,11 +51,19 @@ points of equal rank, use an <doc:ArgumentGraphics>.
 | `organization` | Who reports to whom | up to 60 | `role`, `parent`, `picture`, `assistant`, but no `text` | `crop`: `round` or `square`; `levels`, a name for each level |
 | `blocks` | A hierarchy in which a part is as wide as what stands on or below it | up to 60 | `parent` | `direction`: `down` (root at the top) or `up` |
 | `milestones` | Events in their order | 2 to 16 | `period` (required), as it should be written | |
+| `matrix` | Up to 7 things described by the same aspects, up to 16 | 2 to 80 | `column`, the thing, and `row`, the aspect (both required), but no `title` | `highlight`, the column that stands out |
+| `shifts` | What changes | 1 to 10 | `before` and `after` (required), but no `text` | `columns`, two names in place of “From” and “To” |
+| `roadmap` | Plans in up to 10 lanes over rough periods | up to 60 | `group`, the lane, and `start` (required), `end`, `milestone` | `periods` (required), 2 to 12 names from the first to the last |
 
 An item has a `title`, a `text` or both; people and positions need the `title`, and a quote needs both. A `parent` is the `id` of another
 item, or its title if it has no `id`. An item without a `parent` stands at the top, and there can be several.
 An `assistant` is `true` for a position that assists its `parent`, such as an office or a legal adviser. It stands
 beside the line, belongs to no level, and nobody can report to it.
+
+The columns and rows of a `matrix` stand in the order in which they come up. A place can have several statements, which
+become a list, or none, which stays empty. In a `roadmap`, `start` and `end` are names of `periods`, and without an
+`end` a plan stays within its `start`. A `milestone` is `true` for an event, which has no `end`. Plans of a lane that
+overlap stand below each other. For days and dates, use a Gantt chart: a roadmap shows no exact dates.
 
 `headings` says how the names of groups, fields, sides, points and steps stand in their cards: `plain`, in bold above
 the words, or `bar`, in a tinted bar of their own.

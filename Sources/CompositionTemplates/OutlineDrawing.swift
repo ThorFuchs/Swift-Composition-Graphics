@@ -5,7 +5,7 @@ import Foundation
 extension OutlineGraphic {
     /// The widths and gaps of the drawings, in points.
     private enum Measure {
-        static let gap = 12.0, padding = 10.0, hub = 56.0, spoke = 34.0, card = 210.0, link = 22.0, portrait = 40.0, icon = 32.0, level = 84.0, subject = (width: 172.0, height: 52.0)
+        static let gap = 12.0, padding = 10.0, hub = 56.0, spoke = 34.0, card = 210.0, arrow = 40.0, link = 22.0, portrait = 40.0, icon = 32.0, level = 84.0, subject = (width: 172.0, height: 52.0)
     }
 
     /// The heights to try for cards or levels that share one; `[0]` where each follows its text, nil without room.
@@ -52,6 +52,18 @@ extension OutlineGraphic {
         case (.quotes, _): return columns(columnWidth(peopleColumns(width), width) - 28, atLeast: 150)
         case (.people, _): return columns(columnWidth(peopleColumns(width), width) - 24, atLeast: 96)
         case (.milestones, .alternating): return columns(2 * alternatingPitch(width) - Measure.gap - 14, atLeast: 104)
+        case (.matrix, _):
+            let count = things.count, room = columnWidth(count, width - matrixNames(width) - 4, gap: 4) - 20
+            return columns(room, atLeast: 84)
+        case (.shifts, _):
+            let room = (width - Measure.arrow) / 2 - 24
+            return room >= 130 && items.allSatisfy { max(lines($0.before, room), lines($0.after, room)) <= 9 } ? [0] : nil
+        case (.roadmap, _):
+            let slot = periodWidth(width)
+            return items.allSatisfy { item in
+                let room = Double(item.span?.count ?? 1) * slot - 24 - (item.isMilestone ? 20 : 0)
+                return room >= 40 && lines(item.title, room) + lines(item.text, room) <= 6
+            } ? [0] : nil
         case (.milestones, _): return items.count <= 7 ? columns(columnWidth(items.count, width), atLeast: 92) : nil
         }
     }
@@ -75,6 +87,13 @@ extension OutlineGraphic {
     /// Whether the cards around a middle have bars. Without a text below, a bar would be the whole card.
     var hasBars: Bool { headings == .bar && items.contains { $0.title != nil && $0.text != nil } }
     var hasIcons: Bool { items.contains { $0.icon != nil } }
+    /// The things of a matrix in the order they come up.
+    var things: [String] { items.reduce(into: []) { if let name = $1.column, !$0.contains(name) { $0.append(name) } } }
+    func aspects(of items: [Item]) -> [String] { items.reduce(into: []) { if let name = $1.row, !$0.contains(name) { $0.append(name) } } }
+    /// The width of the names beside the rows of a matrix or the lanes of a roadmap.
+    func matrixNames(_ width: Double) -> Double { min(140, max(84, (width * 0.18).rounded())) }
+    /// The width of a period with the gap behind it.
+    func periodWidth(_ width: Double) -> Double { (width - matrixNames(width) - 8) / Double(max(1, periods.count)) }
     /// The width of the names of the levels, with the gap behind them.
     var levelRoom: Double { levelNames.isEmpty ? 0 : Measure.level + Measure.gap }
     func peopleColumns(_ width: Double) -> Int {
@@ -113,6 +132,12 @@ extension OutlineGraphic {
             case (.people, _): Node("Grid", ["columns": .number(Double(graphic.peopleColumns(width))), "gap": .points(Measure.gap)], graphic.items.map { person($0, beside: false) })
             case (.quotes, .rows): stacked(graphic.items.map { quote($0) })
             case (.quotes, _): Node("Grid", ["columns": .number(Double(graphic.peopleColumns(width))), "gap": .points(Measure.gap)], graphic.items.map { quote($0) })
+            case (.matrix, .rows): matrixRows
+            case (.matrix, _): matrix
+            case (.shifts, .rows): shiftRows
+            case (.shifts, _): shifts
+            case (.roadmap, .rows): roadmapRows
+            case (.roadmap, _): roadmap
             case (.milestones, .rows): milestoneRows
             case (.milestones, .alternating): alternatingMilestones
             case (.milestones, _): milestones
@@ -601,6 +626,129 @@ extension OutlineGraphic {
                 return graphic.headings == .bar ? titled(group.name, [list]) : card([stacked([words(group.name, bold: true), list])])
             }
             return attempt.arrangement == .rows ? stacked(cards) : Node("Grid", ["columns": 2, "gap": .points(Measure.gap)], cards)
+        }
+
+        // MARK: Tables of words
+
+        private func box(_ content: [Node], width: Double, background: Attr? = nil, padding: Double = 10) -> Node {
+            var attributes: [String: Attr] = ["width": .points(width), "padding": .points(padding), "justify": "center"]
+            if let background { attributes["background"] = background; attributes["radius"] = "md" }
+            return Node("Box", attributes, content)
+        }
+
+        /// The statements of one place: a single one as it is, several as a list.
+        private func cellWords(_ items: [Item]) -> [Node] {
+            items.count == 1 ? [words(items[0].text ?? "")] : items.isEmpty ? [] : [points(items)]
+        }
+
+        private var matrix: Node {
+            let columns = graphic.things, names = graphic.matrixNames(width), slot = graphic.columnWidth(columns.count, width - names - 4, gap: 4)
+            let head = Node("Row", ["gap": .points(4), "align": "stretch"], [Node("Box", ["width": .points(names)], [Node("Spacer")])] + columns.map { column in
+                box([words(column, bold: true, centered: true)], width: slot, background: column == graphic.highlight ? "accent-40" : "accent-22")
+            })
+            return stacked([head] + graphic.aspects(of: graphic.items).map { row in
+                Node("Row", ["gap": .points(4), "align": "stretch"], [Node("Box", ["width": .points(names), "padding": .literal(.object([("y", .string("10px")), ("right", .string("8px"))])), "justify": "center"], [words(row, bold: true)])] + columns.map { column in
+                    // An empty place stays visible: nothing is said about it.
+                    box(cellWords(graphic.items.filter { $0.row == row && $0.column == column }), width: slot, background: column == graphic.highlight ? "accent-14" : "surface-secondary")
+                })
+            }, gap: 4)
+        }
+
+        /// One card for each thing, with its aspects below each other.
+        private var matrixRows: Node {
+            stacked(graphic.things.map { column in
+                let items = graphic.items.filter { $0.column == column }
+                return card([stacked([words(column, bold: true)] + graphic.aspects(of: items).map { row in
+                    Node("Col", ["gap": 0.5], [words(row, color: column == graphic.highlight ? nil : "secondary")] + cellWords(items.filter { $0.row == row }))
+                }, gap: 8)], background: column == graphic.highlight ? "accent-14" : "surface-secondary")
+            })
+        }
+
+        private var shiftNames: [String] {
+            let language = NumberText(locale: graphic.locale).language
+            return graphic.columnNames.isEmpty ? [DataTable.word(language, "From", de: "Von", fr: "De"), DataTable.word(language, "To", de: "Zu", fr: "À")] : graphic.columnNames
+        }
+
+        private var shifts: Node {
+            let slot = (width - Measure.arrow) / 2
+            let head = Node("Row", ["gap": .points(Measure.arrow), "align": "end"], shiftNames.map { Node("Box", ["width": .points(slot), "padding": .literal(.object([("x", .string("12px"))]))], [words($0, bold: true, color: "secondary")]) })
+            return stacked([head] + graphic.items.map { item in
+                let change = Node("Row", ["gap": 0, "align": "stretch"], [
+                    box([words(item.before ?? "")], width: slot, background: "surface-secondary", padding: 12),
+                    Node("Box", ["width": .points(Measure.arrow), "justify": "center", "align": "center"], [Node("Icon", ["name": "arrow-right", "size": "md", "color": "secondary"])]),
+                    box([words(item.after ?? "")], width: slot, background: "accent-22", padding: 12),
+                ])
+                guard let title = item.title else { return change }
+                return stacked([Node("Box", ["padding": .literal(.object([("left", .string("12px")), ("top", .string("4px"))]))], [words(title, bold: true)]), change], gap: 4)
+            })
+        }
+
+        private var shiftRows: Node {
+            stacked(graphic.items.map { item in
+                func side(_ index: Int, _ text: String?) -> Node { Node("Col", ["gap": 0.5], [words(shiftNames[index], color: index == 0 ? "secondary" : nil), words(text ?? "")]) }
+                let title = item.title.map { [Node("Box", ["padding": .literal(.object([("top", .string("4px"))]))], [words($0, bold: true)])] } ?? []
+                return stacked(title + [Node("Col", ["gap": 0], [
+                    Node("Box", ["padding": .points(12), "background": "surface-secondary"], [side(0, item.before)]), Node("Box", ["padding": .points(12), "background": "accent-22"], [side(1, item.after)]),
+                ])], gap: 4)
+            }, gap: 12)
+        }
+
+        // MARK: Roadmap
+
+        private var diamond: Node {
+            Node("Overlay", ["width": .points(12), "height": .points(12)], [Node("OverlayItem", ["x": 0, "y": 0], [Node("Shape", ["kind": "polygon", "points": "6,0 12,6 6,12 0,6", "fill": "accent-100", "strokeWidth": 0])])])
+        }
+        /// The words of a plan; an event has its sign before them.
+        private func plan(_ item: Item) -> Node {
+            guard item.isMilestone else { return statement(item) }
+            let top = Int(max(0, (attempt.size * 1.42 - 12) / 2).rounded())
+            return Node("Row", ["gap": .points(8), "align": "start"], [Node("Box", ["padding": .literal(.object([("top", .string("\(top)px"))]))], [diamond]), Node("Box", ["flex": 1], [statement(item)])])
+        }
+
+        /// The plans of a lane in as few lines as they need, so that no two lie on each other.
+        private func lines(of items: [Item]) -> [[Item]] {
+            var lines: [[Item]] = []
+            for item in items.enumerated().sorted(by: { ($0.element.span?.lowerBound ?? 0, $0.offset) < ($1.element.span?.lowerBound ?? 0, $1.offset) }).map(\.element) {
+                if let free = lines.firstIndex(where: { ($0.last?.span?.upperBound ?? -1) < (item.span?.lowerBound ?? 0) }) { lines[free].append(item) } else { lines.append([item]) }
+            }
+            return lines
+        }
+
+        private var roadmap: Node {
+            let names = graphic.matrixNames(width), slot = graphic.periodWidth(width), gap = 4.0
+            func blank(_ wide: Double) -> Node { Node("Box", ["width": .points(wide)], [Node("Spacer")]) }
+            let head = Node("Row", ["gap": 0, "align": "stretch"], [blank(names + 8)] + graphic.periods.map { period in
+                Node("Box", ["width": .points(slot), "padding": .literal(.object([("right", .string("4px"))]))], [Node("Box", ["flex": 1, "padding": .points(8), "radius": "md", "background": "surface-secondary", "justify": "center"], [words(period, bold: true, centered: true)])])
+            })
+            let lanes = graphic.groups.map { lane -> Node in
+                let rows = lines(of: lane.items).map { line -> Node in
+                    var parts: [Node] = [], next = 0
+                    for item in line {
+                        let span = item.span ?? 0...0
+                        if span.lowerBound > next { parts.append(blank(Double(span.lowerBound - next) * slot)) }
+                        var attributes: [String: Attr] = ["flex": 1, "padding": .points(8), "radius": "md", "justify": "center"]
+                        if !item.isMilestone { attributes["background"] = "accent-22" }
+                        parts.append(Node("Box", ["width": .points(Double(span.count) * slot), "padding": .literal(.object([("right", .string("\(Int(gap))px"))]))], [Node("Box", attributes, [plan(item)])]))
+                        next = span.upperBound + 1
+                    }
+                    return Node("Row", ["gap": 0, "align": "stretch"], parts)
+                }
+                return Node("Row", ["gap": .points(8), "align": "stretch"], [
+                    Node("Box", ["width": .points(names), "padding": .literal(.object([("y", .string("8px"))]))], [words(lane.name, bold: true)]), Node("Box", ["flex": 1], [stacked(rows, gap: gap)]),
+                ])
+            }
+            let rule = Node("Box", ["height": .points(1), "background": "border"])
+            return stacked([head] + lanes.flatMap { [rule, $0] }, gap: 6)
+        }
+
+        private var roadmapRows: Node {
+            stacked(graphic.groups.map { lane in
+                let plans = lines(of: lane.items).flatMap { $0 }.sorted { ($0.span?.lowerBound ?? 0) < ($1.span?.lowerBound ?? 0) }
+                return card([stacked([words(lane.name, bold: true)] + plans.map { item in
+                    let span = item.span ?? 0...0, first = graphic.periods[span.lowerBound]
+                    return Node("Col", ["gap": 0.5], [words(span.count == 1 ? first : first + " – " + graphic.periods[span.upperBound], color: "secondary"), plan(item)])
+                }, gap: 8)])
+            })
         }
 
         // MARK: People and events

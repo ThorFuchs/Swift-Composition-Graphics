@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "From a corner shop to the kitchen of the quarter",
+    "form": "matrix",
+    "highlight": "Tomorrow",
+    "items": [
+      {
+        "column": "Yesterday",
+        "row": "Guests",
+        "text": "People passing by"
+      },
+      {
+        "column": "Today",
+        "row": "Guests",
+        "text": "Regulars from the street"
+      },
+      {
+        "column": "Tomorrow",
+        "row": "Guests",
+        "text": "Offices nearby"
+      },
+      {
+        "column": "Yesterday",
+        "row": "Menu",
+        "text": "Coffee and cake"
+      },
+      {
+        "column": "Today",
+        "row": "Menu",
+        "text": "Lunch as well"
+      },
+      {
+        "column": "Tomorrow",
+        "row": "Menu",
+        "text": "Breakfast delivered to the office"
+      },
+      {
+        "column": "Yesterday",
+        "row": "Team",
+        "text": "Two people"
+      },
+      {
+        "column": "Today",
+        "row": "Team",
+        "text": "Six people"
+      },
+      {
+        "column": "Tomorrow",
+        "row": "Team",
+        "text": "Six people and an own bakery"
+      }
+    ]
+  },
+  "frame": {
+    "width": 680,
+    "height": 300,
+    "unit": "pt",
+    "padding": 16
+  }
+}
