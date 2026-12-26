@@ -27,7 +27,7 @@ extension OutlineGraphic {
         case (.pyramid, _), (.rings, _):
             let room = width - figure(width) - 28
                         // A figure that is much higher than wide no longer looks like a pyramid or like rings.
-            return room >= 130 ? ladder(room, extra: 16, atMost: min(260, figure(width) * 1.5 / Double(items.count))) : nil
+            return room >= 130 ? ladder(room, extra: 16, atMost: min(260, figure(width) * 2 / Double(items.count))) : nil
         case (.hub, _), (.cycle, _):
             let card = radialCard(width)
             return card >= 116 ? ladder(card - 20, extra: 20, atMost: 200) : nil
@@ -181,10 +181,10 @@ extension OutlineGraphic {
 
         private var rings: Node? {
             let count = graphic.items.count, height = attempt.height, wide = graphic.figure(width), text = wide + 32
-            let core = max(wide * 0.3, wide - Double(count - 1) * height), step = (wide - core) / Double(max(1, count - 1))
+            let core = min(wide * 0.55, max(wide * 0.3, wide - Double(count - 1) * height)), step = (wide - core) / Double(max(1, count - 1))
             let total = max(wide, Double(count) * height), top = (total - wide) / 2
-            // Where a ring is as wide as its words are high, every line runs straight.
-            let isLevel = step == height && core >= height, first = (total - Double(count) * height) / 2
+            // Where every ring is at least as wide as its words are high, the lines run straight.
+            let isLevel = step >= height && core >= height, first = (total - Double(count) * height) / 2
             // The rings lie on each other, so their tints add up towards the core.
             let share = Int(((1 - pow(0.56, 1 / Double(count))) * 100).rounded())
             var canvas = Canvas(width: width, height: total)
