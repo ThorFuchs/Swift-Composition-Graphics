@@ -1,0 +1,523 @@
+// SPDX-License-Identifier: Apache-2.0
+import CompositionCore
+import Foundation
+
+extension OutlineGraphic {
+    /// The widths and gaps of the drawings, in points.
+    private enum Measure {
+        static let gap = 12.0, padding = 10.0, hub = 56.0, spoke = 34.0, card = 210.0, link = 22.0, portrait = 40.0
+    }
+
+    /// The heights to try for cards or levels that share one; `[0]` where each follows its text, nil without room.
+    func heights(_ arrangement: Arrangement, _ size: Double, _ width: Double) -> [Double]? {
+        /// The fewest lines that `text` can take. The real number is only known once the text is laid out.
+        func lines(_ text: String?, _ room: Double) -> Double { text.map { max(1, (Double($0.count) * size * 0.4 / max(room, 1)).rounded(.up)) } ?? 0 }
+        func ladder(_ room: Double, extra: Double, atMost limit: Double) -> [Double]? {
+            let least = items.map { (lines($0.title, room) + lines($0.text, room) + lines($0.role, room)) * size * 1.3 }.max() ?? 0
+            let steps = Array(stride(from: ((least + extra) / 6).rounded(.down) * 6, through: limit, by: 6))
+            return steps.isEmpty ? nil : steps
+        }
+        /// Columns whose texts are long and narrow are hard to read, so they count as having no room.
+        func columns(_ room: Double, atLeast least: Double) -> [Double]? {
+            room >= least && items.allSatisfy { lines($0.text, room) <= 9 } ? [0] : nil
+        }
+        switch (form, arrangement) {
+        case (_, .rows): return [0]
+        case (.pyramid, .inside): return ladder(width * 0.5, extra: 16, atMost: 96)
+        case (.pyramid, _), (.rings, _):
+            let room = width - figure(width) - 28
+                        // A figure that is much higher than wide no longer looks like a pyramid or like rings.
+            return room >= 130 ? ladder(room, extra: 16, atMost: min(260, figure(width) * 1.5 / Double(items.count))) : nil
+        case (.hub, _), (.cycle, _):
+            let card = radialCard(width)
+            return card >= 116 ? ladder(card - 20, extra: 20, atMost: 200) : nil
+        case (.organization, .hanging):
+            let tops = hangingColumns.count
+            return columns(columnWidth(tops, width), atLeast: 104)
+        case (.organization, _):
+            let card = columnWidth(roots.reduce(0) { $0 + $1.leaves }, width)
+            return card >= 76 ? ladder(card - 16, extra: 16, atMost: 170) : nil
+        case (.blocks, _):
+            let card = columnWidth(roots.reduce(0) { $0 + $1.leaves }, width, gap: 4)
+            return card >= 64 ? ladder(card - 16, extra: 16, atMost: 190) : nil
+        case (.fields, _): return columns((width - (rowNames.isEmpty ? 0 : 92) - Measure.gap) / 2 - 24, atLeast: 130)
+        case (.sides, _): return columns((width - 2 * Measure.gap) / 2 - 24, atLeast: 130)
+        case (.groups, _): return columns(columnWidth(groupColumns, width) - 24, atLeast: 96)
+        case (.people, _): return columns(columnWidth(peopleColumns(width), width) - 24, atLeast: 96)
+        case (.milestones, _): return items.count <= 7 ? columns(columnWidth(items.count, width), atLeast: 92) : nil
+        }
+    }
+
+    func figure(_ width: Double) -> Double { min(340, width * 0.42) }
+    func radialCard(_ width: Double) -> Double {
+        let most = form == .hub || center != nil ? (width - 2 * Measure.hub - 2 * Measure.spoke) / 2 : (width - 90) / 2
+        return min(Measure.card, most, (width * lowestPair - radialGap) / (1 + lowestPair))
+    }
+    /// Whether the points of a hub stand in a column on each side. More than six on a ring would make it very high.
+    var isTwoSided: Bool { form == .hub && items.count > 6 }
+    /// The gap between two cards around a middle. A cycle has its arrows there.
+    var radialGap: Double { form == .hub ? 14 : 34 }
+    /// How far the two lowest of an odd number of cards stand apart, as a share of the figure's width. They are at the
+    /// same height, so only the width can part them. 1 for an even number, which has one card at the bottom.
+    var lowestPair: Double { items.count % 2 == 0 || isTwoSided ? 1 : sin(.pi / Double(items.count)) }
+    func columnWidth(_ count: Int, _ width: Double, gap: Double = Measure.gap) -> Double { (width - Double(count - 1) * gap) / Double(count) }
+    var groupColumns: Int { let count = groups.count; return count <= 4 ? count : count <= 6 ? 3 : 4 }
+    func peopleColumns(_ width: Double) -> Int {
+        let room = max(1, Int((width + Measure.gap) / (150 + Measure.gap)))
+        guard items.count > room else { return items.count }
+        // Six people stand better as three and three than as four and two.
+        let rows = (items.count + room - 1) / room
+        return (items.count + rows - 1) / rows
+    }
+    /// The items that stand side by side over their lists.
+    var hangingColumns: [Branch] { let roots = roots; return roots.count == 1 ? roots[0].children : roots }
+
+    /// One attempt while it is drawn.
+    struct Drawing {
+        let graphic: OutlineGraphic, attempt: Attempt, width: Double, artwork: AssetBindings
+
+        var body: Node? {
+            switch (graphic.form, attempt.arrangement) {
+            case (.pyramid, .inside): pyramidInside
+            case (.pyramid, .rows), (.rings, .rows): levelRows
+            case (.pyramid, _): pyramidBeside
+            case (.rings, _): rings
+            case (.hub, .rows): hubRows
+            case (.cycle, .rows): cycleRows
+            case (.hub, _), (.cycle, _): radial
+            case (.organization, .rows), (.blocks, .rows): outlineRows
+            case (.organization, .hanging): hanging
+            case (.organization, _): organization
+            case (.blocks, _): blocks
+            case (.fields, .rows): fieldRows
+            case (.fields, _): fields
+            case (.groups, .rows): groupRows
+            case (.groups, _): Node("Grid", ["columns": .number(Double(graphic.groupColumns)), "gap": .points(Measure.gap)], graphic.groups.map { groupCard($0) })
+            case (.sides, _): sides
+            case (.people, .rows): stacked(graphic.items.map { person($0, beside: true) })
+            case (.people, _): Node("Grid", ["columns": .number(Double(graphic.peopleColumns(width))), "gap": .points(Measure.gap)], graphic.items.map { person($0, beside: false) })
+            case (.milestones, .rows): milestoneRows
+            case (.milestones, _): milestones
+            }
+        }
+
+        // MARK: Parts
+
+        private func words(_ text: String, bold: Bool = false, color: Attr? = nil, centered: Bool = false) -> Node {
+            var attributes: [String: Attr] = ["value": .text(DataTable.literal(text)), "size": .text(attempt.sizeName), "weight": bold ? "semibold" : "regular",
+                                              "textAlign": centered ? "center" : "start"]
+            if let color { attributes["color"] = color }
+            return Node("Text", attributes)
+        }
+
+        /// The words of an item. A grey role is only readable on a neutral ground, so on a tint it is not `quiet`.
+        private func statement(_ item: Item, centered: Bool = false, quiet: Bool = true) -> Node {
+            Node("Col", ["gap": 0.5], [item.title.map { words($0, bold: true, centered: centered) }, item.role.map { words($0, color: quiet ? "secondary" : nil, centered: centered) },
+                                       item.text.map { words($0, centered: centered) }].compactMap { $0 })
+        }
+
+        private func stacked(_ nodes: [Node], gap: Double = 8) -> Node { Node("Col", ["gap": .points(gap)], nodes) }
+        private func card(_ content: [Node], background: Attr = "surface-secondary") -> Node {
+            Node("Box", ["padding": .points(12), "radius": "lg", "background": background], content)
+        }
+
+        /// The tint of a level: the strongest at the first of `count`, and always light enough for the text on it.
+        private func tint(_ level: Int, of count: Int) -> Attr {
+            .text("accent-\(Int((40 - 28 * Double(level) / Double(max(1, count - 1))).rounded()))")
+        }
+
+        private func number(_ index: Int) -> Node {
+            Node("Box", ["width": .points(24), "height": .points(24), "radius": "full", "background": "accent-22", "justify": "center", "align": "center"],
+                 [Node("Text", ["value": .text("\(index + 1)"), "size": "xs", "weight": "semibold", "textAlign": "center"])])
+        }
+
+        private func portrait(_ item: Item, _ side: Double) -> Node {
+            let radius: Attr = graphic.crop == .round ? "full" : "md"
+            if let id = item.picture, artwork.kind(for: id) != nil {
+                return Node("Image", ["src": .text("asset:" + id), "alt": .text(item.title ?? id), "width": .points(side), "height": .points(side), "fit": "cover", "radius": radius])
+            }
+            let parts = (item.title ?? "").split(separator: " "), ends = parts.count > 1 ? [parts[0], parts[parts.count - 1]] : parts
+            return Node("Box", ["width": .points(side), "height": .points(side), "radius": radius, "background": "accent-22", "justify": "center", "align": "center"], [
+                Node("Text", ["value": .text(DataTable.literal(ends.compactMap { $0.first.map { String($0).uppercased() } }.joined())), "size": side < 48 ? "xs" : "md", "weight": "semibold", "textAlign": "center"]),
+            ])
+        }
+
+        // MARK: Levels
+
+        private var pyramidInside: Node? {
+            let count = Double(graphic.items.count), height = attempt.height, gap = 4.0, wide = min(width, 560), total = count * height + (count - 1) * gap
+            var canvas = Canvas(width: width, height: total)
+            // The tip is cut, so that the first level has room for a word.
+            func half(_ y: Double) -> Double { wide / 2 * (0.24 + 0.76 * (graphic.direction == .up ? y : total - y) / total) }
+            for (index, item) in ordered.enumerated() {
+                let top = Double(index) * (height + gap), bottom = top + height, x = width / 2
+                canvas.polygon([(x - half(top), top), (x + half(top), top), (x + half(bottom), bottom), (x - half(bottom), bottom)], fill: tint(item.level, of: graphic.items.count))
+                let room = 2 * min(half(top), half(bottom)) - 12
+                canvas.add(cell([statement(item.item, centered: true)], room, height), x - room / 2, top)
+            }
+            return canvas.node
+        }
+
+        /// The items from top to bottom, each with its distance from the tip or the core, where the tint is strongest.
+        private var ordered: [(level: Int, item: Item)] {
+            let last = graphic.items.count - 1, tipFirst = graphic.form == .rings || graphic.direction == .up
+            return graphic.items.enumerated().map { (level: tipFirst ? $0.offset : last - $0.offset, item: $0.element) }
+        }
+
+        private var pyramidBeside: Node? {
+            let count = Double(graphic.items.count), height = attempt.height, total = count * height, wide = graphic.figure(width), text = wide + 28
+            var canvas = Canvas(width: width, height: total)
+            func half(_ y: Double) -> Double { wide / 2 * (graphic.direction == .up ? y : total - y) / total }
+            for (index, item) in ordered.enumerated() {
+                let top = Double(index) * height, bottom = top + height, x = wide / 2
+                // The gap between two levels is the line that leads to the words.
+                let upper = top + (index == 0 ? 0 : 1.5), lower = bottom - (index == graphic.items.count - 1 ? 0 : 1.5)
+                canvas.polygon([(x - half(upper), upper), (x + half(upper), upper), (x + half(lower), lower), (x - half(lower), lower)], fill: tint(item.level, of: graphic.items.count))
+                if index > 0 { canvas.line([(x + half(top) + 6, top), (width, top)], color: "border", 1) }
+                canvas.add(cell([statement(item.item)], width - text, height, padding: .literal(.object([("y", .string("8px"))]))), text, top)
+            }
+            return canvas.node
+        }
+
+        private var rings: Node? {
+            let count = graphic.items.count, height = attempt.height, wide = graphic.figure(width), text = wide + 32
+            let core = max(wide * 0.3, wide - Double(count - 1) * height), step = (wide - core) / Double(max(1, count - 1))
+            let total = max(wide, Double(count) * height), top = (total - wide) / 2
+            // Where a ring is as wide as its words are high, every line runs straight.
+            let isLevel = step == height && core >= height, first = (total - Double(count) * height) / 2
+            // The rings lie on each other, so their tints add up towards the core.
+            let share = Int(((1 - pow(0.56, 1 / Double(count))) * 100).rounded())
+            var canvas = Canvas(width: width, height: total)
+            for index in (0..<count).reversed() {
+                let side = core + Double(index) * step
+                canvas.add(Node("Shape", ["kind": "ellipse", "width": .points(side), "height": .points(side), "fill": .text("accent-\(share)"), "strokeWidth": 0]), (wide - side) / 2, top)
+            }
+            for (index, item) in graphic.items.enumerated() {
+                let from = index == 0 ? top + core / 2 : top + core + (Double(index) - 0.5) * step, to = isLevel ? from : first + (Double(index) + 0.5) * height
+                canvas.line([(wide / 2, from), (wide + 4, from), (text - 12, to), (text - 8, to)], color: "secondary", 1)
+                canvas.add(Node("Shape", ["kind": "ellipse", "width": .points(6), "height": .points(6), "fill": "secondary", "strokeWidth": 0]), wide / 2 - 3, from - 3)
+                canvas.add(cell([statement(item)], width - text, height, padding: .literal(.object([("y", .string("8px"))]))), text, to - height / 2)
+            }
+            return canvas.node
+        }
+
+        private var levelRows: Node {
+            stacked(ordered.map { level in card([statement(level.item)], background: tint(level.level, of: graphic.items.count)) }, gap: 4)
+        }
+
+        /// A place of a fixed size with its content in the middle of the height.
+        private func cell(_ content: [Node], _ width: Double, _ height: Double, padding: Attr = 0, background: Attr? = nil) -> Node {
+            var attributes: [String: Attr] = ["width": .points(width), "height": .points(height), "justify": "center", "padding": padding]
+            if let background { attributes["background"] = background; attributes["radius"] = "lg" }
+            return Node("Box", attributes, content)
+        }
+
+        // MARK: Around a middle
+
+        private var radial: Node? {
+            let wide = graphic.radialCard(width), height = attempt.height, count = graphic.items.count, isHub = graphic.form == .hub
+            let gap = graphic.radialGap, reach = graphic.center == nil ? 0 : Measure.hub + (graphic.arrows == .none ? 18 : 30)
+            let rx = min((width - wide) / 2, max(wide / 2 + reach + 90, (wide + gap) / (2 * graphic.lowestPair)))
+            func ring(_ ry: Double) -> [(x: Double, y: Double)] {
+                (0..<count).map { let angle = 2 * Double.pi * Double($0) / Double(count) - .pi / 2; return (rx * cos(angle), ry * sin(angle)) }
+            }
+            /// Whether no card touches another or the middle.
+            func isClear(_ ry: Double) -> Bool {
+                let places = ring(ry)
+                return places.indices.allSatisfy { i in
+                    let place = places[i], dx = max(0, abs(place.x) - wide / 2), dy = max(0, abs(place.y) - height / 2)
+                    return (reach == 0 || (dx * dx + dy * dy).squareRoot() >= reach) && places.indices.allSatisfy { j in
+                        j <= i || abs(places[j].x - place.x) >= wide + gap - 1 || abs(places[j].y - place.y) >= height + gap
+                    }
+                }
+            }
+            let places: [(x: Double, y: Double)]
+            var ry = 0.0
+            if graphic.isTwoSided {
+                // Clockwise like on a ring: down on the right side, then up on the left.
+                let right = (count + 1) / 2, pitch = height + gap
+                places = (0..<count).map { index in
+                    index < right ? (rx, (Double(index) - Double(right - 1) / 2) * pitch) : (-rx, (Double(count - right - 1) / 2 - Double(index - right)) * pitch)
+                }
+            } else {
+                guard let clear = stride(from: 40.0, through: 720, by: 4).first(where: isClear) else { return nil }
+                ry = clear
+                places = ring(ry)
+            }
+            let top = -(places.map(\.y).min()! - height / 2), bottom = places.map(\.y).max()! + height / 2
+            var canvas = Canvas(width: width, height: top + bottom)
+            func at(_ x: Double, _ y: Double) -> (Double, Double) { (x + width / 2, y + top) }
+            for (index, place) in places.enumerated() {
+                if isHub {
+                    // From the edge of the middle to the edge of the card, towards its center or the middle of its side.
+                    let aim = graphic.isTwoSided ? (x: place.x - (place.x < 0 ? -wide : wide) / 2, y: place.y) : place
+                    let length = (aim.x * aim.x + aim.y * aim.y).squareRoot(), ux = aim.x / length, uy = aim.y / length
+                    let inside = min(abs(ux) < 1e-9 ? .infinity : wide / 2 / abs(ux), abs(uy) < 1e-9 ? .infinity : height / 2 / abs(uy))
+                    let from = Measure.hub + 4, to = length - (graphic.isTwoSided ? 0 : inside) - 4
+                    guard to > from else { return nil }
+                    canvas.line([at(ux * from, uy * from), at(ux * to, uy * to)], color: "border-strong", 1.5)
+                    switch graphic.arrows {
+                    case .none: break
+                    case .in: canvas.head(at(ux * from, uy * from), (-ux, -uy))
+                    case .out: canvas.head(at(ux * to, uy * to), (ux, uy))
+                    }
+                } else {
+                    let next = places[(index + 1) % count], start = Double(index), points = (0...96).map { step -> (x: Double, y: Double) in
+                        let angle = 2 * Double.pi * (start + Double(step) / 96) / Double(count) - .pi / 2
+                        return (rx * cos(angle), ry * sin(angle))
+                    }.filter { point in
+                        [place, next].allSatisfy { abs(point.x - $0.x) > wide / 2 + 6 || abs(point.y - $0.y) > height / 2 + 6 }
+                    }
+                    guard points.count >= 2, let last = points.last else { return nil }
+                    let before = points[max(0, points.count - 4)], dx = last.x - before.x, dy = last.y - before.y, length = (dx * dx + dy * dy).squareRoot()
+                    canvas.line(points.map { at($0.x, $0.y) }, color: "border-strong", 2)
+                    canvas.head(at(last.x, last.y), (dx / length, dy / length))
+                }
+            }
+            for (index, item) in graphic.items.enumerated() {
+                let content = isHub ? statement(item, centered: true) : Node("Row", ["gap": .points(8), "align": "start"], [number(index), Node("Box", ["flex": 1, "padding": .literal(.object([("top", .string("2px"))]))], [statement(item)])])
+                let (x, y) = at(places[index].x - wide / 2, places[index].y - height / 2)
+                canvas.add(cell([content], wide, height, padding: .points(Measure.padding), background: "surface-secondary"), x, y)
+            }
+            if let center = graphic.center {
+                let side = 2 * Measure.hub, (x, y) = at(-Measure.hub, -Measure.hub)
+                canvas.add(Node("Shape", ["kind": "ellipse", "width": .points(side), "height": .points(side), "fill": "accent-30", "strokeWidth": 0]), x, y)
+                canvas.add(cell([words(center, bold: true, centered: true)], side - 22, side - 22), x + 11, y + 11)
+            }
+            return canvas.node
+        }
+
+        private var hubRows: Node {
+            let arrow: [Node] = graphic.arrows == .none ? [] : [Node("Box", ["padding": .literal(.object([("left", .string("3px"))]))], [
+                Node("Icon", ["name": graphic.arrows == .in ? "arrow-up" : "arrow-down", "size": "sm", "color": "secondary"]),
+            ])]
+            return stacked([card([words(graphic.center ?? "", bold: true)], background: "accent-30")] + arrow + [guided(graphic.items.map { card([statement($0)]) })])
+        }
+
+        /// The parts below something, behind a line that shows where they belong.
+        private func guided(_ parts: [Node], gap: Double = 8) -> Node {
+            Node("Row", ["gap": .points(12), "align": "stretch"], [
+                Node("Box", ["width": .points(2), "background": "border", "margin": .literal(.object([("left", .string("10px"))]))]), Node("Box", ["flex": 1], [stacked(parts, gap: gap)]),
+            ])
+        }
+
+        private var cycleRows: Node {
+            let language = NumberText(locale: graphic.locale).language
+            let steps = graphic.items.enumerated().map { index, item in
+                card([Node("Row", ["gap": .points(10), "align": "start"], [number(index), Node("Box", ["flex": 1], [statement(item)])])])
+            }
+            let again = Node("Row", ["gap": 2, "align": "center", "padding": .literal(.object([("left", .string("14px"))]))], [
+                Node("Icon", ["name": "refresh-cw", "size": "sm", "color": "secondary"]), words(DataTable.word(language, "Then again from 1", de: "Dann wieder bei 1", fr: "Puis de nouveau à 1"), color: "secondary"),
+            ])
+            return stacked([graphic.center.map { words($0, bold: true) }].compactMap { $0 } + steps + [again])
+        }
+
+        // MARK: Hierarchies
+
+        private func colleague(_ item: Item, centered: Bool = true, quiet: Bool = true) -> [Node] {
+            guard item.picture != nil else { return [statement(item, centered: centered, quiet: quiet)] }
+            let picture = portrait(item, Measure.portrait)
+            return centered ? [stacked([Node("Row", ["justify": "center"], [picture]), statement(item, centered: true, quiet: quiet)], gap: 6)]
+                : [Node("Row", ["gap": .points(10), "align": "center"], [picture, Node("Box", ["flex": 1], [statement(item, quiet: quiet)])])]
+        }
+
+        private var organization: Node? {
+            let roots = graphic.roots, leaves = roots.reduce(0) { $0 + $1.leaves }, depth = roots.map(\.depth).max() ?? 1
+            let slot = graphic.columnWidth(leaves, width) + Measure.gap, wide = min(slot - Measure.gap, 200), link = Measure.link * 1.3
+            /// A level with a picture is higher than one without, and all cards of a level are alike.
+            func pictures(_ branches: [Branch], _ level: Int) -> Bool { branches.contains { level == 0 ? $0.item.picture != nil : pictures($0.children, level - 1) } }
+            let heights = (0..<depth).map { attempt.height + (pictures(roots, $0) ? Measure.portrait + 6 : 0) }
+            let tops = heights.indices.map { heights[..<$0].reduce(0, +) + Double($0) * link }
+            var canvas = Canvas(width: width, height: heights.reduce(0, +) + Double(depth - 1) * link)
+            /// Draws a branch from the leaf `first` on and returns the middle of its card.
+            func draw(_ branch: Branch, first: Int, level: Int) -> Double {
+                var next = first
+                let below = branch.children.map { child -> Double in defer { next += child.leaves }; return draw(child, first: next, level: level + 1) }
+                let x = below.isEmpty ? (Double(first) + 0.5) * slot - Measure.gap / 2 : (below[0] + below[below.count - 1]) / 2, y = tops[level], height = heights[level]
+                if !below.isEmpty {
+                    let bar = y + height + link / 2
+                    canvas.line([(x, y + height), (x, bar)], color: "border-strong", 1.5)
+                    if below.count > 1 { canvas.line([(below[0], bar), (below[below.count - 1], bar)], color: "border-strong", 1.5) }
+                    for child in below { canvas.line([(child, bar), (child, y + height + link)], color: "border-strong", 1.5) }
+                }
+                canvas.add(cell(colleague(branch.item, quiet: level > 0), wide, height, padding: .points(8), background: level == 0 ? "accent-30" : "surface-secondary"), x - wide / 2, y)
+                return x
+            }
+            var first = 0
+            for root in roots { _ = draw(root, first: first, level: 0); first += root.leaves }
+            return canvas.node
+        }
+
+        private var hanging: Node? {
+            let roots = graphic.roots, tops = graphic.hangingColumns, single = roots.count == 1
+            guard !tops.isEmpty else { return nil }
+            let slot = graphic.columnWidth(tops.count, width)
+            let columns = tops.map { top in
+                stacked([card(colleague(top.item, quiet: single), background: single ? "surface-secondary" : "accent-30")] + (top.children.isEmpty ? [] : [below(top.children)]))
+            }
+            let row = Node("Row", ["gap": .points(Measure.gap), "align": "start"], columns.map { Node("Box", ["width": .points(slot)], [$0]) })
+            guard single else { return row }
+            var canvas = Canvas(width: width, height: Measure.link)
+            let middles = tops.indices.map { (Double($0) + 0.5) * slot + Double($0) * Measure.gap }, bar = Measure.link / 2
+            canvas.line([(width / 2, 0), (width / 2, bar)], color: "border-strong", 1.5)
+            if middles.count > 1 { canvas.line([(middles[0], bar), (middles[middles.count - 1], bar)], color: "border-strong", 1.5) }
+            for middle in middles { canvas.line([(middle, bar), (middle, Measure.link)], color: "border-strong", 1.5) }
+            let root = Node("Row", ["justify": "center"], [Node("Box", ["width": .points(min(width, 240)), "padding": .points(12), "radius": "lg", "background": "accent-30"], colleague(roots[0].item, quiet: false))])
+            return Node("Col", ["gap": 0], [root, canvas.node, row])
+        }
+
+        private func below(_ branches: [Branch]) -> Node {
+            guided(branches.map { branch in
+                stacked([Node("Box", ["padding": .literal(.object([("y", .string("3px"))]))], colleague(branch.item, centered: false))] + (branch.children.isEmpty ? [] : [below(branch.children)]), gap: 4)
+            }, gap: 6)
+        }
+
+        private var outlineRows: Node {
+            func rows(_ branch: Branch, _ level: Int, _ depth: Int) -> Node {
+                let own = card(colleague(branch.item, centered: false, quiet: level > 0), background: graphic.form == .blocks ? tint(level, of: depth) : level == 0 ? "accent-30" : "surface-secondary")
+                return branch.children.isEmpty ? own : stacked([own, guided(branch.children.map { rows($0, level + 1, depth) }, gap: 6)], gap: 6)
+            }
+            let roots = graphic.roots, depth = roots.map(\.depth).max() ?? 1
+            return stacked(roots.map { rows($0, 0, depth) })
+        }
+
+        private var blocks: Node? {
+            let roots = graphic.roots, leaves = roots.reduce(0) { $0 + $1.leaves }, depth = roots.map(\.depth).max() ?? 1, gap = 4.0
+            let slot = graphic.columnWidth(leaves, width, gap: gap) + gap, pitch = attempt.height + gap, total = Double(depth) * pitch - gap
+            var canvas = Canvas(width: width, height: total)
+            func draw(_ branch: Branch, first: Int, level: Int) {
+                let y = Double(level) * pitch
+                canvas.add(cell([statement(branch.item, centered: true)], Double(branch.leaves) * slot - gap, attempt.height, padding: .points(8), background: tint(level, of: depth)),
+                           Double(first) * slot, graphic.direction == .down ? y : total - attempt.height - y)
+                var next = first
+                for child in branch.children { draw(child, first: next, level: level + 1); next += child.leaves }
+            }
+            var first = 0
+            for root in roots { draw(root, first: first, level: 0); first += root.leaves }
+            return canvas.node
+        }
+
+        // MARK: Groups
+
+        /// The points of a group: as a list with dots, or as they are if they have a title and a text.
+        private func points(_ items: [Item], sign: String? = nil, color: Attr = "secondary") -> Node {
+            stacked(items.map { item in
+                let mark = sign.map { Node("Icon", ["name": .text($0), "size": "sm", "color": color]) }
+                    ?? Node("Box", ["width": .points(5), "height": .points(5), "radius": "full", "background": "secondary"])
+                let height = attempt.size * 1.42, side = sign == nil ? 5.0 : 16.0
+                return Node("Row", ["gap": .points(8), "align": "start"], [
+                    Node("Box", ["padding": .literal(.object([("top", .string("\(Int(max(0, (height - side) / 2).rounded()))px"))]))], [mark]),
+                    Node("Box", ["flex": 1], [item.text == nil ? words(item.title ?? "") : statement(item)]),
+                ])
+            }, gap: 6)
+        }
+
+        private func groupCard(_ group: (name: String, items: [Item]), of names: [String] = []) -> Node {
+            let place = names.isEmpty ? [] : [words(names.joined(separator: ", "), color: "secondary")]
+            return card([stacked([Node("Col", ["gap": 0.5], [words(group.name, bold: true)] + place), points(group.items)])])
+        }
+
+        /// The four fields below each other. Each says in words which row and column it was in.
+        private var fieldRows: Node {
+            stacked(graphic.groups.enumerated().map { index, group in
+                let row = graphic.rowNames.isEmpty ? [] : [graphic.rowNames[index / 2]], column = graphic.columnNames.isEmpty ? [] : [graphic.columnNames[index % 2]]
+                return groupCard(group, of: row + column)
+            })
+        }
+
+        private var fields: Node? {
+            let groups = graphic.groups, names = graphic.rowNames.isEmpty ? 0 : 80.0, slot = (width - names - (names > 0 ? 2 : 1) * Measure.gap) / 2
+            func quiet(_ text: String, centered: Bool = false) -> Node { words(text, color: "secondary", centered: centered) }
+            func side(_ node: Node, _ wide: Double) -> Node { Node("Box", ["width": .points(wide)], [node]) }
+            var rows: [Node] = []
+            if !graphic.columnNames.isEmpty {
+                rows.append(Node("Row", ["gap": .points(Measure.gap), "align": "end"], (names > 0 ? [side(Node("Spacer"), names)] : []) + graphic.columnNames.map { side(quiet($0, centered: true), slot) }))
+            }
+            for row in 0..<2 {
+                let cards = (0..<2).map { column in var node = groupCard(groups[2 * row + column]); node.attributes["width"] = Attr.points(slot).value; return node }
+                rows.append(Node("Row", ["gap": .points(Measure.gap), "align": "stretch"], (names > 0 ? [Node("Box", ["width": .points(names), "justify": "center"], [quiet(graphic.rowNames[row])])] : []) + cards))
+            }
+            return stacked(rows, gap: Measure.gap)
+        }
+
+        private var groupRows: Node {
+            stacked(graphic.groups.map { group in
+                guard width >= 440 else { return groupCard(group) }
+                return card([Node("Row", ["gap": .points(16), "align": "start"], [Node("Box", ["width": .points(width * 0.26)], [words(group.name, bold: true)]), Node("Box", ["flex": 1], [points(group.items)])])])
+            })
+        }
+
+        private var sides: Node {
+            let cards = graphic.groups.enumerated().map { index, group in
+                guard graphic.marks == .plusMinus else { return groupCard(group) }
+                return card([stacked([words(group.name, bold: true), points(group.items, sign: index == 0 ? "plus" : "minus", color: index == 0 ? "success" : "danger")])])
+            }
+            return attempt.arrangement == .rows ? stacked(cards) : Node("Grid", ["columns": 2, "gap": .points(Measure.gap)], cards)
+        }
+
+        // MARK: People and events
+
+        private func person(_ item: Item, beside: Bool) -> Node {
+            beside ? card([Node("Row", ["gap": .points(14), "align": "start"], [portrait(item, 56), Node("Box", ["flex": 1], [statement(item)])])])
+                : card([stacked([portrait(item, 64), statement(item)], gap: 10)])
+        }
+
+        private var dot: Node { Node("Box", ["width": .points(10), "height": .points(10), "radius": "full", "background": "accent-100"]) }
+
+        private var milestones: Node? {
+            let count = graphic.items.count, slot = graphic.columnWidth(count, width)
+            let times = Node("Row", ["gap": .points(Measure.gap), "align": "end"], graphic.items.map { item in
+                Node("Box", ["width": .points(slot)], [words(item.period ?? "", bold: true, color: "secondary")])
+            })
+            var line = Canvas(width: width, height: 10)
+            line.line([(0, 5), (width, 5)], color: "border-strong", 1.5)
+            for index in 0..<count { line.add(dot, Double(index) * (slot + Measure.gap), 0) }
+            let events = Node("Row", ["gap": .points(Measure.gap), "align": "start"], graphic.items.map { item in Node("Box", ["width": .points(slot)], [statement(item)]) })
+            return stacked([times, line.node, events])
+        }
+
+        private var milestoneRows: Node {
+            let names = min(120, width * 0.26), count = graphic.items.count
+            return Node("Col", ["gap": 0], graphic.items.enumerated().map { index, item in
+                let last = index == count - 1, half = attempt.size * 0.71
+                func rail(_ height: Double?) -> Node {
+                    var attributes: [String: Attr] = ["width": .points(2), "background": "border"]
+                    if let height { attributes["height"] = .points(height) } else { attributes["flex"] = 1 }
+                    return Node("Box", attributes)
+                }
+                let above = index == 0 ? Node("Box", ["height": .points(half - 5), "width": .points(2)]) : rail(half - 5)
+                return Node("Row", ["gap": .points(12), "align": "stretch"], [
+                    Node("Box", ["width": .points(names)], [words(item.period ?? "", bold: true, color: "secondary")]),
+                    Node("Col", ["gap": 0, "align": "center", "width": .points(10)], [above, dot] + (last ? [] : [rail(nil)])),
+                    Node("Box", ["flex": 1, "padding": .literal(.object([("bottom", .string(last ? "0px" : "16px"))]))], [statement(item)]),
+                ])
+            })
+        }
+    }
+}
+
+/// Shapes and widgets at points of a drawing, in the order they are added.
+private struct Canvas {
+    let width: Double, height: Double
+    private var items: [Node] = []
+
+    init(width: Double, height: Double) { (self.width, self.height) = (width, height) }
+
+    mutating func add(_ node: Node, _ x: Double, _ y: Double) { items.append(Node("OverlayItem", ["x": .number(Self.rounded(x)), "y": .number(Self.rounded(y))], [node])) }
+    mutating func line(_ points: [(Double, Double)], color: Attr, _ width: Double) {
+        add(Node("Shape", ["kind": "polyline", "points": .text(Self.source(points)), "color": color, "strokeWidth": .number(width)]), 0, 0)
+    }
+    mutating func polygon(_ points: [(Double, Double)], fill: Attr) {
+        add(Node("Shape", ["kind": "polygon", "points": .text(Self.source(points)), "fill": fill, "strokeWidth": 0]), 0, 0)
+    }
+    /// An arrow head with its tip at `tip`, along the unit vector `along`.
+    mutating func head(_ tip: (Double, Double), _ along: (Double, Double)) {
+        let base = (tip.0 - along.0 * 9, tip.1 - along.1 * 9)
+        polygon([(tip.0 + along.0, tip.1 + along.1), (base.0 - along.1 * 5, base.1 + along.0 * 5), (base.0 + along.1 * 5, base.1 - along.0 * 5)], fill: "border-strong")
+    }
+    var node: Node { Node("Overlay", ["width": .points(width), "height": .points(height)], items) }
+
+    /// Two decimals are enough for any screen and keep the markup readable.
+    private static func rounded(_ value: Double) -> Double { (value * 100).rounded() / 100 }
+    private static func source(_ points: [(Double, Double)]) -> String { points.map { "\(Attr.number(rounded($0.0))),\(Attr.number(rounded($0.1)))" }.joined(separator: " ") }
+}

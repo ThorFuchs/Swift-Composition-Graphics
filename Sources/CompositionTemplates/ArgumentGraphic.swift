@@ -208,7 +208,7 @@ public struct ArgumentGraphic: Sendable, Equatable {
         return Relation(kind, from: try DataTable.text(o["from"], at + "/from"), to: try DataTable.text(o["to"], at + "/to"))
     }
 
-    private static func fontSize(_ wire: JSONValue?, _ at: String) throws -> ClosedRange<Double> {
+    static func fontSize(_ wire: JSONValue?, _ at: String) throws -> ClosedRange<Double> {
         let o = try wire.map { try DataTable.object($0, ["minimum", "preferred"], at) } ?? [:]
         func size(_ key: String) throws -> Double? {
             guard let value = o[key] else { return nil }

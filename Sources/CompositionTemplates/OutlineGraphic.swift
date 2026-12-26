@@ -1,0 +1,359 @@
+// SPDX-License-Identifier: Apache-2.0
+import CompositionCore
+import Foundation
+
+/// Points in words as a picture: levels, rings, groups, a hub, a cycle, people, a hierarchy or milestones.
+///
+/// Every form reads the same list of items, so a form can change without new data. The fields `group`, `parent` and
+/// `period` say how the items belong together, and each form takes only the fields that it shows.
+///
+/// ```json
+/// { "schemaVersion": 1,
+///   "outline": {
+///     "message": "Daily habits carry the rare occasions",
+///     "form": "pyramid",
+///     "items": [
+///       { "title": "Feast", "text": "Once a month" },
+///       { "title": "Dinner with friends", "text": "Every weekend" },
+///       { "title": "Bread, soup, salad", "text": "Every day" } ] },
+///   "frame": { "width": 640, "height": 360, "unit": "pt" } }
+/// ```
+///
+/// The width of the frame is kept, and the height follows from the content. No text is cut:
+/// ``ProfileTemplates/Result/alternatives`` says how the drawing gives way.
+public struct OutlineGraphic: Sendable, Equatable {
+    /// What the picture says about its items.
+    public enum Form: String, Sendable, CaseIterable {
+        /// Levels from top to bottom. ``Direction`` says where the tip is.
+        case pyramid
+        /// Layers around a core, the first in the middle.
+        case rings
+        /// Four groups in two columns and two rows.
+        case fields
+        /// Groups with their points.
+        case groups
+        /// Points around the subject they belong to.
+        case hub
+        /// Steps that begin again after the last.
+        case cycle
+        /// Two groups against each other, such as reasons for and against.
+        case sides
+        /// People or things with a picture, a name and a few words.
+        case people
+        /// Who reports to whom.
+        case organization
+        /// A hierarchy as blocks: a part is as wide as what stands below it.
+        case blocks
+        /// Events in their order, with a time and a few words.
+        case milestones
+
+        /// The arrangements that the form can have. The first is the preferred one, and rows always have room.
+        public var arrangements: [Arrangement] {
+            switch self {
+            case .pyramid: [.inside, .beside, .rows]
+            case .rings: [.beside, .rows]
+            case .hub, .cycle: [.radial, .rows]
+            case .organization: [.columns, .hanging, .rows]
+            case .fields, .groups, .sides, .people, .blocks, .milestones: [.columns, .rows]
+            }
+        }
+        /// How many items the form can show.
+        public var counts: ClosedRange<Int> {
+            switch self {
+            case .pyramid: 2...8
+            case .rings: 2...5
+            case .hub: 3...10
+            case .cycle: 3...8
+            case .people: 1...24
+            case .milestones: 2...16
+            case .fields, .groups, .sides, .organization, .blocks: 1...60
+            }
+        }
+        var groupCounts: ClosedRange<Int>? {
+            switch self { case .fields: 4...4; case .sides: 2...2; case .groups: 2...8; default: nil }
+        }
+        var itemKeys: Set<String> {
+            switch self {
+            case .fields, .groups, .sides: ["id", "title", "text", "group"]
+            case .people: ["id", "title", "role", "text", "picture"]
+            case .organization: ["id", "title", "role", "parent", "picture"]
+            case .blocks: ["id", "title", "text", "parent"]
+            case .milestones: ["id", "title", "text", "period"]
+            case .pyramid, .rings, .hub, .cycle: ["id", "title", "text"]
+            }
+        }
+        var options: Set<String> {
+            switch self {
+            case .pyramid, .blocks: ["direction"]
+            case .hub: ["center", "arrows"]
+            case .cycle: ["center"]
+            case .sides: ["marks"]
+            case .people, .organization: ["crop"]
+            case .fields: ["columns", "rows"]
+            case .rings, .groups, .milestones: []
+            }
+        }
+    }
+
+    /// Where the words stand.
+    public enum Arrangement: String, Sendable, CaseIterable {
+        /// In the levels of a pyramid. Only for items without a text.
+        case inside
+        /// To the right of the figure, each at the height of its level or ring.
+        case beside
+        /// In cards around the middle.
+        case radial
+        /// Side by side.
+        case columns
+        /// The first level side by side, everything below it in a list.
+        case hanging
+        /// Below each other.
+        case rows
+    }
+
+    /// One item.
+    public struct Item: Sendable, Equatable {
+        /// The name that ``parent`` uses: the document's `id`, otherwise the title.
+        public var id: String?
+        /// A few words that name the item.
+        public var title: String?
+        /// The statement or a description.
+        public var text: String?
+        /// The group that the item belongs to.
+        public var group: String?
+        /// The ``id`` of the item above this one; nil at the top.
+        public var parent: String?
+        /// The function of a person.
+        public var role: String?
+        /// When an event is, as it should be written.
+        public var period: String?
+        /// The ID of an asset with the picture.
+        public var picture: String?
+    }
+
+    /// Which way a pyramid points, and where the root of the blocks stands.
+    public enum Direction: String, Sendable, CaseIterable {
+        /// The tip at the top, or the root at the bottom.
+        case up
+        /// The tip at the bottom, or the root at the top.
+        case down
+    }
+    /// The arrows between a hub and its points.
+    public enum Arrows: String, Sendable, CaseIterable {
+        /// Plain lines.
+        case none
+        /// From the points to the hub.
+        case `in`
+        /// From the hub to the points.
+        case out
+    }
+    /// The signs of two sides.
+    public enum Marks: String, Sendable, CaseIterable {
+        /// No signs.
+        case none
+        /// A plus for the first side and a minus for the second.
+        case plusMinus = "plus-minus"
+    }
+    /// The shape of a picture.
+    public enum Crop: String, Sendable, CaseIterable {
+        /// A circle.
+        case round
+        /// A square with soft corners.
+        case square
+    }
+
+    /// The title above the graphic.
+    public var title: String?
+    /// The statement of the whole graphic, in a sentence.
+    public var message: String?
+    /// The BCP 47 tag that selects the graphic's own words: English, German or French.
+    public var locale: String?
+    /// What the picture says.
+    public let form: Form
+    /// The items in the order they are read.
+    public let items: [Item]
+    /// The subject in the middle of a hub or a cycle.
+    public let center: String?
+    /// Which way a pyramid points, or where the root of the blocks stands.
+    public let direction: Direction
+    /// The arrows of a hub.
+    public let arrows: Arrows
+    /// The signs of two sides.
+    public let marks: Marks
+    /// The shape of the pictures.
+    public let crop: Crop
+    /// The names of the two columns and the two rows of four fields; empty without names.
+    public let columnNames: [String], rowNames: [String]
+    /// The preferred arrangement.
+    public let arrangement: Arrangement
+    /// The smallest and the preferred size of the items' text, in points.
+    public let fontSize: ClosedRange<Double>
+
+    // MARK: Decoding
+
+    /// Reads the `outline` object of a document. A field that the form does not show is an error.
+    /// - Throws: `CompositionError` with the JSON pointer of the offending value.
+    public init(wire: JSONValue) throws {
+        let at = "/outline"
+        guard let kind = wire.object?["form"] else { throw CompositionError(.schema, "required", pointer: at + "/form") }
+        guard let form = kind.string.flatMap(Form.init(rawValue:)) else { throw CompositionError(.schema, "outline.form", pointer: at + "/form") }
+        self.form = form
+        let o = try DataTable.object(wire, form.options.union(["title", "message", "locale", "form", "items", "layout"]), at)
+        title = try DataTable.optionalText(o["title"], at + "/title")
+        message = try DataTable.optionalText(o["message"], at + "/message")
+        locale = try DataTable.optionalText(o["locale"], at + "/locale")
+        center = try DataTable.optionalText(o["center"], at + "/center")
+        guard form != .hub || center != nil else { throw CompositionError(.schema, "required", pointer: at + "/center") }
+        direction = try Self.choice(o["direction"], "outline.direction", at + "/direction") ?? (form == .pyramid ? .up : .down)
+        arrows = try Self.choice(o["arrows"], "outline.arrows", at + "/arrows") ?? .none
+        marks = try Self.choice(o["marks"], "outline.marks", at + "/marks") ?? .none
+        crop = try Self.choice(o["crop"], "outline.crop", at + "/crop") ?? .round
+        func pair(_ key: String) throws -> [String] {
+            guard o[key] != nil else { return [] }
+            let names = try DataTable.array(o, key, at)
+            guard names.count == 2 else { throw CompositionError(.schema, "outline.names.count", pointer: at + "/" + key) }
+            return try names.enumerated().map { try DataTable.text($1, at + "/\(key)/\($0)") }
+        }
+        columnNames = try pair("columns")
+        rowNames = try pair("rows")
+
+        let wires = try DataTable.array(o, "items", at)
+        guard form.counts.contains(wires.count) else { throw CompositionError(.schema, "outline.items.count", pointer: at + "/items") }
+        let items = try wires.enumerated().map { try Self.item($1, form, at + "/items/\($0)") }
+        self.items = items
+        if let counts = form.groupCounts {
+            guard counts.contains(Set(items.compactMap(\.group)).count) else { throw CompositionError(.semantic, "outline.groups.count", pointer: at + "/items") }
+        }
+        try Self.checkParents(items, at + "/items")
+
+        let layout = try o["layout"].map { try DataTable.object($0, ["prefer", "fontSize"], at + "/layout") } ?? [:]
+        let plain = items.allSatisfy { $0.title == nil || $0.text == nil }
+        if let wanted: Arrangement = try Self.choice(layout["prefer"], "outline.layout.prefer", at + "/layout/prefer") {
+            guard form.arrangements.contains(wanted), wanted != .inside || plain else {
+                throw CompositionError(.semantic, "outline.layout.form", pointer: at + "/layout/prefer")
+            }
+            arrangement = wanted
+        } else {
+            arrangement = form == .pyramid && !plain ? .beside : form.arrangements[0]
+        }
+        fontSize = try ArgumentGraphic.fontSize(layout["fontSize"], at + "/layout/fontSize")
+    }
+
+    private static func choice<T: RawRepresentable<String>>(_ wire: JSONValue?, _ code: String, _ at: String) throws -> T? {
+        guard let wire else { return nil }
+        guard let value = wire.string.flatMap(T.init(rawValue:)) else { throw CompositionError(.schema, code, pointer: at) }
+        return value
+    }
+
+    private static func item(_ wire: JSONValue, _ form: Form, _ at: String) throws -> Item {
+        let o = try DataTable.object(wire, form.itemKeys, at)
+        func text(_ key: String) throws -> String? { try DataTable.optionalText(o[key], at + "/" + key) }
+        var item = Item(id: try text("id"), title: try text("title"), text: try text("text"), group: try text("group"), parent: try text("parent"),
+                        role: try text("role"), period: try text("period"), picture: try text("picture"))
+        item.id = item.id ?? item.title
+        let named = form == .people || form == .organization
+        guard item.title != nil || (!named && item.text != nil) else { throw CompositionError(.schema, "required", pointer: at + "/title") }
+        guard item.group != nil || form.groupCounts == nil else { throw CompositionError(.schema, "required", pointer: at + "/group") }
+        guard item.period != nil || form != .milestones else { throw CompositionError(.schema, "required", pointer: at + "/period") }
+        return item
+    }
+
+    /// Every parent is one item, and nobody stands above themselves.
+    private static func checkParents(_ items: [Item], _ at: String) throws {
+        let places = Dictionary(grouping: items.indices.filter { items[$0].id != nil }) { items[$0].id! }
+        for (index, item) in items.enumerated() {
+            guard let parent = item.parent else { continue }
+            guard let found = places[parent] else { throw CompositionError(.semantic, "outline.parent.unknown", pointer: at + "/\(index)/parent") }
+            guard found.count == 1 else { throw CompositionError(.semantic, "outline.parent.ambiguous", pointer: at + "/\(index)/parent") }
+            var above: Int? = found[0], steps = 0
+            while let current = above, steps <= items.count { above = items[current].parent.flatMap { places[$0]?.first }; steps += 1 }
+            guard above == nil else { throw CompositionError(.semantic, "outline.parent.loop", pointer: at + "/\(index)/parent") }
+        }
+    }
+
+    /// The groups with their items, in the order of their first item.
+    var groups: [(name: String, items: [Item])] {
+        var out: [(name: String, items: [Item])] = []
+        for item in items {
+            guard let name = item.group else { continue }
+            if let index = out.firstIndex(where: { $0.name == name }) { out[index].items.append(item) } else { out.append((name, [item])) }
+        }
+        return out
+    }
+
+    /// An item with everything below it.
+    struct Branch {
+        var item: Item
+        var children: [Branch]
+        /// The items at the ends of the branch.
+        var leaves: Int { children.isEmpty ? 1 : children.reduce(0) { $0 + $1.leaves } }
+        var depth: Int { 1 + (children.map(\.depth).max() ?? 0) }
+    }
+    var roots: [Branch] {
+        func branches(below parent: String?) -> [Branch] {
+            items.filter { $0.parent == parent }.map { item in Branch(item: item, children: item.id.map { branches(below: $0) } ?? []) }
+        }
+        return branches(below: nil)
+    }
+
+    // MARK: Lowering
+
+    /// One way to draw the graphic.
+    struct Attempt: Equatable {
+        var arrangement: Arrangement
+        /// The text size in points.
+        var size: Double
+        /// The height that all cards or levels share; 0 where each is as high as its text.
+        var height: Double = 0
+        /// The name of the text size in the markup.
+        var sizeName: String { ArgumentGraphic.sizeNames[ArgumentGraphic.fontSizes.firstIndex(of: size) ?? 2] }
+    }
+
+    /// The ways to draw the graphic, in the order of preference: higher cards before smaller text, and that before
+    /// the next arrangement of the form.
+    func attempts(width: Double) -> [Attempt] {
+        let sizes = ArgumentGraphic.fontSizes.filter(fontSize.contains).reversed()
+        let start = form.arrangements.firstIndex(of: arrangement) ?? 0
+        return form.arrangements[start...].flatMap { arrangement in
+            sizes.flatMap { size -> [Attempt] in
+                guard let heights = heights(arrangement, size, width) else { return [] }
+                return heights.map { Attempt(arrangement: arrangement, size: size, height: $0) }
+            }
+        }
+    }
+
+    /// Lowers the graphic to `width` points, or nil if the arrangement has no room there.
+    func element(_ attempt: Attempt, width: Double, artwork: AssetBindings) -> Node? {
+        guard let body = Drawing(graphic: self, attempt: attempt, width: width, artwork: artwork).body else { return nil }
+        var parts: [Node] = []
+        // The message is what the graphic says, so it is the heading, and the title stands above it.
+        if let title, message != nil { parts.append(Node("Caption", ["value": .text(DataTable.literal(title))])) }
+        if let heading = message ?? title { parts.append(Node("Title", ["value": .text(DataTable.literal(heading)), "size": "sm"])) }
+        return parts.isEmpty ? body : Node("Col", ["gap": 4], [Node("Col", ["gap": 0.5], parts), body])
+    }
+}
+
+extension ProfileTemplates {
+    /// Lowers an outline to a widget tree as wide as the frame. The other ways to draw it are the result's
+    /// ``Result/alternatives``. The height follows from the content.
+    ///
+    /// A person's picture needs its asset in `artwork`. Otherwise the initials stand in, noted as
+    /// ``Limitation/assetPlaceholder``.
+    public func lower(_ outline: OutlineGraphic, frame: CompositionFrame, artwork: AssetBindings = try! AssetBindings()) -> Result {
+        let padding = frame.padding?.doubleValue ?? 0, width = frame.width.doubleValue ?? 480
+        let missing = outline.items.compactMap(\.picture).filter { artwork.kind(for: $0) == nil }.map { (Limitation.assetPlaceholder, "asset \($0) has no picture; initials stand in") }
+        let results = outline.attempts(width: width - 2 * padding).compactMap { attempt -> Result? in
+            guard let body = outline.element(attempt, width: width - 2 * padding, artwork: artwork) else { return nil }
+            let root = Node("Box", ["padding": .points(padding), "background": "surface"], [body])
+            var notes = missing
+            if attempt.arrangement != outline.arrangement {
+                notes.append((.otherArrangement, "the arrangement \(attempt.arrangement.rawValue) is shown, because \(outline.arrangement.rawValue) has no room"))
+            }
+            return Result(element: root.element, markup: root.markup, width: width, notes: notes.map(\.1), limitations: notes.map(\.0), maximumHeight: .greatestFiniteMagnitude, fitCode: "outline.fit")
+        }
+        // Rows can be drawn at any width, so there is always a first.
+        var first = results[0]
+        first.alternatives = Array(results.dropFirst())
+        return first
+    }
+}

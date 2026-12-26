@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Daily habits carry the rare occasions",
+    "form": "pyramid",
+    "items": [
+      { "title": "Feast", "text": "Once a month, with guests and dessert" },
+      { "title": "Dinner with friends", "text": "Every weekend" },
+      { "title": "Bread, soup, salad", "text": "Every day, without much thought" },
+      { "title": "Water, fruit, vegetables", "text": "With every meal and in between" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

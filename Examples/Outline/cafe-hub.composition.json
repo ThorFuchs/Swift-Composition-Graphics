@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Six areas work for one café",
+    "form": "hub",
+    "center": "The café",
+    "arrows": "in",
+    "items": [
+      { "title": "Kitchen", "text": "Cooks what is in season" },
+      { "title": "Service", "text": "Knows the guests" },
+      { "title": "Purchasing", "text": "Orders every morning" },
+      { "title": "Bookkeeping", "text": "Pays on time" },
+      { "title": "Marketing", "text": "Tells what is new" },
+      { "title": "Repairs", "text": "Keeps things running" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

@@ -44,8 +44,10 @@ public struct ProfileTemplates: Sendable {
         /// The kind of each note, in the same order.
         public let limitations: [Limitation]
         /// The height that the drawing must not exceed, in points; nil where it follows from the content.
-        /// Only an ``ArgumentGraphic`` has one.
+        /// An ``ArgumentGraphic`` has the height of its frame, an ``OutlineGraphic`` one that is never reached.
         public var maximumHeight: Double? = nil
+        /// The code of the error if neither this nor an alternative has room.
+        package var fitCode = "argument.fit"
         /// What to draw where this has no room, in the order of preference: smaller text, the author's short
         /// wording, and rows in place of the arrangement. Templates cannot measure text, so whoever lays out the
         /// element takes the first that fits. `CompositionRenderer.layout(_:)` of CompositionDiagrams does.
@@ -60,7 +62,7 @@ public struct ProfileTemplates: Sendable {
         case nestingLimit
         /// An ``ArgumentGraphic`` shows the author's short wording.
         case shortWording
-        /// An ``ArgumentGraphic`` shows rows in place of the preferred arrangement.
+        /// An ``ArgumentGraphic`` or an ``OutlineGraphic`` shows another arrangement than the preferred one.
         case otherArrangement
     }
 
@@ -94,8 +96,8 @@ public struct ProfileTemplates: Sendable {
 
     /// Decodes request JSON with the strict codec of `CompositionCore` and lowers it. A document with a
     /// `table` in place of a `profile` is a ``DataTable``, one with a `kanban` is a ``KanbanBoard``,
-    /// one with a `gantt` a ``GanttChart``, one with a `journey` a ``UserJourney`` and one with an `argument`
-    /// an ``ArgumentGraphic``.
+    /// one with a `gantt` a ``GanttChart``, one with a `journey` a ``UserJourney``, one with an `argument`
+    /// an ``ArgumentGraphic`` and one with an `outline` an ``OutlineGraphic``.
     public func lower(json data: Data, bindings: AssetBindings) throws -> Result {
         try lower(json: data, bindings: bindings, artwork: AssetBindings())
     }
@@ -108,6 +110,7 @@ public struct ProfileTemplates: Sendable {
         if let (chart, frame) = try Self.block("gantt", of: document) { return lower(try GanttChart(wire: chart), frame: frame) }
         if let (journey, frame) = try Self.block("journey", of: document) { return lower(try UserJourney(wire: journey), frame: frame) }
         if let (argument, frame) = try Self.block("argument", of: document) { return lower(try ArgumentGraphic(wire: argument), frame: frame) }
+        if let (outline, frame) = try Self.block("outline", of: document) { return lower(try OutlineGraphic(wire: outline), frame: frame, artwork: artwork) }
         let validated = try CompositionCodec(registry: registry, bindings: bindings).decode(data)
         return try lower(validated.request, artwork: artwork)
     }

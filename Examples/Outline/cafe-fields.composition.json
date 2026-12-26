@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "The place helps, the space limits",
+    "form": "fields",
+    "columns": ["Helpful", "Harmful"],
+    "rows": ["Inside", "Outside"],
+    "items": [
+      { "group": "Strengths", "text": "Own roastery" },
+      { "group": "Strengths", "text": "Next to the station" },
+      { "group": "Weaknesses", "text": "Only 24 seats" },
+      { "group": "Weaknesses", "text": "No delivery" },
+      { "group": "Opportunities", "text": "400 new flats nearby" },
+      { "group": "Opportunities", "text": "Offices that need catering" },
+      { "group": "Threats", "text": "Dearer beans" },
+      { "group": "Threats", "text": "The lease ends in 2028" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

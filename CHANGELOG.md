@@ -12,6 +12,12 @@ An app that switches over `ProfileTemplates.Limitation` has to handle its new ca
   The document states the meaning, the arrangement is a preference. Three documents in `Examples/Argument`.
 - An argument graphic stays in its frame: its text gets smaller, then shows the author's short wording, then
   stands in rows. If nothing fits, that is an error. No text is cut.
+- `OutlineGraphic`: a document with an `outline` in place of a `profile`. The same list of items is drawn as a pyramid,
+  rings, four fields, groups, a hub with spokes, a cycle, two sides, people with pictures, an organization chart, nested
+  blocks or milestones. Cards and levels grow with their text. If a word would break, the text gets smaller, and then
+  the graphic takes a simpler arrangement. A field that the form does not show is an error. Eleven documents in
+  `Examples/Outline`.
+- The backgrounds and fills `accent-1` to `accent-100`: the first series color at that many percent.
 - `CompositionRenderer.layout(_:maximumHeight:)` lays out an element only if it has room, and
   `CompositionRenderer.layout(_:)` of `CompositionDiagrams` takes the first of a result's `alternatives` that does.
 
