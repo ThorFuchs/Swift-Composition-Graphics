@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "figure": {
+    "title": "Library in April",
+    "message": "Saturday carries the week",
+    "items": [
+      {
+        "kind": "diagram",
+        "asset": "loans",
+        "alt": "Loans per day: 410 on Monday, 731 on Saturday",
+        "title": "Loans per day"
+      },
+      {
+        "kind": "number",
+        "value": "731",
+        "text": "loans on Saturday, 30 percent more than on Friday"
+      },
+      {
+        "kind": "point",
+        "title": "Families",
+        "text": "They come when both parents are free"
+      },
+      {
+        "kind": "quote",
+        "text": "On Saturday I need two more hands.",
+        "by": "Head of the lending desk"
+      }
+    ],
+    "source": "Loan system, average of four weeks"
+  },
+  "frame": {
+    "width": 680,
+    "height": 360,
+    "unit": "pt",
+    "padding": 16
+  }
+}

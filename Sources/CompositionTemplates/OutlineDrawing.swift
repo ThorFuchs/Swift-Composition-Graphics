@@ -760,7 +760,7 @@ extension OutlineGraphic {
 
         /// What somebody says, in the quotation marks of the language, and below it who says it.
         private func quote(_ item: Item) -> Node {
-            let marks = switch NumberText(locale: graphic.locale).language { case "de": ("„", "“"); case "fr": ("«\u{A0}", "\u{A0}»"); default: ("“", "”") }
+            let marks = DataTable.quotationMarks(NumberText(locale: graphic.locale).language)
             var speaker = item
             speaker.text = nil
             let who = item.picture == nil ? statement(speaker) : Node("Row", ["gap": .points(10), "align": "center"], [portrait(item, Measure.portrait), Node("Box", ["flex": 1], [statement(speaker)])])

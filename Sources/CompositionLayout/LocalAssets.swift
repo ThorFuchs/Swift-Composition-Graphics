@@ -19,6 +19,27 @@ public struct SceneImage: Hashable, Sendable {
     public func hash(into hasher: inout Hasher) { hasher.combine(digest) }
 }
 
+/// A drawing of another renderer, kept as it is. Only ``LocalAssets`` makes one.
+///
+/// Its PDF is drawn into a PDF. An SVG shows its SVG as an image, in which nothing runs and nothing is loaded, or its PNG.
+public struct SceneDrawing: Hashable, Sendable {
+    /// One vector PDF page.
+    public let pdf: Data?
+    /// The same drawing as SVG.
+    public let svg: String?
+    /// The same drawing in pixels, for where the others can't be used.
+    public let image: SceneImage?
+    /// The size in points.
+    public let size: Size
+    /// The SHA-256 of the files, in hexadecimal.
+    public let digest: String
+
+    /// Whether both hold the same files.
+    public static func == (a: SceneDrawing, b: SceneDrawing) -> Bool { a.digest == b.digest }
+    /// Hashes the digest.
+    public func hash(into hasher: inout Hasher) { hasher.combine(digest) }
+}
+
 /// Pictures the caller hands over, by ID. A widget names one as `src="asset:ID"`, an R0 request by
 /// its `assetID`.
 ///
@@ -77,7 +98,7 @@ public struct LocalAssets: Hashable, Sendable {
         case externalReference(String)
     }
 
-    enum Content: Hashable, Sendable { case image(SceneImage), graphic(Scene, digest: String) }
+    enum Content: Hashable, Sendable { case image(SceneImage), graphic(Scene, digest: String), drawing(SceneDrawing) }
 
     /// The limits for assets that are added.
     public let limits: Limits
@@ -96,7 +117,7 @@ public struct LocalAssets: Hashable, Sendable {
     public func kind(of id: String) -> Kind? {
         switch contents[id] {
         case .image?: .image
-        case .graphic?: .graphic
+        case .graphic?, .drawing?: .graphic
         case nil: nil
         }
     }
@@ -108,6 +129,7 @@ public struct LocalAssets: Hashable, Sendable {
             switch contents[id]! {
             case .image(let image): "\(id) image \(image.digest)"
             case .graphic(_, let digest): "\(id) graphic \(digest)"
+            case .drawing(let drawing): "\(id) drawing \(drawing.digest)"
             }
         }.joined(separator: "\n").utf8))
     }
@@ -144,6 +166,28 @@ public struct LocalAssets: Hashable, Sendable {
         contents[id] = .graphic(scene, digest: Self.digest(scene))
     }
 
+    /// Adds a drawing of another renderer as it is, such as a chart, with all its text. It counts as a graphic.
+    ///
+    /// Every output needs a file that it can show: a PDF takes `pdf` or `png`, an SVG takes `svg` or `png`.
+    /// The files are not converted. The SVG becomes an image of its own, so its scripts don't run, its links do nothing,
+    /// and its IDs can't meet others.
+    public mutating func addDrawing(_ id: String, pdf: Data? = nil, svg: String? = nil, png: Data? = nil, size: Size) throws(Failure) {
+        try check(id, bytes: (pdf?.count ?? 0) + (svg?.utf8.count ?? 0) + (png?.count ?? 0))
+        guard size.width.isFinite, size.height.isFinite, size.width > 0, size.height > 0 else { throw .corrupt("the drawing has no size") }
+        guard png != nil || (pdf != nil && svg != nil) else { throw .unsupported("a drawing needs a PNG, or both a PDF and an SVG") }
+        guard pdf?.starts(with: Array("%PDF-".utf8)) ?? true else { throw .corrupt("the PDF has no header") }
+        guard svg?.contains("<svg") ?? true else { throw .corrupt("the SVG has no root element") }
+        var image: SceneImage?
+        if let png {
+            var checked = LocalAssets(limits: limits)
+            try checked.addImage(id, png: png)
+            if case .image(let made)? = checked.contents[id] { image = made }
+        }
+        let parts = [pdf.map(Self.digest) ?? "-", svg.map { Self.digest(Data($0.utf8)) } ?? "-", image?.digest ?? "-", "\(size.width) \(size.height)"]
+        contents[id] = .drawing(SceneDrawing(pdf: pdf, svg: svg, image: image, size: size, digest: SHA256.hex(Array(parts.joined(separator: "\n").utf8))))
+        sizes[id] = (pdf?.count ?? 0) + (svg?.utf8.count ?? 0) + (png?.count ?? 0)
+    }
+
     /// Removes the asset `id`, if there is one.
     public mutating func remove(_ id: String) { contents[id] = nil; sizes[id] = nil }
 
@@ -169,7 +213,7 @@ extension SceneItem {
     static func count(_ items: [SceneItem]) -> Int {
         items.reduce(0) { sum, item in
             switch item {
-            case .path, .shaded, .filled, .text, .image: sum + 1
+            case .path, .shaded, .filled, .text, .image, .drawing: sum + 1
             case .group(let children, _, _), .labeled(let children, _): sum + 1 + count(children)
             }
         }
@@ -194,6 +238,8 @@ extension SceneItem {
             return .text(text)
         case .image(let image, let rect):
             return .image(image, in: Rect(x: rect.x * scale + offset.x, y: rect.y * scale + offset.y, width: rect.width * scale, height: rect.height * scale))
+        case .drawing(let drawing, let rect):
+            return .drawing(drawing, in: Rect(x: rect.x * scale + offset.x, y: rect.y * scale + offset.y, width: rect.width * scale, height: rect.height * scale))
         case .group(let children, let clip, let source):
             return .group(children.map { $0.transformed(scale: scale, offset: offset) }, clip: clip?.transformed(scale: scale, offset: offset), source: source)
         case .labeled(let children, let label):

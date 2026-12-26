@@ -2,13 +2,18 @@
 
 ## Unreleased
 
-An app that switches over `OutlineGraphic.Form` has to handle its new cases `.matrix`, `.shifts` and `.roadmap`.
+An app that switches over `OutlineGraphic.Form` has to handle its new cases `.matrix`, `.shifts` and `.roadmap`, and one that
+switches over `SceneItem` its new case `.drawing`.
 
 ### Added
 
 - Three forms of an `outline`: `matrix` describes several things by the same aspects in words, `shifts` shows what
   changes from before to after, and `roadmap` shows plans and events in lanes over rough periods. In a narrow frame
   they stand below each other. Three documents in `Examples/Outline`.
+- `MessageFigure`: a document with a `figure` in place of a `profile`. It shows a message with one to four diagrams of any
+  renderer, and beside or below them numbers, points and quotes. Two documents in `Examples/Figure`.
+- `LocalAssets.addDrawing(_:pdf:svg:png:size:)` takes a drawing of another renderer as it is, with its text. A PDF shows
+  its PDF page, and an SVG shows its SVG as an image of its own, in which nothing runs and nothing is loaded.
 
 ## 0.9.0 - 2026-12-26
 
