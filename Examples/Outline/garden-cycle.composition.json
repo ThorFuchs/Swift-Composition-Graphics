@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Each harvest improves the next plan",
+    "form": "cycle",
+    "items": [
+      { "title": "Plan", "text": "Choose crops and beds" },
+      { "title": "Sow", "text": "Start small" },
+      { "title": "Tend", "text": "Water, weed and watch" },
+      { "title": "Harvest", "text": "Note what grew well" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

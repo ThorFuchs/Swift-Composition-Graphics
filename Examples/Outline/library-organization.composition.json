@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Three areas report to the head",
+    "form": "organization",
+    "levels": ["Head", "Areas", "Desks"],
+    "items": [
+      { "title": "Anna Berg", "role": "Head of the library" },
+      { "title": "Ida Moser", "role": "Office", "parent": "Anna Berg", "assistant": true },
+      { "title": "Marek Nowak", "role": "Children", "parent": "Anna Berg" },
+      { "title": "Elif Demir", "role": "Collection", "parent": "Anna Berg" },
+      { "title": "Jon Weber", "role": "Events", "parent": "Anna Berg" },
+      { "title": "Lea Brandt", "role": "Books", "parent": "Elif Demir" },
+      { "title": "Tim Vogt", "role": "Films and maps", "parent": "Elif Demir" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

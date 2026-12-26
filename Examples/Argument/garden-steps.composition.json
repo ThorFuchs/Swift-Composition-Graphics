@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "argument": {
+    "message": "How the school garden grows",
+    "units": [
+      { "id": "steps", "group": "steps", "items": [
+        { "id": "beds", "title": "Beds", "text": "Two classes build four raised beds" },
+        { "id": "harvest", "title": "Harvest", "text": "The canteen cooks with the first vegetables" },
+        { "id": "lessons", "title": "Lessons", "text": "Biology moves outdoors once a week" },
+        { "id": "street", "title": "Street", "text": "Neighbours take beds of their own" }
+      ] }
+    ],
+    "layout": { "prefer": "stairs" }
+  },
+  "frame": { "width": 640, "height": 300, "unit": "pt", "padding": 16 }
+}
