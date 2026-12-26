@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340">
+<rect width="640" height="340" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 324C640 332.84 632.84 340 624 340L16 340C7.16 340 0 332.84 0 324L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c730d1207-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 324C640 332.84 632.84 340 624 340L16 340C7.16 340 0 332.84 0 324L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c730d1207-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/title[0]">
+   <text x="20" y="39.74" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="20" font-weight="600" fill="#1d1f23" textLength="51" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Trend</text>
+  </g>
+  <g data-source="box/col[0]/row[0]">
+   <g data-source="box/col[0]/row[0]/col[0]">
+    <g data-source="box/col[0]/row[0]/col[0]/image[0]">
+     <g role="img" aria-label="Two blue bars">
+      <clipPath id="c730d1207-2"><path d="M20 58L368 58L368 290L20 290Z"/></clipPath>
+      <g clip-path="url(#c730d1207-2)">
+       <path d="M20 58L368 58L368 290L20 290Z" fill="#f4f6fb"/>
+       <path d="M75.1 156.6L162.1 156.6C166.9 156.6 170.8 160.5 170.8 165.3L170.8 252.3C170.8 257.1 166.9 261 162.1 261L75.1 261C70.3 261 66.4 257.1 66.4 252.3L66.4 165.3C66.4 160.5 70.3 156.6 75.1 156.6Z" fill="#4b80ae"/>
+       <path d="M225.9 98.6L312.9 98.6C317.7 98.6 321.6 102.5 321.6 107.3L321.6 252.3C321.6 257.1 317.7 261 312.9 261L225.9 261C221.1 261 217.2 257.1 217.2 252.3L217.2 107.3C217.2 102.5 221.1 98.6 225.9 98.6Z" fill="#4b80ae"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g data-source="box/col[0]/row[0]/col[1]">
+    <path d="M400 58L608 58C614.63 58 620 63.37 620 70L620 130C620 136.63 614.63 142 608 142L400 142C393.37 142 388 136.63 388 130L388 70C388 63.37 393.37 58 400 58Z" fill="#f5f6f8"/>
+    <clipPath id="c730d1207-3"><path d="M400 58L608 58C614.63 58 620 63.37 620 70L620 130C620 136.63 614.63 142 608 142L400 142C393.37 142 388 136.63 388 130L388 70C388 63.37 393.37 58 400 58Z"/></clipPath>
+    <g data-source="box/col[0]/row[0]/col[1]/col[0]" clip-path="url(#c730d1207-3)">
+     <g data-source="box/col[0]/row[0]/col[1]/col[0]/caption[0]">
+      <text x="402" y="85.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="41.16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Change</text>
+     </g>
+     <g data-source="box/col[0]/row[0]/col[1]/col[0]/title[0]">
+      <text x="402" y="120.44" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="28" font-weight="600" fill="#1d1f23" textLength="28.73" lengthAdjust="spacingAndGlyphs" xml:space="preserve">12</text>
+     </g>
+    </g>
+    <path d="M400 154L608 154C614.63 154 620 159.37 620 166L620 192C620 198.63 614.63 204 608 204L400 204C393.37 204 388 198.63 388 192L388 166C388 159.37 393.37 154 400 154Z" fill="#f5f6f8"/>
+    <clipPath id="c730d1207-4"><path d="M400 154L608 154C614.63 154 620 159.37 620 166L620 192C620 198.63 614.63 204 608 204L400 204C393.37 204 388 198.63 388 192L388 166C388 159.37 393.37 154 400 154Z"/></clipPath>
+    <g data-source="box/col[0]/row[0]/col[1]/col[1]" clip-path="url(#c730d1207-4)">
+     <g data-source="box/col[0]/row[0]/col[1]/col[1]/row[0]">
+      <g data-source="box/col[0]/row[0]/col[1]/col[1]/row[0]/title[0]">
+       <text x="402" y="184.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="53.3" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Release</text>
+      </g>
+      <g data-source="box/col[0]/row[0]/col[1]/col[1]/row[0]/badge[0]">
+       <path d="M555.63 169L596 169C601.52 169 606 173.48 606 179L606 179C606 184.52 601.52 189 596 189L555.63 189C550.11 189 545.63 184.52 545.63 179L545.63 179C545.63 173.48 550.11 169 555.63 169Z" fill="#18794e" fill-opacity="0.12"/>
+       <text x="552.63" y="183.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#196b48" textLength="46.37" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Qualified</text>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g data-source="box/col[0]/caption[0]">
+   <text x="20" y="315.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="100.71" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Synthetic example</text>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 324C639.5 332.56 632.56 339.5 624 339.5L16 339.5C7.44 339.5 0.5 332.56 0.5 324L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

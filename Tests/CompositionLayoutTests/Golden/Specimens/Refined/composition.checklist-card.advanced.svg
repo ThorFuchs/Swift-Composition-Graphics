@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="136" viewBox="0 0 640 136">
+<rect width="640" height="136" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 120C640 128.84 632.84 136 624 136L16 136C7.16 136 0 128.84 0 120L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c033645c2-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 120C640 128.84 632.84 136 624 136L16 136C7.16 136 0 128.84 0 120L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c033645c2-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/row[0]">
+   <g data-source="box/col[0]/row[0]/title[0]">
+    <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="49.78" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Review</text>
+   </g>
+   <g data-source="box/col[0]/row[0]/text[0]">
+    <text x="588.81" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="31.19" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1 of 2</text>
+   </g>
+  </g>
+  <g data-source="box/col[0]/col[0]">
+   <g data-source="box/col[0]/col[0]/row[0]">
+    <g data-source="box/col[0]/col[0]/row[0]/icon[0]">
+     <path d="M38.33 62C38.33 66.6 34.6 70.33 30 70.33C25.4 70.33 21.67 66.6 21.67 62C21.67 57.4 25.4 53.67 30 53.67C34.6 53.67 38.33 57.4 38.33 62Z" fill="none" stroke="#18794e" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M33.33 59.5L28.75 64.08L26.67 62" fill="none" stroke="#18794e" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g data-source="box/col[0]/col[0]/row[0]/col[0]">
+     <g data-source="box/col[0]/col[0]/row[0]/col[0]/text[0]">
+      <text x="48" y="66.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="40.87" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Source</text>
+     </g>
+    </g>
+   </g>
+   <g data-source="box/col[0]/col[0]/row[1]">
+    <g data-source="box/col[0]/col[0]/row[1]/icon[0]">
+     <path d="M38.33 90C38.33 94.6 34.6 98.33 30 98.33C25.4 98.33 21.67 94.6 21.67 90C21.67 85.4 25.4 81.67 30 81.67C34.6 81.67 38.33 85.4 38.33 90Z" fill="none" stroke="#c42b2b" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M32.5 87.5L27.5 92.5" fill="none" stroke="#c42b2b" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M27.5 87.5L32.5 92.5" fill="none" stroke="#c42b2b" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g data-source="box/col[0]/col[0]/row[1]/col[0]">
+     <g data-source="box/col[0]/col[0]/row[1]/col[0]/text[0]">
+      <text x="48" y="94.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="30.91" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Tests</text>
+     </g>
+     <g data-source="box/col[0]/col[0]/row[1]/col[0]/caption[0]">
+      <text x="48" y="112.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#c42b2b" textLength="40.64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Blocked</text>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 120C639.5 128.56 632.56 135.5 624 135.5L16 135.5C7.44 135.5 0.5 128.56 0.5 120L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

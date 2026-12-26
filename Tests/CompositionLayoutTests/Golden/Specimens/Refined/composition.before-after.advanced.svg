@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="305" viewBox="0 0 640 305">
+<rect width="640" height="305" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 288.67C640 297.5 632.84 304.67 624 304.67L16 304.67C7.16 304.67 0 297.5 0 288.67L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c4e88b33d-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 288.67C640 297.5 632.84 304.67 624 304.67L16 304.67C7.16 304.67 0 297.5 0 288.67L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c4e88b33d-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/title[0]">
+   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="47.66" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Layout</text>
+  </g>
+  <g data-source="box/col[0]/grid[0]">
+   <g data-source="box/col[0]/grid[0]/col[0]">
+    <g data-source="box/col[0]/grid[0]/col[0]/text[0]">
+     <text x="20" y="68.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="39.9" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Before</text>
+    </g>
+    <path d="M32 82L298 82C304.63 82 310 87.37 310 94L310 272.67C310 279.29 304.63 284.67 298 284.67L32 284.67C25.37 284.67 20 279.29 20 272.67L20 94C20 87.37 25.37 82 32 82Z" fill="#f5f6f8"/>
+    <clipPath id="c4e88b33d-2"><path d="M32 82L298 82C304.63 82 310 87.37 310 94L310 272.67C310 279.29 304.63 284.67 298 284.67L32 284.67C25.37 284.67 20 279.29 20 272.67L20 94C20 87.37 25.37 82 32 82Z"/></clipPath>
+    <g data-source="box/col[0]/grid[0]/col[0]/col[0]" clip-path="url(#c4e88b33d-2)">
+     <g data-source="box/col[0]/grid[0]/col[0]/col[0]/image[0]">
+      <g role="img" aria-label="Two blue bars">
+       <clipPath id="c4e88b33d-3"><path d="M34 96L296 96L296 270.67L34 270.67Z"/></clipPath>
+       <g clip-path="url(#c4e88b33d-3)">
+        <path d="M34 96L296 96L296 270.67L34 270.67Z" fill="#f4f6fb"/>
+        <path d="M75.48 170.23L140.98 170.23C144.6 170.23 147.53 173.17 147.53 176.78L147.53 242.28C147.53 245.9 144.6 248.83 140.98 248.83L75.48 248.83C71.87 248.83 68.93 245.9 68.93 242.28L68.93 176.78C68.93 173.17 71.87 170.23 75.48 170.23Z" fill="#4b80ae"/>
+        <path d="M189.02 126.57L254.52 126.57C258.13 126.57 261.07 129.5 261.07 133.12L261.07 242.28C261.07 245.9 258.13 248.83 254.52 248.83L189.02 248.83C185.4 248.83 182.47 245.9 182.47 242.28L182.47 133.12C182.47 129.5 185.4 126.57 189.02 126.57Z" fill="#4b80ae"/>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g data-source="box/col[0]/grid[0]/col[1]">
+    <g data-source="box/col[0]/grid[0]/col[1]/text[0]">
+     <text x="330" y="68.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="29.62" lengthAdjust="spacingAndGlyphs" xml:space="preserve">After</text>
+    </g>
+    <path d="M342 82L608 82C614.63 82 620 87.37 620 94L620 272.67C620 279.29 614.63 284.67 608 284.67L342 284.67C335.37 284.67 330 279.29 330 272.67L330 94C330 87.37 335.37 82 342 82Z" fill="#f5f6f8"/>
+    <clipPath id="c4e88b33d-4"><path d="M342 82L608 82C614.63 82 620 87.37 620 94L620 272.67C620 279.29 614.63 284.67 608 284.67L342 284.67C335.37 284.67 330 279.29 330 272.67L330 94C330 87.37 335.37 82 342 82Z"/></clipPath>
+    <g data-source="box/col[0]/grid[0]/col[1]/col[0]" clip-path="url(#c4e88b33d-4)">
+     <g data-source="box/col[0]/grid[0]/col[1]/col[0]/image[0]">
+      <g role="img" aria-label="Two blue bars">
+       <clipPath id="c4e88b33d-5"><path d="M344 96L606 96L606 270.67L344 270.67Z"/></clipPath>
+       <g clip-path="url(#c4e88b33d-5)">
+        <path d="M344 96L606 96L606 270.67L344 270.67Z" fill="#f4f6fb"/>
+        <path d="M385.48 170.23L450.98 170.23C454.6 170.23 457.53 173.17 457.53 176.78L457.53 242.28C457.53 245.9 454.6 248.83 450.98 248.83L385.48 248.83C381.87 248.83 378.93 245.9 378.93 242.28L378.93 176.78C378.93 173.17 381.87 170.23 385.48 170.23Z" fill="#4b80ae"/>
+        <path d="M499.02 126.57L564.52 126.57C568.13 126.57 571.07 129.5 571.07 133.12L571.07 242.28C571.07 245.9 568.13 248.83 564.52 248.83L499.02 248.83C495.4 248.83 492.47 245.9 492.47 242.28L492.47 133.12C492.47 129.5 495.4 126.57 499.02 126.57Z" fill="#4b80ae"/>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 288.67C639.5 297.23 632.56 304.17 624 304.17L16 304.17C7.44 304.17 0.5 297.23 0.5 288.67L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

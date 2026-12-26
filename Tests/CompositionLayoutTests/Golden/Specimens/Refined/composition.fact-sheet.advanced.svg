@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="130" viewBox="0 0 640 130">
+<rect width="640" height="130" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 114C640 122.84 632.84 130 624 130L16 130C7.16 130 0 122.84 0 114L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c6681164e-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 114C640 122.84 632.84 130 624 130L16 130C7.16 130 0 122.84 0 114L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c6681164e-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/title[0]">
+   <text x="20" y="39.74" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="20" font-weight="600" fill="#1d1f23" textLength="68.94" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Product</text>
+  </g>
+  <g data-source="box/col[0]/grid[0]">
+   <g data-source="box/col[0]/grid[0]/col[0]">
+    <g data-source="box/col[0]/grid[0]/col[0]/text[0]">
+     <text x="20" y="76.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="70.42" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Dimensions</text>
+    </g>
+    <g data-source="box/col[0]/grid[0]/col[0]/col[0]">
+     <g data-source="box/col[0]/grid[0]/col[0]/col[0]/row[0]">
+      <g data-source="box/col[0]/grid[0]/col[0]/col[0]/row[0]/text[0]">
+       <text x="20" y="104.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="34.57" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Width</text>
+      </g>
+      <g data-source="box/col[0]/grid[0]/col[0]/col[0]/row[0]/text[1]">
+       <text x="273.29" y="104.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="34.71" lengthAdjust="spacingAndGlyphs" xml:space="preserve">12 cm</text>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g data-source="box/col[0]/grid[0]/col[1]">
+    <g data-source="box/col[0]/grid[0]/col[1]/text[0]">
+     <text x="332" y="76.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="55.75" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Materials</text>
+    </g>
+    <g data-source="box/col[0]/grid[0]/col[1]/col[0]">
+     <g data-source="box/col[0]/grid[0]/col[1]/col[0]/row[0]">
+      <g data-source="box/col[0]/grid[0]/col[1]/col[0]/row[0]/text[0]">
+       <text x="332" y="104.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="34.94" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Finish</text>
+      </g>
+      <g data-source="box/col[0]/grid[0]/col[1]/col[0]/row[0]/text[1]">
+       <text x="586.36" y="104.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="33.64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Matte</text>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 114C639.5 122.56 632.56 129.5 624 129.5L16 129.5C7.44 129.5 0.5 122.56 0.5 114L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

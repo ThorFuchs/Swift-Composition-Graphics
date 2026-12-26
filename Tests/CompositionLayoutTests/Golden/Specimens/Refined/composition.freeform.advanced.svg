@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160">
+<rect width="640" height="160" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 144C640 152.84 632.84 160 624 160L16 160C7.16 160 0 152.84 0 144L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c4e660250-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 144C640 152.84 632.84 160 624 160L16 160C7.16 160 0 152.84 0 144L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c4e660250-1)">
+ <g data-source="box/overlay[0]">
+  <g data-source="box/overlay[0]/overlay-item[0]/shape[0]">
+   <path d="M110 80C110 102.09 92.09 120 70 120C47.91 120 30 102.09 30 80C30 57.91 47.91 40 70 40C92.09 40 110 57.91 110 80Z" fill="#2f6feb" fill-opacity="0.14"/>
+  </g>
+  <g data-source="box/overlay[0]/overlay-item[1]/shape[0]">
+   <path d="M160 80C160 102.09 142.09 120 120 120C97.91 120 80 102.09 80 80C80 57.91 97.91 40 120 40C142.09 40 160 57.91 160 80Z" fill="#2f6feb" fill-opacity="0.14"/>
+  </g>
+  <g data-source="box/overlay[0]/overlay-item[2]/text[0]">
+   <text x="50" y="124.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="88.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Shared context</text>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 144C639.5 152.56 632.56 159.5 624 159.5L16 159.5C7.44 159.5 0.5 152.56 0.5 144L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

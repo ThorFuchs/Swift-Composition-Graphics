@@ -19,17 +19,17 @@ public struct ProfileTemplates: Sendable {
         /// Number and unit in one line and one size.
         case plain
         /// Numbers as large as their card allows with a quiet unit, soft areas without borders around the parts of a
-        /// composite, hairlines between rows, sparklines without a grid, and pictures in their own proportions.
+        /// composite, hairlines between rows, sparklines without a grid, and pictures in their own proportions. The default.
         case refined
     }
     /// The look of the profiles made by this registry.
     public var finish: Finish
 
     /// Templates over `registry`.
-    public init(registry: ProfileRegistry, finish: Finish = .plain) { (self.registry, self.finish) = (registry, finish) }
+    public init(registry: ProfileRegistry, finish: Finish = .refined) { (self.registry, self.finish) = (registry, finish) }
 
     /// Templates over the bundled R0 registry.
-    public static func bundled(finish: Finish = .plain) throws -> Self { Self(registry: try ProfileRegistry.bundled(), finish: finish) }
+    public static func bundled(finish: Finish = .refined) throws -> Self { Self(registry: try ProfileRegistry.bundled(), finish: finish) }
 
     /// A lowered request: the widget tree and what the template could not show as asked.
     public struct Result: Sendable {

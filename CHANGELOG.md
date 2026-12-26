@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **Changed look:** cards, boards and figures of the `composition` language are drawn in the refined finish.
+  `CompositionDiagramOptions.finish`, `ProfileTemplates(registry:finish:)` and `composition-render --plain` take
+  `.plain`, the look of 0.7. Kanban boards, Gantt charts, user journeys, tables and widget markup have one look only.
+- The word on a soft badge moves towards the text color until it has 4.5 to 1 on every surface. In the built-in
+  themes this changes the green slightly.
+
 ## 0.7.0 - 2026-12-26
 
 An app that switches over `SceneItem` has to handle its new case `.filled`. Drawings of requests

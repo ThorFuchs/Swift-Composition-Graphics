@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="167" viewBox="0 0 640 167">
+<rect width="640" height="167" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 151C640 159.84 632.84 167 624 167L16 167C7.16 167 0 159.84 0 151L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c821c7ef6-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 151C640 159.84 632.84 167 624 167L16 167C7.16 167 0 159.84 0 151L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c821c7ef6-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/title[0]">
+   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="48.75" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Record</text>
+  </g>
+  <g data-source="box/col[0]/col[0]">
+   <g data-source="box/col[0]/col[0]/col[0]">
+    <g data-source="box/col[0]/col[0]/col[0]/caption[0]">
+     <text x="20" y="63.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="37.79" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Market</text>
+    </g>
+    <g data-source="box/col[0]/col[0]/col[0]/text[0]">
+     <text x="20" y="84.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="60.45" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Enterprise</text>
+    </g>
+   </g>
+   <g data-source="box/col[0]/col[0]/divider[0]">
+    <path d="M20 98L620 98L620 99L20 99Z" fill="#e9ebee"/>
+   </g>
+   <g data-source="box/col[0]/col[0]/col[1]">
+    <g data-source="box/col[0]/col[0]/col[1]/caption[0]">
+     <text x="20" y="120.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="33.11" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Active</text>
+    </g>
+    <g data-source="box/col[0]/col[0]/col[1]/text[0]">
+     <text x="20" y="141.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="19.47" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Yes</text>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 151C639.5 159.56 632.56 166.5 624 166.5L16 166.5C7.44 166.5 0.5 159.56 0.5 151L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

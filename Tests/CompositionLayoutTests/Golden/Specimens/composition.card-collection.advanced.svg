@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="116" viewBox="0 0 640 116">
 <rect width="640" height="116" fill="#ffffff"/>
 <path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 100C640 108.84 632.84 116 624 116L16 116C7.16 116 0 108.84 0 100L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
-<clipPath id="c8e4442e4-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 100C640 108.84 632.84 116 624 116L16 116C7.16 116 0 108.84 0 100L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="box" clip-path="url(#c8e4442e4-1)">
+<clipPath id="cf98c6ab0-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 100C640 108.84 632.84 116 624 116L16 116C7.16 116 0 108.84 0 100L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cf98c6ab0-1)">
  <g data-source="box/grid[0]">
   <path d="M32 20L200 20C206.63 20 212 25.37 212 32L212 84C212 90.63 206.63 96 200 96L32 96C25.37 96 20 90.63 20 84L20 32C20 25.37 25.37 20 32 20Z" fill="#ffffff"/>
-  <clipPath id="c8e4442e4-2"><path d="M32 20L200 20C206.63 20 212 25.37 212 32L212 84C212 90.63 206.63 96 200 96L32 96C25.37 96 20 90.63 20 84L20 32C20 25.37 25.37 20 32 20Z"/></clipPath>
-  <g data-source="box/grid[0]/box[0]" clip-path="url(#c8e4442e4-2)">
+  <clipPath id="cf98c6ab0-2"><path d="M32 20L200 20C206.63 20 212 25.37 212 32L212 84C212 90.63 206.63 96 200 96L32 96C25.37 96 20 90.63 20 84L20 32C20 25.37 25.37 20 32 20Z"/></clipPath>
+  <g data-source="box/grid[0]/box[0]" clip-path="url(#cf98c6ab0-2)">
    <g data-source="box/grid[0]/box[0]/col[0]">
     <g data-source="box/grid[0]/box[0]/col[0]/row[0]">
      <g data-source="box/grid[0]/box[0]/col[0]/row[0]/title[0]">
@@ -14,15 +14,15 @@
      </g>
      <g data-source="box/grid[0]/box[0]/col[0]/row[0]/badge[0]">
       <path d="M119.3 33L159.66 33C165.19 33 169.66 37.48 169.66 43L169.66 43C169.66 48.52 165.19 53 159.66 53L119.3 53C113.77 53 109.3 48.52 109.3 43L109.3 43C109.3 37.48 113.77 33 119.3 33Z" fill="#18794e" fill-opacity="0.12"/>
-      <text x="116.3" y="47.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#18794e" textLength="46.37" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Qualified</text>
+      <text x="116.3" y="47.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#196b48" textLength="46.37" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Qualified</text>
      </g>
     </g>
    </g>
   </g>
   <path d="M32 20.5L200 20.5C206.35 20.5 211.5 25.65 211.5 32L211.5 84C211.5 90.35 206.35 95.5 200 95.5L32 95.5C25.65 95.5 20.5 90.35 20.5 84L20.5 32C20.5 25.65 25.65 20.5 32 20.5Z" fill="none" stroke="#e9ebee" stroke-width="1"/>
   <path d="M236 20L404 20C410.63 20 416 25.37 416 32L416 84C416 90.63 410.63 96 404 96L236 96C229.37 96 224 90.63 224 84L224 32C224 25.37 229.37 20 236 20Z" fill="#ffffff"/>
-  <clipPath id="c8e4442e4-3"><path d="M236 20L404 20C410.63 20 416 25.37 416 32L416 84C416 90.63 410.63 96 404 96L236 96C229.37 96 224 90.63 224 84L224 32C224 25.37 229.37 20 236 20Z"/></clipPath>
-  <g data-source="box/grid[0]/box[1]" clip-path="url(#c8e4442e4-3)">
+  <clipPath id="cf98c6ab0-3"><path d="M236 20L404 20C410.63 20 416 25.37 416 32L416 84C416 90.63 410.63 96 404 96L236 96C229.37 96 224 90.63 224 84L224 32C224 25.37 229.37 20 236 20Z"/></clipPath>
+  <g data-source="box/grid[0]/box[1]" clip-path="url(#cf98c6ab0-3)">
    <g data-source="box/grid[0]/box[1]/col[0]">
     <g data-source="box/grid[0]/box[1]/col[0]/caption[0]">
      <text x="236" y="45.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="36.19" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Teams</text>
@@ -34,8 +34,8 @@
   </g>
   <path d="M236 20.5L404 20.5C410.35 20.5 415.5 25.65 415.5 32L415.5 84C415.5 90.35 410.35 95.5 404 95.5L236 95.5C229.65 95.5 224.5 90.35 224.5 84L224.5 32C224.5 25.65 229.65 20.5 236 20.5Z" fill="none" stroke="#e9ebee" stroke-width="1"/>
   <path d="M440 20L608 20C614.63 20 620 25.37 620 32L620 84C620 90.63 614.63 96 608 96L440 96C433.37 96 428 90.63 428 84L428 32C428 25.37 433.37 20 440 20Z" fill="#ffffff"/>
-  <clipPath id="c8e4442e4-4"><path d="M440 20L608 20C614.63 20 620 25.37 620 32L620 84C620 90.63 614.63 96 608 96L440 96C433.37 96 428 90.63 428 84L428 32C428 25.37 433.37 20 440 20Z"/></clipPath>
-  <g data-source="box/grid[0]/box[2]" clip-path="url(#c8e4442e4-4)">
+  <clipPath id="cf98c6ab0-4"><path d="M440 20L608 20C614.63 20 620 25.37 620 32L620 84C620 90.63 614.63 96 608 96L440 96C433.37 96 428 90.63 428 84L428 32C428 25.37 433.37 20 440 20Z"/></clipPath>
+  <g data-source="box/grid[0]/box[2]" clip-path="url(#cf98c6ab0-4)">
    <g data-source="box/grid[0]/box[2]/col[0]">
     <g data-source="box/grid[0]/box[2]/col[0]/caption[0]">
      <text x="440" y="45.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="44.34" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Projects</text>

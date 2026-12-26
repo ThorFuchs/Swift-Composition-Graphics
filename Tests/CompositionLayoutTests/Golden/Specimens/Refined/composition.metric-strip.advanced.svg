@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="207" viewBox="0 0 640 207">
+<rect width="640" height="207" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 191C640 199.84 632.84 207 624 207L16 207C7.16 207 0 199.84 0 191L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="cc4020853-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 191C640 199.84 632.84 207 624 207L16 207C7.16 207 0 199.84 0 191L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cc4020853-1)">
+ <path d="M32 20L608 20C614.63 20 620 25.37 620 32L620 175C620 181.63 614.63 187 608 187L32 187C25.37 187 20 181.63 20 175L20 32C20 25.37 25.37 20 32 20Z" fill="#f5f6f8"/>
+ <clipPath id="cc4020853-2"><path d="M32 20L608 20C614.63 20 620 25.37 620 32L620 175C620 181.63 614.63 187 608 187L32 187C25.37 187 20 181.63 20 175L20 32C20 25.37 25.37 20 32 20Z"/></clipPath>
+ <g data-source="box/col[0]" clip-path="url(#cc4020853-2)">
+  <g data-source="box/col[0]/row[0]">
+   <g data-source="box/col[0]/row[0]/text[0]">
+    <text x="34" y="50.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="32.56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Users</text>
+   </g>
+   <g data-source="box/col[0]/row[0]/title[0]">
+    <text x="568.77" y="50.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="37.23" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1,280</text>
+   </g>
+  </g>
+  <g data-source="box/col[0]/divider[0]">
+   <path d="M34 64L606 64L606 65L34 65Z" fill="#e9ebee"/>
+  </g>
+  <g data-source="box/col[0]/row[1]">
+   <g data-source="box/col[0]/row[1]/text[0]">
+    <text x="34" y="89.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="38.98" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Teams</text>
+   </g>
+   <g data-source="box/col[0]/row[1]/title[0]">
+    <text x="589.58" y="89.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="16.42" lengthAdjust="spacingAndGlyphs" xml:space="preserve">42</text>
+   </g>
+  </g>
+  <g data-source="box/col[0]/divider[1]">
+   <path d="M34 103L606 103L606 104L34 104Z" fill="#e9ebee"/>
+  </g>
+  <g data-source="box/col[0]/row[2]">
+   <g data-source="box/col[0]/row[2]/text[0]">
+    <text x="34" y="128.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="47.75" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Projects</text>
+   </g>
+   <g data-source="box/col[0]/row[2]/title[0]">
+    <text x="589.58" y="128.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="16.42" lengthAdjust="spacingAndGlyphs" xml:space="preserve">18</text>
+   </g>
+  </g>
+  <g data-source="box/col[0]/divider[2]">
+   <path d="M34 142L606 142L606 143L34 143Z" fill="#e9ebee"/>
+  </g>
+  <g data-source="box/col[0]/row[3]">
+   <g data-source="box/col[0]/row[3]/text[0]">
+    <text x="34" y="167.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="46.52" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Regions</text>
+   </g>
+   <g data-source="box/col[0]/row[3]/title[0]">
+    <text x="597.79" y="167.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="8.21" lengthAdjust="spacingAndGlyphs" xml:space="preserve">6</text>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 191C639.5 199.56 632.56 206.5 624 206.5L16 206.5C7.44 206.5 0.5 199.56 0.5 191L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

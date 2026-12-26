@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="152" viewBox="0 0 640 152">
+<rect width="640" height="152" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 136C640 144.84 632.84 152 624 152L16 152C7.16 152 0 144.84 0 136L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="ca209de9e-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 136C640 144.84 632.84 152 624 152L16 152C7.16 152 0 144.84 0 136L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#ca209de9e-1)">
+ <g data-source="box/row[0]">
+  <g data-source="box/row[0]/row[0]">
+   <path d="M28 20L28 20C32.42 20 36 23.58 36 28L36 124C36 128.42 32.42 132 28 132L28 132C23.58 132 20 128.42 20 124L20 28C20 23.58 23.58 20 28 20Z" fill="#eceef1"/>
+   <clipPath id="ca209de9e-2"><path d="M28 20L28 20C32.42 20 36 23.58 36 28L36 124C36 128.42 32.42 132 28 132L28 132C23.58 132 20 128.42 20 124L20 28C20 23.58 23.58 20 28 20Z"/></clipPath>
+   <g data-source="box/row[0]/row[0]/col[0]" clip-path="url(#ca209de9e-2)">
+    <path d="M28 104L28 104C32.42 104 36 107.58 36 112L36 124C36 128.42 32.42 132 28 132L28 132C23.58 132 20 128.42 20 124L20 112C20 107.58 23.58 104 28 104Z" fill="#2f6feb"/>
+   </g>
+   <g data-source="box/row[0]/row[0]/col[1]">
+    <g data-source="box/row[0]/row[0]/col[1]/caption[0]">
+     <text x="44" y="32.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#6b707b" textLength="11.93" lengthAdjust="spacingAndGlyphs" xml:space="preserve">10</text>
+    </g>
+    <g data-source="box/row[0]/row[0]/col[1]/caption[1]">
+     <text x="44" y="128.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#6b707b" textLength="17.89" lengthAdjust="spacingAndGlyphs" xml:space="preserve">−10</text>
+    </g>
+   </g>
+  </g>
+  <g data-source="box/row[0]/col[0]">
+   <g data-source="box/row[0]/col[0]/caption[0]">
+    <text x="77.89" y="85.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="105.12" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Temperature range</text>
+   </g>
+   <g data-source="box/row[0]/col[0]/row[0]">
+    <g data-source="box/row[0]/col[0]/row[0]/title[0]">
+     <text x="77.89" y="123.78" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="32" font-weight="600" fill="#1d1f23" textLength="32.83" lengthAdjust="spacingAndGlyphs" xml:space="preserve">−5</text>
+    </g>
+    <g data-source="box/row[0]/col[0]/row[0]/text[0]">
+     <text x="116.72" y="123.78" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#5e636e" textLength="14.43" lengthAdjust="spacingAndGlyphs" xml:space="preserve">°C</text>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 136C639.5 144.56 632.56 151.5 624 151.5L16 151.5C7.44 151.5 0.5 144.56 0.5 136L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

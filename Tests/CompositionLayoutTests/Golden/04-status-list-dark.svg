@@ -7,7 +7,7 @@
   </g>
   <g data-source="box/row[0]/badge[0]">
    <path d="M391.62 14L462 14C465.31 14 468 16.69 468 20L468 28C468 31.31 465.31 34 462 34L391.62 34C388.31 34 385.62 31.31 385.62 28L385.62 20C385.62 16.69 388.31 14 391.62 14Z" fill="#f0a04b" fill-opacity="0.2"/>
-   <text x="392.62" y="28.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#f0a04b" textLength="68.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2 of 4 passing</text>
+   <text x="392.62" y="28.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#efac64" textLength="68.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2 of 4 passing</text>
   </g>
  </g>
  <g data-source="box/divider[0]">

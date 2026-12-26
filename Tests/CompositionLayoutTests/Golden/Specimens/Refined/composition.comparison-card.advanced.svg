@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="180" viewBox="0 0 640 180">
+<rect width="640" height="180" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 164C640 172.84 632.84 180 624 180L16 180C7.16 180 0 172.84 0 164L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c34a658df-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 164C640 172.84 632.84 180 624 180L16 180C7.16 180 0 172.84 0 164L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c34a658df-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/col[0]">
+   <g data-source="box/col[0]/col[0]/col[0]">
+    <g data-source="box/col[0]/col[0]/col[0]/caption[0]">
+     <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="7.07" lengthAdjust="spacingAndGlyphs" xml:space="preserve">A</text>
+    </g>
+    <g data-source="box/col[0]/col[0]/col[0]/title[0]">
+     <text x="20" y="75.78" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="32" font-weight="600" fill="#1d1f23" textLength="59.74" lengthAdjust="spacingAndGlyphs" xml:space="preserve">40%</text>
+    </g>
+   </g>
+   <g data-source="box/col[0]/col[0]/col[1]">
+    <g data-source="box/col[0]/col[0]/col[1]/caption[0]">
+     <text x="20" y="109.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="7.64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">B</text>
+    </g>
+    <g data-source="box/col[0]/col[0]/col[1]/title[0]">
+     <text x="20" y="151.78" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="32" font-weight="600" fill="#1d1f23" textLength="59.74" lengthAdjust="spacingAndGlyphs" xml:space="preserve">60%</text>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 164C639.5 172.56 632.56 179.5 624 179.5L16 179.5C7.44 179.5 0.5 172.56 0.5 164L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

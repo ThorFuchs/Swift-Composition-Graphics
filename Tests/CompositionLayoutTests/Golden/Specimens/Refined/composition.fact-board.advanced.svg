@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="356" viewBox="0 0 640 356">
+<rect width="640" height="356" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 339.33C640 348.17 632.84 355.33 624 355.33L16 355.33C7.16 355.33 0 348.17 0 339.33L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c8d7ebd06-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 339.33C640 348.17 632.84 355.33 624 355.33L16 355.33C7.16 355.33 0 348.17 0 339.33L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c8d7ebd06-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/col[0]">
+   <g data-source="box/col[0]/col[0]/title[0]">
+    <text x="20" y="39.74" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="20" font-weight="600" fill="#1d1f23" textLength="68.94" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Product</text>
+   </g>
+   <g data-source="box/col[0]/col[0]/grid[0]">
+    <g data-source="box/col[0]/col[0]/grid[0]/col[0]">
+     <g data-source="box/col[0]/col[0]/grid[0]/col[0]/text[0]">
+      <text x="20" y="76.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="70.42" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Dimensions</text>
+     </g>
+     <g data-source="box/col[0]/col[0]/grid[0]/col[0]/col[0]">
+      <g data-source="box/col[0]/col[0]/grid[0]/col[0]/col[0]/row[0]">
+       <g data-source="box/col[0]/col[0]/grid[0]/col[0]/col[0]/row[0]/text[0]">
+        <text x="20" y="104.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="34.57" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Width</text>
+       </g>
+       <g data-source="box/col[0]/col[0]/grid[0]/col[0]/col[0]/row[0]/text[1]">
+        <text x="273.29" y="104.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="34.71" lengthAdjust="spacingAndGlyphs" xml:space="preserve">12 cm</text>
+       </g>
+      </g>
+     </g>
+    </g>
+    <g data-source="box/col[0]/col[0]/grid[0]/col[1]">
+     <g data-source="box/col[0]/col[0]/grid[0]/col[1]/text[0]">
+      <text x="332" y="76.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="55.75" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Materials</text>
+     </g>
+     <g data-source="box/col[0]/col[0]/grid[0]/col[1]/col[0]">
+      <g data-source="box/col[0]/col[0]/grid[0]/col[1]/col[0]/row[0]">
+       <g data-source="box/col[0]/col[0]/grid[0]/col[1]/col[0]/row[0]/text[0]">
+        <text x="332" y="104.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="34.94" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Finish</text>
+       </g>
+       <g data-source="box/col[0]/col[0]/grid[0]/col[1]/col[0]/row[0]/text[1]">
+        <text x="586.36" y="104.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="33.64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Matte</text>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g data-source="box/col[0]/grid[0]">
+   <path d="M32 130L302 130C308.63 130 314 135.37 314 142L314 323.33C314 329.96 308.63 335.33 302 335.33L32 335.33C25.37 335.33 20 329.96 20 323.33L20 142C20 135.37 25.37 130 32 130Z" fill="#f5f6f8"/>
+   <clipPath id="c8d7ebd06-2"><path d="M32 130L302 130C308.63 130 314 135.37 314 142L314 323.33C314 329.96 308.63 335.33 302 335.33L32 335.33C25.37 335.33 20 329.96 20 323.33L20 142C20 135.37 25.37 130 32 130Z"/></clipPath>
+   <g data-source="box/col[0]/grid[0]/col[0]" clip-path="url(#c8d7ebd06-2)">
+    <g data-source="box/col[0]/grid[0]/col[0]/image[0]">
+     <g role="img" aria-label="Two blue bars">
+      <clipPath id="c8d7ebd06-3"><path d="M34 144L300 144L300 321.33L34 321.33Z"/></clipPath>
+      <g clip-path="url(#c8d7ebd06-3)">
+       <path d="M34 144L300 144L300 321.33L34 321.33Z" fill="#f4f6fb"/>
+       <path d="M76.12 219.37L142.62 219.37C146.29 219.37 149.27 222.34 149.27 226.02L149.27 292.52C149.27 296.19 146.29 299.17 142.62 299.17L76.12 299.17C72.44 299.17 69.47 296.19 69.47 292.52L69.47 226.02C69.47 222.34 72.44 219.37 76.12 219.37Z" fill="#4b80ae"/>
+       <path d="M191.38 175.03L257.88 175.03C261.56 175.03 264.53 178.01 264.53 181.68L264.53 292.52C264.53 296.19 261.56 299.17 257.88 299.17L191.38 299.17C187.71 299.17 184.73 296.19 184.73 292.52L184.73 181.68C184.73 178.01 187.71 175.03 191.38 175.03Z" fill="#4b80ae"/>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 339.33C639.5 347.89 632.56 354.83 624 354.83L16 354.83C7.44 354.83 0.5 347.89 0.5 339.33L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

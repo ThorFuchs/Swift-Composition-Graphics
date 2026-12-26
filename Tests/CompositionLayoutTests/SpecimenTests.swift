@@ -25,10 +25,10 @@ import Testing
         #expect(Set(Self.catalogue?.specimens.map(\.request.profile) ?? []) == Set(ProfileID.allCases))
     }
 
-    @Test(arguments: ids)
-    func lowersAndLaysOut(_ id: String) throws {
+    @Test(arguments: ids, ProfileTemplates.Finish.allCases)
+    func lowersAndLaysOut(_ id: String, _ finish: ProfileTemplates.Finish) throws {
         let specimen = try #require(Self.catalogue?.specimens.first { $0.id == id })
-        let templates = try ProfileTemplates.bundled()
+        let templates = try ProfileTemplates.bundled(finish: finish)
         let lowered = try templates.lower(specimen.request, artwork: AssetTests.samples().bindings)
         #expect(lowered.limitations.isEmpty, "\(id): \(lowered.limitations)")
         var renderer = CompositionRenderer(theme: .light, width: lowered.width)
@@ -43,10 +43,10 @@ import Testing
         guard specimen.tier == "advanced" else { return }
         renderer.drawsBackground = true
         let svg = SVGWriter().svg(renderer.layout(lowered.element).scene)
-        let name = "Specimens/" + id + ".svg"
+        let name = (finish == .plain ? "Specimens/" : "Specimens/Refined/") + id + ".svg"
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Golden")
         if ProcessInfo.processInfo.environment["UPDATE_GOLDEN"] == "1" {
-            try FileManager.default.createDirectory(at: folder.appendingPathComponent("Specimens"), withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(at: folder.appendingPathComponent("Specimens/Refined"), withIntermediateDirectories: true)
             try svg.write(to: folder.appendingPathComponent(name), atomically: true, encoding: .utf8)
             return
         }

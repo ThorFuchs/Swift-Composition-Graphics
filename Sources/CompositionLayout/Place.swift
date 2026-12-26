@@ -276,7 +276,9 @@ extension LayoutEngine {
         case "solid": return (color, nil, theme.contrastingText(on: color))
         case "outline": return (nil, color.opacity(0.55), color)
         case "ghost": return (nil, nil, color)
-        default: return (color.opacity(theme.appearance == .light ? 0.12 : 0.2), nil, color)
+        default:
+            // The fill is see-through, so the word has to be readable on every surface under it.
+            return (color.opacity(theme.appearance == .light ? 0.12 : 0.2), nil, theme.readable(color))
         }
     }
 

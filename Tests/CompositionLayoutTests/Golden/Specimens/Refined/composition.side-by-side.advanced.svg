@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="271" viewBox="0 0 640 271">
+<rect width="640" height="271" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 254.67C640 263.5 632.84 270.67 624 270.67L16 270.67C7.16 270.67 0 263.5 0 254.67L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c0725fdd9-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 254.67C640 263.5 632.84 270.67 624 270.67L16 270.67C7.16 270.67 0 263.5 0 254.67L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c0725fdd9-1)">
+ <g data-source="box/grid[0]">
+  <g data-source="box/grid[0]/col[0]">
+   <g data-source="box/grid[0]/col[0]/text[0]">
+    <text x="20" y="34.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="7.81" lengthAdjust="spacingAndGlyphs" xml:space="preserve">A</text>
+   </g>
+   <path d="M32 48L298 48C304.63 48 310 53.37 310 60L310 238.67C310 245.29 304.63 250.67 298 250.67L32 250.67C25.37 250.67 20 245.29 20 238.67L20 60C20 53.37 25.37 48 32 48Z" fill="#f5f6f8"/>
+   <clipPath id="c0725fdd9-2"><path d="M32 48L298 48C304.63 48 310 53.37 310 60L310 238.67C310 245.29 304.63 250.67 298 250.67L32 250.67C25.37 250.67 20 245.29 20 238.67L20 60C20 53.37 25.37 48 32 48Z"/></clipPath>
+   <g data-source="box/grid[0]/col[0]/col[0]" clip-path="url(#c0725fdd9-2)">
+    <g data-source="box/grid[0]/col[0]/col[0]/image[0]">
+     <g role="img" aria-label="Two blue bars">
+      <clipPath id="c0725fdd9-3"><path d="M34 62L296 62L296 236.67L34 236.67Z"/></clipPath>
+      <g clip-path="url(#c0725fdd9-3)">
+       <path d="M34 62L296 62L296 236.67L34 236.67Z" fill="#f4f6fb"/>
+       <path d="M75.48 136.23L140.98 136.23C144.6 136.23 147.53 139.17 147.53 142.78L147.53 208.28C147.53 211.9 144.6 214.83 140.98 214.83L75.48 214.83C71.87 214.83 68.93 211.9 68.93 208.28L68.93 142.78C68.93 139.17 71.87 136.23 75.48 136.23Z" fill="#4b80ae"/>
+       <path d="M189.02 92.57L254.52 92.57C258.13 92.57 261.07 95.5 261.07 99.12L261.07 208.28C261.07 211.9 258.13 214.83 254.52 214.83L189.02 214.83C185.4 214.83 182.47 211.9 182.47 208.28L182.47 99.12C182.47 95.5 185.4 92.57 189.02 92.57Z" fill="#4b80ae"/>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g data-source="box/grid[0]/col[1]">
+   <g data-source="box/grid[0]/col[1]/text[0]">
+    <text x="330" y="34.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="8.36" lengthAdjust="spacingAndGlyphs" xml:space="preserve">B</text>
+   </g>
+   <path d="M342 48L608 48C614.63 48 620 53.37 620 60L620 238.67C620 245.29 614.63 250.67 608 250.67L342 250.67C335.37 250.67 330 245.29 330 238.67L330 60C330 53.37 335.37 48 342 48Z" fill="#f5f6f8"/>
+   <clipPath id="c0725fdd9-4"><path d="M342 48L608 48C614.63 48 620 53.37 620 60L620 238.67C620 245.29 614.63 250.67 608 250.67L342 250.67C335.37 250.67 330 245.29 330 238.67L330 60C330 53.37 335.37 48 342 48Z"/></clipPath>
+   <g data-source="box/grid[0]/col[1]/col[0]" clip-path="url(#c0725fdd9-4)">
+    <g data-source="box/grid[0]/col[1]/col[0]/image[0]">
+     <g role="img" aria-label="Two blue bars">
+      <clipPath id="c0725fdd9-5"><path d="M344 62L606 62L606 236.67L344 236.67Z"/></clipPath>
+      <g clip-path="url(#c0725fdd9-5)">
+       <path d="M344 62L606 62L606 236.67L344 236.67Z" fill="#f4f6fb"/>
+       <path d="M385.48 136.23L450.98 136.23C454.6 136.23 457.53 139.17 457.53 142.78L457.53 208.28C457.53 211.9 454.6 214.83 450.98 214.83L385.48 214.83C381.87 214.83 378.93 211.9 378.93 208.28L378.93 142.78C378.93 139.17 381.87 136.23 385.48 136.23Z" fill="#4b80ae"/>
+       <path d="M499.02 92.57L564.52 92.57C568.13 92.57 571.07 95.5 571.07 99.12L571.07 208.28C571.07 211.9 568.13 214.83 564.52 214.83L499.02 214.83C495.4 214.83 492.47 211.9 492.47 208.28L492.47 99.12C492.47 95.5 495.4 92.57 499.02 92.57Z" fill="#4b80ae"/>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 254.67C639.5 263.23 632.56 270.17 624 270.17L16 270.17C7.44 270.17 0.5 263.23 0.5 254.67L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

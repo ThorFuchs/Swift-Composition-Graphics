@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="152" viewBox="0 0 640 152">
+<rect width="640" height="152" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 136C640 144.84 632.84 152 624 152L16 152C7.16 152 0 144.84 0 136L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c29c32c0c-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 136C640 144.84 632.84 152 624 152L16 152C7.16 152 0 144.84 0 136L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c29c32c0c-1)">
+ <g data-source="box/row[0]">
+  <g data-source="box/row[0]/row[0]">
+   <g data-source="box/row[0]/row[0]/row[0]">
+    <path d="M32 20L32 20C36.42 20 40 23.58 40 28L40 124C40 128.42 36.42 132 32 132L32 132C27.58 132 24 128.42 24 124L24 28C24 23.58 27.58 20 32 20Z" fill="#eceef1"/>
+    <clipPath id="c29c32c0c-2"><path d="M32 20L32 20C36.42 20 40 23.58 40 28L40 124C40 128.42 36.42 132 32 132L32 132C27.58 132 24 128.42 24 124L24 28C24 23.58 27.58 20 32 20Z"/></clipPath>
+    <g data-source="box/row[0]/row[0]/row[0]/col[0]" clip-path="url(#c29c32c0c-2)">
+     <path d="M32 64.8L32 64.8C36.42 64.8 40 68.38 40 72.8L40 96C40 100.42 36.42 104 32 104L32 104C27.58 104 24 100.42 24 96L24 72.8C24 68.38 27.58 64.8 32 64.8Z" fill="#2f6feb"/>
+    </g>
+    <path d="M21.5 80.1L42.5 80.1C43.33 80.1 44 80.77 44 81.6L44 81.6C44 82.43 43.33 83.1 42.5 83.1L21.5 83.1C20.67 83.1 20 82.43 20 81.6L20 81.6C20 80.77 20.67 80.1 21.5 80.1Z" fill="#1d1f23"/>
+   </g>
+   <g data-source="box/row[0]/row[0]/col[0]">
+    <g data-source="box/row[0]/row[0]/col[0]/caption[0]">
+     <text x="52" y="32.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#6b707b" textLength="11.93" lengthAdjust="spacingAndGlyphs" xml:space="preserve">20</text>
+    </g>
+    <g data-source="box/row[0]/row[0]/col[0]/caption[1]">
+     <text x="52" y="128.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" fill="#6b707b" textLength="17.89" lengthAdjust="spacingAndGlyphs" xml:space="preserve">−20</text>
+    </g>
+   </g>
+  </g>
+  <g data-source="box/row[0]/col[0]">
+   <g data-source="box/row[0]/col[0]/col[0]">
+    <g data-source="box/row[0]/col[0]/col[0]/caption[0]">
+     <text x="85.89" y="59.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="71.34" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Temperature</text>
+    </g>
+    <g data-source="box/row[0]/col[0]/col[0]/row[0]">
+     <g data-source="box/row[0]/col[0]/col[0]/row[0]/title[0]">
+      <text x="85.89" y="97.78" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="32" font-weight="600" fill="#1d1f23" textLength="107.58" lengthAdjust="spacingAndGlyphs" xml:space="preserve">−10 to 4</text>
+     </g>
+     <g data-source="box/row[0]/col[0]/col[0]/row[0]/text[0]">
+      <text x="199.48" y="97.78" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" fill="#5e636e" textLength="14.43" lengthAdjust="spacingAndGlyphs" xml:space="preserve">°C</text>
+     </g>
+    </g>
+   </g>
+   <g data-source="box/row[0]/col[0]/row[0]">
+    <path d="M87.39 117L87.39 117C88.22 117 88.89 117.67 88.89 118.5L88.89 127.5C88.89 128.33 88.22 129 87.39 129L87.39 129C86.56 129 85.89 128.33 85.89 127.5L85.89 118.5C85.89 117.67 86.56 117 87.39 117Z" fill="#1d1f23"/>
+    <g data-source="box/row[0]/col[0]/row[0]/caption[0]">
+     <text x="94.89" y="127.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="84.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Reference −2 °C</text>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 136C639.5 144.56 632.56 151.5 624 151.5L16 151.5C7.44 151.5 0.5 144.56 0.5 136L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

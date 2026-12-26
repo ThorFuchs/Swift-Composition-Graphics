@@ -46,7 +46,7 @@ var corpus = false
 var inputs: [String] = []
 var showDiagnostics = false
 var requestMode = false
-var finish = ProfileTemplates.Finish.plain
+var finish = ProfileTemplates.Finish.refined
 var printMarkup = false
 var specimensPath: String?
 var galleryPath: String?
@@ -77,7 +77,7 @@ while !arguments.isEmpty {
         exit(0)
     case "--corpus": corpus = true
     case "--request": requestMode = true
-    case "--refined": finish = .refined
+    case "--plain": finish = .plain
     case "--markup": printMarkup = true
     case "--specimens":
         specimensPath = arguments.isEmpty ? nil : arguments.removeFirst()
@@ -180,7 +180,7 @@ if let specimensPath, let galleryPath {
     }
 }
 guard let input else {
-    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--rounded] [--tokens RESOLVER.json] [--background] [--outlines] [--pdf OUT] [--diagnostics] [--asset ID=FILE]... [--request [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR\n       composition-render --inventory CATALOG.json [--standalone DIR] [--tier-sets OUT.json] [--qualification OUT.json]\n       composition-render --answers CATALOG.json [--outlines] OUTDIR\n".utf8))
+    FileHandle.standardError.write(Data("usage: composition-render [--width N] [--dark] [--rounded] [--tokens RESOLVER.json] [--background] [--outlines] [--pdf OUT] [--diagnostics] [--asset ID=FILE]... [--request [--plain] [--markup]] FILE|-\n       composition-render --specimens CATALOG.json OUTDIR [--plain]\n       composition-render --inventory CATALOG.json [--standalone DIR] [--tier-sets OUT.json] [--qualification OUT.json]\n       composition-render --answers CATALOG.json [--outlines] OUTDIR\n".utf8))
     exit(2)
 }
 let source: String

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="84" viewBox="0 0 640 84">
+<rect width="640" height="84" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 68C640 76.84 632.84 84 624 84L16 84C7.16 84 0 76.84 0 68L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="ca1136ff0-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 68C640 76.84 632.84 84 624 84L16 84C7.16 84 0 76.84 0 68L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#ca1136ff0-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/row[0]">
+   <g data-source="box/col[0]/row[0]/title[0]">
+    <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="32.24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Task</text>
+   </g>
+   <g data-source="box/col[0]/row[0]/row[0]">
+    <path d="M561.55 27L561.55 27C563.76 27 565.55 28.79 565.55 31L565.55 31C565.55 33.21 563.76 35 561.55 35L561.55 35C559.34 35 557.55 33.21 557.55 31L557.55 31C557.55 28.79 559.34 27 561.55 27Z" fill="#7445d8"/>
+    <g data-source="box/col[0]/row[0]/row[0]/text[0]">
+     <text x="571.55" y="35.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="48.45" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Pending</text>
+    </g>
+   </g>
+  </g>
+  <g data-source="box/col[0]/caption[0]">
+   <text x="20" y="59.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="97.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Waiting for review</text>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 68C639.5 76.56 632.56 83.5 624 83.5L16 83.5C7.44 83.5 0.5 76.56 0.5 68L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>
