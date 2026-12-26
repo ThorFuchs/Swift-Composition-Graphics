@@ -208,7 +208,7 @@ public struct DataTable: Sendable, Equatable {
         return out
     }
 
-    private func cell(_ text: String?, type: ValueType, columns: Int = 1, rows: Int = 1, weight: Attr? = nil, center: Bool = false, bottom: Bool = false) -> Node {
+    func cell(_ text: String?, type: ValueType, columns: Int = 1, rows: Int = 1, weight: Attr? = nil, center: Bool = false, bottom: Bool = false) -> Node {
         var attributes: [String: Attr] = [:]
         if center { attributes["align"] = "center" } else if type.alignsAtEnd { attributes["align"] = "end" }
         if columns > 1 { attributes["colSpan"] = .number(Double(columns)) }
@@ -222,7 +222,7 @@ public struct DataTable: Sendable, Equatable {
     }
 
     /// One row for each level of headings. A label takes all rows below its last group.
-    private var headings: [Node] {
+    var headings: [Node] {
         let depth = (columns.map(\.group.count).max() ?? 0) + 1
         return (0..<depth).map { level in
             var cells: [Node] = [], index = 0
@@ -242,7 +242,7 @@ public struct DataTable: Sendable, Equatable {
         }
     }
 
-    private func body(_ indices: Int) -> [Node] {
+    func body(_ indices: Int) -> [Node] {
         /// Whether a merged index cell of `level` begins in `row`.
         func begins(_ level: Int, _ row: Int) -> Bool { row == 0 || cells[row].prefix(level + 1) != cells[row - 1].prefix(level + 1) }
         return cells.indices.map { row in
@@ -313,7 +313,7 @@ private struct ValueWriter {
 extension ProfileTemplates {
     /// Lowers a table to a widget tree of the frame's width.
     public func lower(_ table: DataTable, frame: CompositionFrame) -> Result {
-        let root = Node("Box", ["padding": .points(frame.padding?.doubleValue ?? 0), "background": "surface"], [table.element])
+        let root = Node("Box", ["padding": .points(frame.padding?.doubleValue ?? 0), "background": "surface"], [finish == .refined ? table.refined : table.element])
         return Result(element: root.element, markup: root.markup, width: frame.width.doubleValue ?? 480, notes: [], limitations: [])
     }
 

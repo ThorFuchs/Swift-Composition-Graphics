@@ -88,6 +88,7 @@ text. Any other child of the table becomes a row of one cell.
 | `header` | row | Header row: its text is semibold and secondary unless set. Rows in `thead` and `th` cells are headers too. |
 | `colSpan` | cell | The cell spans that many columns (at most 24). |
 | `rowSpan` | cell | The cell spans that many rows, at most to the last one. The rows below leave out its columns. |
+| `divider` | row | `false` leaves out the line above the row. |
 | `align` | cell | Placement of the cell's content: `start`, `center`, `end`. |
 | `vAlign` | cell or row | `top` (default), `center` or `middle`, `bottom` or `end`. |
 | `gap`, `columnGap` | table | Space between columns (default 12 pt). |

@@ -88,14 +88,14 @@ public struct UserJourney: Sendable, Equatable {
     // MARK: Lowering
 
     /// The column of the scale, the distance between two scores, the radius of a face and the gap between steps.
-    private static let scaleWidth = 56.0, rise = 24.0, radius = 11.0, gap = 8.0
+    static let scaleWidth = 56.0, rise = 24.0, radius = 11.0, gap = 8.0
 
     /// The narrowest a journey gets: the scale and one step.
     static var minimumWidth: Double { scaleWidth + minimumStepWidth }
 
     /// How many steps stand beside each other in `width` points. The bands are filled evenly, so that no step is left alone.
-    func stepsInBand(width: Double) -> Int {
-        let room = max(1, Int((width - Self.scaleWidth) / Self.minimumStepWidth))
+    func stepsInBand(width: Double, scaleWidth: Double = Self.scaleWidth, stepWidth: Double = Self.minimumStepWidth) -> Int {
+        let room = max(1, Int((width - scaleWidth) / stepWidth))
         let bands = (steps.count + room - 1) / room
         return (steps.count + bands - 1) / bands
     }
@@ -177,7 +177,7 @@ public struct UserJourney: Sendable, Equatable {
         ]
     }
 
-    private static func words(_ text: String, _ attributes: [String: Attr]) -> Node {
+    static func words(_ text: String, _ attributes: [String: Attr]) -> Node {
         Node("Text", attributes.merging(["value": .text(DataTable.literal(text))]) { $1 })
     }
 }
@@ -187,7 +187,7 @@ extension ProfileTemplates {
     public func lower(_ journey: UserJourney, frame: CompositionFrame) -> Result {
         let padding = frame.padding?.doubleValue ?? 0
         let width = max((frame.width.doubleValue ?? 480) - 2 * padding, UserJourney.minimumWidth)
-        let root = Node("Box", ["padding": .points(padding), "background": "surface"], [journey.element(width: width)])
+        let root = Node("Box", ["padding": .points(padding), "background": "surface"], [finish == .refined ? journey.refined(width: width) : journey.element(width: width)])
         return Result(element: root.element, markup: root.markup, width: width + 2 * padding, notes: [], limitations: [])
     }
 }
