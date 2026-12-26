@@ -48,6 +48,9 @@ public struct ProfileTemplates: Sendable {
         public var maximumHeight: Double? = nil
         /// The code of the error if neither this nor an alternative has room.
         package var fitCode = "argument.fit"
+        /// Whether the drawing becomes wider than ``width`` where its content has no room, as a table does. Its element is
+        /// the same at every width.
+        package var widens = false
         /// What to draw where this has no room, in the order of preference: smaller text, the author's short
         /// wording, and rows in place of the arrangement. Templates cannot measure text, so whoever lays out the
         /// element takes the first that fits. `CompositionRenderer.layout(_:)` of CompositionDiagrams does.

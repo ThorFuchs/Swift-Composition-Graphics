@@ -170,14 +170,16 @@ public struct LocalAssets: Hashable, Sendable {
     ///
     /// Every output needs a file that it can show: a PDF takes `pdf` or `png`, an SVG takes `svg` or `png`.
     /// A drawing is shown at most at its own size, so that its words don't become larger than those around it.
-    /// The files are not converted. The SVG becomes an image of its own, so its scripts don't run, its links do nothing,
-    /// and its IDs can't meet others.
+    /// The files are not converted. The SVG becomes an image of its own, so its links do nothing and its IDs can't meet
+    /// others. In an image nothing runs and nothing is loaded, so an SVG with a script or an address outside the file
+    /// would miss a part, and is an error here. So is a file that a viewer can't show, such as a cut off PDF, one with
+    /// several pages or an SVG that is not well-formed. Nothing is added then, and the other assets stay.
     public mutating func addDrawing(_ id: String, pdf: Data? = nil, svg: String? = nil, png: Data? = nil, size: Size) throws(Failure) {
         try check(id, bytes: (pdf?.count ?? 0) + (svg?.utf8.count ?? 0) + (png?.count ?? 0))
         guard size.width.isFinite, size.height.isFinite, size.width > 0, size.height > 0 else { throw .corrupt("the drawing has no size") }
         guard png != nil || (pdf != nil && svg != nil) else { throw .unsupported("a drawing needs a PNG, or both a PDF and an SVG") }
-        guard pdf?.starts(with: Array("%PDF-".utf8)) ?? true else { throw .corrupt("the PDF has no header") }
-        guard svg?.contains("<svg") ?? true else { throw .corrupt("the SVG has no root element") }
+        if let pdf { try DrawingFiles.check(pdf: pdf) }
+        if let svg { try DrawingFiles.check(svg: svg) }
         var image: SceneImage?
         if let png {
             var checked = LocalAssets(limits: limits)

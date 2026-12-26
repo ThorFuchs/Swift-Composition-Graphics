@@ -1,11 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 #if canImport(CoreGraphics) && canImport(CoreText)
-import CompositionLayout
+import CompositionCore
+import CompositionDiagrams
 import CompositionPDF
+import CompositionSVG
 import CoreGraphics
 import CoreText
+import DiagramKit
 import Foundation
+import PDFKit
 import Testing
+@testable import CompositionLayout
+@testable import CompositionTemplates
 
 @Suite struct PDFTests {
     @Test func writesOnePageAtTheSceneSize() throws {
@@ -67,14 +73,13 @@ import Testing
         return found
     }
 
-    /// Images and graphics are upright, in their place and in their colors, and carry their alternative text.
     /// The page of another renderer keeps its place, its size and which way is up.
     @Test func drawsThePageOfAnotherDrawing() throws {
         func half(_ y: Double, _ color: RGBA) -> SceneItem { .path(.roundedRect(Rect(x: 0, y: y, width: 40, height: 20), radius: 0), fill: color, stroke: nil) }
         let red = RGBA(0xFF0000), blue = RGBA(0x0000FF)
         let inner = try PDFWriter().pdf(Scene(size: Size(width: 40, height: 40), items: [half(0, red), half(20, blue)]))
         var renderer = CompositionRenderer(width: 100)
-        try renderer.assets.addDrawing("inner", pdf: inner, svg: "<svg/>", size: Size(width: 40, height: 40))
+        try renderer.assets.addDrawing("inner", pdf: inner, svg: #"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"/>"#, size: Size(width: 40, height: 40))
         let scene = try renderer.layout(markup: #"<Box padding={10}><Image src="asset:inner" alt="Two halves" width={80}/></Box>"#).scene
         let pdf = try PDFWriter().pdf(scene)
         #expect(try Self.alternativeTexts(pdf) == ["Two halves"])
@@ -82,6 +87,65 @@ import Testing
         #expect(seen[0][0] > 200 && seen[0][2] < 60 && seen[1][2] > 200 && seen[1][0] < 60 && seen[2] == [255, 255, 255], "\(seen)")
     }
 
+    /// A page of 40 by 20 points, red at its left and blue at its right, with a dictionary entry of your own.
+    private static func strip(_ extra: String = "", box: String = "0 0 40 20") -> Data {
+        let content = "1 0 0 rg 0 0 20 20 re f 0 0 1 rg 20 0 20 20 re f"
+        let objects = ["<< /Type /Catalog /Pages 2 0 R >>", "<< /Type /Pages /Kids [3 0 R] /Count 1 >>", "<< /Type /Page /Parent 2 0 R /MediaBox [\(box)] /Contents 4 0 R \(extra) >>",
+                       "<< /Length \(content.utf8.count) >>\nstream\n\(content)\nendstream"]
+        var out = "%PDF-1.4\n", places: [Int] = []
+        for (index, object) in objects.enumerated() { places.append(out.utf8.count); out += "\(index + 1) 0 obj\n\(object)\nendobj\n" }
+        let table = out.utf8.count
+        out += "xref\n0 5\n0000000000 65535 f \n" + places.map { String(repeating: "0", count: 10 - "\($0)".count) + "\($0) 00000 n \n" }.joined()
+        return Data((out + "trailer\n<< /Size 5 /Root 1 0 R >>\nstartxref\n\(table)\n%%EOF\n").utf8)
+    }
+
+    /// A page can be turned, show only a part, or have other proportions than were said. It is always whole, centered and never stretched.
+    @Test func aPageStandsAsAReaderShowsIt() throws {
+        let size = Size(width: 100, height: 100)
+        func seen(_ pdf: Data, at points: [Point]) throws -> [String] {
+            var assets = LocalAssets()
+            try assets.addDrawing("a", pdf: pdf, svg: #"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"/>"#, size: size)
+            guard case .drawing(let drawing)? = assets.contents["a"] else { return [] }
+            let page = try PDFWriter().pdf(Scene(size: size, items: [.drawing(drawing, in: Rect(x: 0, y: 0, width: 100, height: 100))]))
+            return try Self.colors(page, size: size, at: points).map { $0[0] > 200 && $0[2] < 60 ? "red" : $0[2] > 200 && $0[0] < 60 ? "blue" : $0 == [255, 255, 255] ? "white" : "\($0)" }
+        }
+        // 100 by 50 points in the middle of the square.
+        #expect(try seen(Self.strip(), at: [Point(x: 25, y: 50), Point(x: 75, y: 50), Point(x: 50, y: 10), Point(x: 50, y: 90)]) == ["red", "blue", "white", "white"])
+        // Turned to the right, the left end is at the top.
+        #expect(try seen(Self.strip("/Rotate 90"), at: [Point(x: 50, y: 25), Point(x: 50, y: 75), Point(x: 10, y: 50), Point(x: 90, y: 50)]) == ["red", "blue", "white", "white"])
+        #expect(try seen(Self.strip("/Rotate 180"), at: [Point(x: 25, y: 50), Point(x: 75, y: 50)]) == ["blue", "red"])
+        // Only the blue half is visible.
+        #expect(try seen(Self.strip("/CropBox [20 0 40 20]"), at: [Point(x: 5, y: 5), Point(x: 95, y: 95)]) == ["blue", "blue"])
+    }
+
+    /// Diagrams drawn at the widths that the figure asks for: their text is found in the PDF, as large as it was drawn.
+    @Test func aFigureKeepsTheTextOfItsDiagramsAndItsSize() throws {
+        let source = #"{"schemaVersion": 1, "figure": {"message": "Zwei Teile", "items": [{"kind": "diagram", "asset": "one", "alt": "Erster"}, {"kind": "diagram", "asset": "two", "alt": "Zweiter"}]}, "frame": {"width": 680, "height": 100, "unit": "pt", "padding": 16}}"#
+        let (wire, frame) = try #require(try ProfileTemplates.block("figure", of: CompositionJSON.decode(Data(source.utf8))))
+        let widths = try MessageFigure(wire: wire).diagramWidths(in: frame)
+        var options = CompositionDiagramOptions(), children: [Data] = []
+        for ((id, word), width) in zip([("one", "Straßenbahnhaltestelle"), ("two", "Überprüfungsmaßnahme")], widths) {
+            let child = try CompositionRenderer(width: width).layout(markup: #"<Card><Text value="\#(word)"/><Progress value={40}/></Card>"#).scene
+            children.append(try PDFWriter().pdf(child))
+            try options.assets.addDrawing(id, pdf: children.last, svg: SVGWriter().svg(child), size: child.size)
+        }
+        let artwork = try CompositionDiagramEngine.artwork(for: DiagramRequest(language: .composition, source: source), options: options).get()
+        let whole = try #require(PDFDocument(data: artwork.pdf))
+        #expect(whole.string?.contains("Zwei Teile") == true)
+        for (child, word) in zip(children, ["Straßenbahnhaltestelle", "Überprüfungsmaßnahme"]) {
+            func width(_ document: PDFDocument?) throws -> Double {
+                let found = try #require(document?.findString(word, withOptions: []).first), page = try #require(found.pages.first)
+                return Double(found.bounds(for: page).width)
+            }
+            let own = try width(PDFDocument(data: child)), shown = try width(whole)
+            #expect(own > 50 && abs(own - shown) < 0.5, "\(word): \(own) and \(shown)")
+        }
+        #expect(try Self.alternativeTexts(artwork.pdf) == ["Erster", "Zweiter"])
+        #expect(try CompositionDiagramEngine.drawing(for: DiagramRequest(language: .composition, source: source), options: options).diagnostics.isEmpty)
+        if let out = ProcessInfo.processInfo.environment["PREVIEW"] { try artwork.pdf.write(to: URL(fileURLWithPath: out + "/figure-embedded.pdf")) }
+    }
+
+    /// Images and graphics are upright, in their place and in their colors, and carry their alternative text.
     @Test func drawsLocalPictures() throws {
         // Two rows of pixels, red above blue.
         var assets = LocalAssets()
