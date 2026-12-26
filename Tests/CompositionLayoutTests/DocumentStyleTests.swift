@@ -32,6 +32,25 @@ import Testing
         #expect(try svg(named, Self.light).uppercased().contains(WidgetTheme.light.chart[0].hex.uppercased()))
     }
 
+    /// The palette can be that of the theme, which then keeps its own list of colors.
+    @Test(arguments: [false, true]) func seriesTakeTheFillsOfTheirColors(_ rounded: Bool) throws {
+        let options = rounded ? CompositionDiagramOptions(lightTheme: try WidgetThemeTokens.rounded(.light)) : .init()
+        let theme = options.lightTheme
+        let ordered = theme.seriesOrder.prefix(2).compactMap { WidgetThemeTokens.chartNames.firstIndex(of: $0) }.map { theme.chart[$0] }
+        func hex(_ color: RGBA) -> DiagramColor? { DiagramColor(hex: String(color.hex.prefix(7))) }
+        var style = rounded ? DiagramStyle(palette: ordered.compactMap(hex)) : Self.light
+        style.fills = [.pattern(DiagramPattern("dots.fine")), .gradient(DiagramGradient(angle: 90, colors: style.palette))]
+        let drawn = try svg(RoundedThemeTests.stacked, style, options: options)
+        #expect(drawn.contains("<pattern ") && drawn.contains("<linearGradient "))
+        // A color that the markup names keeps its meaning, and an unknown pattern the plain color.
+        let named = RoundedThemeTests.stacked.replacingOccurrences(of: #"dataKey: "a","#, with: ##"dataKey: "a", color: "#123456","##)
+        #expect(!(try svg(named, style, options: options).contains("<pattern ")))
+        style.fills = [.pattern(DiagramPattern("no.such")), .plain]
+        var plain = style
+        plain.fills = []
+        #expect(try svg(RoundedThemeTests.stacked, style, options: options) == svg(RoundedThemeTests.stacked, plain, options: options))
+    }
+
     /// A composition document names no colors, so nothing of it stays in the blue of the theme.
     @Test func compositionsTakeTheAccent() throws {
         let gantt = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent()

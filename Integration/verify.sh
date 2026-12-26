@@ -42,8 +42,8 @@ walk(json.load(open(f"{out}/dependencies.json")))
 if "swift-designtokens" in pins: problems.append("a second DesignTokens provider: swift-designtokens")
 if not styles: problems.append("no Swift-Styles")
 # Package.swift accepts these versions up to 1.0.0, so the newest release of each has to work.
-for name, least in {"swift-styles": (0, 2, 1), "swift-color": (0, 2, 0), "swift-typography": (0, 3, 1),
-                    "swift-fonts": (0, 3, 1), "swift-diagramkit": (0, 3, 2)}.items():
+for name, least in {"swift-styles": (0, 2, 1), "swift-color": (0, 2, 1), "swift-typography": (0, 3, 1),
+                    "swift-fonts": (0, 3, 1), "swift-diagramkit": (0, 3, 5)}.items():
     version = pins.get(name, {}).get("version")
     if version is None: problems.append(f"no released version of {name}")
     elif not least <= tuple(int(part) for part in version.split("-")[0].split(".")) < (1, 0, 0):

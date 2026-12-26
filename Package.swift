@@ -29,15 +29,16 @@ let package = Package(
         .executable(name: "composition-render", targets: ["CompositionRenderTool"]),
     ],
     dependencies: [
-        // 0.3.2 is the first DiagramKit without Swift-DesignTokens, which shares a module name with Swift-Styles.
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.2"),
+        // 0.3.5 is the first DiagramKit whose document style has fills.
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.5"),
         // The `DesignTokens` module. Its `Theme`, `TokenValue` and `resolve(context:)` exist only with
         // the trait FontResolution, so every package that uses them has to request it itself.
         // The range includes Swift-Styles 1, so that its first stable release fits this package.
         .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", "0.2.1"..<"2.0.0",
                  traits: ["FontResolution"]),
         // 0.2.1 is the first with the rounded diagram profile. Swift-Styles needs Swift-Color 0.2 and, through Swift-Typography, Swift-Fonts 0.3.
-        .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
+        // 0.2.1 has the shapes of the tile patterns.
+        .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.1"),
         // Glyph outlines for CompositionOutlines; already in the graph through Swift-Styles, same range.
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.1"),
@@ -63,6 +64,7 @@ let package = Package(
         .target(name: "CompositionDiagrams", dependencies: [
             "CompositionCore", "CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTemplates",
             .product(name: "DiagramKit", package: "Swift-DiagramKit"),
+            .product(name: "ColorKit", package: "Swift-Color"), .product(name: "Paint", package: "Swift-Color"),
         ]),
         // Not a product: the measured inventory of the example catalogue, for the tool and the tests.
         .target(name: "CompositionReadiness", dependencies: [
