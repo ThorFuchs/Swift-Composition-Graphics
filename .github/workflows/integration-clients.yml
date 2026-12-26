@@ -10,16 +10,35 @@ on:
 permissions:
   contents: read
 concurrency:
-  # A newer commit of a pull request replaces the older run. On main a running check finishes.
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Replace stale PR commits. Keep manual qualifications independent.
+  # For pushes to main keep the active run and the latest pending push.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   linux:
+    outputs:
+      prose: ${{ steps.scope.outputs.prose }}
     runs-on: ubuntu-latest
     container: swift:6.4.3-bookworm
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Identify prose-only pull requests
+        id: scope
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Compare the merge tree with its base. Missing history or a diff error keeps Apple enabled.
+          if [[ "$(git rev-parse --verify HEAD^1)" == "$BASE" ]] &&
+             git diff --quiet --no-renames "$BASE" HEAD -- . \
+               ':(top,exclude,glob)CHANGELOG.md' ':(top,exclude,glob)Design/*.md'; then
+            echo "prose=true" >> "$GITHUB_OUTPUT"
+          fi
       - run: apt-get update && apt-get install -y --no-install-recommends python3 pkg-config libharfbuzz-dev libfreetype-dev
       - run: Integration/verify.sh consumer
       - run: Integration/verify.sh styles
@@ -29,6 +48,8 @@ jobs:
           name: integration-linux
           path: Integration/results
   apple:
+    needs: [linux]
+    if: needs.linux.outputs.prose != 'true'
     runs-on: xcode-27
     timeout-minutes: 40
     env:
@@ -53,3 +74,17 @@ jobs:
           options=()
           if [[ -f "$accepted" ]]; then options=(--breakage-allowlist-path "$accepted"); fi
           swift package diagnose-api-breaking-changes "$tag" ${options[@]+"${options[@]}"}
+
+  qualification:
+    name: Client qualification
+    needs: [linux, apple]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every applicable check
+        env:
+          PASSED: >-
+            ${{ needs.linux.result == 'success' &&
+                needs.apple.result == (needs.linux.outputs.prose == 'true' && 'skipped' || 'success') }}
+        run: test "$PASSED" = true

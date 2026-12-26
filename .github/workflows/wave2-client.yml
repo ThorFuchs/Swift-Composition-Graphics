@@ -8,6 +8,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  # Replace stale PR commits. Keep manual qualifications independent.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   linux:
     runs-on: ubuntu-latest
@@ -24,6 +29,7 @@ jobs:
           name: wave2-linux
           path: Integration/Wave2/results
   apple:
+    needs: [linux]
     runs-on: xcode-27
     timeout-minutes: 40
     env:
@@ -37,3 +43,17 @@ jobs:
         with:
           name: wave2-apple
           path: Integration/Wave2/results
+
+  qualification:
+    name: Wave 2 qualification
+    needs: [linux, apple]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every applicable check
+        env:
+          PASSED: >-
+            ${{ needs.linux.result == 'success' &&
+                needs.apple.result == 'success' }}
+        run: test "$PASSED" = true

@@ -8,9 +8,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  # A newer commit of a pull request replaces the older run. On main a running check finishes.
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Replace stale PR commits. Keep manual qualifications independent.
+  # For pushes to main keep the active run and the latest pending push.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   source-contract:
     runs-on: ubuntu-latest
@@ -36,11 +38,28 @@ jobs:
           git clone --quiet --depth 1 --branch 0.3.1 https://github.com/ThorFuchs/Swift-Fonts.git "$RUNNER_TEMP/fonts"
           python Tools/build_ui_metrics.py "$RUNNER_TEMP/fonts/Sources/Fonts/Resources/Fonts" --check
   linux:
+    outputs:
+      prose: ${{ steps.scope.outputs.prose }}
     runs-on: ubuntu-latest
     container: swift:6.4.3-bookworm
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Identify prose-only pull requests
+        id: scope
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Compare the merge tree with its base. Missing history or a diff error keeps Apple enabled.
+          if [[ "$(git rev-parse --verify HEAD^1)" == "$BASE" ]] &&
+             git diff --quiet --no-renames "$BASE" HEAD -- . \
+               ':(top,exclude,glob)CHANGELOG.md' ':(top,exclude,glob)Design/*.md'; then
+            echo "prose=true" >> "$GITHUB_OUTPUT"
+          fi
       # Swift-Typography, behind Swift-Styles' trait FontResolution, needs HarfBuzz and FreeType on Linux.
       - run: apt-get update && apt-get install -y --no-install-recommends pkg-config libharfbuzz-dev libfreetype-dev
       - run: swift --version
@@ -62,6 +81,8 @@ jobs:
       - name: DocC builds without warnings and every public symbol is documented
         run: Tools/check_docs.sh
   apple:
+    needs: [source-contract, linux, docs, wasi]
+    if: needs.linux.outputs.prose != 'true'
     runs-on: xcode-27
     timeout-minutes: 25
     env:
@@ -99,3 +120,20 @@ jobs:
       - run: swift --version
       - run: swift sdk install https://download.swift.org/swift-6.4.3-release/wasm-sdk/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE_wasm.artifactbundle.tar.gz --checksum 5f24408dc9737ce4cb23b7e3ed4306cabfa02cc02f22ab260b14579b955d4b12
       - run: swift build --swift-sdk swift-6.4.3-RELEASE_wasm --jobs 2
+
+  qualification:
+    name: Foundation qualification
+    needs: [source-contract, linux, docs, wasi, apple]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every applicable check
+        env:
+          PASSED: >-
+            ${{ needs.source-contract.result == 'success' &&
+                needs.linux.result == 'success' &&
+                needs.docs.result == 'success' &&
+                needs.wasi.result == 'success' &&
+                needs.apple.result == (needs.linux.outputs.prose == 'true' && 'skipped' || 'success') }}
+        run: test "$PASSED" = true
