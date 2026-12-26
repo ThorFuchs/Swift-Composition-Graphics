@@ -80,10 +80,10 @@ import Testing
         let inner = try PDFWriter().pdf(Scene(size: Size(width: 40, height: 40), items: [half(0, red), half(20, blue)]))
         var renderer = CompositionRenderer(width: 100)
         try renderer.assets.addDrawing("inner", pdf: inner, svg: #"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"/>"#, size: Size(width: 40, height: 40))
-        let scene = try renderer.layout(markup: #"<Box padding={10}><Image src="asset:inner" alt="Two halves" width={80}/></Box>"#).scene
+        let scene = try renderer.layout(markup: #"<Box padding="10px"><Image src="asset:inner" alt="Two halves"/></Box>"#).scene
         let pdf = try PDFWriter().pdf(scene)
         #expect(try Self.alternativeTexts(pdf) == ["Two halves"])
-        let seen = try Self.colors(pdf, size: scene.size, at: [Point(x: 50, y: 25), Point(x: 50, y: 75), Point(x: 5, y: 50)])
+        let seen = try Self.colors(pdf, size: scene.size, at: [Point(x: 40, y: 20), Point(x: 40, y: 40), Point(x: 5, y: 30)])
         #expect(seen[0][0] > 200 && seen[0][2] < 60 && seen[1][2] > 200 && seen[1][0] < 60 && seen[2] == [255, 255, 255], "\(seen)")
     }
 
@@ -125,7 +125,9 @@ import Testing
         let widths = try MessageFigure(wire: wire).diagramWidths(in: frame)
         var options = CompositionDiagramOptions(), children: [Data] = []
         for ((id, word), width) in zip([("one", "Straßenbahnhaltestelle"), ("two", "Überprüfungsmaßnahme")], widths) {
-            let child = try CompositionRenderer(width: width).layout(markup: #"<Card><Text value="\#(word)"/><Progress value={40}/></Card>"#).scene
+            let drawn = try CompositionRenderer(width: width).layout(markup: #"<Card><Text value="\#(word)"/><Divider/><Badge label="42"/></Card>"#)
+            #expect(drawn.diagnostics.isEmpty)
+            let child = drawn.scene
             children.append(try PDFWriter().pdf(child))
             try options.assets.addDrawing(id, pdf: children.last, svg: SVGWriter().svg(child), size: child.size)
         }

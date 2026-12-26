@@ -1,0 +1,16 @@
+API breakage: enumelement SceneItem.drawing has been added as a new enum case
+API breakage: enumelement Diagnostic.Code.reduced has been added as a new enum case
+API breakage: enumelement ArgumentGraphic.Grouping.ranking has been added as a new enum case
+API breakage: enumelement ArgumentGraphic.Arrangement.layers has been added as a new enum case
+API breakage: enumelement ArgumentGraphic.Arrangement.valley has been added as a new enum case
+API breakage: enumelement OutlineGraphic.Form.matrix has been added as a new enum case
+API breakage: enumelement OutlineGraphic.Form.shifts has been added as a new enum case
+API breakage: enumelement OutlineGraphic.Form.roadmap has been added as a new enum case
+API breakage: enumelement OutlineGraphic.Form.portfolio has been added as a new enum case
+API breakage: enumelement OutlineGraphic.Form.chain has been added as a new enum case
+API breakage: enumelement OutlineGraphic.Form.reasons has been added as a new enum case
+API breakage: enumelement OutlineGraphic.Form.choices has been added as a new enum case
+API breakage: enumelement OutlineGraphic.Form.drivers has been added as a new enum case
+API breakage: enumelement OutlineGraphic.Form.questions has been added as a new enum case
+API breakage: enumelement OutlineGraphic.Form.process has been added as a new enum case
+API breakage: constructor ArgumentGraphic.Point.init(id:title:text:short:icon:) has been removed

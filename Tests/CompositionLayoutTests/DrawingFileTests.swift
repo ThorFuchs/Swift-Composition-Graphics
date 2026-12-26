@@ -13,11 +13,11 @@ import Testing
     private static func svg(_ inside: String, _ attributes: String = #"viewBox="0 0 40 20""#) -> String { #"<svg xmlns="http://www.w3.org/2000/svg" \#(attributes)>\#(inside)</svg>"# }
     private func failure(svg: String) -> LocalAssets.Failure? {
         var assets = LocalAssets()
-        do { try assets.addDrawing("a", svg: svg, png: AssetTests.png(), size: Self.size); return nil } catch { #expect(assets.isEmpty); return error as? LocalAssets.Failure }
+        do { try assets.addDrawing("a", svg: svg, png: AssetTests.png(), size: Self.size); return nil } catch { #expect(assets.isEmpty); return error }
     }
     private func failure(pdf: Data) -> LocalAssets.Failure? {
         var assets = LocalAssets()
-        do { try assets.addDrawing("a", pdf: pdf, png: AssetTests.png(), size: Self.size); return nil } catch { #expect(assets.isEmpty); return error as? LocalAssets.Failure }
+        do { try assets.addDrawing("a", pdf: pdf, png: AssetTests.png(), size: Self.size); return nil } catch { #expect(assets.isEmpty); return error }
     }
 
     @Test(arguments: [
