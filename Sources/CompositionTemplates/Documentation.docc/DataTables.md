@@ -22,7 +22,9 @@ not one of the 29 R0 profiles, and the R0 schemas do not describe it.
   "frame": { "width": 560, "height": 200, "unit": "pt", "padding": 16 } }
 ```
 
-The frame's width sets the width; the height follows from the rows.
+The table is as wide as its frame; the height follows from the rows. If a column has no room there, because a word is
+wider than its place, the table becomes as wide as its columns need. If 16,384 points are not enough, the error is
+`table.fit`. No column is cut.
 
 ### Table
 

@@ -393,7 +393,7 @@ extension ProfileTemplates {
     /// Lowers a table to a widget tree of the frame's width.
     public func lower(_ table: DataTable, frame: CompositionFrame) -> Result {
         let root = Node("Box", ["padding": .points(frame.padding?.doubleValue ?? 0), "background": "surface"], [finish == .refined ? table.refined : table.element])
-        return Result(element: root.element, markup: root.markup, width: frame.width.doubleValue ?? 480, notes: [], limitations: [])
+        return Result(element: root.element, markup: root.markup, width: frame.width.doubleValue ?? 480, notes: [], limitations: [], fitCode: "table.fit", widens: true)
     }
 
     /// The object `key` of a document that has it in place of a `profile`, and the frame; nil for any other document.

@@ -21,7 +21,7 @@ data table, it is not one of the 29 R0 profiles.
 
 The steps stand from left to right below their phase. The height of a face, its mouth and its color all show
 the stated score. A step is at least 112 points wide. Steps that do not fit beside each other continue in a
-further band, whose heading names the phase again.
+further band, whose heading names the phase again. A long name of a phase takes several lines, and the faces start below it.
 
 ### Journey
 

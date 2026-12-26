@@ -68,6 +68,11 @@ public struct PDFWriter: Sendable {
         context.restoreGState()
     }
 
+    /// The page of a drawing. ``LocalAssets`` has opened it before, so there is one if the drawing has a PDF.
+    static func page(of drawing: SceneDrawing) -> CGPDFPage? {
+        drawing.pdf.flatMap { CGDataProvider(data: $0 as CFData) }.flatMap(CGPDFDocument.init)?.page(at: 1)
+    }
+
     func draw(_ items: [SceneItem], in context: CGContext) {
         for item in items {
             switch item {
@@ -114,16 +119,18 @@ public struct PDFWriter: Sendable {
                 context.draw(cg, in: CGRect(x: 0, y: 0, width: rect.width, height: rect.height))
                 context.restoreGState()
             case .drawing(let drawing, let rect):
-                guard let provider = drawing.pdf.flatMap({ CGDataProvider(data: $0 as CFData) }), let page = CGPDFDocument(provider)?.page(at: 1) else {
+                guard let page = Self.page(of: drawing) else {
                     if let image = drawing.image { draw([.image(image, in: rect)], in: context) }
                     continue
                 }
-                let box = page.getBoxRect(.mediaBox)
-                guard box.width > 0, box.height > 0 else { continue }
+                // The page as a reader shows it: its visible part, turned as it says. Whole and centered, like the SVG.
+                let box = page.getBoxRect(.cropBox), isTurned = page.rotationAngle % 180 != 0
+                let shown = isTurned ? CGSize(width: box.height, height: box.width) : box.size
+                let scale = min(rect.width / shown.width, rect.height / shown.height)
                 context.saveGState()
-                context.translateBy(x: rect.x, y: rect.maxY)
-                context.scaleBy(x: rect.width / box.width, y: -rect.height / box.height)
-                context.translateBy(x: -box.minX, y: -box.minY)
+                context.translateBy(x: rect.midX - shown.width * scale / 2, y: rect.midY + shown.height * scale / 2)
+                context.scaleBy(x: scale, y: -scale)
+                context.concatenate(page.getDrawingTransform(.cropBox, rect: CGRect(origin: .zero, size: shown), rotate: 0, preserveAspectRatio: true))
                 context.clip(to: box)
                 context.drawPDFPage(page)
                 context.restoreGState()

@@ -161,11 +161,11 @@ public struct KanbanBoard: Sendable, Equatable {
 }
 
 extension ProfileTemplates {
-    /// Lowers a board to a widget tree. It is as wide as the frame, or wider if the columns need it.
+    /// Lowers a board to a widget tree. It is as wide as the frame, or wider if the columns or their names need it.
     public func lower(_ board: KanbanBoard, frame: CompositionFrame) -> Result {
         let padding = frame.padding?.doubleValue ?? 0
         let root = Node("Box", ["padding": .points(padding), "background": "surface"], [finish == .refined ? board.refined : board.element])
         return Result(element: root.element, markup: root.markup, width: max(frame.width.doubleValue ?? 480, board.minimumWidth + 2 * padding),
-                      notes: [], limitations: [])
+                      notes: [], limitations: [], fitCode: "kanban.fit", widens: true)
     }
 }

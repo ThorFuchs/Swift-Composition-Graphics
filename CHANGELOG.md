@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased
+
+An app that switches over `Diagnostic.Code` has to handle its new case `reduced`.
+
+### Added
+
+- `Diagnostic.Code.reduced` notes a drawing that is shown at less than 90 percent of its size.
+
+### Changed
+
+- `LocalAssets.addDrawing` refuses a damaged or locked PDF, a PDF that has not exactly one page, and an SVG that is not
+  well-formed, states no size, runs scripts or refers to anything outside of itself.
+
+### Fixed
+
+- A table no longer cuts columns off in a narrow frame: it becomes as wide as its columns need, and a Kanban board does the
+  same for a long word in a heading. Beyond 16,384 points the errors are `table.fit` and `kanban.fit`.
+- In the refined finish, a long name of a phase wraps in a user journey, where it was cut with “…”, and a long name of a
+  critical task stays in its column in a Gantt chart.
+- `groups` and `milestones` put a long name above the points instead of refusing the document.
+- The PDF of a message figure shows the page of a drawing as a reader does: its visible part, turned as it says, and never
+  stretched. A damaged PDF was an empty place.
+
 ## 0.11.0 - 2026-12-26
 
 An app that switches over `OutlineGraphic.Form`, `ArgumentGraphic.Grouping`, `ArgumentGraphic.Arrangement` or `SceneItem`

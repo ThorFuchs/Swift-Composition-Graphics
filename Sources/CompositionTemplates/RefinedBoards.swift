@@ -60,6 +60,8 @@ extension GanttChart {
             if task.critical {
                 // The dot stays where the bar is gray. A long name goes on below its first line, beside the dot.
                 let dot = Node("Box", ["size": .points(6), "radius": "full", "background": "red-500", "margin": Context.space(top: 7)])
+                // A word that is wider than the column is broken, and the dot keeps its place beside it.
+                if Double(task.task.split(separator: " ").map(\.count).max() ?? 0) * 7.5 > names - 24 { name = Node("Box", ["width": .points(names - 24)], [name]) }
                 name = Node("Row", ["gap": 1.5, "align": "start"], [name, dot])
             }
             name = Node("Box", ["width": .points(names), "padding": .literal(.object([("right", .string("12px")), ("y", .string("5px"))]))], [name])
@@ -117,7 +119,7 @@ extension GanttChart {
 }
 
 extension UserJourney {
-    private static let headingHeight = 30.0, step = 22.0, face = 12.0
+    private static let headingHeight = 30.0, headingLine = 18.0, step = 22.0, face = 12.0
 
     func refined(width: Double) -> Node {
         let language = NumberText(locale: locale).language
@@ -144,9 +146,29 @@ extension UserJourney {
         ])
     }
 
+    /// The lines that `text` takes in `room` points, rather one too many than one too few.
+    private static func lines(_ text: String, _ room: Double) -> Int {
+        var lines = 1, used = 0.0
+        for word in text.split(separator: " ") {
+            let wide = Double(word.count) * 7.6
+            if used > 0, used + 4 + wide > room { lines += 1; used = 0 }
+            used += (used > 0 ? 4 : 0) + wide
+            // A word that is wider than its place is broken.
+            while used > room { lines += 1; used -= room }
+        }
+        return lines
+    }
+
     /// The phases as soft areas, and the faces at their heights on them.
     private func softCurve(_ range: Range<Int>, _ stepWidth: Double, _ language: String) -> Node {
-        let width = Self.scaleWidth + Double(range.count) * stepWidth, top = Self.headingHeight + Self.face + 4
+        // The names of the phases wrap, so the curve starts below the one with the most lines.
+        var lines = 1, start = range.lowerBound
+        while start < range.upperBound {
+            let end = steps[start..<range.upperBound].firstIndex { $0.section != steps[start].section } ?? range.upperBound
+            lines = max(lines, Self.lines(steps[start].section, Double(end - start) * stepWidth - Self.gap - 24))
+            start = end
+        }
+        let width = Self.scaleWidth + Double(range.count) * stepWidth, top = Self.headingHeight + Double(lines - 1) * Self.headingLine + Self.face + 4
         let height = top + 4 * Self.step + Self.face + 12
         func y(_ score: Int) -> Double { top + Double(5 - score) * Self.step }
         func center(_ index: Int) -> (x: Double, y: Double) {
@@ -161,7 +183,7 @@ extension UserJourney {
             let x = Self.scaleWidth + Double(first - range.lowerBound) * stepWidth, length = Double(end - first) * stepWidth - Self.gap
             items.append(at(x, 0, Node("Box", ["width": .points(length), "height": .points(height), "radius": "xl", "background": Context.soft])))
             items.append(at(x, 0, Node("Box", ["width": .points(length), "padding": .literal(.object([("x", .string("12px")), ("top", .string("9px"))]))], [
-                Self.words(steps[first].section, ["size": "sm", "weight": "semibold", "maxLines": 1]),
+                Self.words(steps[first].section, ["size": "sm", "weight": "semibold"]),
             ])))
             first = end
         }
