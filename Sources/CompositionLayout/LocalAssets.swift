@@ -169,6 +169,7 @@ public struct LocalAssets: Hashable, Sendable {
     /// Adds a drawing of another renderer as it is, such as a chart, with all its text. It counts as a graphic.
     ///
     /// Every output needs a file that it can show: a PDF takes `pdf` or `png`, an SVG takes `svg` or `png`.
+    /// A drawing is shown at most at its own size, so that its words don't become larger than those around it.
     /// The files are not converted. The SVG becomes an image of its own, so its scripts don't run, its links do nothing,
     /// and its IDs can't meet others.
     public mutating func addDrawing(_ id: String, pdf: Data? = nil, svg: String? = nil, png: Data? = nil, size: Size) throws(Failure) {

@@ -13,7 +13,7 @@ import Testing
     static let svg = #"<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><script>x()</script><text>Words</text></svg>"#
     static func options(_ drawings: [String: String] = ["one": svg, "two": svg, "three": svg, "four": svg]) throws -> CompositionDiagramOptions {
         var options = CompositionDiagramOptions()
-        for (id, svg) in drawings { try options.assets.addDrawing(id, svg: svg, png: AssetTests.png(), size: Size(width: 400, height: 200)) }
+        for (id, svg) in drawings { try options.assets.addDrawing(id, svg: svg, png: AssetTests.png(), size: Size(width: 1200, height: 600)) }
         return options
     }
     private func diagram(_ id: String) -> String { #"{"kind": "diagram", "asset": "\#(id)", "alt": "Shows \#(id)", "title": "Title \#(id)"}"# }
@@ -70,6 +70,14 @@ import Testing
                 #expect(zip(widths, shown).allSatisfy { abs($0 - $1.width) < 0.01 } && widths.count == shown.count, "\(width): \(widths)")
             }
         }
+    }
+
+    @Test func aSmallDrawingIsNotEnlarged() throws {
+        var options = CompositionDiagramOptions()
+        try options.assets.addDrawing("one", png: AssetTests.png(), size: Size(width: 120, height: 90))
+        try options.assets.addDrawing("two", png: AssetTests.png(), size: Size(width: 900, height: 450))
+        let places = parts(try drawing(document([diagram("one"), diagram("two")]), options).scene.items).drawings
+        #expect(places.count == 2 && places[0].width == 120 && places[0].height == 90 && places[1].width == 2 * places[1].height && places[1].width < 340)
     }
 
     @Test func aDrawingIsAnImageOfItsOwn() throws {

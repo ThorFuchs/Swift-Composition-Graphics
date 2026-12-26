@@ -41,7 +41,7 @@ come from any renderer. The document names them, and the caller hands them over 
 ### Drawing the diagrams
 
 ``MessageFigure/diagramWidths(in:)`` says how wide each diagram will be. A diagram drawn at that width is shown at its own
-size, so its text is as large as it should be. Any other width is scaled. Hand the drawing over with
+size, so its text is as large as it should be. A wider one is made smaller, and a smaller one keeps its size. Hand the drawing over with
 `addDrawing(_:pdf:svg:png:size:)` of `LocalAssets`, best with a transparent background.
 
 Without its asset, a frame with the `alt` text stands in, noted as ``ProfileTemplates/Limitation/assetPlaceholder``.
