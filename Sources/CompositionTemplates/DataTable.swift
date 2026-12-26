@@ -41,6 +41,16 @@ public struct DataTable: Sendable, Equatable {
         var isNumeric: Bool { switch self { case .number, .integer, .percent, .currency: true; default: false } }
     }
 
+    /// How the values of a number column are drawn.
+    public enum Display: String, Sendable, CaseIterable {
+        /// As a number.
+        case value
+        /// As a circle that fills clockwise in equal steps, empty at zero and full at the maximum.
+        case filledCircle
+        /// As a filled circle with the number beside it.
+        case filledCircleWithValue
+    }
+
     /// A column and its headings.
     public struct Column: Sendable, Equatable {
         /// The name of the column's value in each row.
@@ -59,6 +69,13 @@ public struct DataTable: Sendable, Equatable {
         public var currency: String?
         /// The unit written after a `number` or `integer`.
         public var unit: String?
+        /// How the values of `number`, `integer` and `percent` are drawn.
+        public var display = Display.value
+        /// The steps of a filled circle, 2 to 12. A `number` or `integer` counts the full ones, a `percent` is rounded to the nearest.
+        public var maximum = 4
+
+        /// Whether its cells hold a drawing alone, which stands in the middle.
+        var isCentered: Bool { display == .filledCircle }
 
         /// A column of `type`.
         public init(key: String, label: String, group: [String] = [], type: ValueType = .text, isIndex: Bool = false,
@@ -78,6 +95,8 @@ public struct DataTable: Sendable, Equatable {
     public let columns: [Column]
     /// The written values, one row of cells for each row of the table. Nil is a missing value.
     public let cells: [[String?]]
+    /// The full steps of each cell of a column with filled circles.
+    let steps: [[Int?]]
 
     /// The most columns and rows a table admits.
     public static let maximumColumns = 24, maximumRows = 500
@@ -105,7 +124,7 @@ public struct DataTable: Sendable, Equatable {
         let rows = try Self.array(table, "rows", at)
         guard (1...Self.maximumRows).contains(rows.count) else { throw CompositionError(.schema, "table.rows.count", pointer: at + "/rows") }
         let writer = ValueWriter(numbers: NumberText(locale: locale))
-        cells = try rows.enumerated().map { index, row in
+        let written: [[(text: String?, steps: Int?)]] = try rows.enumerated().map { index, row in
             let pointer = at + "/rows/\(index)", object = try Self.object(row, keys, pointer)
             return try columns.map { column in
                 let place = pointer + "/" + Self.escape(column.key)
@@ -113,16 +132,28 @@ public struct DataTable: Sendable, Equatable {
                 guard let value = object[column.key] else { throw CompositionError(.schema, "required", pointer: place) }
                 if case .null = value {
                     guard !column.isIndex else { throw CompositionError(.semantic, "table.index.null", pointer: place) }
-                    return nil
+                    return (nil, nil)
                 }
-                return try writer.text(value, column, place)
+                return (try writer.text(value, column, place), try Self.steps(value, column, place))
             }
         }
+        cells = written.map { $0.map(\.text) }
+        steps = written.map { $0.map(\.steps) }
         self.columns = columns
     }
 
+    /// The full steps of a filled circle. Only nothing is empty and only the whole is full, so 97% never looks finished.
+    private static func steps(_ value: JSONValue, _ column: Column, _ at: String) throws -> Int? {
+        guard column.display != .value, let number = value.number?.doubleValue else { return nil }
+        let whole = column.type == .percent ? 1 : Double(column.maximum)
+        guard (0...whole).contains(number) else { throw CompositionError(.semantic, "table.display.range", pointer: at) }
+        if number == 0 { return 0 }
+        if number == whole { return column.maximum }
+        return min(max(Int((number / whole * Double(column.maximum)).rounded()), 1), column.maximum - 1)
+    }
+
     private static func column(_ wire: JSONValue, _ at: String) throws -> Column {
-        let o = try object(wire, ["key", "label", "group", "type", "index", "decimals", "currency", "unit"], at)
+        let o = try object(wire, ["key", "label", "group", "type", "index", "decimals", "currency", "unit", "display", "maximum"], at)
         var column = Column(key: try text(o["key"], at + "/key"), label: try text(o["label"], at + "/label"))
         if o["group"] != nil {
             let group = try array(o, "group", at)
@@ -146,6 +177,20 @@ public struct DataTable: Sendable, Equatable {
         if let value = o["unit"] {
             guard [.number, .integer].contains(column.type) else { throw CompositionError(.semantic, "table.unit", pointer: at + "/unit") }
             column.unit = try text(value, at + "/unit")
+        }
+        if let value = o["display"] {
+            guard let display = value.string.flatMap(Display.init(rawValue:)) else { throw CompositionError(.schema, "table.display", pointer: at + "/display") }
+            guard display == .value || ([.number, .integer, .percent].contains(column.type) && !column.isIndex) else {
+                throw CompositionError(.semantic, "table.display.type", pointer: at + "/display")
+            }
+            column.display = display
+        }
+        if let value = o["maximum"] {
+            guard column.display != .value else { throw CompositionError(.semantic, "table.maximum", pointer: at + "/maximum") }
+            guard let number = value.number, number.isInteger, let maximum = number.intValue, (2...12).contains(maximum) else {
+                throw CompositionError(.schema, "table.maximum", pointer: at + "/maximum")
+            }
+            column.maximum = maximum
         }
         if column.type == .currency || o["currency"] != nil {
             let code = try text(o["currency"], at + "/currency")
@@ -221,6 +266,37 @@ public struct DataTable: Sendable, Equatable {
         return Node("Table.Cell", attributes, [Node("Text", words)])
     }
 
+    /// A cell with a filled circle, and the number beside it when the column asks for it.
+    private func circle(_ text: String, steps: Int, column: Column) -> Node {
+        let radius = 8.0, line = 1.5, height = 20.0
+        func point(_ share: Double, _ r: Double) -> String {
+            let angle = share * 2 * Double.pi
+            func short(_ v: Double) -> Double { (v * 1000).rounded() / 1000 + 0 }
+            return "\(short(r * sin(angle))) \(short(-r * cos(angle)))"
+        }
+        func round(_ r: Double) -> String { "M\(-r) 0A\(r) \(r) 0 1 1 \(r) 0A\(r) \(r) 0 1 1 \(-r) 0Z" }
+        let share = Double(steps) / Double(column.maximum), outer = radius - line / 2
+        let alt = column.type == .percent ? text : {
+            let language = NumberText(locale: locale).language
+            return "\(text) " + Self.word(language, "of \(column.maximum)", de: "von \(column.maximum)", fr: "sur \(column.maximum)")
+        }()
+        // As high as a line of text, so it stands on the middle of its row. The ring lies in front and covers the edge of the filled part.
+        var parts = [Node("Shape", ["kind": "path", "d": .text(round(outer)), "color": "blue", "strokeWidth": .number(line), "alt": .text(alt)])]
+        if steps == column.maximum {
+            parts.insert(Node("Shape", ["kind": "path", "d": .text(round(outer)), "fill": "blue", "strokeWidth": 0]), at: 0)
+        } else if steps > 0 {
+            let path = "M0 0L\(point(0, outer))A\(outer) \(outer) 0 \(share > 0.5 ? 1 : 0) 1 \(point(share, outer))Z"
+            parts.insert(Node("Shape", ["kind": "path", "d": .text(path), "fill": "blue", "strokeWidth": 0]), at: 0)
+        }
+        let drawing = Node("Overlay", ["width": .points(2 * radius), "height": .points(height)], parts.map {
+            Node("OverlayItem", ["x": .number(radius), "y": .number(height / 2)], [$0])
+        })
+        // Behind the number, so the circles of a column stand below each other.
+        guard column.display == .filledCircleWithValue else { return Node("Table.Cell", ["align": "center"], [drawing]) }
+        let words = Node("Text", ["value": .text(Self.literal(text)), "size": "sm", "textAlign": "end"])
+        return Node("Table.Cell", ["align": "end"], [Node("Row", ["gap": 2, "align": "center", "justify": "end"], [words, drawing])])
+    }
+
     /// One row for each level of headings. A label takes all rows below its last group.
     var headings: [Node] {
         let depth = (columns.map(\.group.count).max() ?? 0) + 1
@@ -234,7 +310,7 @@ public struct DataTable: Sendable, Equatable {
                     while index < columns.count, columns[index].group.count > level, columns[index].group.prefix(level + 1) == path { index += 1 }
                     cells.append(cell(column.group[level], type: index - first > 1 ? .text : column.type, columns: index - first, center: index - first > 1))
                 } else {
-                    if level == column.group.count { cells.append(cell(column.label, type: column.type, rows: depth - level, bottom: true)) }
+                    if level == column.group.count { cells.append(cell(column.label, type: column.type, rows: depth - level, center: column.isCentered, bottom: true)) }
                     index += 1
                 }
             }
@@ -248,7 +324,10 @@ public struct DataTable: Sendable, Equatable {
         return cells.indices.map { row in
             Node("Table.Row", [:], columns.indices.compactMap { index in
                 let text = cells[row][index], type = columns[index].type
-                guard index < indices else { return cell(text, type: type) }
+                guard index < indices else {
+                    if let text, let full = steps[row][index] { return circle(text, steps: full, column: columns[index]) }
+                    return cell(text, type: type, center: columns[index].isCentered)
+                }
                 guard index < indices - 1 else { return cell(text, type: type, weight: indices == 1 ? "medium" : nil) }
                 guard begins(index, row) else { return nil }
                 var end = row + 1

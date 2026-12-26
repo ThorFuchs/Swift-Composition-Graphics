@@ -4,6 +4,8 @@
 
 ### Added
 
+- A number, integer or percent column of a table takes `display`: `filledCircle` draws each value as a circle that
+  fills up in steps, `filledCircleWithValue` writes the number beside it. `maximum` sets the steps, four without it.
 - `divider={false}` on a table row leaves out the line above it.
 
 ### Changed

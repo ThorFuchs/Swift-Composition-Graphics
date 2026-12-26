@@ -133,10 +133,55 @@ import Testing
         #expect(drawing.diagnostics.isEmpty)
     }
 
+    // MARK: Filled circles
+
+    /// The alternative texts, one for each circle.
+    private func labels(_ items: [SceneItem]) -> [String] {
+        items.flatMap { item -> [String] in
+            switch item {
+            case .labeled(let children, let label): [label] + labels(children)
+            case .group(let children, _, _): labels(children)
+            default: []
+            }
+        }
+    }
+
+    @Test func circlesFillInSteps() throws {
+        func steps(_ column: String, _ values: [String]) throws -> [Int?] {
+            let source = document(#"{"key": "a", "label": "A", "display": "filledCircle", \#(column)}"#, values.map { #"{"a": \#($0)}"# }.joined(separator: ", "))
+            let wire = try CompositionJSON.decode(Data(source.utf8))
+            return try DataTable(wire: #require(wire["table"])).steps.map { $0[0] }
+        }
+        #expect(try steps(#""type": "integer""#, ["0", "1", "2", "3", "4", "null"]) == [0, 1, 2, 3, 4, nil])
+        #expect(try steps(#""type": "number", "maximum": 5"#, ["0.1", "2.4", "2.6", "4.9", "5"]) == [1, 2, 3, 4, 5])
+        // Almost nothing is not nothing, and almost done is not done.
+        #expect(try steps(#""type": "percent""#, ["0", "0.01", "0.5", "0.97", "1"]) == [0, 1, 2, 3, 4])
+    }
+
+    @Test func circlesStandAloneOrBesideTheirValue() throws {
+        let columns = #"{"key": "n", "label": "Name"}, {"key": "a", "label": "Speed", "type": "integer", "display": "filledCircle"}, {"key": "b", "label": "Done", "type": "percent", "display": "filledCircleWithValue"}"#
+        let drawing = try drawing(document(columns, #"{"n": "One", "a": 3, "b": 0.25}, {"n": "Two", "a": null, "b": 1}"#))
+        let words = texts(drawing.scene.items).map(\.text)
+        #expect(words == ["Name", "Speed", "Done", "One", "25%", "Two", "\u{2013}", "100%"])
+        #expect(labels(drawing.scene.items) == ["3 of 4", "25%", "100%"])
+        #expect(drawing.diagnostics.isEmpty)
+        #expect(try labels(self.drawing(document(columns, #"{"n": "Eins", "a": 0, "b": 0}"#, locale: "de")).scene.items) == ["0 von 4", "0\u{A0}%"])
+    }
+
+    @Test func circlesNeedARange() {
+        func refusal(_ column: String, _ value: String) -> String { message(document(#"{"key": "a", "label": "A", \#(column)}"#, #"{"a": \#(value)}"#)) }
+        #expect(refusal(#""type": "integer", "display": "filledCircle""#, "5").contains("table.display.range at /table/rows/0/a"))
+        #expect(refusal(#""type": "percent", "display": "filledCircle""#, "-0.1").contains("table.display.range"))
+        #expect(refusal(#""display": "filledCircle""#, #""x""#).contains("table.display.type at /table/columns/0/display"))
+        #expect(refusal(#""type": "number", "display": "pie""#, "1").contains("table.display at"))
+        #expect(refusal(#""type": "number", "maximum": 4"#, "1").contains("table.maximum"))
+        #expect(refusal(#""type": "number", "display": "filledCircle", "maximum": 1"#, "1").contains("table.maximum"))
+    }
+
     @Test func examplesDraw() throws {
         let folder = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appending(path: "Examples/Tables")
         let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil).filter { $0.pathExtension == "json" }
-        #expect(files.count == 2)
+        #expect(files.count == 3)
         for file in files { #expect(try drawing(String(contentsOf: file, encoding: .utf8)).diagnostics.isEmpty) }
     }
 }
