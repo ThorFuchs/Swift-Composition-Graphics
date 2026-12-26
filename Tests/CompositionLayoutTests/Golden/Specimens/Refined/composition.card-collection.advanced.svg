@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="124" viewBox="0 0 640 124">
+<rect width="640" height="124" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 108C640 116.84 632.84 124 624 124L16 124C7.16 124 0 116.84 0 108L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c3dc67b63-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 108C640 116.84 632.84 124 624 124L16 124C7.16 124 0 116.84 0 108L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c3dc67b63-1)">
+ <g data-source="box/grid[0]">
+  <path d="M32 20L200 20C206.63 20 212 25.37 212 32L212 92C212 98.63 206.63 104 200 104L32 104C25.37 104 20 98.63 20 92L20 32C20 25.37 25.37 20 32 20Z" fill="#f5f6f8"/>
+  <clipPath id="c3dc67b63-2"><path d="M32 20L200 20C206.63 20 212 25.37 212 32L212 92C212 98.63 206.63 104 200 104L32 104C25.37 104 20 98.63 20 92L20 32C20 25.37 25.37 20 32 20Z"/></clipPath>
+  <g data-source="box/grid[0]/col[0]" clip-path="url(#c3dc67b63-2)">
+   <g data-source="box/grid[0]/col[0]/title[0]">
+    <text x="34" y="50.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="53.3" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Release</text>
+   </g>
+   <g data-source="box/grid[0]/col[0]/badge[0]">
+    <path d="M44 62L84.37 62C89.89 62 94.37 66.48 94.37 72L94.37 72C94.37 77.52 89.89 82 84.37 82L44 82C38.48 82 34 77.52 34 72L34 72C34 66.48 38.48 62 44 62Z" fill="#18794e" fill-opacity="0.12"/>
+    <text x="41" y="76.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#196b48" textLength="46.37" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Qualified</text>
+   </g>
+  </g>
+  <path d="M236 20L404 20C410.63 20 416 25.37 416 32L416 92C416 98.63 410.63 104 404 104L236 104C229.37 104 224 98.63 224 92L224 32C224 25.37 229.37 20 236 20Z" fill="#f5f6f8"/>
+  <clipPath id="c3dc67b63-3"><path d="M236 20L404 20C410.63 20 416 25.37 416 32L416 92C416 98.63 410.63 104 404 104L236 104C229.37 104 224 98.63 224 92L224 32C224 25.37 229.37 20 236 20Z"/></clipPath>
+  <g data-source="box/grid[0]/col[1]" clip-path="url(#c3dc67b63-3)">
+   <g data-source="box/grid[0]/col[1]/caption[0]">
+    <text x="238" y="47.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="36.19" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Teams</text>
+   </g>
+   <g data-source="box/grid[0]/col[1]/title[0]">
+    <text x="238" y="82.44" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="28" font-weight="600" fill="#1d1f23" textLength="28.73" lengthAdjust="spacingAndGlyphs" xml:space="preserve">42</text>
+   </g>
+  </g>
+  <path d="M440 20L608 20C614.63 20 620 25.37 620 32L620 92C620 98.63 614.63 104 608 104L440 104C433.37 104 428 98.63 428 92L428 32C428 25.37 433.37 20 440 20Z" fill="#f5f6f8"/>
+  <clipPath id="c3dc67b63-4"><path d="M440 20L608 20C614.63 20 620 25.37 620 32L620 92C620 98.63 614.63 104 608 104L440 104C433.37 104 428 98.63 428 92L428 32C428 25.37 433.37 20 440 20Z"/></clipPath>
+  <g data-source="box/grid[0]/col[2]" clip-path="url(#c3dc67b63-4)">
+   <g data-source="box/grid[0]/col[2]/caption[0]">
+    <text x="442" y="47.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="44.34" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Projects</text>
+   </g>
+   <g data-source="box/grid[0]/col[2]/title[0]">
+    <text x="442" y="82.44" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="28" font-weight="600" fill="#1d1f23" textLength="28.73" lengthAdjust="spacingAndGlyphs" xml:space="preserve">18</text>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 108C639.5 116.56 632.56 123.5 624 123.5L16 123.5C7.44 123.5 0.5 116.56 0.5 108L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="132" viewBox="0 0 640 132">
+<rect width="640" height="132" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 116C640 124.84 632.84 132 624 132L16 132C7.16 132 0 124.84 0 116L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c136f9c70-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 116C640 124.84 632.84 132 624 132L16 132C7.16 132 0 124.84 0 116L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c136f9c70-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/caption[0]">
+   <text x="20" y="33.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="24.31" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Cost</text>
+  </g>
+  <g data-source="box/col[0]/title[0]">
+   <text x="20" y="78.48" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="40" font-weight="600" fill="#1d1f23" textLength="61.56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">€80</text>
+  </g>
+  <g data-source="box/col[0]/row[0]">
+   <g data-source="box/col[0]/row[0]/row[0]">
+    <g data-source="box/col[0]/row[0]/row[0]/icon[0]">
+     <path d="M27 97.92L27 106.08" fill="none" stroke="#18794e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M31.08 102L27 106.08L22.92 102" fill="none" stroke="#18794e" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g data-source="box/col[0]/row[0]/row[0]/text[0]">
+     <text x="36" y="106.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#18794e" textLength="33.32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">−20%</text>
+    </g>
+   </g>
+   <g data-source="box/col[0]/row[0]/caption[0]">
+    <text x="77.32" y="106.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="55.07" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Prior €100</text>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 116C639.5 124.56 632.56 131.5 624 131.5L16 131.5C7.44 131.5 0.5 124.56 0.5 116L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="100" viewBox="0 0 640 100">
+<rect width="640" height="100" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 84C640 92.84 632.84 100 624 100L16 100C7.16 100 0 92.84 0 84L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c78dccf7a-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 84C640 92.84 632.84 100 624 100L16 100C7.16 100 0 92.84 0 84L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c78dccf7a-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/text[0]">
+   <text x="216.99" y="40.74" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="20" font-weight="500" fill="#1d1f23" textLength="206.02" lengthAdjust="spacingAndGlyphs" xml:space="preserve">“Make the state visible.”</text>
+  </g>
+  <g data-source="box/col[0]/col[0]">
+   <g data-source="box/col[0]/col[0]/text[0]">
+    <text x="282.68" y="74.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="74.65" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Design team</text>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 84C639.5 92.56 632.56 99.5 624 99.5L16 99.5C7.44 99.5 0.5 92.56 0.5 84L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

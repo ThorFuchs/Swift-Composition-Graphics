@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="156" viewBox="0 0 640 156">
+<rect width="640" height="156" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 140C640 148.84 632.84 156 624 156L16 156C7.16 156 0 148.84 0 140L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="cf07e1409-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 140C640 148.84 632.84 156 624 156L16 156C7.16 156 0 148.84 0 140L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#cf07e1409-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/title[0]">
+   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="50.16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Quality</text>
+  </g>
+  <g data-source="box/col[0]/table[0]">
+   <g data-source="box/col[0]/table[0]/table-row[0]/table-cell[0]">
+    <g data-source="box/col[0]/table[0]/table-row[0]/table-cell[0]/text[0]">
+     <text x="20" y="64.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="49.46" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Measure</text>
+    </g>
+   </g>
+   <g data-source="box/col[0]/table[0]/table-row[0]/table-cell[1]">
+    <g data-source="box/col[0]/table[0]/table-row[0]/table-cell[1]/text[0]">
+     <text x="259.18" y="64.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="36.97" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Actual</text>
+    </g>
+   </g>
+   <g data-source="box/col[0]/table[0]/table-row[0]/table-cell[2]">
+    <g data-source="box/col[0]/table[0]/table-row[0]/table-cell[2]/text[0]">
+     <text x="386.6" y="64.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="38.15" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Target</text>
+    </g>
+   </g>
+   <g data-source="box/col[0]/table[0]/table-row[0]/table-cell[3]">
+    <g data-source="box/col[0]/table[0]/table-row[0]/table-cell[3]/text[0]">
+     <text x="560.04" y="64.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="59.96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Difference</text>
+    </g>
+   </g>
+   <path d="M20 76L620 76L620 77L20 77Z" fill="#dadde2"/>
+   <g data-source="box/col[0]/table[0]/table-row[1]/table-cell[0]">
+    <g data-source="box/col[0]/table[0]/table-row[1]/table-cell[0]/col[0]">
+     <g data-source="box/col[0]/table[0]/table-row[1]/table-cell[0]/col[0]/text[0]">
+      <text x="20" y="97.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="46.12" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Latency</text>
+     </g>
+    </g>
+   </g>
+   <g data-source="box/col[0]/table[0]/table-row[1]/table-cell[1]">
+    <g data-source="box/col[0]/table[0]/table-row[1]/table-cell[1]/text[0]">
+     <text x="268.34" y="97.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="27.82" lengthAdjust="spacingAndGlyphs" xml:space="preserve">8 ms</text>
+    </g>
+   </g>
+   <g data-source="box/col[0]/table[0]/table-row[1]/table-cell[2]">
+    <g data-source="box/col[0]/table[0]/table-row[1]/table-cell[2]/text[0]">
+     <text x="390.56" y="97.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="34.19" lengthAdjust="spacingAndGlyphs" xml:space="preserve">10 ms</text>
+    </g>
+   </g>
+   <g data-source="box/col[0]/table[0]/table-row[1]/table-cell[3]">
+    <g data-source="box/col[0]/table[0]/table-row[1]/table-cell[3]/text[0]">
+     <text x="585" y="97.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#18794e" textLength="35" lengthAdjust="spacingAndGlyphs" xml:space="preserve">−2 ms</text>
+    </g>
+   </g>
+   <path d="M20 109L620 109L620 110L20 110Z" fill="#e9ebee"/>
+   <g data-source="box/col[0]/table[0]/table-row[2]/table-cell[0]">
+    <g data-source="box/col[0]/table[0]/table-row[2]/table-cell[0]/col[0]">
+     <g data-source="box/col[0]/table[0]/table-row[2]/table-cell[0]/col[0]/text[0]">
+      <text x="20" y="130.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="26.71" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Pass</text>
+     </g>
+    </g>
+   </g>
+   <g data-source="box/col[0]/table[0]/table-row[2]/table-cell[1]">
+    <g data-source="box/col[0]/table[0]/table-row[2]/table-cell[1]/text[0]">
+     <text x="288.98" y="130.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="7.18" lengthAdjust="spacingAndGlyphs" xml:space="preserve">5</text>
+    </g>
+   </g>
+   <g data-source="box/col[0]/table[0]/table-row[2]/table-cell[2]">
+    <g data-source="box/col[0]/table[0]/table-row[2]/table-cell[2]/text[0]">
+     <text x="417.79" y="130.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="6.96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">5</text>
+    </g>
+   </g>
+   <g data-source="box/col[0]/table[0]/table-row[2]/table-cell[3]">
+    <g data-source="box/col[0]/table[0]/table-row[2]/table-cell[3]/text[0]">
+     <text x="606.08" y="130.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="13.92" lengthAdjust="spacingAndGlyphs" xml:space="preserve">±0</text>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 140C639.5 148.56 632.56 155.5 624 155.5L16 155.5C7.44 155.5 0.5 148.56 0.5 140L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="307" viewBox="0 0 640 307">
+<rect width="640" height="307" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 291C640 299.84 632.84 307 624 307L16 307C7.16 307 0 299.84 0 291L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="ca07c161a-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 291C640 299.84 632.84 307 624 307L16 307C7.16 307 0 299.84 0 291L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#ca07c161a-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/col[0]">
+   <path d="M56 20L56 20C75.88 20 92 36.12 92 56L92 56C92 75.88 75.88 92 56 92L56 92C36.12 92 20 75.88 20 56L20 56C20 36.12 36.12 20 56 20Z" fill="#eceef1"/>
+   <clipPath id="ca07c161a-2"><path d="M56 20L56 20C75.88 20 92 36.12 92 56L92 56C92 75.88 75.88 92 56 92L56 92C36.12 92 20 75.88 20 56L20 56C20 36.12 36.12 20 56 20Z"/></clipPath>
+   <g data-source="box/col[0]/col[0]/box[0]" clip-path="url(#ca07c161a-2)">
+    <g data-source="box/col[0]/col[0]/box[0]/image[0]">
+     <g role="img" aria-label="Blue circle on a pale field">
+      <clipPath id="ca07c161a-3"><path d="M20 20L92 20L92 92L20 92Z"/></clipPath>
+      <g clip-path="url(#ca07c161a-3)">
+       <defs><image id="ca07c161a-i1" width="64" height="64" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAuklEQVR42u3bsRWDMBBEwe3ObbkgWnPgxKlpQYAA33kCFfAn4klLXu/P959PAAAAAAAAAACXnMdzGTqtAEaj78LIL0ZfiZEq8WchpEr4WRCpGD8TIVXjZyGkcvwMhFSPP4qQDvFHENIlfi8CgE7xexDSLX4rAgAADeO3IAAA0DR+FAEAAAAAAAAAAACAT2EAAFyIAADgWtzDCACPo57HDSRMZIykzOQMJU1ljaXN5f0wAQAAAAAAAPQ+K3ole3KchuhmAAAAAElFTkSuQmCC"/></defs>
+       <use href="#ca07c161a-i1" transform="matrix(1.125 0 0 1.125 20 20)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g data-source="box/col[0]/col[0]/col[0]">
+    <g data-source="box/col[0]/col[0]/col[0]/title[0]">
+     <text x="20" y="127.09" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="24" font-weight="600" fill="#1d1f23" textLength="68.09" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Studio</text>
+    </g>
+    <g data-source="box/col[0]/col[0]/col[0]/caption[0]">
+     <text x="20" y="150.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="53.63" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Research</text>
+    </g>
+   </g>
+  </g>
+  <path d="M32 172L608 172C614.63 172 620 177.37 620 184L620 275C620 281.63 614.63 287 608 287L32 287C25.37 287 20 281.63 20 275L20 184C20 177.37 25.37 172 32 172Z" fill="#f5f6f8"/>
+  <clipPath id="ca07c161a-4"><path d="M32 172L608 172C614.63 172 620 177.37 620 184L620 275C620 281.63 614.63 287 608 287L32 287C25.37 287 20 281.63 20 275L20 184C20 177.37 25.37 172 32 172Z"/></clipPath>
+  <g data-source="box/col[0]/col[1]" clip-path="url(#ca07c161a-4)">
+   <g data-source="box/col[0]/col[1]/text[0]">
+    <text x="34" y="200.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="42.66" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Record</text>
+   </g>
+   <g data-source="box/col[0]/col[1]/col[0]">
+    <g data-source="box/col[0]/col[1]/col[0]/row[0]">
+     <g data-source="box/col[0]/col[1]/col[0]/row[0]/text[0]">
+      <text x="34" y="230.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="40.7" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Market</text>
+     </g>
+     <g data-source="box/col[0]/col[1]/col[0]/row[0]/text[1]">
+      <text x="545.55" y="230.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="60.45" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Enterprise</text>
+     </g>
+    </g>
+    <g data-source="box/col[0]/col[1]/col[0]/divider[0]">
+     <path d="M34 244L606 244L606 245L34 245Z" fill="#e9ebee"/>
+    </g>
+    <g data-source="box/col[0]/col[1]/col[0]/row[1]">
+     <g data-source="box/col[0]/col[1]/col[0]/row[1]/text[0]">
+      <text x="34" y="267.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#5e636e" textLength="35.66" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Active</text>
+     </g>
+     <g data-source="box/col[0]/col[1]/col[0]/row[1]/text[1]">
+      <text x="586.53" y="267.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="19.47" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Yes</text>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 291C639.5 299.56 632.56 306.5 624 306.5L16 306.5C7.44 306.5 0.5 299.56 0.5 291L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

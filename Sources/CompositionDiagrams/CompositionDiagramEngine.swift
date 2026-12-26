@@ -37,6 +37,8 @@ public struct CompositionDiagramOptions: Sendable {
     /// CompositionOutlines provides one. Nil, the default, keeps selectable text. The PDF always
     /// embeds its fonts and keeps text.
     public var svgTextOutliner: (any TextOutlining)?
+    /// How composition requests are finished. Widget markup says itself how it looks.
+    public var finish = ProfileTemplates.Finish.refined
 
     /// Options; by default the built-in themes, 480 points and no assets.
     public init(lightTheme: WidgetTheme = .light, darkTheme: WidgetTheme = .dark, defaultWidth: Double = 480,
@@ -120,7 +122,7 @@ public struct CompositionDrawing: Sendable {
 public final class CompositionDiagramEngine: DiagramEngine {
     /// The version of the engine's output. It changes whenever the artwork for an equal request
     /// can change, so it belongs in every persistent cache key.
-    public nonisolated static let engineVersion = "composition-graphics-0.7.0"
+    public nonisolated static let engineVersion = "composition-graphics-0.8.0"
     /// The package that provides the engine.
     public nonisolated static let packageName = "Swift-Composition-Graphics"
 
@@ -241,7 +243,7 @@ public final class CompositionDiagramEngine: DiagramEngine {
             let registry = try registry.get()
             let lowered: ProfileTemplates.Result
             do {
-                lowered = try ProfileTemplates(registry: registry).lower(json: data, bindings: options.declared, artwork: options.artwork)
+                lowered = try ProfileTemplates(registry: registry, finish: options.finish).lower(json: data, bindings: options.declared, artwork: options.artwork)
             } catch let error as CompositionError {
                 throw .parse(diagnostic(error, in: request.source))
             } catch {

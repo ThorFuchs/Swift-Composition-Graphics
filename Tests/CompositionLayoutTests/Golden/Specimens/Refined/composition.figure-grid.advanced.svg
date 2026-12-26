@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="226" viewBox="0 0 640 226">
+<rect width="640" height="226" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 210C640 218.84 632.84 226 624 226L16 226C7.16 226 0 218.84 0 210L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c62814a3e-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 210C640 218.84 632.84 226 624 226L16 226C7.16 226 0 218.84 0 210L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c62814a3e-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/title[0]">
+   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="48.98" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Gallery</text>
+  </g>
+  <g data-source="box/col[0]/grid[0]">
+   <g data-source="box/col[0]/grid[0]/col[0]">
+    <g data-source="box/col[0]/grid[0]/col[0]/image[0]">
+     <g role="img" aria-label="Two blue bars">
+      <clipPath id="c62814a3e-2"><path d="M20 54L212 54L212 182L20 182Z"/></clipPath>
+      <g clip-path="url(#c62814a3e-2)">
+       <path d="M20 54L212 54L212 182L20 182Z" fill="#f4f6fb"/>
+       <path d="M50.4 108.4L98.4 108.4C101.05 108.4 103.2 110.55 103.2 113.2L103.2 161.2C103.2 163.85 101.05 166 98.4 166L50.4 166C47.75 166 45.6 163.85 45.6 161.2L45.6 113.2C45.6 110.55 47.75 108.4 50.4 108.4Z" fill="#4b80ae"/>
+       <path d="M133.6 76.4L181.6 76.4C184.25 76.4 186.4 78.55 186.4 81.2L186.4 161.2C186.4 163.85 184.25 166 181.6 166L133.6 166C130.95 166 128.8 163.85 128.8 161.2L128.8 81.2C128.8 78.55 130.95 76.4 133.6 76.4Z" fill="#4b80ae"/>
+      </g>
+     </g>
+    </g>
+    <g data-source="box/col[0]/grid[0]/col[0]/caption[0]">
+     <text x="20" y="201.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="7.07" lengthAdjust="spacingAndGlyphs" xml:space="preserve">A</text>
+    </g>
+   </g>
+   <g data-source="box/col[0]/grid[0]/col[1]">
+    <g data-source="box/col[0]/grid[0]/col[1]/image[0]">
+     <g role="img" aria-label="Two blue bars">
+      <clipPath id="c62814a3e-3"><path d="M224 54L416 54L416 182L224 182Z"/></clipPath>
+      <g clip-path="url(#c62814a3e-3)">
+       <path d="M224 54L416 54L416 182L224 182Z" fill="#f4f6fb"/>
+       <path d="M254.4 108.4L302.4 108.4C305.05 108.4 307.2 110.55 307.2 113.2L307.2 161.2C307.2 163.85 305.05 166 302.4 166L254.4 166C251.75 166 249.6 163.85 249.6 161.2L249.6 113.2C249.6 110.55 251.75 108.4 254.4 108.4Z" fill="#4b80ae"/>
+       <path d="M337.6 76.4L385.6 76.4C388.25 76.4 390.4 78.55 390.4 81.2L390.4 161.2C390.4 163.85 388.25 166 385.6 166L337.6 166C334.95 166 332.8 163.85 332.8 161.2L332.8 81.2C332.8 78.55 334.95 76.4 337.6 76.4Z" fill="#4b80ae"/>
+      </g>
+     </g>
+    </g>
+    <g data-source="box/col[0]/grid[0]/col[1]/caption[0]">
+     <text x="224" y="201.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="7.64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">B</text>
+    </g>
+   </g>
+   <g data-source="box/col[0]/grid[0]/col[2]">
+    <g data-source="box/col[0]/grid[0]/col[2]/image[0]">
+     <g role="img" aria-label="Two blue bars">
+      <clipPath id="c62814a3e-4"><path d="M428 54L620 54L620 182L428 182Z"/></clipPath>
+      <g clip-path="url(#c62814a3e-4)">
+       <path d="M428 54L620 54L620 182L428 182Z" fill="#f4f6fb"/>
+       <path d="M458.4 108.4L506.4 108.4C509.05 108.4 511.2 110.55 511.2 113.2L511.2 161.2C511.2 163.85 509.05 166 506.4 166L458.4 166C455.75 166 453.6 163.85 453.6 161.2L453.6 113.2C453.6 110.55 455.75 108.4 458.4 108.4Z" fill="#4b80ae"/>
+       <path d="M541.6 76.4L589.6 76.4C592.25 76.4 594.4 78.55 594.4 81.2L594.4 161.2C594.4 163.85 592.25 166 589.6 166L541.6 166C538.95 166 536.8 163.85 536.8 161.2L536.8 81.2C536.8 78.55 538.95 76.4 541.6 76.4Z" fill="#4b80ae"/>
+      </g>
+     </g>
+    </g>
+    <g data-source="box/col[0]/grid[0]/col[2]/caption[0]">
+     <text x="428" y="201.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="7.42" lengthAdjust="spacingAndGlyphs" xml:space="preserve">C</text>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 210C639.5 218.56 632.56 225.5 624 225.5L16 225.5C7.44 225.5 0.5 218.56 0.5 210L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

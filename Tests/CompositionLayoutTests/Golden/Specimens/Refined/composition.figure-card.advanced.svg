@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="470" viewBox="0 0 640 470">
+<rect width="640" height="470" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 454C640 462.84 632.84 470 624 470L16 470C7.16 470 0 462.84 0 454L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c59233202-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 454C640 462.84 632.84 470 624 470L16 470C7.16 470 0 462.84 0 454L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c59233202-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/col[0]">
+   <g data-source="box/col[0]/col[0]/text[0]">
+    <text x="20" y="34.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" fill="#1d1f23" textLength="96.05" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Illustrative chart</text>
+   </g>
+  </g>
+  <g data-source="box/col[0]/image[0]">
+   <g role="img" aria-label="Two blue bars">
+    <clipPath id="c59233202-2"><path d="M20 50L620 50L620 450L20 450Z"/></clipPath>
+    <g clip-path="url(#c59233202-2)">
+     <path d="M20 50L620 50L620 450L20 450Z" fill="#f4f6fb"/>
+     <path d="M115 220L265 220C273.28 220 280 226.72 280 235L280 385C280 393.28 273.28 400 265 400L115 400C106.72 400 100 393.28 100 385L100 235C100 226.72 106.72 220 115 220Z" fill="#4b80ae"/>
+     <path d="M375 120L525 120C533.28 120 540 126.72 540 135L540 385C540 393.28 533.28 400 525 400L375 400C366.72 400 360 393.28 360 385L360 135C360 126.72 366.72 120 375 120Z" fill="#4b80ae"/>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 454C639.5 462.56 632.56 469.5 624 469.5L16 469.5C7.44 469.5 0.5 462.56 0.5 454L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

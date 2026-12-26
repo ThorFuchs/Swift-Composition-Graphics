@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="268" viewBox="0 0 640 268">
+<rect width="640" height="268" fill="#ffffff"/>
+<path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 251.33C640 260.17 632.84 267.33 624 267.33L16 267.33C7.16 267.33 0 260.17 0 251.33L0 16C0 7.16 7.16 0 16 0Z" fill="#ffffff"/>
+<clipPath id="c9bc6a9bc-1"><path d="M16 0L624 0C632.84 0 640 7.16 640 16L640 251.33C640 260.17 632.84 267.33 624 267.33L16 267.33C7.16 267.33 0 260.17 0 251.33L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="box" clip-path="url(#c9bc6a9bc-1)">
+ <g data-source="box/col[0]">
+  <g data-source="box/col[0]/title[0]">
+   <text x="20" y="36.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="56.38" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Analysis</text>
+  </g>
+  <g data-source="box/col[0]/grid[0]">
+   <g data-source="box/col[0]/grid[0]/col[0]">
+    <g data-source="box/col[0]/grid[0]/col[0]/text[0]">
+     <text x="20" y="68.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="7.22" lengthAdjust="spacingAndGlyphs" xml:space="preserve">a</text>
+    </g>
+    <path d="M32 80L200 80C206.63 80 212 85.37 212 92L212 205.33C212 211.96 206.63 217.33 200 217.33L32 217.33C25.37 217.33 20 211.96 20 205.33L20 92C20 85.37 25.37 80 32 80Z" fill="#f5f6f8"/>
+    <clipPath id="c9bc6a9bc-2"><path d="M32 80L200 80C206.63 80 212 85.37 212 92L212 205.33C212 211.96 206.63 217.33 200 217.33L32 217.33C25.37 217.33 20 211.96 20 205.33L20 92C20 85.37 25.37 80 32 80Z"/></clipPath>
+    <g data-source="box/col[0]/grid[0]/col[0]/col[0]" clip-path="url(#c9bc6a9bc-2)">
+     <g data-source="box/col[0]/grid[0]/col[0]/col[0]/caption[0]">
+      <text x="34" y="107.38" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="30.24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Users</text>
+     </g>
+     <g data-source="box/col[0]/grid[0]/col[0]/col[0]/title[0]">
+      <text x="34" y="142.44" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="28" font-weight="600" fill="#1d1f23" textLength="65.16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1,280</text>
+     </g>
+    </g>
+   </g>
+   <g data-source="box/col[0]/grid[0]/col[1]">
+    <g data-source="box/col[0]/grid[0]/col[1]/text[0]">
+     <text x="224" y="68.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="7.88" lengthAdjust="spacingAndGlyphs" xml:space="preserve">b</text>
+    </g>
+    <path d="M236 80L404 80C410.63 80 416 85.37 416 92L416 205.33C416 211.96 410.63 217.33 404 217.33L236 217.33C229.37 217.33 224 211.96 224 205.33L224 92C224 85.37 229.37 80 236 80Z" fill="#f5f6f8"/>
+    <clipPath id="c9bc6a9bc-3"><path d="M236 80L404 80C410.63 80 416 85.37 416 92L416 205.33C416 211.96 410.63 217.33 404 217.33L236 217.33C229.37 217.33 224 211.96 224 205.33L224 92C224 85.37 229.37 80 236 80Z"/></clipPath>
+    <g data-source="box/col[0]/grid[0]/col[1]/col[0]" clip-path="url(#c9bc6a9bc-3)">
+     <g data-source="box/col[0]/grid[0]/col[1]/col[0]/title[0]">
+      <text x="238" y="110.39" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="16" font-weight="600" fill="#1d1f23" textLength="53.3" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Release</text>
+     </g>
+     <g data-source="box/col[0]/grid[0]/col[1]/col[0]/badge[0]">
+      <path d="M248 122L288.37 122C293.89 122 298.37 126.48 298.37 132L298.37 132C298.37 137.52 293.89 142 288.37 142L248 142C242.48 142 238 137.52 238 132L238 132C238 126.48 242.48 122 248 122Z" fill="#18794e" fill-opacity="0.12"/>
+      <text x="245" y="136.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#196b48" textLength="46.37" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Qualified</text>
+     </g>
+    </g>
+   </g>
+   <g data-source="box/col[0]/grid[0]/col[2]">
+    <g data-source="box/col[0]/grid[0]/col[2]/text[0]">
+     <text x="428" y="68.72" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="14" font-weight="600" fill="#1d1f23" textLength="6.47" lengthAdjust="spacingAndGlyphs" xml:space="preserve">c</text>
+    </g>
+    <path d="M440 80L608 80C614.63 80 620 85.37 620 92L620 205.33C620 211.96 614.63 217.33 608 217.33L440 217.33C433.37 217.33 428 211.96 428 205.33L428 92C428 85.37 433.37 80 440 80Z" fill="#f5f6f8"/>
+    <clipPath id="c9bc6a9bc-4"><path d="M440 80L608 80C614.63 80 620 85.37 620 92L620 205.33C620 211.96 614.63 217.33 608 217.33L440 217.33C433.37 217.33 428 211.96 428 205.33L428 92C428 85.37 433.37 80 440 80Z"/></clipPath>
+    <g data-source="box/col[0]/grid[0]/col[2]/col[0]" clip-path="url(#c9bc6a9bc-4)">
+     <g data-source="box/col[0]/grid[0]/col[2]/col[0]/image[0]">
+      <g role="img" aria-label="Two blue bars">
+       <clipPath id="c9bc6a9bc-5"><path d="M442 94L606 94L606 203.33L442 203.33Z"/></clipPath>
+       <g clip-path="url(#c9bc6a9bc-5)">
+        <path d="M442 94L606 94L606 203.33L442 203.33Z" fill="#f4f6fb"/>
+        <path d="M467.97 140.47L508.97 140.47C511.23 140.47 513.07 142.3 513.07 144.57L513.07 185.57C513.07 187.83 511.23 189.67 508.97 189.67L467.97 189.67C465.7 189.67 463.87 187.83 463.87 185.57L463.87 144.57C463.87 142.3 465.7 140.47 467.97 140.47Z" fill="#4b80ae"/>
+        <path d="M539.03 113.13L580.03 113.13C582.3 113.13 584.13 114.97 584.13 117.23L584.13 185.57C584.13 187.83 582.3 189.67 580.03 189.67L539.03 189.67C536.77 189.67 534.93 187.83 534.93 185.57L534.93 117.23C534.93 114.97 536.77 113.13 539.03 113.13Z" fill="#4b80ae"/>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g data-source="box/col[0]/caption[0]">
+   <text x="20" y="242.71" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="13" fill="#5e636e" textLength="108.82" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Independent panels</text>
+  </g>
+ </g>
+</g>
+<path d="M16 0.5L624 0.5C632.56 0.5 639.5 7.44 639.5 16L639.5 251.33C639.5 259.89 632.56 266.83 624 266.83L16 266.83C7.44 266.83 0.5 259.89 0.5 251.33L0.5 16C0.5 7.44 7.44 0.5 16 0.5Z" fill="none" stroke="#dadde2" stroke-width="1"/>
+</svg>

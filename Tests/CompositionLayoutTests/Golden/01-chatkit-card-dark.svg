@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="177" viewBox="0 0 480 177">
 <rect width="480" height="177" fill="#1b1c1f"/>
 <path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 161C480 169.84 472.84 177 464 177L16 177C7.16 177 0 169.84 0 161L0 16C0 7.16 7.16 0 16 0Z" fill="#232428"/>
-<clipPath id="cd2c4dd85-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 161C480 169.84 472.84 177 464 177L16 177C7.16 177 0 169.84 0 161L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
-<g data-source="card" clip-path="url(#cd2c4dd85-1)">
+<clipPath id="c920c1e0d-1"><path d="M16 0L464 0C472.84 0 480 7.16 480 16L480 161C480 169.84 472.84 177 464 177L16 177C7.16 177 0 169.84 0 161L0 16C0 7.16 7.16 0 16 0Z"/></clipPath>
+<g data-source="card" clip-path="url(#c920c1e0d-1)">
  <g data-source="card/row[0]">
   <g data-source="card/row[0]/icon[0]">
    <path d="M24 28L24 31" fill="none" stroke="#7aabff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -20,7 +20,7 @@
   </g>
   <g data-source="card/row[0]/badge[0]">
    <path d="M406.16 28L454 28C459.52 28 464 32.48 464 38L464 38C464 43.52 459.52 48 454 48L406.16 48C400.63 48 396.16 43.52 396.16 38L396.16 38C396.16 32.48 400.63 28 406.16 28Z" fill="#4cc38a" fill-opacity="0.2"/>
-   <text x="403.16" y="42.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#4cc38a" textLength="53.84" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Confirmed</text>
+   <text x="403.16" y="42.04" font-family="&#39;Source Sans 3&#39;, &#39;Source Sans Pro&#39;, sans-serif" font-size="12" font-weight="500" fill="#6ccb9e" textLength="53.84" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Confirmed</text>
   </g>
  </g>
  <g data-source="card/divider[0]">
