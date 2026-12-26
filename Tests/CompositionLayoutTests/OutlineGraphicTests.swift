@@ -123,6 +123,61 @@ import Testing
         #expect(message(document("milestones", titles("A", "B"))).contains("required at /outline/items/0/period"))
     }
 
+    @Test func fromFiveEventsOnTheTextsStandAboveAndBelowTheLine() throws {
+        let items = (1...6).map { #"{"period": "Q\#($0)", "title": "Event\#($0)", "text": "What happens in this quarter"}"# }
+        let turns = try drawing(document("milestones", items)), at = places(turns)
+        let events = try (1...6).map { try #require(at["Event\($0)"]) }
+        #expect(turns.limitations.isEmpty && events.map(\.x) == events.map(\.x).sorted())
+        #expect(Set([0, 2, 4].map { events[$0].y }).count == 1 && Set([1, 3, 5].map { events[$0].y }).count == 1 && events[0].y < events[1].y)
+        let level = places(try drawing(document("milestones", items, #""layout": {"prefer": "columns"}"#, width: 900)))
+        #expect(Set(try (1...6).map { try #require(level["Event\($0)"]).y }).count == 1)
+    }
+
+    @Test func anAssistantStandsBesideTheLineAndNotOnALevel() throws {
+        let staff = Self.tree + [#"{"title": "Office", "parent": "Root", "assistant": true}"#, #"{"title": "Law", "parent": "Root", "assistant": true}"#]
+        let at = places(try drawing(document("organization", staff, #""levels": ["Top", "Middle", "Low"]"#)))
+        let root = try #require(at["Root"]), office = try #require(at["Office"]), law = try #require(at["Law"]), left = try #require(at["Left"])
+        #expect(root.y < office.y && office.y == law.y && office.y < left.y && office.x < root.x && root.x < law.x)
+        #expect(try #require(at["Middle"]).x < #require(at["L1"]).x && #require(at["Top"]).y < #require(at["Middle"]).y)
+        // Every arrangement shows the assistants and the names of the levels.
+        for width in [680, 420, 240] {
+            let many = staff + (3...8).map { #"{"title": "Employee \#($0)", "parent": "Right"}"# }
+            let words = runs(try drawing(document("organization", many, #""levels": ["Top", "Middle", "Low"]"#, width: width))).map(\.text)
+            #expect(["Office", "Law", "Top", "Middle", "Low"].allSatisfy(words.contains), "\(width): \(words)")
+        }
+        // Three assistants of somebody without reports still have room.
+        #expect(try drawing(document("organization", [Self.tree[0]] + staff.suffix(2) + [#"{"title": "Press", "parent": "Root", "assistant": true}"#])).limitations.isEmpty)
+    }
+
+    @Test func aQuoteHasTheMarksOfItsLanguageAndItsSpeakerBelow() throws {
+        for (locale, marks) in [("en", "“Words1”"), ("de", "„Words1“"), ("fr", "«\u{A0}Words1\u{A0}»")] {
+            let at = places(try drawing(document("quotes", full(3), #""locale": "\#(locale)""#)))
+            #expect(try #require(at[marks]).y < #require(at["Title1"]).y, "\(at.keys)")
+        }
+        #expect(message(document("quotes", titles("A", "B"))).contains("required at /outline/items/0/text"))
+    }
+
+    @Test func theSubjectOfFourFieldsStandsWhereTheyMeet() throws {
+        let items = grouped("A", "B", "C", "D")
+        for (extra, width) in [("", 680), (#", "columns": ["Good", "Bad"], "rows": ["In", "Out"]"#, 680)] {
+            let at = places(try drawing(document("fields", items, #""center": "Subject""# + extra, width: width)))
+            let subject = try #require(at["Subject"]), first = try #require(at["ofA"]), last = try #require(at["D"])
+            #expect(first.y < subject.y && subject.y < last.y && first.x < subject.x && subject.x < last.x)
+        }
+        #expect(runs(try drawing(document("fields", items, #""center": "Subject""#, width: 240))).map(\.text).contains("Subject"))
+    }
+
+    @Test func iconsStandAboveTheWordsOrBesideThem() throws {
+        let items = full(4), marked = items.map { $0.replacingOccurrences(of: "}", with: #", "icon": "star"}"#) }
+        for (width, extra) in [(680, 20.0), (300, 0)] {
+            let plain = try drawing(document("hub", items, #""center": "Hub""#, width: width)), icons = try drawing(document("hub", marked, #""center": "Hub""#, width: width))
+            #expect(icons.diagnostics.isEmpty && icons.scene.size.height >= plain.scene.size.height + extra)
+        }
+        let unknown = try drawing(document("hub", marked.map { $0.replacingOccurrences(of: "star", with: "no-such-sign") }, #""center": "Hub""#))
+        #expect(!unknown.diagnostics.isEmpty)
+        #expect(message(document("rings", marked)).contains("unknownField at /outline/items/0/icon"))
+    }
+
     // MARK: Room
 
     @Test(arguments: OutlineGraphic.Form.allCases) func everyWordIsDrawnAtEveryWidth(_ form: OutlineGraphic.Form) throws {
@@ -165,6 +220,10 @@ import Testing
         #expect(message(document("blocks", [#"{"title": "A", "parent": "C"}"#])).contains("outline.parent.unknown at /outline/items/0/parent"))
         #expect(message(document("blocks", [#"{"title": "A", "parent": "B"}"#, #"{"title": "B", "parent": "A"}"#])).contains("outline.parent.loop at /outline/items/0/parent"))
         #expect(message(document("blocks", titles("A", "A") + [#"{"title": "B", "parent": "A"}"#])).contains("outline.parent.ambiguous at /outline/items/2/parent"))
+        #expect(message(document("organization", [#"{"title": "A", "assistant": true}"#])).contains("required at /outline/items/0/parent"))
+        #expect(message(document("organization", titles("A") + [#"{"title": "B", "parent": "A", "assistant": 1}"#])).contains("outline.assistant at /outline/items/1/assistant"))
+        #expect(message(document("organization", titles("A") + [#"{"title": "B", "parent": "A", "assistant": true}"#, #"{"title": "C", "parent": "B"}"#])).contains("outline.parent.assistant at /outline/items/2/parent"))
+        #expect(message(document("organization", Self.tree, #""levels": ["Top"]"#)).contains("outline.levels.count at /outline/levels"))
         #expect(message(document("fields", grouped("A", "B", "C", "D"), #""rows": ["One"]"#)).contains("outline.names.count at /outline/rows"))
         #expect(message(document("hub", full(3), #""center": "A", "layout": {"prefer": "columns"}"#)).contains("outline.layout.form at /outline/layout/prefer"))
     }

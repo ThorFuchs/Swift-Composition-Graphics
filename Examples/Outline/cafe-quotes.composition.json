@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Guests like the food, not the wait",
+    "form": "quotes",
+    "items": [
+      { "title": "Anna Berg", "role": "Regular guest", "text": "Since the new menu, I come twice a week." },
+      { "title": "Marek Nowak", "role": "Neighbour", "text": "Breakfast is good, but on Saturdays you wait too long for a table." },
+      { "title": "Elif Demir", "role": "Student", "text": "At last a café that welcomes my dog." }
+    ]
+  },
+  "frame": { "width": 680, "height": 300, "unit": "pt", "padding": 16 }
+}

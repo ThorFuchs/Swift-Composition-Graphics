@@ -34,10 +34,12 @@ public struct ArgumentGraphic: Sendable, Equatable {
         public var text: String?
         /// The author's shorter wording of ``text``, for when the whole text has no room.
         public var short: String?
+        /// The name of an icon beside the words.
+        public var icon: String?
 
         /// A statement with a title, a text or both.
-        public init(id: String, title: String? = nil, text: String? = nil, short: String? = nil) {
-            self.id = id; self.title = title; self.text = text; self.short = short
+        public init(id: String, title: String? = nil, text: String? = nil, short: String? = nil, icon: String? = nil) {
+            self.id = id; self.title = title; self.text = text; self.short = short; self.icon = icon
         }
     }
 
@@ -188,9 +190,9 @@ public struct ArgumentGraphic: Sendable, Equatable {
     }
 
     private static func point(_ wire: JSONValue, _ at: String, _ ids: inout Set<String>) throws -> Point {
-        let o = try DataTable.object(wire, ["id", "title", "text", "short"], at)
+        let o = try DataTable.object(wire, ["id", "title", "text", "short", "icon"], at)
         let point = Point(id: try identifier(o["id"], at, &ids), title: try DataTable.optionalText(o["title"], at + "/title"),
-                          text: try DataTable.optionalText(o["text"], at + "/text"), short: try DataTable.optionalText(o["short"], at + "/short"))
+                          text: try DataTable.optionalText(o["text"], at + "/text"), short: try DataTable.optionalText(o["short"], at + "/short"), icon: try DataTable.optionalText(o["icon"], at + "/icon"))
         guard point.title != nil || point.text != nil else { throw CompositionError(.schema, "required", pointer: at + "/text") }
         guard point.short == nil || point.text != nil else { throw CompositionError(.semantic, "argument.short", pointer: at + "/short") }
         return point
@@ -375,7 +377,11 @@ public struct ArgumentGraphic: Sendable, Equatable {
             Node("Text", ["value": .text(DataTable.literal(text)), "size": .text(attempt.size), "weight": weight, "textAlign": centered ? "center" : "start"])
         }
         let text = attempt.short ? point.short ?? point.text : point.text
-        return Node("Col", ["gap": 0.5], [point.title.map { words($0, "semibold") }, text.map { words($0, "regular") }].compactMap { $0 })
+        let all = Node("Col", ["gap": 0.5], [point.title.map { words($0, "semibold") }, text.map { words($0, "regular") }].compactMap { $0 })
+        guard let icon = point.icon.map(ProfileTemplates.iconMark) else { return all }
+        // Rows have room beside the icon, narrow columns only below it.
+        return attempt.arrangement == .rows ? Node("Row", ["gap": .points(10), "align": "start"], [icon, Node("Box", ["flex": 1], [all])])
+            : Node("Col", ["gap": .points(6)], [Node("Row", ["justify": centered ? "center" : "start"], [icon]), all])
     }
 
     private static func number(_ index: Int, _ attempt: Attempt, centered: Bool = false) -> Node {
@@ -391,6 +397,12 @@ public struct ArgumentGraphic: Sendable, Equatable {
 }
 
 extension ProfileTemplates {
+    /// An icon on a round ground in the tint of the graphic.
+    static func iconMark(_ name: String) -> Node {
+        Node("Box", ["width": .points(32), "height": .points(32), "radius": "full", "background": "accent-22", "justify": "center", "align": "center"],
+             [Node("Icon", ["name": .text(DataTable.literal(name)), "size": "md"])])
+    }
+
     /// Lowers an argument to a widget tree as wide as the frame. The other ways to draw it are the result's
     /// ``Result/alternatives``, and the frame's height is its ``Result/maximumHeight``.
     public func lower(_ argument: ArgumentGraphic, frame: CompositionFrame) -> Result {

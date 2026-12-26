@@ -3,6 +3,7 @@
   "outline": {
     "message": "The place helps, the space limits",
     "form": "fields",
+    "center": "Our café",
     "columns": ["Helpful", "Harmful"],
     "rows": ["Inside", "Outside"],
     "items": [

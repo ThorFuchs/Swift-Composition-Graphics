@@ -3,8 +3,10 @@
   "outline": {
     "message": "Three areas report to the head",
     "form": "organization",
+    "levels": ["Head", "Areas", "Desks"],
     "items": [
       { "title": "Anna Berg", "role": "Head of the library" },
+      { "title": "Ida Moser", "role": "Office", "parent": "Anna Berg", "assistant": true },
       { "title": "Marek Nowak", "role": "Children", "parent": "Anna Berg" },
       { "title": "Elif Demir", "role": "Collection", "parent": "Anna Berg" },
       { "title": "Jon Weber", "role": "Events", "parent": "Anna Berg" },

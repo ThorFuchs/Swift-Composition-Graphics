@@ -6,12 +6,12 @@
     "center": "The café",
     "arrows": "in",
     "items": [
-      { "title": "Kitchen", "text": "Cooks what is in season" },
-      { "title": "Service", "text": "Knows the guests" },
-      { "title": "Purchasing", "text": "Orders every morning" },
-      { "title": "Bookkeeping", "text": "Pays on time" },
-      { "title": "Marketing", "text": "Tells what is new" },
-      { "title": "Repairs", "text": "Keeps things running" }
+      { "title": "Kitchen", "text": "Cooks what is in season", "icon": "flask-conical" },
+      { "title": "Service", "text": "Knows the guests", "icon": "users" },
+      { "title": "Purchasing", "text": "Orders every morning", "icon": "suitcase" },
+      { "title": "Bookkeeping", "text": "Pays on time", "icon": "chart" },
+      { "title": "Marketing", "text": "Tells what is new", "icon": "send" },
+      { "title": "Repairs", "text": "Keeps things running", "icon": "wrench" }
     ]
   },
   "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }

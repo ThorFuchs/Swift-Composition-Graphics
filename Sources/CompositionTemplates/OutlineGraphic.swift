@@ -2,7 +2,7 @@
 import CompositionCore
 import Foundation
 
-/// Points in words as a picture: levels, rings, groups, a hub, a cycle, people, a hierarchy or milestones.
+/// Points in words as a picture: levels, rings, groups, a hub, a cycle, people, quotes, a hierarchy or milestones.
 ///
 /// Every form reads the same list of items, so a form can change without new data. The fields `group`, `parent` and
 /// `period` say how the items belong together, and each form takes only the fields that it shows.
@@ -40,6 +40,8 @@ public struct OutlineGraphic: Sendable, Equatable {
         case sides
         /// People or things with a picture, a name and a few words.
         case people
+        /// What several people say, each with their name.
+        case quotes
         /// Who reports to whom.
         case organization
         /// A hierarchy as blocks: a part is as wide as what stands below it.
@@ -54,7 +56,8 @@ public struct OutlineGraphic: Sendable, Equatable {
             case .rings: [.beside, .rows]
             case .hub, .cycle: [.radial, .rows]
             case .organization: [.columns, .hanging, .rows]
-            case .fields, .groups, .sides, .people, .blocks, .milestones: [.columns, .rows]
+            case .milestones: [.columns, .alternating, .rows]
+            case .fields, .groups, .sides, .people, .quotes, .blocks: [.columns, .rows]
             }
         }
         /// How many items the form can show.
@@ -65,6 +68,7 @@ public struct OutlineGraphic: Sendable, Equatable {
             case .hub: 3...10
             case .cycle: 3...8
             case .people: 1...24
+            case .quotes: 2...12
             case .milestones: 2...16
             case .fields, .groups, .sides, .organization, .blocks: 1...60
             }
@@ -75,11 +79,12 @@ public struct OutlineGraphic: Sendable, Equatable {
         var itemKeys: Set<String> {
             switch self {
             case .fields, .groups, .sides: ["id", "title", "text", "group"]
-            case .people: ["id", "title", "role", "text", "picture"]
-            case .organization: ["id", "title", "role", "parent", "picture"]
+            case .people, .quotes: ["id", "title", "role", "text", "picture"]
+            case .organization: ["id", "title", "role", "parent", "picture", "assistant"]
             case .blocks: ["id", "title", "text", "parent"]
             case .milestones: ["id", "title", "text", "period"]
-            case .pyramid, .rings, .hub, .cycle: ["id", "title", "text"]
+            case .hub: ["id", "title", "text", "icon"]
+            case .pyramid, .rings, .cycle: ["id", "title", "text"]
             }
         }
         var options: Set<String> {
@@ -88,8 +93,9 @@ public struct OutlineGraphic: Sendable, Equatable {
             case .hub: ["center", "arrows"]
             case .cycle: ["center"]
             case .sides: ["marks"]
-            case .people, .organization: ["crop"]
-            case .fields: ["columns", "rows"]
+            case .people, .quotes: ["crop"]
+            case .organization: ["crop", "levels"]
+            case .fields: ["columns", "rows", "center"]
             case .rings, .groups, .milestones: []
             }
         }
@@ -105,6 +111,8 @@ public struct OutlineGraphic: Sendable, Equatable {
         case radial
         /// Side by side.
         case columns
+        /// By turns above and below a line, so that every text has the room of two.
+        case alternating
         /// The first level side by side, everything below it in a list.
         case hanging
         /// Below each other.
@@ -129,6 +137,11 @@ public struct OutlineGraphic: Sendable, Equatable {
         public var period: String?
         /// The ID of an asset with the picture.
         public var picture: String?
+        /// The name of an icon.
+        public var icon: String?
+        /// Whether a position assists the one above it instead of leading a part of the organization. It stands beside
+        /// the line, belongs to no level, and nobody reports to it.
+        public var isAssistant = false
     }
 
     /// Which way a pyramid points, and where the root of the blocks stands.
@@ -172,7 +185,7 @@ public struct OutlineGraphic: Sendable, Equatable {
     public let form: Form
     /// The items in the order they are read.
     public let items: [Item]
-    /// The subject in the middle of a hub or a cycle.
+    /// The subject in the middle of a hub, a cycle or four fields.
     public let center: String?
     /// Which way a pyramid points, or where the root of the blocks stands.
     public let direction: Direction
@@ -184,6 +197,8 @@ public struct OutlineGraphic: Sendable, Equatable {
     public let crop: Crop
     /// The names of the two columns and the two rows of four fields; empty without names.
     public let columnNames: [String], rowNames: [String]
+    /// The names of an organization's levels from top to bottom; empty without names.
+    public let levelNames: [String]
     /// The preferred arrangement.
     public let arrangement: Arrangement
     /// The smallest and the preferred size of the items' text, in points.
@@ -216,6 +231,7 @@ public struct OutlineGraphic: Sendable, Equatable {
         }
         columnNames = try pair("columns")
         rowNames = try pair("rows")
+        levelNames = try o["levels"] == nil ? [] : DataTable.array(o, "levels", at).enumerated().map { try DataTable.text($1, at + "/levels/\($0)") }
 
         let wires = try DataTable.array(o, "items", at)
         guard form.counts.contains(wires.count) else { throw CompositionError(.schema, "outline.items.count", pointer: at + "/items") }
@@ -234,9 +250,11 @@ public struct OutlineGraphic: Sendable, Equatable {
             }
             arrangement = wanted
         } else {
-            arrangement = form == .pyramid && !plain ? .beside : form.arrangements[0]
+            // From five events on, the columns are too narrow to read well.
+            arrangement = form == .pyramid && !plain ? .beside : form == .milestones && items.count > 4 ? .alternating : form.arrangements[0]
         }
         fontSize = try ArgumentGraphic.fontSize(layout["fontSize"], at + "/layout/fontSize")
+        guard levelNames.isEmpty || levelNames.count == roots.map(\.depth).max() else { throw CompositionError(.semantic, "outline.levels.count", pointer: at + "/levels") }
     }
 
     private static func choice<T: RawRepresentable<String>>(_ wire: JSONValue?, _ code: String, _ at: String) throws -> T? {
@@ -249,11 +267,17 @@ public struct OutlineGraphic: Sendable, Equatable {
         let o = try DataTable.object(wire, form.itemKeys, at)
         func text(_ key: String) throws -> String? { try DataTable.optionalText(o[key], at + "/" + key) }
         var item = Item(id: try text("id"), title: try text("title"), text: try text("text"), group: try text("group"), parent: try text("parent"),
-                        role: try text("role"), period: try text("period"), picture: try text("picture"))
+                        role: try text("role"), period: try text("period"), picture: try text("picture"), icon: try text("icon"))
+        if let assistant = o["assistant"] {
+            guard let value = assistant.bool else { throw CompositionError(.schema, "outline.assistant", pointer: at + "/assistant") }
+            guard !value || item.parent != nil else { throw CompositionError(.schema, "required", pointer: at + "/parent") }
+            item.isAssistant = value
+        }
         item.id = item.id ?? item.title
-        let named = form == .people || form == .organization
+        let named = form == .people || form == .quotes || form == .organization
         guard item.title != nil || (!named && item.text != nil) else { throw CompositionError(.schema, "required", pointer: at + "/title") }
         guard item.group != nil || form.groupCounts == nil else { throw CompositionError(.schema, "required", pointer: at + "/group") }
+        guard item.text != nil || form != .quotes else { throw CompositionError(.schema, "required", pointer: at + "/text") }
         guard item.period != nil || form != .milestones else { throw CompositionError(.schema, "required", pointer: at + "/period") }
         return item
     }
@@ -265,6 +289,7 @@ public struct OutlineGraphic: Sendable, Equatable {
             guard let parent = item.parent else { continue }
             guard let found = places[parent] else { throw CompositionError(.semantic, "outline.parent.unknown", pointer: at + "/\(index)/parent") }
             guard found.count == 1 else { throw CompositionError(.semantic, "outline.parent.ambiguous", pointer: at + "/\(index)/parent") }
+            guard !items[found[0]].isAssistant else { throw CompositionError(.semantic, "outline.parent.assistant", pointer: at + "/\(index)/parent") }
             var above: Int? = found[0], steps = 0
             while let current = above, steps <= items.count { above = items[current].parent.flatMap { places[$0]?.first }; steps += 1 }
             guard above == nil else { throw CompositionError(.semantic, "outline.parent.loop", pointer: at + "/\(index)/parent") }
@@ -284,14 +309,18 @@ public struct OutlineGraphic: Sendable, Equatable {
     /// An item with everything below it.
     struct Branch {
         var item: Item
+        /// The positions beside the line below the item.
+        var assistants: [Item]
         var children: [Branch]
-        /// The items at the ends of the branch.
-        var leaves: Int { children.isEmpty ? 1 : children.reduce(0) { $0 + $1.leaves } }
+        /// How many cards wide the branch is: the items at its ends, and at least two if an assistant stands beside its line.
+        var leaves: Int { max(assistants.isEmpty ? 1 : 2, children.reduce(0) { $0 + $1.leaves }) }
         var depth: Int { 1 + (children.map(\.depth).max() ?? 0) }
     }
     var roots: [Branch] {
         func branches(below parent: String?) -> [Branch] {
-            items.filter { $0.parent == parent }.map { item in Branch(item: item, children: item.id.map { branches(below: $0) } ?? []) }
+            items.filter { $0.parent == parent && !$0.isAssistant }.map { item in
+                Branch(item: item, assistants: items.filter { $0.isAssistant && $0.parent == item.id }, children: item.id.map { branches(below: $0) } ?? [])
+            }
         }
         return branches(below: nil)
     }

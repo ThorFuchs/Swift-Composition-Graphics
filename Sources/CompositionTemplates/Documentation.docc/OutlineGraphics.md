@@ -1,6 +1,6 @@
 # Outline graphics
 
-Show points in words as levels, rings, groups, a hub, a cycle, people, a hierarchy or milestones.
+Show points in words as levels, rings, groups, a hub, a cycle, people, quotes, a hierarchy or milestones.
 
 ## Overview
 
@@ -40,19 +40,24 @@ points of equal rank, use an <doc:ArgumentGraphics>.
 | --- | --- | --- | --- | --- |
 | `pyramid` | Levels from top to bottom | 2 to 8 | | `direction`: `up` (tip at the top) or `down` |
 | `rings` | Layers around a core, the core first | 2 to 5 | | |
-| `fields` | Four groups in two columns and two rows | up to 60 | `group` | `columns` and `rows`, two names each |
+| `fields` | Four groups in two columns and two rows | up to 60 | `group` | `columns` and `rows`, two names each; `center`, the subject |
 | `groups` | 2 to 8 groups with their points | up to 60 | `group` | |
-| `hub` | Points around their subject, more than six in a column on each side | 3 to 10 | | `center` (required), `arrows`: `none`, `in` or `out` |
+| `hub` | Points around their subject, more than six in a column on each side | 3 to 10 | `icon` | `center` (required), `arrows`: `none`, `in` or `out` |
 | `cycle` | Steps that begin again after the last | 3 to 8 | | `center` |
 | `sides` | Two groups against each other | up to 60 | `group` | `marks`: `none` or `plus-minus` |
 | `people` | People or things with a picture | 1 to 24 | `role`, `picture` | `crop`: `round` or `square` |
-| `organization` | Who reports to whom | up to 60 | `role`, `parent`, `picture`, but no `text` | `crop`: `round` or `square` |
+| `quotes` | What several people say | 2 to 12 | `role`, `picture` | `crop`: `round` or `square` |
+| `organization` | Who reports to whom | up to 60 | `role`, `parent`, `picture`, `assistant`, but no `text` | `crop`: `round` or `square`; `levels`, a name for each level |
 | `blocks` | A hierarchy in which a part is as wide as what stands on or below it | up to 60 | `parent` | `direction`: `down` (root at the top) or `up` |
 | `milestones` | Events in their order | 2 to 16 | `period` (required), as it should be written | |
 
-An item has a `title`, a `text` or both; people and positions need the `title`. A `parent` is the `id` of another
+An item has a `title`, a `text` or both; people and positions need the `title`, and a quote needs both. A `parent` is the `id` of another
 item, or its title if it has no `id`. An item without a `parent` stands at the top, and there can be several.
-A `picture` is the ID of an asset. Without the asset, the initials stand in, and the result notes it.
+An `assistant` is `true` for a position that assists its `parent`, such as an office or a legal adviser. It stands
+beside the line, belongs to no level, and nobody can report to it.
+
+The `text` of a quote has no quotation marks: the graphic adds those of its `locale`. An `icon` is the name of an
+icon; an unknown one is a diagnostic. A `picture` is the ID of an asset. Without the asset, the initials stand in, and the result notes it.
 A field or an option that the form does not show is an error, so nothing in the data is dropped in silence.
 
 ### Room
@@ -67,7 +72,11 @@ If that is not enough, or the text would stand in long, narrow columns, the grap
 | `rings` | `beside`, `rows` |
 | `hub`, `cycle` | `radial`, `rows` |
 | `organization` | `columns`, `hanging`, `rows` |
+| `milestones` | `columns`, `alternating`, `rows`; from five events on, `alternating` first |
 | every other | `columns`, `rows` |
+
+`alternating` puts the events by turns above and below the line, so that each text has the room of two. Where an
+`organization` has no place for the names of its levels beside them, they stand above each list.
 
 Another arrangement than the preferred one is noted as ``ProfileTemplates/Limitation/otherArrangement``. If a word is
 wider than a row in the smallest size, the error is `outline.fit`. No text is cut.

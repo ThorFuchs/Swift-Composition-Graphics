@@ -44,8 +44,9 @@ that its layers show.
 | `title` | A few words. A point has a title, a text or both. |
 | `text` | The statement. |
 | `short` | Optional, a shorter wording of the text. |
+| `icon` | Optional, the name of an icon above the words, or beside them in rows. |
 | `group` | Makes the unit a group: `peers` for points of equal rank, `steps` for points in an order. |
-| `items` | The 2 to 8 points of the group, with `id`, `title`, `text` and `short`. |
+| `items` | The 2 to 8 points of the group, with `id`, `title`, `text`, `short` and `icon`. |
 
 ### Relations
 

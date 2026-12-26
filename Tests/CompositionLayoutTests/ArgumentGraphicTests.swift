@@ -149,4 +149,17 @@ import Testing
             #expect(drawing.limitations.isEmpty && drawing.diagnostics.isEmpty, "\(file.lastPathComponent)")
         }
     }
+
+    @Test func anIconStandsAboveTheWordsAndInRowsBesideThem() throws {
+        for (prefer, group) in [("columns", "peers"), ("phases", "steps"), ("rows", "peers")] {
+            func result(_ icon: String) throws -> CompositionDrawing {
+                let items = (1...3).map { #"{"id": "p\#($0)", "title": "Point \#($0)"\#(icon)}"# }.joined(separator: ", ")
+                let source = #"{"schemaVersion": 1, "argument": {"units": [{"id": "g", "group": "\#(group)", "items": [\#(items)]}], "layout": {"prefer": "\#(prefer)"}}, "frame": {"width": 600, "height": 400, "unit": "pt"}}"#
+                return try CompositionDiagramEngine.drawing(for: DiagramRequest(language: .composition, source: source))
+            }
+            let plain = try result(""), marked = try result(#", "icon": "star""#)
+            let added = marked.scene.size.height - plain.scene.size.height
+            #expect(marked.diagnostics.isEmpty && marked.limitations.isEmpty && (prefer == "rows" ? added < 60 : added == 38), "\(prefer): \(added)")
+        }
+    }
 }

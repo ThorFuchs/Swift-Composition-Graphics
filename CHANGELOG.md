@@ -11,12 +11,15 @@ An app that switches over `ProfileTemplates.Limitation` has to handle its new ca
   strategy house, points of equal rank as columns, a grid or rows, and steps as arrows, a staircase or a pyramid.
   The document states the meaning, the arrangement is a preference. Three documents in `Examples/Argument`.
 - An argument graphic stays in its frame: its text gets smaller, then shows the author's short wording, then
-  stands in rows. If nothing fits, that is an error. No text is cut.
+  stands in rows. If nothing fits, that is an error. No text is cut. A point can have an `icon`.
 - `OutlineGraphic`: a document with an `outline` in place of a `profile`. The same list of items is drawn as a pyramid,
-  rings, four fields, groups, a hub with spokes, a cycle, two sides, people with pictures, an organization chart, nested
-  blocks or milestones. Cards and levels grow with their text. If a word would break, the text gets smaller, and then
-  the graphic takes a simpler arrangement. A field that the form does not show is an error. Eleven documents in
+  rings, four fields, groups, a hub with spokes, a cycle, two sides, people with pictures, quotes, an organization chart,
+  nested blocks or milestones. Cards and levels grow with their text. If a word would break, the text gets smaller, and then
+  the graphic takes a simpler arrangement. A field that the form does not show is an error. Twelve documents in
   `Examples/Outline`.
+- In an outline, an organization chart can have assistants beside the line and names for its levels, four fields can
+  have their subject in the middle, the points of a hub can have icons, and milestones stand by turns above and below
+  the line from five events on.
 - The backgrounds and fills `accent-1` to `accent-100`: the first series color at that many percent.
 - `CompositionRenderer.layout(_:maximumHeight:)` lays out an element only if it has room, and
   `CompositionRenderer.layout(_:)` of `CompositionDiagrams` takes the first of a result's `alternatives` that does.
