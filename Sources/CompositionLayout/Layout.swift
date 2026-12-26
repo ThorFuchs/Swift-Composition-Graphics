@@ -13,6 +13,9 @@ final class LayoutEngine {
     /// Items drawn for graphics so far; see `drawAsset`.
     var graphicItems = 0
     var diagnostics: [Diagnostic] = []
+    /// Whether drawing a text also checks that no word is wider than its place.
+    var checksWords = false
+    var breaksWord = false
     private var styles: [String: BoxStyle] = [:]
     private var measured: [MeasureKey: Size] = [:]
     private var reported: Set<String> = []

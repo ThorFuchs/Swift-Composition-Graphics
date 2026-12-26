@@ -46,6 +46,18 @@ public struct CompositionRenderer: Sendable {
 
     /// Lays out a parsed element, such as one from `MarkupParser` or a template.
     public func layout(_ element: MarkupElement) -> RenderedWidget {
+        layout(element, checkingWords: false).rendered
+    }
+
+    /// Lays out `element` if it has room: no higher than `maximumHeight`, no wider than ``width``, without an
+    /// overflow and without a word that is broken because its place is too narrow. Otherwise the result is nil.
+    public func layout(_ element: MarkupElement, maximumHeight: Double) -> RenderedWidget? {
+        let (rendered, breaksWord) = layout(element, checkingWords: true)
+        let fits = rendered.scene.size.height <= maximumHeight.rounded(.up) && rendered.scene.size.width <= width.rounded(.up)
+        return fits && !breaksWord && !rendered.diagnostics.contains { $0.code == .overflow } ? rendered : nil
+    }
+
+    private func layout(_ element: MarkupElement, checkingWords: Bool) -> (rendered: RenderedWidget, breaksWord: Bool) {
         var builder = WidgetBuilder(assets: assets)
         let widget = builder.build(element, path: element.canonicalName)
         var measurer = measurer, family = UIFontMetrics.Family.sourceSans3
@@ -54,6 +66,7 @@ public struct CompositionRenderer: Sendable {
             measurer = UIFontMetrics(family: family)
         }
         let engine = LayoutEngine(theme: theme, measurer: measurer, assets: assets)
+        engine.checksWords = checkingWords
         let natural = engine.measure(widget, width)
         let style = engine.style(widget)
         let sceneWidth = style.width != nil || style.maxWidth != nil || engine.isRigid(widget) ? natural.width : max(natural.width, width)
@@ -62,6 +75,6 @@ public struct CompositionRenderer: Sendable {
         let items = engine.place(widget, in: Rect(x: 0, y: 0, width: sceneWidth, height: height))
         var scene = Scene(size: size, background: drawsBackground ? theme.surface : nil, items: items)
         scene.sansFamily = family
-        return RenderedWidget(scene: scene, diagnostics: builder.diagnostics + engine.diagnostics, widget: widget)
+        return (RenderedWidget(scene: scene, diagnostics: builder.diagnostics + engine.diagnostics, widget: widget), engine.breaksWord)
     }
 }

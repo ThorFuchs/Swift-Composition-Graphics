@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Everything in the library is there for reading",
+    "form": "rings",
+    "items": [
+      { "title": "Reading", "text": "The reason why people come" },
+      { "title": "Collection", "text": "Books, films and maps on open shelves" },
+      { "title": "Rooms", "text": "Quiet desks and places to talk" },
+      { "title": "Neighbourhood", "text": "Schools, the market and the bus stop" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

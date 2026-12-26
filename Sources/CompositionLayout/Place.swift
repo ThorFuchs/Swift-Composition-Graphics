@@ -226,6 +226,7 @@ extension LayoutEngine {
     func drawText(_ w: Widget, role: Widget.TextRole, in rect: Rect) -> [SceneItem] {
         let (type, _, color) = typeStyle(w, role: role)
         let block = textBlock(w, role: role, width: rect.width)
+        if checksWords, breaker(w).minimumWidth(w.runs) > rect.width + 0.01 { breaksWord = true }
         var items: [SceneItem] = []
         if role == .code {
             items.append(.path(.roundedRect(rect, radius: 6), fill: theme.surfaceSecondary, stroke: nil))

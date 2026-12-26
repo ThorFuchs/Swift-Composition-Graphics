@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Everything stands on one platform",
+    "form": "blocks",
+    "direction": "up",
+    "items": [
+      { "title": "Platform" },
+      { "title": "Applications", "parent": "Platform" },
+      { "title": "Services", "parent": "Platform" },
+      { "title": "Orders", "parent": "Applications" },
+      { "title": "Checkout", "parent": "Applications" },
+      { "title": "Account", "parent": "Applications" },
+      { "title": "Payment", "parent": "Services" },
+      { "title": "Delivery", "parent": "Services" }
+    ]
+  },
+  "frame": { "width": 680, "height": 300, "unit": "pt", "padding": 16 }
+}
