@@ -44,6 +44,8 @@ The frame's width sets the width; the height follows from the rows.
 | `decimals` | Fixed fraction digits of `number` and `percent`, 0 to 6. |
 | `currency` | ISO 4217 code, required for `currency`. |
 | `unit` | Written after a `number` or `integer`. |
+| `display` | `value` (default), `filledCircle` or `filledCircleWithValue`, for `number`, `integer` and `percent`. |
+| `maximum` | The steps of a filled circle, 2 to 12. Four without it. |
 
 Equal neighbours in index columns merge into one cell, on every level but the last, and only within the
 same outer cell. Rows are never sorted, so rows of one group have to stand together.
@@ -51,6 +53,19 @@ same outer cell. Rows are never sorted, so rows of one group have to stand toget
 Numbers and times stand at the end of their column. A `percent` is a fraction: `0.96` is `96%`. A `date` is
 `YYYY-MM-DD`; German and French tables write day, month and year. Text is shown as supplied, without
 reading Markdown in it.
+
+### Filled circles
+
+A column with `"display": "filledCircle"` draws each value as a circle that fills up, for ratings and
+progress. A `number` or `integer` runs from 0 to `maximum`. A `percent` runs from 0 to 1. Values between two
+steps go to the nearest one, but only zero is empty and only the maximum is full, so 97% never looks finished.
+`filledCircleWithValue` writes the number beside the circle. A missing value stays a dash.
+
+```json
+{ "key": "speed", "label": "Speed", "type": "integer", "display": "filledCircle" }
+```
+
+A value outside of the range is an error.
 
 A value of the wrong type, a key that is missing or unknown, and a date that does not exist are errors with
 their JSON pointer.

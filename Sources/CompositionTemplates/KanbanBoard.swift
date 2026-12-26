@@ -147,7 +147,7 @@ public struct KanbanBoard: Sendable, Equatable {
         return Node("Col", ["gap": 1, "padding": .points(10), "radius": "md", "background": "surface-elevated", "border": 1], parts)
     }
 
-    private static func words(_ text: String, _ attributes: [String: Attr]) -> Node {
+    static func words(_ text: String, _ attributes: [String: Attr]) -> Node {
         Node("Text", attributes.merging(["value": .text(DataTable.literal(text))]) { $1 })
     }
 
@@ -164,7 +164,7 @@ extension ProfileTemplates {
     /// Lowers a board to a widget tree. It is as wide as the frame, or wider if the columns need it.
     public func lower(_ board: KanbanBoard, frame: CompositionFrame) -> Result {
         let padding = frame.padding?.doubleValue ?? 0
-        let root = Node("Box", ["padding": .points(padding), "background": "surface"], [board.element])
+        let root = Node("Box", ["padding": .points(padding), "background": "surface"], [finish == .refined ? board.refined : board.element])
         return Result(element: root.element, markup: root.markup, width: max(frame.width.doubleValue ?? 480, board.minimumWidth + 2 * padding),
                       notes: [], limitations: [])
     }

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 - 2026-12-26
 
 An app that switches over `OutlineGraphic.Form`, `ArgumentGraphic.Grouping`, `ArgumentGraphic.Arrangement` or `SceneItem`
 has to handle their new cases.
@@ -13,6 +13,7 @@ has to handle their new cases.
 - `portfolio` places things by two judgements and their size, `chain` links statements with words such as “therefore”,
   `reasons` leads to one conclusion, `choices` marks what is chosen, `drivers` and `questions` are trees from left to
   right, and `process` shows steps and what carries all of them. Each form has a document in `Examples/Outline`.
+- The options `columns` and `rows` of a `matrix` name all its things and aspects in order, also where a pair is missing.
 - The points of `groups` can stand out and have numbers through all groups.
 - An `argument` can show a `ranking`, a large `figure` and a list of `points` for each statement, the `current` and the
   `target` step, a `valley` of steps, and a house in `layers` without a roof. Five documents in `Examples/Argument`.
@@ -20,6 +21,22 @@ has to handle their new cases.
   renderer, and beside or below them numbers, points and quotes. Two documents in `Examples/Figure`.
 - `LocalAssets.addDrawing(_:pdf:svg:png:size:)` takes a drawing of another renderer as it is, with its text. A PDF shows
   its PDF page, and an SVG shows its SVG as an image of its own, in which nothing runs and nothing is loaded.
+  A message figure shows a drawing at most at its own size.
+
+## 0.10.0 - 2026-12-26
+
+### Added
+
+- A number, integer or percent column of a table takes `display`: `filledCircle` draws each value as a circle that
+  fills up in steps, `filledCircleWithValue` writes the number beside it. `maximum` sets the steps, four without it.
+- `divider={false}` on a table row leaves out the line above it.
+
+### Changed
+
+- **Changed look:** Kanban boards, Gantt charts, user journeys and tables follow `CompositionDiagramOptions.finish` too and are
+  drawn in the refined finish. Boards and phases are soft areas without frames, a critical task is red until it is finished and
+  keeps a red dot beside its name, a face is filled with the color of its score, and a table with nested headings on the left
+  has a line only between its outermost groups. `.plain` is the look of 0.9.
 
 ## 0.9.0 - 2026-12-26
 

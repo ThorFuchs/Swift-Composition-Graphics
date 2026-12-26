@@ -132,7 +132,9 @@ extension LayoutEngine {
         /// For each column the first row whose upper rule is drawn again.
         var covered = [Int](repeating: 0, count: layout.columns.count)
         for (index, row) in layout.rows.enumerated() {
-            if index > 0 {
+            if index > 0, w.children[index]["divider"]?.bool == false {
+                y += layout.rowSpacing + 1
+            } else if index > 0 {
                 y += layout.rowSpacing / 2
                 let color = layout.rows[index - 1].header && !row.header ? theme.border : theme.borderSubtle
                 for rule in tableRules(layout, offsets, index, covered.map { $0 > index }, rect) {
