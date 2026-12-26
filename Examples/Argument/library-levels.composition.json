@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "argument": {
+    "message": "The library stands on the second level",
+    "units": [
+      {
+        "id": "levels",
+        "group": "steps",
+        "current": "desk",
+        "target": "home",
+        "items": [
+          { "id": "paper", "title": "Paper", "text": "Loans on cards" },
+          { "id": "desk", "title": "Desk", "text": "Loans at the desk computer" },
+          { "id": "self", "title": "Self-service", "text": "Guests lend and return alone" },
+          { "id": "home", "title": "From home", "text": "Guests reserve and extend online" }
+        ]
+      }
+    ],
+    "layout": { "prefer": "stairs" }
+  },
+  "frame": { "width": 680, "height": 320, "unit": "pt", "padding": 16 }
+}

@@ -143,7 +143,7 @@ import Testing
     @Test func theExamplesAreDrawnAsAsked() throws {
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../Examples/Argument")
         let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil).filter { $0.pathExtension == "json" }
-        #expect(files.count == 3)
+        #expect(files.count == 8)
         for file in files {
             let drawing = try drawing(String(contentsOf: file, encoding: .utf8))
             #expect(drawing.limitations.isEmpty && drawing.diagnostics.isEmpty, "\(file.lastPathComponent)")
@@ -161,5 +161,33 @@ import Testing
             let added = marked.scene.size.height - plain.scene.size.height
             #expect(marked.diagnostics.isEmpty && marked.limitations.isEmpty && (prefer == "rows" ? added < 60 : added == 38), "\(prefer): \(added)")
         }
+    }
+
+    private func steps(_ marks: String, _ prefer: String, group: String = "steps") -> String {
+        let items = (1...5).map { #"{"id": "s\#($0)", "title": "T\#($0)", "figure": "\#($0)0 %", "points": ["p\#($0)"]}"# }.joined(separator: ", ")
+        return #"{"schemaVersion": 1, "argument": {"units": [{"id": "g", "group": "\#(group)"\#(marks), "items": [\#(items)]}], "layout": {"prefer": "\#(prefer)"}}, "frame": {"width": 680, "height": 500, "unit": "pt"}}"#
+    }
+
+    @Test func stepsSayWhichIsReachedAndWhichIsTheGoal() throws {
+        for prefer in ["phases", "stairs", "pyramid", "rows"] {
+            let words = runs(try drawing(steps(#", "current": "s2", "target": "s4""#, prefer))).map(\.text)
+            #expect(words.contains("2 · now") && words.contains("4 · goal") && words.contains("3"), "\(prefer): \(words)")
+            #expect((1...5).allSatisfy { words.contains("p\($0)") && words.contains("\($0)0 %") })
+        }
+        #expect(message(steps(#", "current": "s9""#, "phases")).contains("argument.step.unknown at /argument/units/0/current"))
+        #expect(message(steps(#", "current": "s1""#, "columns", group: "peers")).contains("argument.step.unknown at /argument/units/0/current"))
+    }
+
+    @Test func aValleyIsLowestWhereItTurns() throws {
+        let at = Dictionary(runs(try drawing(steps(#", "turn": "s3""#, "valley"))).map { ($0.text, $0.origin.y) }) { first, _ in first }
+        let y = try (1...5).map { try #require(at["\($0)"]) }
+        #expect(y[0] < y[1] && y[1] < y[2] && y[2] > y[3] && y[3] > y[4])
+        #expect(message(steps("", "valley")).contains("required at /argument/units/0/turn"))
+        #expect(message(steps(#", "turn": "s1""#, "valley")).contains("argument.turn.end at /argument/units/0/turn"))
+    }
+
+    @Test func aRankingHasNumbersAndPeersHaveNone() throws {
+        let ranking = runs(try drawing(steps("", "grid", group: "ranking"))).map(\.text), peers = runs(try drawing(steps("", "grid", group: "peers"))).map(\.text)
+        #expect((1...5).allSatisfy { ranking.contains("\($0)") && !peers.contains("\($0)") })
     }
 }

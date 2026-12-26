@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "A second café depends on the staff",
+    "form": "questions",
+    "items": [
+      { "title": "Is a second café worth it?" },
+      { "title": "Are there enough guests?", "text": "Yes, the count at the station shows it", "parent": "Is a second café worth it?", "answer": "yes" },
+      { "title": "Do we find the staff?", "text": "Open, talks until May", "parent": "Is a second café worth it?", "answer": "open" },
+      { "title": "Can we pay for it ourselves?", "text": "No, not without a loan", "parent": "Is a second café worth it?", "answer": "no" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

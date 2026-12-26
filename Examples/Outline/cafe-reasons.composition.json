@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "The café is ready for lunch",
+    "form": "reasons",
+    "conclusion": "We serve lunch from March on",
+    "items": [
+      { "title": "Demand", "text": "400 new flats nearby" },
+      { "title": "Cost", "text": "The kitchen is idle at noon" },
+      { "title": "Team", "text": "Two trained cooks are already here" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

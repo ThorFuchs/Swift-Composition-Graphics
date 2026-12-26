@@ -32,7 +32,7 @@ automatically, use Mermaid or Graphviz.
 | `composition` | A JSON chart | [Gantt](Sources/CompositionTemplates/Documentation.docc/GanttCharts.md): tasks as bars from their first to their last day |
 | `composition` | A JSON journey | [User journey](Sources/CompositionTemplates/Documentation.docc/UserJourneys.md): how good each step felt |
 | `composition` | A JSON argument | [Argument graphic](Sources/CompositionTemplates/Documentation.docc/ArgumentGraphics.md): a strategy house, points of equal rank, or steps |
-| `composition` | A JSON outline | [Outline graphic](Sources/CompositionTemplates/Documentation.docc/OutlineGraphics.md): a pyramid, rings, four fields, groups, a hub, a cycle, two sides, people, quotes, an organization chart, blocks, milestones, a table of statements, changes, or a roadmap |
+| `composition` | A JSON outline | [Outline graphic](Sources/CompositionTemplates/Documentation.docc/OutlineGraphics.md): a pyramid, rings, four fields, groups, a hub, a cycle, two sides, people, quotes, an organization chart, blocks, milestones, a table of statements, changes, a roadmap, a portfolio, a chain of statements, reasons, choices, drivers, questions, or a process |
 | `composition` | A JSON figure | [Message figure](Sources/CompositionTemplates/Documentation.docc/MessageFigures.md): a message with diagrams of any renderer, numbers, points and quotes |
 
 ## Widget markup

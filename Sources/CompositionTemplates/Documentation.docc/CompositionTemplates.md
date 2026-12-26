@@ -40,7 +40,7 @@ One with a `gantt` is a ``GanttChart``: the tasks of a plan over its days. See <
 One with a `journey` is a ``UserJourney``: how good each step of something felt. See <doc:UserJourneys>.
 One with an `argument` is an ``ArgumentGraphic``: a strategy house, points of equal rank or steps. See
 <doc:ArgumentGraphics>. One with an `outline` is an ``OutlineGraphic``: levels, rings, groups, a hub, a cycle, people,
-quotes, a hierarchy, milestones, a table of statements, changes or a roadmap. See <doc:OutlineGraphics>.
+quotes, a hierarchy, milestones, a table of statements, changes, a roadmap, a portfolio, a chain, reasons, choices, drivers, questions or a process. See <doc:OutlineGraphics>.
 One with a `figure` is a ``MessageFigure``: a message with diagrams of any renderer. See <doc:MessageFigures>.
 
 ``SpecimenCatalog`` reads the 87 synthetic specimens in `Examples/Catalog/R0/specimens.json` and

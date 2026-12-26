@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "argument": {
+    "message": "Three pillars carry the winter plan",
+    "units": [
+      { "id": "goal", "text": "Half of the guests come at least once a week" },
+      {
+        "id": "pillars",
+        "group": "peers",
+        "items": [
+          { "id": "menu", "title": "Menu", "points": ["A new soup every day", "Bread from next door"] },
+          { "id": "place", "title": "Place", "points": ["Warm seats by the window", "Room for prams"] },
+          { "id": "people", "title": "People", "points": ["The same faces all week"] }
+        ]
+      },
+      { "id": "base", "title": "Base", "text": "A lease until 2030" }
+    ],
+    "relations": [
+      { "kind": "supports", "from": "pillars", "to": "goal" },
+      { "kind": "enables", "from": "base", "to": "pillars" }
+    ],
+    "layout": { "prefer": "layers" }
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "argument": {
+    "message": "The move gets harder before it gets better",
+    "units": [
+      {
+        "id": "phases",
+        "group": "steps",
+        "turn": "doubt",
+        "items": [
+          { "id": "start", "title": "Joy", "text": "New rooms are found" },
+          { "id": "work", "title": "Effort", "text": "Everything is packed" },
+          { "id": "doubt", "title": "Low point", "text": "Nobody finds anything" },
+          { "id": "order", "title": "Order", "text": "Every shelf has a name" },
+          { "id": "home", "title": "At home", "text": "Work is faster than before" }
+        ]
+      }
+    ],
+    "layout": { "prefer": "valley" }
+  },
+  "frame": { "width": 680, "height": 320, "unit": "pt", "padding": 16 }
+}
