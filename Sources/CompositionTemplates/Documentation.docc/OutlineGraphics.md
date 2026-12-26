@@ -51,7 +51,7 @@ points of equal rank, use an <doc:ArgumentGraphics>.
 | `organization` | Who reports to whom | up to 60 | `role`, `parent`, `picture`, `assistant`, but no `text` | `crop`: `round` or `square`; `levels`, a name for each level |
 | `blocks` | A hierarchy in which a part is as wide as what stands on or below it | up to 60 | `parent` | `direction`: `down` (root at the top) or `up` |
 | `milestones` | Events in their order | 2 to 16 | `period` (required), as it should be written | |
-| `matrix` | Up to 7 things described by the same aspects, up to 16 | 2 to 80 | `column`, the thing, and `row`, the aspect (both required), but no `title` | `highlight`, the column that stands out |
+| `matrix` | Up to 7 things described by the same aspects, up to 16 | 2 to 80 | `column`, the thing, and `row`, the aspect (both required), but no `title` | `highlight`, the column that stands out; `columns` and `rows`, all things and aspects in their order |
 | `shifts` | What changes | 1 to 10 | `before` and `after` (required), but no `text` | `columns`, two names in place of “From” and “To” |
 | `roadmap` | Plans in up to 10 lanes over rough periods | up to 60 | `group`, the lane, and `start` (required), `end`, `milestone` | `periods` (required), 2 to 12 names from the first to the last |
 | `portfolio` | Things placed by two judgements | 1 to 20 | `x` and `y` (required), from 0 at the low end to 100 at the high end; `size` | `axes` (required), `zones`, `highlight`, `size` |

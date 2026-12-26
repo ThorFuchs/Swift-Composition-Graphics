@@ -206,6 +206,10 @@ import Testing
         #expect(first.y == beside.y && first.x < beside.x && beside.y < below.y && below.y < again.y && below.x == again.x)
         // Below each other, a thing has only the aspects that something is said about.
         #expect(narrow.limitations == [.otherArrangement] && runs(narrow).map(\.text).filter { $0 == "Two" }.count == 1)
+        let turned = places(try drawing(document("matrix", items, #""columns": ["B", "A"], "rows": ["Two", "One"]"#)))
+        #expect(try #require(turned["b1"]).x < #require(turned["a1"]).x && #require(turned["b2"]).y < #require(turned["b1"]).y)
+        #expect(message(document("matrix", items, #""columns": ["B"]"#)).contains("outline.order at /outline/columns"))
+        #expect(message(document("matrix", items, #""rows": ["Two", "One", "One"]"#)).contains("outline.order at /outline/rows"))
         #expect(message(document("matrix", items, #""highlight": "C""#)).contains("outline.highlight.unknown at /outline/highlight"))
         #expect(message(document("matrix", [#"{"column": "A", "text": "a"}"#, #"{"column": "A", "row": "One", "text": "a"}"#])).contains("required at /outline/items/0/row"))
         let many = (1...8).map { #"{"column": "C\#($0)", "row": "One", "text": "a"}"# }

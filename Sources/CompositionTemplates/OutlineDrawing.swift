@@ -101,9 +101,12 @@ extension OutlineGraphic {
     /// Whether the cards around a middle have bars. Without a text below, a bar would be the whole card.
     var hasBars: Bool { headings == .bar && items.contains { $0.title != nil && $0.text != nil } }
     var hasIcons: Bool { items.contains { $0.icon != nil } }
-    /// The things of a matrix in the order they come up.
-    var things: [String] { items.reduce(into: []) { if let name = $1.column, !$0.contains(name) { $0.append(name) } } }
-    func aspects(of items: [Item]) -> [String] { items.reduce(into: []) { if let name = $1.row, !$0.contains(name) { $0.append(name) } } }
+    /// The things of a matrix in their given order, or as they come up.
+    var things: [String] { form == .matrix && !columnNames.isEmpty ? columnNames : items.reduce(into: []) { if let name = $1.column, !$0.contains(name) { $0.append(name) } } }
+    func aspects(of items: [Item]) -> [String] {
+        let named: [String] = items.reduce(into: []) { if let name = $1.row, !$0.contains(name) { $0.append(name) } }
+        return form == .matrix && !rowNames.isEmpty ? rowNames.filter(named.contains) : named
+    }
     /// The width of the names beside the rows of a matrix or the lanes of a roadmap.
     func matrixNames(_ width: Double) -> Double { min(140, max(84, (width * 0.18).rounded())) }
     /// The width of a period with the gap behind it.

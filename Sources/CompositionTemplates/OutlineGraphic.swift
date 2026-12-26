@@ -139,7 +139,7 @@ public struct OutlineGraphic: Sendable, Equatable {
             case .people, .quotes: ["crop"]
             case .organization: ["crop", "levels"]
             case .fields: ["columns", "rows", "center", "headings"]
-            case .matrix: ["highlight"]
+            case .matrix: ["columns", "rows", "highlight"]
             case .shifts: ["columns"]
             case .roadmap: ["periods"]
             case .rings, .milestones, .chain, .choices, .drivers, .questions, .process: []
@@ -312,6 +312,7 @@ public struct OutlineGraphic: Sendable, Equatable {
     /// The shape of the pictures.
     public let crop: Crop
     /// The names of the two columns and the two rows of four fields, or of how it was and how it will be; empty without names.
+    /// In a matrix all of its things and aspects in their order; empty for the order in which the items name them.
     public let columnNames: [String], rowNames: [String]
     /// The names of an organization's levels from top to bottom; empty without names.
     public let levelNames: [String]
@@ -356,14 +357,15 @@ public struct OutlineGraphic: Sendable, Equatable {
         marks = try Self.choice(o["marks"], "outline.marks", at + "/marks") ?? .none
         headings = try Self.choice(o["headings"], "outline.headings", at + "/headings") ?? .plain
         crop = try Self.choice(o["crop"], "outline.crop", at + "/crop") ?? .round
-        func pair(_ key: String) throws -> [String] {
+        /// Two names, or the order of a matrix, which has any number.
+        func names(_ key: String) throws -> [String] {
             guard o[key] != nil else { return [] }
             let names = try DataTable.array(o, key, at)
-            guard names.count == 2 else { throw CompositionError(.schema, "outline.names.count", pointer: at + "/" + key) }
+            guard names.count == 2 || form == .matrix && !names.isEmpty else { throw CompositionError(.schema, "outline.names.count", pointer: at + "/" + key) }
             return try names.enumerated().map { try DataTable.text($1, at + "/\(key)/\($0)") }
         }
-        columnNames = try pair("columns")
-        rowNames = try pair("rows")
+        columnNames = try names("columns")
+        rowNames = try names("rows")
         levelNames = try o["levels"] == nil ? [] : DataTable.array(o, "levels", at).enumerated().map { try DataTable.text($1, at + "/levels/\($0)") }
 
         let periods = try form != .roadmap ? [] : DataTable.array(o, "periods", at).enumerated().map { try DataTable.text($1, at + "/periods/\($0)") }
@@ -407,6 +409,10 @@ public struct OutlineGraphic: Sendable, Equatable {
             guard (1...Self.maximumColumns).contains(things.count) else { throw CompositionError(.semantic, "outline.columns.count", pointer: at + "/items") }
             guard Set(items.compactMap(\.row)).count <= Self.maximumRows else { throw CompositionError(.semantic, "outline.rows.count", pointer: at + "/items") }
             guard highlight.map(things.contains) ?? true else { throw CompositionError(.semantic, "outline.highlight.unknown", pointer: at + "/highlight") }
+            // An order that leaves something out would hide it.
+            for (key, order, named) in [("columns", columnNames, things), ("rows", rowNames, Set(items.compactMap(\.row)))] where !order.isEmpty {
+                guard Set(order) == named, order.count == named.count else { throw CompositionError(.semantic, "outline.order", pointer: at + "/" + key) }
+            }
         }
         switch form {
         case .portfolio:
