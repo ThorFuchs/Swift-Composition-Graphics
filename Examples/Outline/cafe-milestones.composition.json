@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "From the start to four cafés in ten months",
+    "form": "milestones",
+    "items": [
+      { "period": "January", "title": "Start", "text": "The team and the budget are there" },
+      { "period": "March", "title": "Trial", "text": "Twenty guests test the menu" },
+      { "period": "June", "title": "Opening", "text": "The first café opens its doors" },
+      { "period": "October", "title": "Growth", "text": "Three more places follow" }
+    ]
+  },
+  "frame": { "width": 680, "height": 260, "unit": "pt", "padding": 16 }
+}

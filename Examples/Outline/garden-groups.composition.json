@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Every season has its work",
+    "form": "groups",
+    "items": [
+      { "group": "Spring", "text": "Turn the soil" },
+      { "group": "Spring", "text": "Sow beans and peas" },
+      { "group": "Summer", "text": "Water in the evening" },
+      { "group": "Summer", "text": "Share the first harvest" },
+      { "group": "Summer", "text": "Collect seeds" },
+      { "group": "Autumn", "text": "Plant bulbs" },
+      { "group": "Autumn", "text": "Cover the beds" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Four people run the library",
+    "form": "people",
+    "items": [
+      { "title": "Anna Berg", "role": "Head of the library", "text": "Keeps the house open on Sundays" },
+      { "title": "Marek Nowak", "role": "Children", "text": "Reads aloud on Wednesdays" },
+      { "title": "Elif Demir", "role": "Collection", "text": "Buys 900 books a year" },
+      { "title": "Jon Weber", "role": "Events" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

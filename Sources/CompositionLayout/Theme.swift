@@ -164,6 +164,10 @@ public struct WidgetTheme: Hashable, Sendable {
         case "surface-elevated-secondary"?: return surfaceElevatedSecondary
         // The first series color, see-through so that overlapping areas stay visible.
         case "accent-soft"?: return (seriesColors.first ?? chart[0]).opacity(0.14)
+        case let name? where name.hasPrefix("accent-"):
+            // `accent-1` to `accent-100`: the same color at that many percent, for steps of one color.
+            guard let percent = Int(name.dropFirst(7)), (1...100).contains(percent) else { return color(value) }
+            return (seriesColors.first ?? chart[0]).opacity(Double(percent) / 100)
         default: return color(value)
         }
     }

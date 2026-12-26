@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "The move pays off after a year",
+    "form": "sides",
+    "marks": "plus-minus",
+    "items": [
+      { "group": "For", "text": "Shorter ways for everybody" },
+      { "group": "For", "text": "The rent is 18 percent lower" },
+      { "group": "For", "text": "More daylight" },
+      { "group": "Against", "text": "The move takes three weeks" },
+      { "group": "Against", "text": "No parking of our own" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

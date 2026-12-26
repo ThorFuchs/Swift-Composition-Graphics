@@ -122,7 +122,7 @@ public struct CompositionDrawing: Sendable {
 public final class CompositionDiagramEngine: DiagramEngine {
     /// The version of the engine's output. It changes whenever the artwork for an equal request
     /// can change, so it belongs in every persistent cache key.
-    public nonisolated static let engineVersion = "composition-graphics-0.9.0"
+    public nonisolated static let engineVersion = "composition-graphics-0.10.0"
     /// The package that provides the engine.
     public nonisolated static let packageName = "Swift-Composition-Graphics"
 
@@ -241,7 +241,7 @@ public final class CompositionDiagramEngine: DiagramEngine {
             let data = Data(request.source.utf8)
             guard data.count <= JSONLimits.r0.maxBytes else { throw .tooLong(limit: JSONLimits.r0.maxBytes) }
             let registry = try registry.get()
-            let lowered: ProfileTemplates.Result
+            var lowered: ProfileTemplates.Result
             do {
                 lowered = try ProfileTemplates(registry: registry, finish: options.finish).lower(json: data, bindings: options.declared, artwork: options.artwork)
             } catch let error as CompositionError {
@@ -251,7 +251,13 @@ public final class CompositionDiagramEngine: DiagramEngine {
             }
             var renderer = CompositionRenderer(theme: theme, width: lowered.width)
             renderer.assets = options.assets
-            rendered = renderer.layout(lowered.element)
+            do {
+                (rendered, lowered) = try renderer.layout(lowered)
+            } catch let error as CompositionError {
+                throw .parse(diagnostic(error, in: request.source))
+            } catch {
+                throw .engine("laying out the request: \(error)")
+            }
             notes = lowered.notes
             limitations = lowered.limitations
             markup = lowered.markup

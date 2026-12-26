@@ -210,12 +210,12 @@ do {
     if requestMode {
         let templates = try ProfileTemplates.bundled(finish: finish)
         let data = Data(source.utf8)
-        let lowered = try templates.lower(json: data, bindings: try AssetBindings(declaredIn: CompositionJSON.decode(data)), artwork: assets.bindings)
+        var lowered = try templates.lower(json: data, bindings: try AssetBindings(declaredIn: CompositionJSON.decode(data)), artwork: assets.bindings)
         if printMarkup { print(lowered.markup); exit(0) }
-        if showDiagnostics { for n in lowered.notes { FileHandle.standardError.write(Data(("template " + n + "\n").utf8)) } }
         var renderer = CompositionRenderer(theme: theme, width: lowered.width, drawsBackground: background)
         renderer.assets = assets
-        result = renderer.layout(lowered.element)
+        (result, lowered) = try renderer.layout(lowered)
+        if showDiagnostics { for n in lowered.notes { FileHandle.standardError.write(Data(("template " + n + "\n").utf8)) } }
     } else {
         var renderer = CompositionRenderer(theme: theme, width: width, drawsBackground: background)
         renderer.assets = assets
