@@ -167,6 +167,20 @@ import Testing
         #expect(runs(try drawing(document("fields", items, #""center": "Subject""#, width: 240))).map(\.text).contains("Subject"))
     }
 
+    @Test func aHeadingInABarStandsAboveItsPointsAtEveryWidth() throws {
+        for (form, names) in [("fields", ["A", "B", "C", "D"]), ("groups", ["A", "B", "C"]), ("sides", ["A", "B"])] {
+            let items = names.map { #"{"group": "\#($0)", "text": "of\#($0)"}"# }
+            for (width, extra) in [(680, ""), (240, ""), (680, #", "layout": {"prefer": "rows"}"#)] + (form == "fields" ? [(680, #", "center": "Subject""#)] : []) {
+                let at = places(try drawing(document(form, items, #""headings": "bar""# + extra, width: width)))
+                for name in names {
+                    let heading = try #require(at[name]), point = try #require(at["of" + name])
+                    #expect(heading.y < point.y || (heading.y == point.y && heading.x < point.x), "\(form) \(width) \(name)")
+                }
+            }
+        }
+        #expect(message(document("groups", grouped("A", "B"), #""headings": "big""#)).contains("outline.headings at /outline/headings"))
+    }
+
     @Test func iconsStandAboveTheWordsOrBesideThem() throws {
         let items = full(4), marked = items.map { $0.replacingOccurrences(of: "}", with: #", "icon": "star"}"#) }
         for (width, extra) in [(680, 20.0), (300, 0)] {

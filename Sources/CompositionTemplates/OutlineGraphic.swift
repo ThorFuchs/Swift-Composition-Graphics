@@ -92,11 +92,12 @@ public struct OutlineGraphic: Sendable, Equatable {
             case .pyramid, .blocks: ["direction"]
             case .hub: ["center", "arrows"]
             case .cycle: ["center"]
-            case .sides: ["marks"]
+            case .sides: ["marks", "headings"]
+            case .groups: ["headings"]
             case .people, .quotes: ["crop"]
             case .organization: ["crop", "levels"]
-            case .fields: ["columns", "rows", "center"]
-            case .rings, .groups, .milestones: []
+            case .fields: ["columns", "rows", "center", "headings"]
+            case .rings, .milestones: []
             }
         }
     }
@@ -167,6 +168,13 @@ public struct OutlineGraphic: Sendable, Equatable {
         /// A plus for the first side and a minus for the second.
         case plusMinus = "plus-minus"
     }
+    /// How the name of a group stands in its card.
+    public enum Headings: String, Sendable, CaseIterable {
+        /// In bold above the points.
+        case plain
+        /// In a bar of its own, tinted from edge to edge.
+        case bar
+    }
     /// The shape of a picture.
     public enum Crop: String, Sendable, CaseIterable {
         /// A circle.
@@ -193,6 +201,8 @@ public struct OutlineGraphic: Sendable, Equatable {
     public let arrows: Arrows
     /// The signs of two sides.
     public let marks: Marks
+    /// How the names of groups, fields and sides stand in their cards.
+    public let headings: Headings
     /// The shape of the pictures.
     public let crop: Crop
     /// The names of the two columns and the two rows of four fields; empty without names.
@@ -222,6 +232,7 @@ public struct OutlineGraphic: Sendable, Equatable {
         direction = try Self.choice(o["direction"], "outline.direction", at + "/direction") ?? (form == .pyramid ? .up : .down)
         arrows = try Self.choice(o["arrows"], "outline.arrows", at + "/arrows") ?? .none
         marks = try Self.choice(o["marks"], "outline.marks", at + "/marks") ?? .none
+        headings = try Self.choice(o["headings"], "outline.headings", at + "/headings") ?? .plain
         crop = try Self.choice(o["crop"], "outline.crop", at + "/crop") ?? .round
         func pair(_ key: String) throws -> [String] {
             guard o[key] != nil else { return [] }

@@ -19,7 +19,7 @@ An app that switches over `ProfileTemplates.Limitation` has to handle its new ca
   `Examples/Outline`.
 - In an outline, an organization chart can have assistants beside the line and names for its levels, four fields can
   have their subject in the middle, the points of a hub can have icons, and milestones stand by turns above and below
-  the line from five events on.
+  the line from five events on. The names of groups, fields and sides can stand in a tinted bar.
 - The backgrounds and fills `accent-1` to `accent-100`: the first series color at that many percent.
 - `CompositionRenderer.layout(_:maximumHeight:)` lays out an element only if it has room, and
   `CompositionRenderer.layout(_:)` of `CompositionDiagrams` takes the first of a result's `alternatives` that does.

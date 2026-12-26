@@ -44,7 +44,7 @@ extension OutlineGraphic {
             // The subject lies on the corner where the fields meet, so all fields are equally high and keep that corner free.
             let room = (width - (rowNames.isEmpty ? 0 : 92) - Measure.gap) / 2 - 24
             guard let _ = columns(room, atLeast: 130) else { return nil }
-            let least = groups.map { group in group.items.reduce(1.0) { $0 + lines($1.title, room - 13) + lines($1.text, room - 13) } * size * 1.3 + 32 }.max() ?? 0
+            let least = groups.map { group in group.items.reduce(1.0) { $0 + lines($1.title, room - 13) + lines($1.text, room - 13) } * size * 1.3 + (headings == .bar ? 40 : 32) }.max() ?? 0
             return Array(stride(from: (least / 8).rounded(.down) * 8, through: max(least * 1.8, 320), by: 8))
         case (.fields, _): return columns((width - (rowNames.isEmpty ? 0 : 92) - Measure.gap) / 2 - 24, atLeast: 130)
         case (.sides, _): return columns((width - 2 * Measure.gap) / 2 - 24, atLeast: 130)
@@ -497,7 +497,16 @@ extension OutlineGraphic {
 
         private func groupCard(_ group: (name: String, items: [Item]), of names: [String] = []) -> Node {
             let place = names.isEmpty ? [] : [words(names.joined(separator: ", "), color: "secondary")]
-            return card([stacked([Node("Col", ["gap": 0.5], [words(group.name, bold: true)] + place), points(group.items)])])
+            guard graphic.headings == .bar else { return card([stacked([Node("Col", ["gap": 0.5], [words(group.name, bold: true)] + place), points(group.items)])]) }
+            return titled(group.name, [stacked(place + [points(group.items)])])
+        }
+
+        /// A card whose name stands in a tinted bar. `above` keeps room free at the top of the bar.
+        private func titled(_ name: String, _ content: [Node], above: Double = 0) -> Node {
+            Node("Box", ["radius": "lg", "background": "surface-secondary"], [
+                Node("Box", ["padding": .literal(.object([("x", .string("12px")), ("top", .string("\(Int(above) + 8)px")), ("bottom", .string("8px"))])), "background": "accent-22"], [words(name, bold: true)]),
+                Node("Box", ["padding": .points(12)], content),
+            ])
         }
 
         /// Four fields of the same size around their subject.
@@ -508,6 +517,10 @@ extension OutlineGraphic {
             for (index, group) in groups.enumerated() {
                 let isLower = index > 1, x = names + Double(index % 2) * (slot + Measure.gap), y = isLower ? height + free + Measure.gap : 0
                 let padding = Attr.literal(.object([("x", .string("12px")), ("top", .string(isLower ? "\(Int(free) + 6)px" : "12px")), ("bottom", .string(isLower ? "12px" : "\(Int(free) + 6)px"))]))
+                if graphic.headings == .bar {
+                    canvas.add(cell([titled(group.name, [points(group.items)], above: isLower ? free : 0)], slot, height + free, padding: isLower ? 0 : .literal(.object([("bottom", .string("\(Int(free))px"))])), background: "surface-secondary", top: true), x, y)
+                    continue
+                }
                 canvas.add(cell([stacked([words(group.name, bold: true), points(group.items)])], slot, height + free, padding: padding, background: "surface-secondary", top: true), x, y)
             }
             for (index, name) in graphic.rowNames.enumerated() {
@@ -549,6 +562,11 @@ extension OutlineGraphic {
         private var groupRows: Node {
             stacked(graphic.groups.map { group in
                 guard width >= 440 else { return groupCard(group) }
+                if graphic.headings == .bar {
+                    return Node("Row", ["gap": 0, "align": "stretch", "radius": "lg", "background": "surface-secondary"], [
+                        Node("Box", ["width": .points(width * 0.26 + 20), "padding": .points(12), "background": "accent-22"], [words(group.name, bold: true)]), Node("Box", ["flex": 1, "padding": .points(12)], [points(group.items)]),
+                    ])
+                }
                 return card([Node("Row", ["gap": .points(16), "align": "start"], [Node("Box", ["width": .points(width * 0.26)], [words(group.name, bold: true)]), Node("Box", ["flex": 1], [points(group.items)])])])
             })
         }
@@ -556,7 +574,8 @@ extension OutlineGraphic {
         private var sides: Node {
             let cards = graphic.groups.enumerated().map { index, group in
                 guard graphic.marks == .plusMinus else { return groupCard(group) }
-                return card([stacked([words(group.name, bold: true), points(group.items, sign: index == 0 ? "plus" : "minus", color: index == 0 ? "success" : "danger")])])
+                let list = points(group.items, sign: index == 0 ? "plus" : "minus", color: index == 0 ? "success" : "danger")
+                return graphic.headings == .bar ? titled(group.name, [list]) : card([stacked([words(group.name, bold: true), list])])
             }
             return attempt.arrangement == .rows ? stacked(cards) : Node("Grid", ["columns": 2, "gap": .points(Measure.gap)], cards)
         }

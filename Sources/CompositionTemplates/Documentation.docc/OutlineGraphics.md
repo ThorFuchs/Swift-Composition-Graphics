@@ -40,11 +40,11 @@ points of equal rank, use an <doc:ArgumentGraphics>.
 | --- | --- | --- | --- | --- |
 | `pyramid` | Levels from top to bottom | 2 to 8 | | `direction`: `up` (tip at the top) or `down` |
 | `rings` | Layers around a core, the core first | 2 to 5 | | |
-| `fields` | Four groups in two columns and two rows | up to 60 | `group` | `columns` and `rows`, two names each; `center`, the subject |
-| `groups` | 2 to 8 groups with their points | up to 60 | `group` | |
+| `fields` | Four groups in two columns and two rows | up to 60 | `group` | `columns` and `rows`, two names each; `center`, the subject; `headings` |
+| `groups` | 2 to 8 groups with their points | up to 60 | `group` | `headings` |
 | `hub` | Points around their subject, more than six in a column on each side | 3 to 10 | `icon` | `center` (required), `arrows`: `none`, `in` or `out` |
 | `cycle` | Steps that begin again after the last | 3 to 8 | | `center` |
-| `sides` | Two groups against each other | up to 60 | `group` | `marks`: `none` or `plus-minus` |
+| `sides` | Two groups against each other | up to 60 | `group` | `marks`: `none` or `plus-minus`; `headings` |
 | `people` | People or things with a picture | 1 to 24 | `role`, `picture` | `crop`: `round` or `square` |
 | `quotes` | What several people say | 2 to 12 | `role`, `picture` | `crop`: `round` or `square` |
 | `organization` | Who reports to whom | up to 60 | `role`, `parent`, `picture`, `assistant`, but no `text` | `crop`: `round` or `square`; `levels`, a name for each level |
@@ -55,6 +55,9 @@ An item has a `title`, a `text` or both; people and positions need the `title`, 
 item, or its title if it has no `id`. An item without a `parent` stands at the top, and there can be several.
 An `assistant` is `true` for a position that assists its `parent`, such as an office or a legal adviser. It stands
 beside the line, belongs to no level, and nobody can report to it.
+
+`headings` says how the names of groups, fields and sides stand in their cards: `plain`, in bold above the points, or
+`bar`, in a tinted bar of their own.
 
 The `text` of a quote has no quotation marks: the graphic adds those of its `locale`. An `icon` is the name of an
 icon; an unknown one is a diagnostic. A `picture` is the ID of an asset. Without the asset, the initials stand in, and the result notes it.
