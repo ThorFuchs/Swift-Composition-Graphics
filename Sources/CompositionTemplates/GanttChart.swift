@@ -134,10 +134,10 @@ public struct GanttChart: Sendable, Equatable {
         return Node("Col", ["gap": 3], parts)
     }
 
-    private static let barHeight = 14.0, diamond = 14.0
+    static let barHeight = 14.0, diamond = 14.0
 
     /// The bar or diamond of a task, and the day beside a diamond where there is room for it.
-    private func marks(_ task: Task, _ scale: Scale, stated: Bool, _ language: String) -> [Scale.Mark] {
+    func marks(_ task: Task, _ scale: Scale, stated: Bool, _ language: String, refined: Bool = false) -> [Scale.Mark] {
         let days = task.isMilestone ? task.first.text(language) : task.first.text(language) + " \u{2013} " + task.last.text(language)
         var facts = [task.task, days]
         if let state = task.state { facts.append(Self.word(state, language)) }
@@ -145,10 +145,11 @@ public struct GanttChart: Sendable, Equatable {
         let alt = facts.joined(separator: ", ")
         guard task.isMilestone else {
             let x = scale.x(task.first), width = max(3, scale.x(CivilDay(number: task.last.number + 1)) - x)
-            return [Scale.Mark(x: x, width: width, node: Self.bar(task.state, critical: task.critical, stated: stated, width: width, alt: alt))]
+            return [Scale.Mark(x: x, width: width, node: refined ? Self.softBar(task.state, critical: task.critical, stated: stated, width: width, alt: alt)
+                : Self.bar(task.state, critical: task.critical, stated: stated, width: width, alt: alt))]
         }
         let x = scale.x(task.first) + scale.dayWidth / 2 - Self.diamond / 2
-        var marks = [Scale.Mark(x: x, width: Self.diamond, node: Self.diamond(task.state, critical: task.critical, alt: alt))]
+        var marks = [Scale.Mark(x: x, width: Self.diamond, node: refined ? Self.softDiamond(task.state, critical: task.critical, alt: alt) : Self.diamond(task.state, critical: task.critical, alt: alt))]
         let day = task.first.text(language, year: scale.period.isYears), room = Double(day.count) * 7 + 4
         let caption = { (align: Attr) in Node("Caption", ["value": .text(day), "size": "sm", "textAlign": align, "maxLines": 1]) }
         if x + Self.diamond + 4 + room <= scale.width {
@@ -218,7 +219,7 @@ public struct GanttChart: Sendable, Equatable {
     }
     static func criticalWord(_ language: String) -> String { DataTable.word(language, "Critical", de: "Kritisch", fr: "Critique") }
 
-    private static func words(_ text: String, _ attributes: [String: Attr]) -> Node {
+    static func words(_ text: String, _ attributes: [String: Attr]) -> Node {
         Node("Text", attributes.merging(["value": .text(DataTable.literal(text))]) { $1 })
     }
     static func box(_ width: Double) -> Node { Node("Box", ["width": .points(width)]) }
@@ -381,7 +382,7 @@ extension ProfileTemplates {
     public func lower(_ chart: GanttChart, frame: CompositionFrame) -> Result {
         let padding = frame.padding?.doubleValue ?? 0
         let width = max((frame.width.doubleValue ?? 480) - 2 * padding, GanttChart.minimumWidth)
-        let root = Node("Box", ["padding": .points(padding), "background": "surface"], [chart.element(width: width)])
+        let root = Node("Box", ["padding": .points(padding), "background": "surface"], [finish == .refined ? chart.refined(width: width) : chart.element(width: width)])
         return Result(element: root.element, markup: root.markup, width: width + 2 * padding, notes: [], limitations: [])
     }
 }

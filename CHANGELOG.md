@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.10.0 - 2026-12-26
+
+### Added
+
+- A number, integer or percent column of a table takes `display`: `filledCircle` draws each value as a circle that
+  fills up in steps, `filledCircleWithValue` writes the number beside it. `maximum` sets the steps, four without it.
+- `divider={false}` on a table row leaves out the line above it.
+
+### Changed
+
+- **Changed look:** Kanban boards, Gantt charts, user journeys and tables follow `CompositionDiagramOptions.finish` too and are
+  drawn in the refined finish. Boards and phases are soft areas without frames, a critical task is red until it is finished and
+  keeps a red dot beside its name, a face is filled with the color of its score, and a table with nested headings on the left
+  has a line only between its outermost groups. `.plain` is the look of 0.9.
+
 ## 0.9.0 - 2026-12-26
 
 An app that switches over `ProfileTemplates.Limitation` has to handle its new cases `.shortWording` and
