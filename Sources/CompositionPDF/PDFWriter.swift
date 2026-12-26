@@ -113,6 +113,20 @@ public struct PDFWriter: Sendable {
                 context.interpolationQuality = .high
                 context.draw(cg, in: CGRect(x: 0, y: 0, width: rect.width, height: rect.height))
                 context.restoreGState()
+            case .drawing(let drawing, let rect):
+                guard let provider = drawing.pdf.flatMap({ CGDataProvider(data: $0 as CFData) }), let page = CGPDFDocument(provider)?.page(at: 1) else {
+                    if let image = drawing.image { draw([.image(image, in: rect)], in: context) }
+                    continue
+                }
+                let box = page.getBoxRect(.mediaBox)
+                guard box.width > 0, box.height > 0 else { continue }
+                context.saveGState()
+                context.translateBy(x: rect.x, y: rect.maxY)
+                context.scaleBy(x: rect.width / box.width, y: -rect.height / box.height)
+                context.translateBy(x: -box.minX, y: -box.minY)
+                context.clip(to: box)
+                context.drawPDFPage(page)
+                context.restoreGState()
             case .labeled(let children, let label):
                 // A tagged figure, so that a reader can say its alternative text.
                 let properties = [CGPDFTagProperty.alternativeText.rawValue: label] as CFDictionary

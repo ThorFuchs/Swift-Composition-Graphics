@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="414" height="240" viewBox="0 0 414 240" font-family="'Source Sans 3', sans-serif" font-size="12" text-anchor="middle">
+<rect x="12.4" y="108" width="44.2" height="110" rx="3" fill="#b9c9ea"/><text x="34.5" y="102" fill="#1c2733">410</text><text x="34.5" y="235" fill="#5b6978">Mon</text>
+<rect x="81.4" y="96" width="44.2" height="122" rx="3" fill="#b9c9ea"/><text x="103.5" y="90" fill="#1c2733">455</text><text x="103.5" y="235" fill="#5b6978">Tue</text>
+<rect x="150.4" y="83" width="44.2" height="135" rx="3" fill="#b9c9ea"/><text x="172.5" y="77" fill="#1c2733">502</text><text x="172.5" y="235" fill="#5b6978">Wed</text>
+<rect x="219.4" y="89" width="44.2" height="129" rx="3" fill="#b9c9ea"/><text x="241.5" y="83" fill="#1c2733">480</text><text x="241.5" y="235" fill="#5b6978">Thu</text>
+<rect x="288.4" y="68" width="44.2" height="150" rx="3" fill="#b9c9ea"/><text x="310.5" y="62" fill="#1c2733">560</text><text x="310.5" y="235" fill="#5b6978">Fri</text>
+<rect x="357.4" y="22" width="44.2" height="196" rx="3" fill="#2f6fed"/><text x="379.5" y="16" fill="#1c2733">731</text><text x="379.5" y="235" fill="#5b6978">Sat</text>
+</svg>

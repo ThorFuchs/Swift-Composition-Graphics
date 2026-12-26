@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "What we have decided for next year",
+    "form": "choices",
+    "items": [
+      { "row": "Place", "text": "Stay here" },
+      { "row": "Place", "text": "Second café", "chosen": true },
+      { "row": "Place", "text": "Move" },
+      { "row": "Menu", "text": "With lunch", "chosen": true },
+      { "row": "Menu", "text": "Only coffee" },
+      { "row": "Menu", "text": "Kitchen all day" },
+      { "row": "Bread", "text": "Buy it" },
+      { "row": "Bread", "text": "Bake a part" },
+      { "row": "Bread", "text": "Bake everything", "chosen": true },
+      { "row": "Money", "text": "Own funds" },
+      { "row": "Money", "text": "Loan", "chosen": true }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

@@ -199,6 +199,131 @@ import Testing
         #expect(message(document("rings", marked)).contains("unknownField at /outline/items/0/icon"))
     }
 
+    @Test func aMatrixKeepsItsPlacesAndGroupsByThingInRows() throws {
+        let items = [("A", "One", "a1"), ("B", "One", "b1"), ("B", "Two", "b2"), ("B", "Two", "b3")].map { #"{"column": "\#($0.0)", "row": "\#($0.1)", "text": "\#($0.2)"}"# }
+        let wide = places(try drawing(document("matrix", items, #""highlight": "B""#))), narrow = try drawing(document("matrix", items, width: 220))
+        let first = try #require(wide["a1"]), beside = try #require(wide["b1"]), below = try #require(wide["b2"]), again = try #require(wide["b3"])
+        #expect(first.y == beside.y && first.x < beside.x && beside.y < below.y && below.y < again.y && below.x == again.x)
+        // Below each other, a thing has only the aspects that something is said about.
+        #expect(narrow.limitations == [.otherArrangement] && runs(narrow).map(\.text).filter { $0 == "Two" }.count == 1)
+        let turned = places(try drawing(document("matrix", items, #""columns": ["B", "A"], "rows": ["Two", "One"]"#)))
+        #expect(try #require(turned["b1"]).x < #require(turned["a1"]).x && #require(turned["b2"]).y < #require(turned["b1"]).y)
+        #expect(message(document("matrix", items, #""columns": ["B"]"#)).contains("outline.order at /outline/columns"))
+        #expect(message(document("matrix", items, #""rows": ["Two", "One", "One"]"#)).contains("outline.order at /outline/rows"))
+        #expect(message(document("matrix", items, #""highlight": "C""#)).contains("outline.highlight.unknown at /outline/highlight"))
+        #expect(message(document("matrix", [#"{"column": "A", "text": "a"}"#, #"{"column": "A", "row": "One", "text": "a"}"#])).contains("required at /outline/items/0/row"))
+        let many = (1...8).map { #"{"column": "C\#($0)", "row": "One", "text": "a"}"# }
+        #expect(message(document("matrix", many)).contains("outline.columns.count at /outline/items"))
+    }
+
+    @Test func shiftsReadFromBeforeToAfter() throws {
+        let items = [#"{"before": "Old", "after": "New"}"#]
+        let wide = places(try drawing(document("shifts", items, #""locale": "de""#))), narrow = places(try drawing(document("shifts", items, #""columns": ["Today", "Soon"]"#, width: 260)))
+        #expect(try #require(wide["Old"]).x < #require(wide["New"]).x && wide["Von"] != nil && wide["Zu"] != nil)
+        #expect(try #require(narrow["Old"]).y < #require(narrow["New"]).y && narrow["Today"] != nil && narrow["Soon"] != nil)
+        #expect(message(document("shifts", [#"{"title": "A", "before": "Old"}"#])).contains("required at /outline/items/0/after"))
+    }
+
+    @Test func plansStandInTheirPeriodsAndNeverOnEachOther() throws {
+        let periods = #""periods": ["Q1", "Q2", "Q3"]"#
+        func plan(_ title: String, _ lane: String, _ start: String, _ more: String = "") -> String { #"{"title": "\#(title)", "group": "\#(lane)", "start": "\#(start)"\#(more)}"# }
+        let items = [plan("Late", "Lane", "Q3"), plan("Long", "Lane", "Q1", #", "end": "Q2""#), plan("Event", "Lane", "Q2", #", "milestone": true"#), plan("Other", "Second", "Q2")]
+        let result = try drawing(document("roadmap", items, periods)), at = places(result)
+        let late = try #require(at["Late"]), long = try #require(at["Long"]), event = try #require(at["Event"]), other = try #require(at["Other"])
+        #expect(result.limitations.isEmpty && long.y == late.y && long.x < late.x && event.y > long.y && other.y > event.y)
+        #expect(other.x > long.x && other.x < late.x)
+        let rows = places(try drawing(document("roadmap", items, periods, width: 220)))
+        #expect(rows["Q1\u{A0}–\u{A0}Q2"] != nil || rows["Q1 – Q2"] != nil)
+        #expect(message(document("roadmap", items)).contains("required at /outline/periods"))
+        #expect(message(document("roadmap", [plan("A", "L", "Q4")], periods)).contains("outline.period.unknown at /outline/items/0/start"))
+        #expect(message(document("roadmap", [plan("A", "L", "Q2", #", "end": "Q1""#)], periods)).contains("outline.period.order at /outline/items/0/end"))
+        #expect(message(document("roadmap", [plan("A", "L", "Q1", #", "end": "Q2", "milestone": true"#)], periods)).contains("outline.milestone.end at /outline/items/0/end"))
+        #expect(message(document("roadmap", [plan("A", "L", "Q1")], #""periods": ["Q1", "Q1"]"#)).contains("outline.periods.duplicate at /outline/periods"))
+    }
+
+    private static let axes = #""axes": {"x": {"title": "Ease", "low": "hard", "high": "easy"}, "y": {"title": "Effect", "low": "small", "high": "large"}}"#
+    private func ellipses(_ drawing: CompositionDrawing) -> [Rect] {
+        func found(_ items: [SceneItem]) -> [Rect] {
+            items.flatMap { item -> [Rect] in
+                switch item {
+                case .path(let path, _, let stroke) where stroke != nil: path.bounds.map { abs($0.width - $0.height) < 0.01 ? [$0] : [] } ?? []
+                case .group(let children, _, _), .labeled(let children, _): found(children)
+                default: []
+                }
+            }
+        }
+        return found(drawing.scene.items)
+    }
+
+    @Test func aPortfolioPlacesThingsByTheirTwoJudgements() throws {
+        func thing(_ name: String, _ x: Int, _ y: Int, _ more: String = "") -> String { #"{"title": "\#(name)", "x": \#(x), "y": \#(y)\#(more)}"# }
+        let items = [thing("Low", 10, 10), thing("High", 90, 90)], at = places(try drawing(document("portfolio", items, Self.axes)))
+        #expect(try #require(at["Low"]).x < #require(at["High"]).x && #require(at["Low"]).y > #require(at["High"]).y)
+        #expect(["hard", "easy", "small", "large", "Ease", "Effect"].allSatisfy { at[$0] != nil })
+        // Things at one place cannot both have their name there, so they get numbers and a list.
+        let crowded = try drawing(document("portfolio", (1...12).map { thing("Something \($0)", 50, 50) }, Self.axes))
+        #expect(crowded.limitations == [.otherArrangement] && (1...12).allSatisfy { number in runs(crowded).filter { $0.text == "\(number)" }.count == 2 })
+        // The area shows the size, not the radius. The outline of 1.5 points lies within the circle.
+        let sized = [thing("Small", 10, 50, #", "size": 1"#), thing("Big", 90, 50, #", "size": 4"#)]
+        let widths = ellipses(try drawing(document("portfolio", sized, Self.axes + #", "size": "cost""#))).map { $0.width + 1.5 }.sorted()
+        #expect(widths.count == 2 && abs(widths[1] / widths[0] - 2) < 0.01, "\(widths)")
+        #expect(message(document("portfolio", sized, Self.axes)).contains("required at /outline/size"))
+        #expect(message(document("portfolio", [sized[0], items[0]], Self.axes + #", "size": "cost""#)).contains("required at /outline/items/1/size"))
+        #expect(message(document("portfolio", [thing("A", 101, 0)], Self.axes)).contains("outline.x at /outline/items/0/x"))
+        #expect(message(document("portfolio", items)).contains("/outline/axes"))
+        #expect(message(document("portfolio", items, Self.axes + #", "zones": ["A", "B"]"#)).contains("outline.zones.count at /outline/zones"))
+        #expect(message(document("portfolio", items, Self.axes + #", "highlight": "A""#)).contains("outline.highlight.unknown at /outline/highlight"))
+    }
+
+    @Test func aChainSaysHowOneStatementLeadsToTheNext() throws {
+        let items = [#"{"text": "First"}"#, #"{"text": "Second", "link": "therefore"}"#]
+        let wide = places(try drawing(document("chain", items))), narrow = places(try drawing(document("chain", items, width: 200)))
+        #expect(try #require(wide["First"]).x < #require(wide["therefore"]).x && #require(wide["therefore"]).x < #require(wide["Second"]).x)
+        #expect(try #require(narrow["First"]).y < #require(narrow["therefore"]).y && #require(narrow["therefore"]).y < #require(narrow["Second"]).y)
+        #expect(message(document("chain", items.reversed())).contains("outline.link.first at /outline/items/0/link"))
+    }
+
+    @Test func reasonsStandBeforeTheirConclusion() throws {
+        let wide = places(try drawing(document("reasons", full(3), #""conclusion": "Done""#))), narrow = places(try drawing(document("reasons", full(3), #""conclusion": "Done""#, width: 260)))
+        #expect(try (1...3).allSatisfy { try #require(wide["Title\($0)"]).x < #require(wide["Done"]).x && #require(narrow["Title\($0)"]).y < #require(narrow["Done"]).y })
+        #expect(message(document("reasons", full(3))).contains("required at /outline/conclusion"))
+    }
+
+    @Test func aChosenOptionStandsOutInItsRow() throws {
+        func option(_ row: String, _ text: String, _ more: String = "") -> String { #"{"row": "\#(row)", "text": "\#(text)"\#(more)}"# }
+        let items = [option("One", "a"), option("Two", "c"), option("One", "b", #", "chosen": true"#), option("Two", "d")]
+        let result = try drawing(document("choices", items)), at = places(result)
+        #expect(try #require(at["a"]).y == #require(at["b"]).y && #require(at["a"]).x < #require(at["b"]).x && #require(at["c"]).y > #require(at["a"]).y)
+        #expect(runs(result).first { $0.text == "b" }?.font.weight != runs(result).first { $0.text == "a" }?.font.weight)
+        #expect(message(document("choices", Array(items.prefix(2)))).contains("outline.options.count at /outline/items"))
+    }
+
+    @Test func aTreeReadsFromLeftToRightWithTheSignBetween() throws {
+        let items = [#"{"title": "Profit", "value": "6", "combine": "subtract"}"#, #"{"title": "Sales", "value": "10", "parent": "Profit"}"#, #"{"title": "Cost", "value": "4", "parent": "Profit"}"#]
+        let wide = places(try drawing(document("drivers", items))), narrow = places(try drawing(document("drivers", items, width: 200)))
+        let sign = try #require(wide["\u{2212}"]), root = try #require(wide["Profit"]), first = try #require(wide["Sales"]), second = try #require(wide["Cost"])
+        #expect(root.x < sign.x && sign.x < first.x && first.x == second.x && first.y < root.y && root.y < second.y)
+        let below = try #require(narrow["\u{2212}"])
+        #expect(try #require(narrow["Sales"]).y < below.y && below.y < #require(narrow["Cost"]).y)
+        #expect(message(document("drivers", [#"{"title": "A"}"#, #"{"title": "B", "parent": "A", "combine": "add"}"#])).contains("outline.combine.count at /outline/items/1/combine"))
+        #expect(message(document("questions", [#"{"title": "A"}"#, #"{"title": "B", "parent": "A", "answer": "maybe"}"#])).contains("outline.answer at /outline/items/1/answer"))
+    }
+
+    @Test func whatCarriesAProcessStandsBelowAllSteps() throws {
+        let items = titles("One", "Two") + [#"{"title": "Base", "part": "support"}"#], at = places(try drawing(document("process", items)))
+        #expect(try #require(at["One"]).x < #require(at["Two"]).x && #require(at["Base"]).y > #require(at["Two"]).y)
+        #expect(runs(try drawing(document("process", items, #""locale": "de""#, width: 150))).contains { $0.text.hasPrefix("Trägt") })
+        #expect(message(document("process", titles("One", "Two", "Three"))).contains("outline.supports.count at /outline/items"))
+        #expect(message(document("process", items + [#"{"title": "X", "part": "roof"}"#])).contains("outline.part at /outline/items/3/part"))
+    }
+
+    @Test func pointsAreCountedThroughAllGroups() throws {
+        let items = ["A", "B", "A"].enumerated().map { #"{"group": "\#($1)", "text": "p\#($0)"\#($0 == 1 ? #", "stressed": true"# : "")}"# }
+        let result = try drawing(document("groups", items, #""numbers": true"#)), at = places(result)
+        #expect(try #require(at["2"]).y == #require(at["p2"]).y && #require(at["3"]).x > #require(at["p2"]).x)
+        #expect(runs(result).first { $0.text == "p1" }?.font.weight != runs(result).first { $0.text == "p0" }?.font.weight)
+    }
+
     // MARK: Room
 
     @Test(arguments: OutlineGraphic.Form.allCases) func everyWordIsDrawnAtEveryWidth(_ form: OutlineGraphic.Form) throws {
@@ -209,14 +334,22 @@ import Testing
             if form.itemKeys.contains("role") { fields.append(#""role": "Qualitätssicherung""#) }
             if form.groupCounts != nil { fields.append(#""group": "Gruppe \#(form == .sides ? index % 2 : index)""#) }
             if form.itemKeys.contains("parent"), index > 1 { fields.append(#""parent": "Umweltverträglichkeit \#(index == 4 ? 2 : 1)""#) }
+            if form == .matrix { fields = [#""row": "Umweltverträglichkeit \#(index)""#, #""column": "Gruppe""#, #""text": "\#(long)""#] }
+            if form == .shifts { fields += [#""before": "\#(long)""#, #""after": "Freigabe""#] }
+            if form == .roadmap { fields += [#""start": "Q\#(index)""#] }
+            if form == .portfolio { fields += [#""x": \#(index * 20)"#, #""y": \#(index * 20)"#] }
+            if form == .choices { fields = [#""row": "Umweltverträglichkeit \#((index + 1) / 2)""#, #""text": "\#(long)""#] }
+            if form == .drivers { fields.append(#""value": "120.000 im Jahr""#) }
+            if form == .process, index > 2 { fields.append(#""part": "support""#) }
             if form == .milestones { fields.append(#""period": "Dezember 2026""#) }
             return "{" + fields.joined(separator: ", ") + "}"
         }
-        let extra = form == .hub ? #""center": "Genehmigung""# : ""
+        let extra = form == .hub ? #""center": "Genehmigung""# : form == .roadmap ? #""periods": ["Q1", "Q2", "Q3", "Q4"]"#
+            : form == .portfolio ? Self.axes : form == .reasons ? #""conclusion": "Freigabe""# : ""
         for width in [240, 340, 480, 680, 1200] {
             let result = try drawing(document(form.rawValue, items, extra, width: width)), words = runs(result)
             let text = words.map(\.text).joined(separator: " ").replacingOccurrences(of: "\u{A0}", with: " ")
-            #expect(text.components(separatedBy: "Umweltverträglichkeit").count == 5, "\(width): \(text)")
+            #expect(text.components(separatedBy: "Umweltverträglichkeit").count == (form == .choices ? 3 : 5), "\(width): \(text)")
             #expect(!form.itemKeys.contains("text") || text.components(separatedBy: "Datenschutzbeauftragte").count == 5, "\(width): \(text)")
             #expect(!text.contains("…") && result.diagnostics.isEmpty && result.scene.size.width == Double(width))
             #expect(words.allSatisfy { $0.font.size >= 12 && $0.origin.x >= 0 && $0.origin.x < Double(width) && $0.origin.y <= result.scene.size.height })

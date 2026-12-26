@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Eight tasks, three of them this week",
+    "form": "groups",
+    "numbers": true,
+    "items": [
+      { "group": "Beds", "text": "Dig them over" },
+      { "group": "Beds", "text": "Spread compost", "stressed": true },
+      { "group": "Beds", "text": "Set the onions" },
+      { "group": "Trees", "text": "Cut the apple tree", "stressed": true },
+      { "group": "Trees", "text": "Tie up the pear" },
+      { "group": "Paths", "text": "Lay new gravel" },
+      { "group": "Paths", "text": "Clear the drain", "stressed": true },
+      { "group": "Paths", "text": "Oil the gate" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

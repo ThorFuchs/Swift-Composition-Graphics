@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Three steps stand on the same base",
+    "form": "process",
+    "items": [
+      { "title": "Buy", "text": "Every morning at the market" },
+      { "title": "Bake and cook", "text": "What is in season" },
+      { "title": "Serve", "text": "At the table and to go" },
+      { "title": "Team", "text": "Fixed schedules and good training", "part": "support" },
+      { "title": "Till and orders in one system", "part": "support" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

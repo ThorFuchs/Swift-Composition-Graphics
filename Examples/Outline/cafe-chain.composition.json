@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "outline": {
+    "message": "Why we open an hour earlier",
+    "form": "chain",
+    "items": [
+      { "text": "Two of three guests come before ten" },
+      { "text": "The morning carries the whole business", "link": "means" },
+      { "text": "We open an hour earlier", "link": "therefore" }
+    ]
+  },
+  "frame": { "width": 680, "height": 360, "unit": "pt", "padding": 16 }
+}

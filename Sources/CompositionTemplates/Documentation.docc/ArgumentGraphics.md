@@ -45,8 +45,12 @@ that its layers show.
 | `text` | The statement. |
 | `short` | Optional, a shorter wording of the text. |
 | `icon` | Optional, the name of an icon above the words, or beside them in rows. |
-| `group` | Makes the unit a group: `peers` for points of equal rank, `steps` for points in an order. |
-| `items` | The 2 to 8 points of the group, with `id`, `title`, `text`, `short` and `icon`. |
+| `figure` | Optional, a number that stands large above the words, as it should be written. |
+| `points` | Optional, 1 to 6 texts that belong to the statement, such as the initiatives of a pillar. |
+| `group` | Makes the unit a group: `peers` for points of equal rank, `ranking` for points with the most important first, `steps` for points in an order. |
+| `items` | The 2 to 8 points of the group, with `id`, `title`, `text`, `short`, `icon`, `figure` and `points`. |
+| `current`, `target` | Optional for `steps`, the IDs of the step that is reached and the one that is aimed at. |
+| `turn` | The ID of the lowest step of a `valley`, which is neither the first nor the last. |
 
 ### Relations
 
@@ -60,12 +64,14 @@ that its layers show.
 | `prefer` | Group | Drawing |
 | --- | --- | --- |
 | `house` | `peers` | A goal as the roof, 2 to 6 pillars that support it, and below them the units that carry each layer |
-| `columns` | `peers` | Side by side, the default for up to 4 points |
-| `grid` | `peers` | Row by row, the default for more than 4 points |
+| `layers` | `peers` | The same parts as a house, without a roof |
+| `columns` | `peers`, `ranking` | Side by side, the default for up to 4 points |
+| `grid` | `peers`, `ranking` | Row by row, the default for more than 4 points |
 | `phases` | `steps` | Arrows from left to right, the default |
 | `stairs` | `steps` | A staircase that goes up to the right |
+| `valley` | `steps` | Down to the step `turn`, and up again. The height is not a value. |
 | `pyramid` | `steps` | Layers, with the first step at the bottom. Their width is not a value. |
-| `rows` | both | Below each other |
+| `rows` | all | Below each other |
 
 `fontSize` has a `minimum` and a `preferred` size of the points' text: 10, 12, 14, 16, 18 or 20 points. Without
 it, the text has 14 points and at least 12.
