@@ -19,7 +19,8 @@ data table, it is not one of the 29 R0 profiles.
 ```
 
 The height follows from the cards. The width is the frame's, unless a column would become narrower than 132
-points. Then the board is wider than its frame.
+points. Then the board is wider than its frame. It also becomes wider if a word of a heading has no room in its column. If 16,384
+points are not enough, the error is `kanban.fit`.
 
 ### Board
 

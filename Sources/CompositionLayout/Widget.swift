@@ -28,6 +28,8 @@ public struct Diagnostic: Hashable, Sendable, CustomStringConvertible {
         case overflow
         /// Text or labels were cut or thinned to fit.
         case truncated
+        /// A drawing of another renderer is shown smaller than it was made, and its text with it.
+        case reduced
         /// An interactive control drawn in its saved state; actions never run.
         case archivedControl
     }

@@ -29,6 +29,14 @@ A drawing of another renderer, such as a chart with its text, goes in with
 ``LocalAssets/addDrawing(_:pdf:svg:png:size:)``. It is not converted: a PDF shows its PDF page, and an SVG shows its SVG
 as an image of its own, in which nothing runs and nothing is loaded. It counts as a `graphic`.
 
+The files are checked, not changed. A PDF has to open without a password and to have exactly one page; its visible part is
+drawn the way a reader shows it. Off Apple platforms only its beginning and end are checked. An SVG has to be well-formed
+and to state its size with a `viewBox` or with `width` and `height`. Scripts, event attributes and any reference
+to another file or address are refused. Links in an `a` stay, because nothing follows them on its own.
+
+The text of an SVG is drawn with the fonts of whoever opens it. Give the font as a `data:` URL in the SVG, or use the PDF
+where the text has to look the same everywhere. A `foreignObject` is shown by browsers only.
+
 An ID without an asset, or a `kind` (`image` or `graphic`) that does not match, leaves a neutral frame
 and the note `imageNotLoaded`. An address on the network or a `data:` URL is always such a frame.
 

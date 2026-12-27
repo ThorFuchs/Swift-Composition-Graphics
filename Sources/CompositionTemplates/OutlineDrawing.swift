@@ -646,9 +646,15 @@ extension OutlineGraphic {
             return stacked(rows, gap: Measure.gap)
         }
 
+        /// More than the longest word of `texts` needs in bold, because the real width is only known once the text is laid out.
+        private func longestWord(_ texts: [String]) -> Double {
+            Double(texts.flatMap { $0.split(separator: " ") }.map(\.count).max() ?? 0) * attempt.size * 0.6
+        }
+
         var groupRows: Node {
             stacked(graphic.groups.map { group in
-                guard width >= 440 else { return groupCard(group) }
+                // The name stands above the points where its longest word has no room beside them.
+                guard width >= 440, longestWord(graphic.groups.map(\.name)) <= width * 0.26 - 4 else { return groupCard(group) }
                 if graphic.headings == .bar {
                     return Node("Row", ["gap": 0, "align": "stretch", "radius": "lg", "background": "surface-secondary"], [
                         Node("Box", ["width": .points(width * 0.26 + 20), "padding": .points(12), "background": "accent-22"], [words(group.name, bold: true)]), Node("Box", ["flex": 1, "padding": .points(12)], [points(group.items)]),
@@ -842,6 +848,8 @@ extension OutlineGraphic {
 
         var milestoneRows: Node {
             let names = min(120, width * 0.26), count = graphic.items.count
+            // The time stands above the words where its longest word has no room beside them.
+            let isAbove = longestWord(graphic.items.compactMap(\.period)) > names
             return Node("Col", ["gap": 0], graphic.items.enumerated().map { index, item in
                 let last = index == count - 1, half = attempt.size * 0.71
                 func rail(_ height: Double?) -> Node {
@@ -850,10 +858,10 @@ extension OutlineGraphic {
                     return Node("Box", attributes)
                 }
                 let above = index == 0 ? Node("Box", ["height": .points(half - 5), "width": .points(2)]) : rail(half - 5)
-                return Node("Row", ["gap": .points(12), "align": "stretch"], [
-                    Node("Box", ["width": .points(names)], [words(item.period ?? "", bold: true, color: "secondary")]),
+                let period = words(item.period ?? "", bold: true, color: "secondary")
+                return Node("Row", ["gap": .points(12), "align": "stretch"], (isAbove ? [] : [Node("Box", ["width": .points(names)], [period])]) + [
                     Node("Col", ["gap": 0, "align": "center", "width": .points(10)], [above, dot] + (last ? [] : [rail(nil)])),
-                    Node("Box", ["flex": 1, "padding": .literal(.object([("bottom", .string(last ? "0px" : "16px"))]))], [statement(item)]),
+                    Node("Box", ["flex": 1, "padding": .literal(.object([("bottom", .string(last ? "0px" : "16px"))]))], (isAbove ? [period] : []) + [statement(item)]),
                 ])
             })
         }

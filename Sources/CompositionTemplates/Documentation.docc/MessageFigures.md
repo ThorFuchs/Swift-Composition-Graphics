@@ -41,8 +41,15 @@ come from any renderer. The document names them, and the caller hands them over 
 ### Drawing the diagrams
 
 ``MessageFigure/diagramWidths(in:)`` says how wide each diagram will be. A diagram drawn at that width is shown at its own
-size, so its text is as large as it should be. A wider one is made smaller, and a smaller one keeps its size. Hand the drawing over with
+size, so its text is as large as it should be. A wider one is made smaller, and a smaller one keeps its size. Below 90
+percent of its size, the note `reduced` says that its text may be too small to read. Hand the drawing over with
 `addDrawing(_:pdf:svg:png:size:)` of `LocalAssets`, best with a transparent background.
+
+The widths are those of the preferred arrangement. If the figure is noted as taking another one, a diagram can have another
+width there. The caller keeps the record of where a drawing comes from: the figure knows only its ID.
+
+`addDrawing` throws if a file is damaged, so a drawing that failed never becomes an empty place without a word. Leave its
+asset out, and the other diagrams are drawn as they would be.
 
 Without its asset, a frame with the `alt` text stands in, noted as ``ProfileTemplates/Limitation/assetPlaceholder``.
 

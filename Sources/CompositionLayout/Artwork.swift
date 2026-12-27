@@ -89,7 +89,10 @@ extension LayoutEngine {
         var items: [SceneItem]
         switch content {
         case .image(let image): items = [.image(image, in: place)]
-        case .drawing(let drawing): items = [.drawing(drawing, in: place)]
+        case .drawing(let drawing):
+            // Its words are part of the picture, so nobody but the caller can make them larger again.
+            if scale < 0.9 { note(.reduced, "the drawing is \(Int(natural.width.rounded())) pt wide but shown at \(Int(place.width.rounded())) pt, so its text has \(Int((scale * 100).rounded())) % of its size", w) }
+            items = [.drawing(drawing, in: place)]
         case .graphic(let scene, _):
             graphicItems += SceneItem.count(scene.items) + 1
             guard graphicItems <= Self.maximumGraphicItems else {

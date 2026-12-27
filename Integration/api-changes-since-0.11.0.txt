@@ -1,0 +1,1 @@
+API breakage: enumelement Diagnostic.Code.reduced has been added as a new enum case
