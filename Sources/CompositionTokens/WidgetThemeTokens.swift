@@ -8,7 +8,7 @@ import DesignTokensCore
 import DesignTokens
 #endif
 
-/// The widget theme as W3C design tokens (DTCG 2025.10), read with Swift-Styles' resolver.
+/// The widget theme as W3C design tokens (DTCG 2025.10), read with Swift-Style-Engine's resolver.
 ///
 /// Token paths, all `color` tokens unless noted:
 /// - `widget.text.{prose,secondary,tertiary}`

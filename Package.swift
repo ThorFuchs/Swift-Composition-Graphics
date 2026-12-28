@@ -4,9 +4,9 @@ import PackageDescription
 // Swift-Typography, which the trait FontResolution adds, does not compile for WebAssembly. There the
 // token bridge uses the portable `DesignTokensCore`, everywhere else the `DesignTokens` module.
 let designTokens: [Target.Dependency] = [
-    .product(name: "DesignTokens", package: "Swift-Styles",
+    .product(name: "DesignTokens", package: "Swift-Style-Engine",
              condition: .when(platforms: [.macOS, .iOS, .visionOS, .tvOS, .watchOS, .macCatalyst, .linux, .windows, .android])),
-    .product(name: "DesignTokensCore", package: "Swift-Styles", condition: .when(platforms: [.wasi])),
+    .product(name: "DesignTokensCore", package: "Swift-Style-Engine", condition: .when(platforms: [.wasi])),
 ]
 
 /// Every platform Swift-Typography builds for.
@@ -33,13 +33,13 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.5"),
         // The `DesignTokens` module. Its `Theme`, `TokenValue` and `resolve(context:)` exist only with
         // the trait FontResolution, so every package that uses them has to request it itself.
-        // The range includes Swift-Styles 1, so that its first stable release fits this package.
-        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", "0.2.1"..<"2.0.0",
+        // Called Swift-Styles before 2.0.
+        .package(url: "https://github.com/ThorFuchs/Swift-Style-Engine.git", from: "2.0.0",
                  traits: ["FontResolution"]),
-        // 0.2.1 is the first with the rounded diagram profile. Swift-Styles needs Swift-Color 0.2 and, through Swift-Typography, Swift-Fonts 0.3.
+        // Swift-Style-Engine needs Swift-Color 0.2 and, through Swift-Typography, Swift-Fonts 0.3.
         // 0.2.1 has the shapes of the tile patterns.
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.1"),
-        // Glyph outlines for CompositionOutlines; already in the graph through Swift-Styles, same range.
+        // Glyph outlines for CompositionOutlines; already in the graph through Swift-Style-Engine, same range.
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.1"),
     ],
@@ -81,7 +81,7 @@ let package = Package(
         .testTarget(
             name: "CompositionLayoutTests",
             dependencies: ["CompositionMarkup", "CompositionLayout", "CompositionSVG", "CompositionPDF", "CompositionTokens", "CompositionTemplates", "CompositionCore", "CompositionDiagrams",
-                           .product(name: "DesignTokens", package: "Swift-Styles"), .product(name: "ColorKit", package: "Swift-Color"),
+                           .product(name: "DesignTokens", package: "Swift-Style-Engine"), .product(name: "ColorKit", package: "Swift-Color"),
                            // Inter, for the rounded theme.
                            .product(name: "FontPackSans", package: "Swift-Fonts")],
             resources: [.copy("Widgets"), .copy("Golden")]

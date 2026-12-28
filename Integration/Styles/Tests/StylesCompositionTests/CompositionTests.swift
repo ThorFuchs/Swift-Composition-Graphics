@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Direct-consumer check of Swift-Composition-Graphics on the released Swift-Styles graph
+// Direct-consumer check of Swift-Composition-Graphics on the released Swift-Style-Engine graph
 // (issue #12), through public API only (no @testable). The checks are those of ../../../Wave2;
 // face hashes and golden files are the same, only the font catalogue commit is newer.
 //

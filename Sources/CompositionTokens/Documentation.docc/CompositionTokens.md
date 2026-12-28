@@ -5,7 +5,7 @@ Read the widget theme from W3C design tokens, and write the built-in theme as to
 ## Overview
 
 A `WidgetTheme` decides every color and font family the widgets use. This module reads one from a
-DTCG 2025.10 resolver document with Swift-Styles, so a design system can restyle widgets
+DTCG 2025.10 resolver document with Swift-Style-Engine, so a design system can restyle widgets
 without changing their markup.
 
 ```swift
@@ -42,7 +42,7 @@ Code is always Cascadia Mono. An app that uses Inter links the product `FontPack
 ### The rounded theme
 
 ``WidgetThemeTokens/rounded(_:)`` is a second built-in look, light and dark, read from the diagram
-profile `diagram-rounded-v1` of Swift-Styles: rounded bars with small gaps and a light gradient,
+profile `diagram-rounded-v1` of Swift-Style-Engine: rounded bars with small gaps and a light gradient,
 Apple's system colors, and Inter. The built-in themes stay the default and draw as before.
 
 ```swift

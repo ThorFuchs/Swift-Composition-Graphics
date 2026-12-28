@@ -1,4 +1,4 @@
-# The isolated clients in Integration/Styles and Integration/Consumer on the released Swift-Styles
+# The isolated clients in Integration/Styles and Integration/Consumer on the released Swift-Style-Engine
 # graph (issue #12), and the public API against the last release tag. The Apple job is the only
 # place where the PDF path and its embedded faces are checked.
 name: Integration clients

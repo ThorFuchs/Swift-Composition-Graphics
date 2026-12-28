@@ -3,7 +3,7 @@
 import PackageDescription
 
 // A client that declares Swift-Composition-Graphics and the DiagramKit its adapter speaks (issue #12). It names neither
-// Swift-Styles nor the trait FontResolution, so it builds only while Swift-Composition-Graphics
+// Swift-Style-Engine nor the trait FontResolution, so it builds only while Swift-Composition-Graphics
 // requests the trait itself. `../verify.sh consumer` resolves it fresh and checks the graph.
 let package = Package(
     name: "CompositionConsumer",

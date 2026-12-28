@@ -3,7 +3,7 @@
 //
 //   composition-render [--width N] [--dark] [--rounded] [--tokens RESOLVER.json] [--background] [--pdf OUT.pdf] [--diagnostics] FILE|-
 //
-// --rounded uses the rounded theme of Swift-Styles instead of the built-in one. Its font is Inter.
+// --rounded uses the rounded theme of Swift-Style-Engine instead of the built-in one. Its font is Inter.
 // --outlines draws the text of an SVG as paths, for viewers without the fonts (also with --specimens).
 //
 // --corpus PATH… lays out every widget in Markdown, text and JSON files and prints counts only.
