@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.12.0 - 2026-12-28
 
 An app that switches over `Diagnostic.Code` has to handle its new case `reduced`.
 
