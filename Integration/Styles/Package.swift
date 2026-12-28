@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import PackageDescription
 
-// Direct-consumer client on the released Swift-Styles graph (issue #12). An isolated package that
+// Direct-consumer client on the released Swift-Style-Engine graph (issue #12). An isolated package that
 // uses Swift-Composition-Graphics, by path, next to exactly the released versions it was qualified
 // with. Nothing depends on it. `../verify.sh styles` resolves it fresh and checks the graph.
 let package = Package(
@@ -10,7 +10,7 @@ let package = Package(
     platforms: [.macOS(.v15), .iOS(.v18)],
     dependencies: [
         .package(name: "Swift-Composition-Graphics", path: "../.."),
-        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", exact: "0.2.1", traits: ["FontResolution"]),
+        .package(url: "https://github.com/ThorFuchs/Swift-Style-Engine.git", exact: "2.0.0", traits: ["FontResolution"]),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", exact: "0.2.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", exact: "0.3.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", exact: "0.3.1"),
@@ -29,7 +29,7 @@ let package = Package(
             .product(name: "Fonts", package: "Swift-Fonts"),
             .product(name: "FontPackSans", package: "Swift-Fonts"),
             .product(name: "Typography", package: "Swift-Typography"),
-            .product(name: "DesignTokens", package: "Swift-Styles"),
+            .product(name: "DesignTokens", package: "Swift-Style-Engine"),
             .product(name: "ColorKit", package: "Swift-Color"),
             .product(name: "DiagramKit", package: "Swift-DiagramKit"),
             .product(name: "Crypto", package: "swift-crypto"),
@@ -45,7 +45,7 @@ let package = Package(
             .product(name: "CompositionTemplates", package: "Swift-Composition-Graphics"),
             .product(name: "CompositionCore", package: "Swift-Composition-Graphics"),
             .product(name: "CompositionDiagrams", package: "Swift-Composition-Graphics"),
-            .product(name: "DesignTokens", package: "Swift-Styles"),
+            .product(name: "DesignTokens", package: "Swift-Style-Engine"),
             .product(name: "ColorKit", package: "Swift-Color"),
             .product(name: "DiagramKit", package: "Swift-DiagramKit"),
             .product(name: "FontPackSans", package: "Swift-Fonts"),

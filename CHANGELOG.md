@@ -12,6 +12,9 @@ An app that switches over `Diagnostic.Code` has to handle its new case `reduced`
 
 - `LocalAssets.addDrawing` refuses a damaged or locked PDF, a PDF that has not exactly one page, and an SVG that is not
   well-formed, states no size, runs scripts or refers to anything outside of itself.
+- `DesignTokens` comes from Swift-Style-Engine 2.0, the new name of Swift-Styles. Imports stay the same. If another
+  package still asks for Swift-Styles, that one has to be 1.3.0 or newer. Xcode needs to be 27 or newer while both names
+  are in one project.
 
 ### Fixed
 

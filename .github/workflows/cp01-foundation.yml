@@ -60,7 +60,7 @@ jobs:
                ':(top,exclude,glob)CHANGELOG.md' ':(top,exclude,glob)Design/*.md'; then
             echo "prose=true" >> "$GITHUB_OUTPUT"
           fi
-      # Swift-Typography, behind Swift-Styles' trait FontResolution, needs HarfBuzz and FreeType on Linux.
+      # Swift-Typography, behind Swift-Style-Engine's trait FontResolution, needs HarfBuzz and FreeType on Linux.
       - run: apt-get update && apt-get install -y --no-install-recommends pkg-config libharfbuzz-dev libfreetype-dev
       - run: swift --version
       - run: swift test --jobs 2
@@ -76,7 +76,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      # Swift-Typography, behind Swift-Styles' trait FontResolution, needs HarfBuzz and FreeType on Linux.
+      # Swift-Typography, behind Swift-Style-Engine's trait FontResolution, needs HarfBuzz and FreeType on Linux.
       - run: apt-get update && apt-get install -y --no-install-recommends python3 pkg-config libharfbuzz-dev libfreetype-dev
       - name: DocC builds without warnings and every public symbol is documented
         run: Tools/check_docs.sh

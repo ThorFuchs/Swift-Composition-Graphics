@@ -8,7 +8,7 @@ import DesignTokens
 #endif
 
 extension WidgetThemeTokens {
-    /// The rounded look of the diagram profile `diagram-rounded-v1` in Swift-Styles, so that widgets stand
+    /// The rounded look of the diagram profile `diagram-rounded-v1` in Swift-Style-Engine, so that widgets stand
     /// next to charts in the same look: rounded bars with small gaps and a light gradient, and Inter.
     ///
     /// Surface, text, the blue, green and orange, and the shape of the marks are values of the profile. It has no

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Resolves one client fresh, checks the graph SwiftPM resolved, then builds and tests it.
-#   Integration/verify.sh styles     # next to released Swift-Styles, Color, Typography and Fonts
+#   Integration/verify.sh styles     # next to released Swift-Style-Engine, Color, Typography and Fonts
 #   Integration/verify.sh consumer   # a client that declares only this package
 # Writes Integration/results/<platform>-<client>/ (not checked in); `styles` adds the drawn SVGs
 # (and PDFs on Apple) and text-runs.json. Needs swift and python3; on Linux also pkg-config,
@@ -34,21 +34,21 @@ for name, state in sorted(pins.items()): print(f"{name} {state.get('version', '-
 styles = []
 def walk(node):
     for d in node["dependencies"]:
-        if d["identity"] == "swift-styles": styles.append(d)
+        if d["identity"] == "swift-style-engine": styles.append(d)
         if d["identity"] == "swift-diagramkit" and d["dependencies"]: problems.append("DiagramKit has dependencies")
         walk(d)
 problems = []
 walk(json.load(open(f"{out}/dependencies.json")))
 if "swift-designtokens" in pins: problems.append("a second DesignTokens provider: swift-designtokens")
-if not styles: problems.append("no Swift-Styles")
-# Package.swift accepts these versions up to 1.0.0, so the newest release of each has to work.
-for name, least in {"swift-styles": (0, 2, 1), "swift-color": (0, 2, 1), "swift-typography": (0, 3, 1),
+if not styles: problems.append("no Swift-Style-Engine")
+# Package.swift accepts these versions up to the next major one, so the newest release of each has to work.
+for name, least in {"swift-style-engine": (2, 0, 0), "swift-color": (0, 2, 1), "swift-typography": (0, 3, 1),
                     "swift-fonts": (0, 3, 1), "swift-diagramkit": (0, 3, 5)}.items():
     version = pins.get(name, {}).get("version")
     if version is None: problems.append(f"no released version of {name}")
-    elif not least <= tuple(int(part) for part in version.split("-")[0].split(".")) < (1, 0, 0):
-        problems.append(f"{name} {version} is outside {'.'.join(map(str, least))}..<1.0.0")
-if any("FontResolution" not in s.get("traits", []) for s in styles): problems.append("Swift-Styles without FontResolution")
+    elif not least <= tuple(int(part) for part in version.split("-")[0].split(".")) < (least[0] + 1, 0, 0):
+        problems.append(f"{name} {version} is outside {'.'.join(map(str, least))}..<{least[0] + 1}.0.0")
+if any("FontResolution" not in s.get("traits", []) for s in styles): problems.append("Swift-Style-Engine without FontResolution")
 if problems: sys.exit("FAIL: " + "; ".join(problems))
 PY
 run build swift build "${spm[@]}" --build-tests --jobs "${JOBS:-2}"

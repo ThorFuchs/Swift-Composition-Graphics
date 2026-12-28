@@ -69,11 +69,11 @@ what changed.
 ## Dependencies
 
 Swift-DiagramKit (`CompositionDiagrams`), Swift-Fonts (`CompositionPDF` on Apple platforms), and
-Swift-Styles with Swift-Color (`CompositionTokens`). Swift-Styles provides the `DesignTokens`
+Swift-Style-Engine with Swift-Color (`CompositionTokens`). Swift-Style-Engine was called Swift-Styles before 2.0. It provides the `DesignTokens`
 module; this package requests its trait `FontResolution`, which `DesignTokens.Theme` needs, and
 through it Swift-Typography. On Linux that takes `pkg-config`, `libharfbuzz-dev` and
 `libfreetype-dev`. A package graph can hold only one provider of `DesignTokens`: move from
-Swift-DesignTokens to Swift-Styles in the same step.
+Swift-DesignTokens to Swift-Style-Engine in the same step.
 
 `Integration/verify.sh styles` and `Integration/verify.sh consumer` build two isolated clients
 and check the resolved graph.
