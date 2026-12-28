@@ -1,8 +1,8 @@
 # Qualification of the documents
 
 What each kind of `composition` document takes, how it treats text that is too long, which released version draws it, and
-which outputs are not proved yet. State of 2026-12-26: 0.11.0 is the latest release, and `Unreleased` stands for the
-changes after it. The 29 R0 profiles have [their own report](../R0/Qualification.md).
+which outputs are not proved yet. State of 2026-12-28, version 0.12.0.
+The 29 R0 profiles have [their own report](../R0/Qualification.md).
 
 ## Tables, boards, plans and journeys
 
@@ -10,11 +10,11 @@ They follow `CompositionDiagramOptions.finish`: `.refined` since 0.10.0, `.plain
 
 | Document | Public entry | Limits | Text that is too long | Released |
 | --- | --- | --- | --- | --- |
-| `table` | `DataTable` | 24 columns, 500 rows, 4 heading levels | wraps; the table gets wider than its frame, then `table.fit` | 0.10.0; up to 0.11.0 it cuts columns off in a narrow frame, wider: Unreleased |
+| `table` | `DataTable` | 24 columns, 500 rows, 4 heading levels | wraps; the table gets wider than its frame, then `table.fit` | 0.10.0; up to 0.11.0 it cuts columns off in a narrow frame, wider: 0.12.0 |
 | `table` with `display` and `maximum` | `DataTable` | 2 to 12 steps; a value outside is an error | as above | 0.10.0 |
-| `kanban` | `KanbanBoard` | 24 columns, 500 cards | wraps; a word wider than a card is broken; the board gets wider for a heading, then `kanban.fit` | 0.10.0; up to 0.11.0 it cuts a long heading, wider: Unreleased |
-| `gantt` | `GanttChart` | 300 tasks, whole days | wraps; a word wider than the names' column is broken | 0.10.0; long critical names: Unreleased |
-| `journey` | `UserJourney` | 200 steps, 12 actors a step | wraps, more steps go to a further band; a word wider than its place is broken | 0.10.0; up to 0.11.0 it cuts the name of a phase with “…”, wraps: Unreleased |
+| `kanban` | `KanbanBoard` | 24 columns, 500 cards | wraps; a word wider than a card is broken; the board gets wider for a heading, then `kanban.fit` | 0.10.0; up to 0.11.0 it cuts a long heading, wider: 0.12.0 |
+| `gantt` | `GanttChart` | 300 tasks, whole days | wraps; a word wider than the names' column is broken | 0.10.0; long critical names: 0.12.0 |
+| `journey` | `UserJourney` | 200 steps, 12 actors a step | wraps, more steps go to a further band; a word wider than its place is broken | 0.10.0; up to 0.11.0 it cuts the name of a phase with “…”, wraps: 0.12.0 |
 
 ## Argument diagrams
 
@@ -26,7 +26,7 @@ They have one look: `finish` does not change them.
 | `argument` with `ranking`, `figure`, `points`, `current`, `target`, `valley`, `layers` | `ArgumentGraphic` | 6 `points` a statement | as above | 0.11.0 |
 | `outline` as pyramid, rings, fields, groups, hub, cycle, sides, people, quotes, organization, blocks, milestones | `OutlineGraphic` | per form, in its documentation | smaller text, next arrangement, then `outline.fit` | 0.9.0 |
 | `outline` as matrix, shifts, roadmap, portfolio, chain, reasons, choices, drivers, questions, process; `stressed` and `numbers` of groups | `OutlineGraphic` | per form, in its documentation | as above | 0.11.0 |
-| `figure` with 1 to 4 diagrams and up to 8 words | `MessageFigure`, `LocalAssets.addDrawing` | one page a PDF, 8 MB a file | next arrangement, then `figure.fit`; a diagram below 90 percent of its size is noted as `reduced` | 0.11.0; the check of the files and `reduced`: Unreleased |
+| `figure` with 1 to 4 diagrams and up to 8 words | `MessageFigure`, `LocalAssets.addDrawing` | one page a PDF, 8 MB a file | next arrangement, then `figure.fit`; a diagram below 90 percent of its size is noted as `reduced` | 0.11.0; the check of the files and `reduced`: 0.12.0 |
 
 Missing values are a dash in a table, an empty column stays on a board, an empty place stays in a matrix, and the initials
 stand in for a missing portrait. A diagram without its asset is a frame with its `alt` text and the note `assetPlaceholder`.
@@ -72,5 +72,5 @@ version of this package and a route in a released Swift-Diagram-Engine. Seen in 
 | `composition.message-figure` | 0.11.0 | no | the same, and an Engine that draws the partial diagrams at `diagramWidths(in:)` |
 
 The package depends on neither of the two. A client that switches over `OutlineGraphic.Form`, `ArgumentGraphic.Grouping`,
-`ArgumentGraphic.Arrangement` or `SceneItem` without a default had to add new cases for 0.11.0. After it, `Diagnostic.Code`
+`ArgumentGraphic.Arrangement` or `SceneItem` without a default had to add new cases for 0.11.0. In 0.12.0 `Diagnostic.Code`
 has one more, `reduced`: `Integration/api-changes-since-0.11.0.txt`.
