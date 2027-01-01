@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import CompositionDiagrams
 import CompositionLayout
+import struct CompositionLayout.SceneText // DiagramKit 0.4 has one too.
 import CompositionOutlines
 import CompositionSVG
 import CompositionTokens

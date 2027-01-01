@@ -2,6 +2,7 @@
 import CompositionCore
 import CompositionDiagrams
 import CompositionLayout
+import struct CompositionLayout.SceneText // DiagramKit 0.4 has one too.
 import DiagramKit
 import Foundation
 import Testing

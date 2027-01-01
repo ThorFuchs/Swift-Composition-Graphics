@@ -8,6 +8,7 @@
 // face Swift-Typography's FaceResolver chooses for the same family, weight and slope.
 import CompositionDiagrams
 import CompositionLayout
+import struct CompositionLayout.SceneText // DiagramKit 0.4 has one too.
 import CompositionSVG
 import CompositionTokens
 import Crypto
