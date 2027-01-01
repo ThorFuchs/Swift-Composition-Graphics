@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import ColorKit
 import CompositionLayout
+import struct CompositionLayout.SceneTile // DiagramKit 0.4 has one too.
 import DiagramKit
 import Paint
 

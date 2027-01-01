@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.1 - 2027-01-01
+
+### Fixed
+
+- The package builds with Swift-DiagramKit 0.4, which has a `SceneTile` of its own. Drawings and the API stay the same.
+
 ## 0.12.0 - 2026-12-28
 
 An app that switches over `Diagnostic.Code` has to handle its new case `reduced`.
